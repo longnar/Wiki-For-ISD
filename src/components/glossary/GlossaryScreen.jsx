@@ -477,6 +477,44 @@ export default function GlossaryScreen({
     setIsEditing(false);
   };
 
+  // Lấy danh sách ảnh hiện tại trong form (từ text input hoặc upload preview)
+  const formImageList = useMemo(() => {
+    const raw = formData.image_urls_text !== undefined ? formData.image_urls_text : (formData.image_urls || formData.image_url || '');
+    const fromText = String(raw).split(/[\n,]/).map((u) => u.trim()).filter(Boolean);
+    if (fromText.length > 0) return fromText;
+    if (formData.image_preview) return [formData.image_preview];
+    return [];
+  }, [formData.image_urls_text, formData.image_urls, formData.image_url, formData.image_preview]);
+
+  // Xóa toàn bộ hình ảnh trong form
+  const handleClearAllImages = () => {
+    setFormData((prev) => ({
+      ...prev,
+      image: null,
+      image_preview: '',
+      image_url: '',
+      image_urls: '',
+      image_urls_text: '',
+      remove_image: true,
+    }));
+  };
+
+  // Xóa 1 ảnh cụ thể trong danh sách
+  const handleRemoveSingleImage = (indexToRemove) => {
+    const updated = formImageList.filter((_, idx) => idx !== indexToRemove);
+    const newText = updated.join(', ');
+    const first = updated[0] || '';
+    setFormData((prev) => ({
+      ...prev,
+      image: null,
+      image_urls_text: newText,
+      image_urls: updated.length > 0 ? JSON.stringify(updated) : '',
+      image_url: first,
+      image_preview: first,
+      remove_image: updated.length === 0,
+    }));
+  };
+
   // Lưu thuật ngữ (Tạo mới hoặc Cập nhật)
   const handleSubmitForm = async (e) => {
     e.preventDefault();
@@ -490,8 +528,9 @@ export default function GlossaryScreen({
       .split(/[\n,]/)
       .map((u) => u.trim())
       .filter(Boolean);
-    const primaryImgUrl = imgArray[0] || (formData.remove_image ? '' : (formData.image_preview || ''));
-    const imageUrlsJson = imgArray.length > 0 ? JSON.stringify(imgArray) : null;
+    const hasAnyImage = imgArray.length > 0 || Boolean(formData.image);
+    const primaryImgUrl = imgArray[0] || (formData.remove_image || !hasAnyImage ? '' : (formData.image_preview || ''));
+    const imageUrlsJson = imgArray.length > 0 ? JSON.stringify(imgArray) : '';
 
     try {
       const form = new FormData();
@@ -501,10 +540,9 @@ export default function GlossaryScreen({
       form.append('parent_id', formData.parent_id ? String(formData.parent_id) : '');
       // Luôn gửi video_url (kể cả rỗng) để server và database xóa sạch liên kết cũ
       form.append('video_url', formData.video_url ? formData.video_url.trim() : '');
-      if (imageUrlsJson) {
-        form.append('image_urls', imageUrlsJson);
-      }
-      if (formData.remove_image) {
+      // Luôn gửi image_urls (kể cả rỗng) để backend cập nhật đồng bộ
+      form.append('image_urls', imageUrlsJson);
+      if (formData.remove_image || !hasAnyImage) {
         form.append('remove_image', 'true');
       }
       if (formData.image) {
@@ -537,8 +575,8 @@ export default function GlossaryScreen({
         level: level,
         parent_id: formData.parent_id || null,
         video_url: formData.video_url ? formData.video_url.trim() : '',
-        image_url: primaryImgUrl,
-        image_urls: imageUrlsJson,
+        image_url: hasAnyImage ? primaryImgUrl : null,
+        image_urls: hasAnyImage && imageUrlsJson ? imageUrlsJson : null,
       };
 
       setGlossaries((prev) => {
@@ -821,18 +859,16 @@ export default function GlossaryScreen({
                 <div className="figma-glossary-field">
                   <div className="figma-glossary-field-title-wrap">
                     <label className="figma-glossary-label" htmlFor="glossary-image-file">
-                      Hình ảnh minh họa
+                      Tải lên hình ảnh mới
                     </label>
-                    {(formData.image_preview || formData.image) && (
+                    {formImageList.length > 0 && (
                       <button
                         type="button"
                         className="figma-glossary-clear-link-btn"
-                        onClick={() =>
-                          setFormData({ ...formData, image: null, image_preview: '', remove_image: true })
-                        }
-                        title="Xóa ảnh này"
+                        onClick={handleClearAllImages}
+                        title="Xóa tất cả ảnh minh họa"
                       >
-                        ✕ Xóa hình ảnh
+                        ✕ Xóa tất cả ảnh ({formImageList.length})
                       </button>
                     )}
                   </div>
@@ -844,12 +880,13 @@ export default function GlossaryScreen({
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) {
-                        setFormData({
-                          ...formData,
+                        const localPreview = URL.createObjectURL(file);
+                        setFormData((prev) => ({
+                          ...prev,
                           image: file,
-                          image_preview: URL.createObjectURL(file),
+                          image_preview: localPreview,
                           remove_image: false,
-                        });
+                        }));
                       }
                     }}
                   />
@@ -867,16 +904,41 @@ export default function GlossaryScreen({
                     onChange={(e) => {
                       const val = e.target.value;
                       const first = val.split(/[\n,]/)[0]?.trim() || '';
-                      setFormData({
-                        ...formData,
+                      setFormData((prev) => ({
+                        ...prev,
                         image_urls_text: val,
                         image_url: first,
                         image_preview: first,
-                        remove_image: !val.trim(),
-                      });
+                        remove_image: !val.trim() && !prev.image,
+                      }));
                     }}
                     placeholder="VD: https://.../step1.png, https://.../step2.png"
                   />
+
+                  {/* Thumbnail gallery preview trong form edit với nút xóa từng ảnh */}
+                  {formImageList.length > 0 && (
+                    <div className="figma-glossary-form-thumbnails-wrap">
+                      <span className="figma-glossary-form-thumbnails-label">
+                        Các ảnh đang dùng ({formImageList.length}):
+                      </span>
+                      <div className="figma-glossary-form-thumbnails-list">
+                        {formImageList.map((url, idx) => (
+                          <div key={idx} className="figma-glossary-form-thumbnail-item">
+                            <img src={url} alt={`Ảnh ${idx + 1}`} className="figma-glossary-form-thumbnail-img" />
+                            <span className="figma-glossary-form-thumbnail-badge">#{idx + 1}</span>
+                            <button
+                              type="button"
+                              className="figma-glossary-form-thumbnail-del-btn"
+                              onClick={() => handleRemoveSingleImage(idx)}
+                              title={`Xóa ảnh #${idx + 1}`}
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -971,7 +1033,7 @@ export default function GlossaryScreen({
                 </header>
 
                 <div className="figma-glossary-body-scroll">
-                  <div className="figma-glossary-article-layout">
+                  <div className={`figma-glossary-article-layout ${Boolean(activeTerm.video_url || activeImages.length > 0) ? 'has-media' : 'no-media'}`}>
                     {/* CỘT TRÁI: ĐỊNH NGHĨA & CÁC NHÁNH CON */}
                     <div className="figma-glossary-article-main">
                       {/* Nội dung định nghĩa tích hợp Term Cross-linking & Hover Tooltip */}
@@ -1039,62 +1101,9 @@ export default function GlossaryScreen({
                       )}
                     </div>
 
-                    {/* CỘT PHẢI: QUICK FACTS & MEDIA */}
-                    <aside className="figma-glossary-article-aside">
-                      {/* Thẻ Quick Facts */}
-                      <div className="figma-glossary-quick-facts-card">
-                        <div className="figma-quick-facts-header">
-                          <span aria-hidden="true">⚡</span>
-                          <h4>Thông tin nhanh</h4>
-                        </div>
-                        <div className="figma-quick-facts-list">
-                          <div className="figma-quick-fact-row">
-                            <span className="figma-quick-fact-label">Cấp độ:</span>
-                            <span className="figma-quick-fact-val">
-                              {(activeTerm.level || 'basic').toLowerCase() === 'advanced' ? 'Nâng cao' : 'Cơ bản'}
-                            </span>
-                          </div>
-                          <div className="figma-quick-fact-row">
-                            <span className="figma-quick-fact-label">Nhóm cha:</span>
-                            {parentTerm ? (
-                              <button
-                                type="button"
-                                className="figma-quick-fact-link-btn"
-                                onClick={() => handleSelectCrossLink(parentTerm, true)}
-                                title={`Đến nhóm cha: ${parentTerm.term}`}
-                              >
-                                {parentTerm.term} ➔
-                              </button>
-                            ) : (
-                              <span className="figma-quick-fact-val" style={{ color: '#94a3b8' }}>Gốc (Root)</span>
-                            )}
-                          </div>
-                          <div className="figma-quick-fact-row">
-                            <span className="figma-quick-fact-label">Nhánh con:</span>
-                            <span className="figma-quick-fact-val">
-                              {activeTermChildren.length > 0 ? `${activeTermChildren.length} nhánh` : 'Không có'}
-                            </span>
-                          </div>
-                          <div className="figma-quick-fact-row">
-                            <span className="figma-quick-fact-label">Minh họa:</span>
-                            <span className="figma-quick-fact-val">
-                              {[
-                                activeTerm.video_url ? 'Video' : null,
-                                activeImages.length > 0 ? `${activeImages.length} ảnh` : null,
-                              ].filter(Boolean).join(' + ') || 'Văn bản'}
-                            </span>
-                          </div>
-                          <div className="figma-quick-fact-row">
-                            <span className="figma-quick-fact-label">Mã thuật ngữ:</span>
-                            <span className="figma-quick-fact-val" style={{ opacity: 0.75 }}>
-                              #{activeTerm.id}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Khối Media minh họa (Video & Ảnh) */}
-                      {(activeTerm.video_url || activeImages.length > 0) && (
+                    {/* CỘT PHẢI: MEDIA MINH HỌA (Chỉ hiển thị khi thuật ngữ có Video hoặc Ảnh) */}
+                    {(activeTerm.video_url || activeImages.length > 0) && (
+                      <aside className="figma-glossary-article-aside">
                         <div className="figma-glossary-media-sidebar-box">
                           {/* Video minh họa (nếu có) */}
                           {activeTerm.video_url && (
@@ -1205,8 +1214,8 @@ export default function GlossaryScreen({
                             </div>
                           )}
                         </div>
-                      )}
-                    </aside>
+                      </aside>
+                    )}
                   </div>
                 </div>
               </>
