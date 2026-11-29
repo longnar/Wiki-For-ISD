@@ -22,7 +22,7 @@ body {
   margin: 0;
   color: var(--white);
   background: #275e7b url("./assets/Next-Fes-SkyTemplate.png") center top / cover fixed no-repeat;
-  font-family: "SF Compact Rounded", "Trebuchet MS", sans-serif;
+  font-family: var(--font-body);
 }
 
 button,
@@ -296,7 +296,7 @@ img {
   background: rgba(0, 0, 0, 0.42);
   padding: clamp(28px, 3.2vw, 48px) clamp(20px, 2.5vw, 40px);
   color: #fff;
-  font-size: clamp(15px, 1.1vw, 19px);
+  font-size: clamp(25px, 1.1vw, 35px);
   font-weight: 500;
   box-sizing: border-box;
 }
@@ -687,7 +687,7 @@ footer:not(.main-footer) {
 .panel-content h2 {
   margin: 0;
   color: rgba(255, 255, 255, 0.98);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-title);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -699,7 +699,7 @@ footer:not(.main-footer) {
   width: min(410px, 74%);
   margin: 44px auto 0;
   color: rgba(255, 255, 255, 0.96);
-  font-family: "SF Compact Rounded", "Trebuchet MS", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(24px, 1.65vw, 32px);
   line-height: 1.4;
   font-weight: 500;

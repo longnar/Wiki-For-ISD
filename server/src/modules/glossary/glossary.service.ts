@@ -128,12 +128,40 @@ export class GlossaryService {
     }
 
     let imageUrl = glossary.image_url;
+    let nextImageUrls = glossary.image_urls;
+
     if (file) {
       if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
       imageUrl = await this.storageService.uploadFile(file, 'glossary');
+      if (dto.image_urls === undefined) {
+        nextImageUrls = JSON.stringify([imageUrl]);
+      }
     } else if (dto.remove_image === 'true' || dto.remove_image === '1') {
       if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
       imageUrl = null;
+      if (dto.image_urls === undefined || !dto.image_urls || dto.image_urls.trim() === '' || dto.image_urls.trim() === '[]') {
+        nextImageUrls = null;
+      }
+    }
+
+    if (dto.image_urls !== undefined) {
+      const cleanUrls = dto.image_urls && dto.image_urls.trim() !== '' && dto.image_urls.trim() !== '[]' ? dto.image_urls.trim() : null;
+      nextImageUrls = cleanUrls;
+      // Nếu image_urls được xóa trắng và không có tệp mới upload, đảm bảo xóa luôn primary image_url
+      if (!cleanUrls && !file) {
+        if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
+        imageUrl = null;
+      } else if (cleanUrls && !file) {
+        try {
+          const parsed = JSON.parse(cleanUrls);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            imageUrl = parsed[0];
+          }
+        } catch {
+          const first = cleanUrls.split(',')[0]?.trim();
+          if (first) imageUrl = first;
+        }
+      }
     }
 
     glossary.parent_id = nextParentId;
@@ -141,9 +169,7 @@ export class GlossaryService {
     glossary.definition = dto.definition !== undefined ? dto.definition : glossary.definition;
     glossary.level = dto.level !== undefined ? (dto.level === 'advanced' ? 'advanced' : 'basic') : glossary.level;
     glossary.image_url = imageUrl;
-    if (dto.image_urls !== undefined) {
-      glossary.image_urls = dto.image_urls && dto.image_urls.trim() !== '' ? dto.image_urls.trim() : null;
-    }
+    glossary.image_urls = nextImageUrls;
     if (dto.video_url !== undefined) {
       glossary.video_url = dto.video_url && dto.video_url.trim() !== '' ? dto.video_url.trim() : null;
     }

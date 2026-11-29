@@ -147,7 +147,7 @@
   border: 1px dashed rgba(56, 189, 248, 0.4);
   border-radius: 12px;
   color: #93c5fd;
-  font-size: 13px;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -286,12 +286,22 @@
   border-radius: 999px;
 }
 
-/* Dual-Zone Article Layout */
+/* Flexible Article Layout (Tự động thích ứng khi có hoặc không có Media) */
 .figma-glossary-article-layout {
+  display: block;
+  width: 100%;
+}
+
+.figma-glossary-article-layout.has-media {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 340px);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 380px);
+  gap: 24px;
   align-items: start;
+}
+
+.figma-glossary-article-layout.no-media {
+  display: block;
+  width: 100%;
 }
 
 .figma-glossary-article-main {
@@ -299,6 +309,7 @@
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  width: 100%;
 }
 
 .figma-glossary-article-aside {
@@ -309,77 +320,89 @@
 }
 
 @media (max-width: 960px) {
-  .figma-glossary-article-layout {
+  .figma-glossary-article-layout.has-media {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
-/* Hộp Thông tin nhanh (Quick Facts) */
-.figma-glossary-quick-facts-card {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 16px;
-  padding: 14px 16px;
+/* Gallery thumbnails preview & delete trong form edit Glossary */
+.figma-glossary-form-thumbnails-wrap {
+  margin-top: 10px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.figma-glossary-form-thumbnails-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+.figma-glossary-form-thumbnails-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
-.figma-quick-facts-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.figma-glossary-form-thumbnail-item {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  background: rgba(0, 0, 0, 0.4);
 }
 
-.figma-quick-facts-header h4 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 800;
-  color: #7dd3fc;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.figma-glossary-form-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.figma-quick-facts-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-}
-
-.figma-quick-fact-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.figma-quick-fact-label {
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.figma-quick-fact-val {
-  color: #f1f5f9;
-  font-weight: 700;
-}
-
-.figma-quick-fact-link-btn {
-  background: transparent;
-  border: none;
+.figma-glossary-form-thumbnail-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background: rgba(0, 0, 0, 0.75);
   color: #38bdf8;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  font-size: 13px;
-  transition: color 0.15s ease;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 4px;
 }
 
-.figma-quick-fact-link-btn:hover {
-  color: #7dd3fc;
+.figma-glossary-form-thumbnail-del-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+  border: none;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.figma-glossary-form-thumbnail-del-btn:hover {
+  background: #dc2626;
+  transform: scale(1.15);
 }
 
 /* Khối Media trong Sidebar Aside */
@@ -667,8 +690,8 @@
 }
 
 .figma-glossary-body-text {
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.6;
   color: #e2e8f0;
   white-space: pre-wrap;
   word-break: break-word;
@@ -954,7 +977,7 @@
 }
 
 .figma-glossary-card-title {
-  font-size: 14px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.35;
   color: inherit;
@@ -975,7 +998,7 @@
 }
 
 .figma-glossary-child-count {
-  font-size: 11px;
+  font-size: 20px;
   font-weight: 700;
   color: #7dd3fc;
   background: rgba(56, 189, 248, 0.15);
@@ -1292,7 +1315,7 @@
 }
 
 .figma-glossary-subterm-card-desc {
-  font-size: 12px;
+  font-size: 20px;
   line-height: 1.45;
   color: #94a3b8;
   margin: 0;
