@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Put, Delete, Param, Body, UseGuards, UseInterceptors, UploadedFile, ParseIntPipe } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { Controller, Get, Post, Put, Delete, Param, Body, UseGuards, UseInterceptors, UploadedFiles, ParseIntPipe } from '@nestjs/common';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiOperation, ApiConsumes, ApiBearerAuth } from '@nestjs/swagger';
 import { diskStorage } from 'multer';
 import * as path from 'path';
@@ -45,26 +45,47 @@ export class GlossaryController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @ApiBearerAuth()
-  @UseInterceptors(FileInterceptor('image', multerOptions))
+  @UseInterceptors(
+    FileFieldsInterceptor(
+      [
+        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
+      ],
+      multerOptions,
+    ),
+  )
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Thêm thuật ngữ Glossary mới (Admin)' })
-  createGlossary(@Body() dto: CreateGlossaryDto, @UploadedFile() file?: Express.Multer.File) {
-    return this.glossaryService.createGlossary(dto, file);
+  createGlossary(
+    @Body() dto: CreateGlossaryDto,
+    @UploadedFiles() files?: { images?: Express.Multer.File[]; image?: Express.Multer.File[] },
+  ) {
+    const allFiles = [...(files?.images || []), ...(files?.image || [])];
+    return this.glossaryService.createGlossary(dto, allFiles);
   }
 
   @Put('admin/glossaries/:id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @ApiBearerAuth()
-  @UseInterceptors(FileInterceptor('image', multerOptions))
+  @UseInterceptors(
+    FileFieldsInterceptor(
+      [
+        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
+      ],
+      multerOptions,
+    ),
+  )
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Cập nhật thuật ngữ Glossary (Admin)' })
   updateGlossary(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateGlossaryDto,
-    @UploadedFile() file?: Express.Multer.File,
+    @UploadedFiles() files?: { images?: Express.Multer.File[]; image?: Express.Multer.File[] },
   ) {
-    return this.glossaryService.updateGlossary(id, dto, file);
+    const allFiles = [...(files?.images || []), ...(files?.image || [])];
+    return this.glossaryService.updateGlossary(id, dto, allFiles);
   }
 
   @Delete('admin/glossaries/:id')

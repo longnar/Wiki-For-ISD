@@ -121,7 +121,7 @@ export default function GlossaryScreen({
     level: level,
     parent_id: null,
     video_url: '',
-    image: null,
+    images: [],
     image_preview: '',
     remove_image: false,
   });
@@ -448,7 +448,7 @@ export default function GlossaryScreen({
       level: activeTerm.level || level,
       parent_id: activeTerm.parent_id || null,
       video_url: activeTerm.video_url || '',
-      image: null,
+      images: [],
       image_preview: activeTerm.image_url || '',
       image_urls: activeTerm.image_urls || '',
       image_urls_text: existingList.join(', '),
@@ -467,7 +467,7 @@ export default function GlossaryScreen({
       level: level,
       parent_id: defaultParentId || null,
       video_url: '',
-      image: null,
+      images: [],
       image_preview: '',
       image_urls: '',
       image_urls_text: '',
@@ -477,20 +477,36 @@ export default function GlossaryScreen({
     setIsEditing(false);
   };
 
-  // Lấy danh sách ảnh hiện tại trong form (từ text input hoặc upload preview)
+  // Lấy danh sách ảnh hiện tại trong form (gồm ảnh URL cũ + ảnh mới chọn từ máy)
   const formImageList = useMemo(() => {
     const raw = formData.image_urls_text !== undefined ? formData.image_urls_text : (formData.image_urls || formData.image_url || '');
-    const fromText = String(raw).split(/[\n,]/).map((u) => u.trim()).filter(Boolean);
-    if (fromText.length > 0) return fromText;
-    if (formData.image_preview) return [formData.image_preview];
+    const fromText = String(raw)
+      .split(/[\n,]/)
+      .map((u) => u.trim())
+      .filter(Boolean)
+      .map((url, idx) => ({ url, isNewFile: false, urlIndex: idx }));
+    const fromFiles = (formData.images || []).map((item, idx) => ({
+      url: item.preview,
+      isNewFile: true,
+      fileIndex: idx,
+      name: item.file?.name || 'Ảnh mới',
+    }));
+    const combined = [...fromText, ...fromFiles];
+    if (combined.length > 0) return combined;
+    if (formData.image_preview && !formData.remove_image) {
+      return [{ url: formData.image_preview, isNewFile: false, urlIndex: 0 }];
+    }
     return [];
-  }, [formData.image_urls_text, formData.image_urls, formData.image_url, formData.image_preview]);
+  }, [formData.image_urls_text, formData.image_urls, formData.image_url, formData.image_preview, formData.images, formData.remove_image]);
 
   // Xóa toàn bộ hình ảnh trong form
   const handleClearAllImages = () => {
+    (formData.images || []).forEach((item) => {
+      if (item.preview) URL.revokeObjectURL(item.preview);
+    });
     setFormData((prev) => ({
       ...prev,
-      image: null,
+      images: [],
       image_preview: '',
       image_url: '',
       image_urls: '',
@@ -499,19 +515,32 @@ export default function GlossaryScreen({
     }));
   };
 
-  // Xóa 1 ảnh cụ thể trong danh sách
-  const handleRemoveSingleImage = (indexToRemove) => {
-    const updated = formImageList.filter((_, idx) => idx !== indexToRemove);
+  // Xóa 1 ảnh cụ thể trong danh sách (hỗ trợ cả URL cũ và file mới chọn)
+  const handleRemoveSingleImage = (itemToRemove) => {
+    if (itemToRemove.isNewFile) {
+      const removed = (formData.images || [])[itemToRemove.fileIndex];
+      if (removed?.preview) URL.revokeObjectURL(removed.preview);
+      const nextImages = (formData.images || []).filter((_, idx) => idx !== itemToRemove.fileIndex);
+      setFormData((prev) => ({
+        ...prev,
+        images: nextImages,
+        remove_image: nextImages.length === 0 && !(prev.image_urls_text || '').trim(),
+      }));
+      return;
+    }
+
+    const raw = formData.image_urls_text !== undefined ? formData.image_urls_text : (formData.image_urls || formData.image_url || '');
+    const existingUrls = String(raw).split(/[\n,]/).map((u) => u.trim()).filter(Boolean);
+    const updated = existingUrls.filter((_, idx) => idx !== itemToRemove.urlIndex);
     const newText = updated.join(', ');
     const first = updated[0] || '';
     setFormData((prev) => ({
       ...prev,
-      image: null,
       image_urls_text: newText,
       image_urls: updated.length > 0 ? JSON.stringify(updated) : '',
       image_url: first,
       image_preview: first,
-      remove_image: updated.length === 0,
+      remove_image: updated.length === 0 && (!prev.images || prev.images.length === 0),
     }));
   };
 
@@ -528,8 +557,9 @@ export default function GlossaryScreen({
       .split(/[\n,]/)
       .map((u) => u.trim())
       .filter(Boolean);
-    const hasAnyImage = imgArray.length > 0 || Boolean(formData.image);
-    const primaryImgUrl = imgArray[0] || (formData.remove_image || !hasAnyImage ? '' : (formData.image_preview || ''));
+    const uploadedFiles = formData.images || [];
+    const hasAnyImage = imgArray.length > 0 || uploadedFiles.length > 0;
+    const primaryImgUrl = imgArray[0] || uploadedFiles[0]?.preview || (formData.remove_image || !hasAnyImage ? '' : (formData.image_preview || ''));
     const imageUrlsJson = imgArray.length > 0 ? JSON.stringify(imgArray) : '';
 
     try {
@@ -545,9 +575,9 @@ export default function GlossaryScreen({
       if (formData.remove_image || !hasAnyImage) {
         form.append('remove_image', 'true');
       }
-      if (formData.image) {
-        form.append('image', formData.image);
-      }
+      uploadedFiles.forEach((item) => {
+        if (item.file) form.append('images', item.file);
+      });
 
       let savedId = formData.id;
       if (isCreating) {
@@ -859,7 +889,7 @@ export default function GlossaryScreen({
                 <div className="figma-glossary-field">
                   <div className="figma-glossary-field-title-wrap">
                     <label className="figma-glossary-label" htmlFor="glossary-image-file">
-                      Tải lên hình ảnh mới
+                      Tải lên hình ảnh mới (chọn nhiều ảnh)
                     </label>
                     {formImageList.length > 0 && (
                       <button
@@ -876,18 +906,23 @@ export default function GlossaryScreen({
                     id="glossary-image-file"
                     type="file"
                     accept="image/*"
+                    multiple
                     className="figma-glossary-file-input"
                     onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        const localPreview = URL.createObjectURL(file);
+                      const selectedFiles = Array.from(e.target.files || []);
+                      if (selectedFiles.length > 0) {
+                        const newItems = selectedFiles.map((file) => ({
+                          file,
+                          preview: URL.createObjectURL(file),
+                        }));
                         setFormData((prev) => ({
                           ...prev,
-                          image: file,
-                          image_preview: localPreview,
+                          images: [...(prev.images || []), ...newItems],
+                          image_preview: prev.image_preview || newItems[0].preview,
                           remove_image: false,
                         }));
                       }
+                      e.target.value = '';
                     }}
                   />
                 </div>
@@ -909,7 +944,7 @@ export default function GlossaryScreen({
                         image_urls_text: val,
                         image_url: first,
                         image_preview: first,
-                        remove_image: !val.trim() && !prev.image,
+                        remove_image: !val.trim() && (!prev.images || prev.images.length === 0),
                       }));
                     }}
                     placeholder="VD: https://.../step1.png, https://.../step2.png"
@@ -922,14 +957,16 @@ export default function GlossaryScreen({
                         Các ảnh đang dùng ({formImageList.length}):
                       </span>
                       <div className="figma-glossary-form-thumbnails-list">
-                        {formImageList.map((url, idx) => (
-                          <div key={idx} className="figma-glossary-form-thumbnail-item">
-                            <img src={url} alt={`Ảnh ${idx + 1}`} className="figma-glossary-form-thumbnail-img" />
-                            <span className="figma-glossary-form-thumbnail-badge">#{idx + 1}</span>
+                        {formImageList.map((item, idx) => (
+                          <div key={`${item.url}-${idx}`} className="figma-glossary-form-thumbnail-item">
+                            <img src={item.url} alt={`Ảnh ${idx + 1}`} className="figma-glossary-form-thumbnail-img" />
+                            <span className="figma-glossary-form-thumbnail-badge">
+                              {item.isNewFile ? 'Mới' : `#${idx + 1}`}
+                            </span>
                             <button
                               type="button"
                               className="figma-glossary-form-thumbnail-del-btn"
-                              onClick={() => handleRemoveSingleImage(idx)}
+                              onClick={() => handleRemoveSingleImage(item)}
                               title={`Xóa ảnh #${idx + 1}`}
                             >
                               ✕

@@ -442,7 +442,7 @@ export default function CharacterSelectGrid({
                   onClick={() => setViewMode('detail')}
                   aria-label="Xem chi tiết Frame Data"
                 >
-                  Chi Tiết
+                  Chi Tiết (Frame Data)
                 </button>
               </div>
             </section>

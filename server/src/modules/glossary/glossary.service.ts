@@ -19,6 +19,31 @@ export class GlossaryService {
     await this.storageService.deleteFile(relativeUrl);
   }
 
+  private parseImageUrls(raw?: string | null): string[] {
+    if (!raw || typeof raw !== 'string') return [];
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed === '[]') return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.map((u) => String(u).trim()).filter(Boolean);
+        }
+      } catch {
+        // Fallback to delimiter split
+      }
+    }
+    return trimmed
+      .split(/[\n,]/)
+      .map((u) => u.trim())
+      .filter(Boolean);
+  }
+
+  private normalizeFiles(filesInput?: Express.Multer.File | Express.Multer.File[]): Express.Multer.File[] {
+    if (!filesInput) return [];
+    return Array.isArray(filesInput) ? filesInput.filter(Boolean) : [filesInput];
+  }
+
   private async validateNoCycle(termId: number, proposedParentId: number): Promise<void> {
     if (proposedParentId === termId) {
       throw new BadRequestException('Một thuật ngữ không thể làm cha của chính nó.');
@@ -59,10 +84,26 @@ export class GlossaryService {
     });
   }
 
-  async createGlossary(dto: CreateGlossaryDto, file?: Express.Multer.File) {
+  async createGlossary(dto: CreateGlossaryDto, filesInput?: Express.Multer.File | Express.Multer.File[]) {
     const { term, definition, level, video_url, parent_id } = dto;
     const glossaryLevel = level === 'advanced' ? 'advanced' : 'basic';
-    const imageUrl = file ? await this.storageService.uploadFile(file, 'glossary') : null;
+    const files = this.normalizeFiles(filesInput);
+    const uploadedUrls: string[] = [];
+    for (const file of files) {
+      const url = await this.storageService.uploadFile(file, 'glossary');
+      if (url) uploadedUrls.push(url);
+    }
+
+    const dtoUrls = this.parseImageUrls(dto.image_urls);
+    const mergedUrls = Array.from(new Set([...dtoUrls, ...uploadedUrls]));
+    const primaryImageUrl = mergedUrls[0] || null;
+    const finalImageUrls = mergedUrls.length > 0 ? JSON.stringify(mergedUrls) : null;
+
+    const cleanupUploaded = async () => {
+      for (const u of uploadedUrls) {
+        await this.deleteUploadedFile(u);
+      }
+    };
 
     let parentIdNum: number | null = null;
     if (parent_id !== undefined && parent_id !== null && `${parent_id}`.trim() !== '') {
@@ -70,7 +111,7 @@ export class GlossaryService {
       if (!isNaN(parentIdNum) && parentIdNum > 0) {
         const parentTerm = await this.glossaryRepo.findOne({ where: { id: parentIdNum } });
         if (!parentTerm) {
-          if (file) await this.deleteUploadedFile(imageUrl);
+          await cleanupUploaded();
           throw new BadRequestException('Thuật ngữ cha được chọn không tồn tại.');
         }
       } else {
@@ -81,7 +122,7 @@ export class GlossaryService {
     try {
       const existing = await this.glossaryRepo.findOne({ where: { term } });
       if (existing) {
-        if (file) await this.deleteUploadedFile(imageUrl);
+        await cleanupUploaded();
         throw new BadRequestException(`The glossary term '${term}' already exists.`);
       }
 
@@ -90,20 +131,20 @@ export class GlossaryService {
         definition,
         level: glossaryLevel,
         parent_id: parentIdNum,
-        image_url: imageUrl,
-        image_urls: dto.image_urls || null,
+        image_url: primaryImageUrl,
+        image_urls: finalImageUrls,
         video_url: video_url && video_url.trim() !== '' ? video_url.trim() : null,
       });
 
       const saved = await this.glossaryRepo.save(newGlossary);
       return { message: 'Glossary term created successfully.', glossary: saved };
     } catch (error) {
-      if (file) await this.deleteUploadedFile(imageUrl);
+      await cleanupUploaded();
       throw error;
     }
   }
 
-  async updateGlossary(id: number, dto: UpdateGlossaryDto, file?: Express.Multer.File) {
+  async updateGlossary(id: number, dto: UpdateGlossaryDto, filesInput?: Express.Multer.File | Express.Multer.File[]) {
     const glossary = await this.glossaryRepo.findOne({ where: { id } });
     if (!glossary) {
       throw new NotFoundException('Glossary term not found.');
@@ -127,40 +168,38 @@ export class GlossaryService {
       }
     }
 
-    let imageUrl = glossary.image_url;
-    let nextImageUrls = glossary.image_urls;
-
-    if (file) {
-      if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
-      imageUrl = await this.storageService.uploadFile(file, 'glossary');
-      if (dto.image_urls === undefined) {
-        nextImageUrls = JSON.stringify([imageUrl]);
-      }
-    } else if (dto.remove_image === 'true' || dto.remove_image === '1') {
-      if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
-      imageUrl = null;
-      if (dto.image_urls === undefined || !dto.image_urls || dto.image_urls.trim() === '' || dto.image_urls.trim() === '[]') {
-        nextImageUrls = null;
-      }
+    const files = this.normalizeFiles(filesInput);
+    const uploadedUrls: string[] = [];
+    for (const file of files) {
+      const url = await this.storageService.uploadFile(file, 'glossary');
+      if (url) uploadedUrls.push(url);
     }
 
+    const oldUrls = Array.from(
+      new Set([
+        ...(glossary.image_url ? [glossary.image_url] : []),
+        ...this.parseImageUrls(glossary.image_urls),
+      ]),
+    );
+
+    let baseUrls: string[];
     if (dto.image_urls !== undefined) {
-      const cleanUrls = dto.image_urls && dto.image_urls.trim() !== '' && dto.image_urls.trim() !== '[]' ? dto.image_urls.trim() : null;
-      nextImageUrls = cleanUrls;
-      // Nếu image_urls được xóa trắng và không có tệp mới upload, đảm bảo xóa luôn primary image_url
-      if (!cleanUrls && !file) {
-        if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
-        imageUrl = null;
-      } else if (cleanUrls && !file) {
-        try {
-          const parsed = JSON.parse(cleanUrls);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            imageUrl = parsed[0];
-          }
-        } catch {
-          const first = cleanUrls.split(',')[0]?.trim();
-          if (first) imageUrl = first;
-        }
+      baseUrls = this.parseImageUrls(dto.image_urls);
+    } else if (dto.remove_image === 'true' || dto.remove_image === '1') {
+      baseUrls = [];
+    } else {
+      baseUrls = [...oldUrls];
+    }
+
+    const finalUrls = Array.from(new Set([...baseUrls, ...uploadedUrls]));
+    const imageUrl = finalUrls[0] || null;
+    const nextImageUrls = finalUrls.length > 0 ? JSON.stringify(finalUrls) : null;
+
+    // Xóa các tệp cũ không còn nằm trong danh sách ảnh mới (khi không còn dùng nữa)
+    const finalSet = new Set(finalUrls);
+    for (const oldUrl of oldUrls) {
+      if (!finalSet.has(oldUrl)) {
+        await this.deleteUploadedFile(oldUrl);
       }
     }
 
@@ -182,8 +221,17 @@ export class GlossaryService {
     const glossary = await this.glossaryRepo.findOne({ where: { id } });
     if (!glossary) throw new NotFoundException('Glossary term not found.');
 
+    const urlsToDelete = Array.from(
+      new Set([
+        ...(glossary.image_url ? [glossary.image_url] : []),
+        ...this.parseImageUrls(glossary.image_urls),
+      ]),
+    );
+
     await this.glossaryRepo.remove(glossary);
-    if (glossary.image_url) await this.deleteUploadedFile(glossary.image_url);
+    for (const url of urlsToDelete) {
+      await this.deleteUploadedFile(url);
+    }
 
     return { message: 'Glossary term deleted successfully.' };
   }

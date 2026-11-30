@@ -690,8 +690,9 @@
 }
 
 .figma-glossary-body-text {
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 22px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
   color: #e2e8f0;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1569,21 +1570,21 @@
 }
 
 .figma-glossary-popover-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .figma-glossary-popover-desc {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
   color: #cbd5e1;
   font-weight: 400;
 }
 
 .figma-glossary-popover-hint {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: #38bdf8;
   display: flex;
