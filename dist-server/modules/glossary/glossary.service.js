@@ -28,6 +28,32 @@ let GlossaryService = class GlossaryService {
             return;
         await this.storageService.deleteFile(relativeUrl);
     }
+    parseImageUrls(raw) {
+        if (!raw || typeof raw !== 'string')
+            return [];
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed === '[]')
+            return [];
+        if (trimmed.startsWith('[')) {
+            try {
+                const parsed = JSON.parse(trimmed);
+                if (Array.isArray(parsed)) {
+                    return parsed.map((u) => String(u).trim()).filter(Boolean);
+                }
+            }
+            catch {
+            }
+        }
+        return trimmed
+            .split(/[\n,]/)
+            .map((u) => u.trim())
+            .filter(Boolean);
+    }
+    normalizeFiles(filesInput) {
+        if (!filesInput)
+            return [];
+        return Array.isArray(filesInput) ? filesInput.filter(Boolean) : [filesInput];
+    }
     async validateNoCycle(termId, proposedParentId) {
         if (proposedParentId === termId) {
             throw new common_1.BadRequestException('Một thuật ngữ không thể làm cha của chính nó.');
@@ -61,18 +87,32 @@ let GlossaryService = class GlossaryService {
             order: { term: 'ASC' },
         });
     }
-    async createGlossary(dto, file) {
+    async createGlossary(dto, filesInput) {
         const { term, definition, level, video_url, parent_id } = dto;
         const glossaryLevel = level === 'advanced' ? 'advanced' : 'basic';
-        const imageUrl = file ? await this.storageService.uploadFile(file, 'glossary') : null;
+        const files = this.normalizeFiles(filesInput);
+        const uploadedUrls = [];
+        for (const file of files) {
+            const url = await this.storageService.uploadFile(file, 'glossary');
+            if (url)
+                uploadedUrls.push(url);
+        }
+        const dtoUrls = this.parseImageUrls(dto.image_urls);
+        const mergedUrls = Array.from(new Set([...dtoUrls, ...uploadedUrls]));
+        const primaryImageUrl = mergedUrls[0] || null;
+        const finalImageUrls = mergedUrls.length > 0 ? JSON.stringify(mergedUrls) : null;
+        const cleanupUploaded = async () => {
+            for (const u of uploadedUrls) {
+                await this.deleteUploadedFile(u);
+            }
+        };
         let parentIdNum = null;
         if (parent_id !== undefined && parent_id !== null && `${parent_id}`.trim() !== '') {
             parentIdNum = Number(parent_id);
             if (!isNaN(parentIdNum) && parentIdNum > 0) {
                 const parentTerm = await this.glossaryRepo.findOne({ where: { id: parentIdNum } });
                 if (!parentTerm) {
-                    if (file)
-                        await this.deleteUploadedFile(imageUrl);
+                    await cleanupUploaded();
                     throw new common_1.BadRequestException('Thuật ngữ cha được chọn không tồn tại.');
                 }
             }
@@ -83,8 +123,7 @@ let GlossaryService = class GlossaryService {
         try {
             const existing = await this.glossaryRepo.findOne({ where: { term } });
             if (existing) {
-                if (file)
-                    await this.deleteUploadedFile(imageUrl);
+                await cleanupUploaded();
                 throw new common_1.BadRequestException(`The glossary term '${term}' already exists.`);
             }
             const newGlossary = this.glossaryRepo.create({
@@ -92,20 +131,19 @@ let GlossaryService = class GlossaryService {
                 definition,
                 level: glossaryLevel,
                 parent_id: parentIdNum,
-                image_url: imageUrl,
-                image_urls: dto.image_urls || null,
+                image_url: primaryImageUrl,
+                image_urls: finalImageUrls,
                 video_url: video_url && video_url.trim() !== '' ? video_url.trim() : null,
             });
             const saved = await this.glossaryRepo.save(newGlossary);
             return { message: 'Glossary term created successfully.', glossary: saved };
         }
         catch (error) {
-            if (file)
-                await this.deleteUploadedFile(imageUrl);
+            await cleanupUploaded();
             throw error;
         }
     }
-    async updateGlossary(id, dto, file) {
+    async updateGlossary(id, dto, filesInput) {
         const glossary = await this.glossaryRepo.findOne({ where: { id } });
         if (!glossary) {
             throw new common_1.NotFoundException('Glossary term not found.');
@@ -127,44 +165,34 @@ let GlossaryService = class GlossaryService {
                 nextParentId = pId;
             }
         }
-        let imageUrl = glossary.image_url;
-        let nextImageUrls = glossary.image_urls;
-        if (file) {
-            if (glossary.image_url)
-                await this.deleteUploadedFile(glossary.image_url);
-            imageUrl = await this.storageService.uploadFile(file, 'glossary');
-            if (dto.image_urls === undefined) {
-                nextImageUrls = JSON.stringify([imageUrl]);
-            }
+        const files = this.normalizeFiles(filesInput);
+        const uploadedUrls = [];
+        for (const file of files) {
+            const url = await this.storageService.uploadFile(file, 'glossary');
+            if (url)
+                uploadedUrls.push(url);
+        }
+        const oldUrls = Array.from(new Set([
+            ...(glossary.image_url ? [glossary.image_url] : []),
+            ...this.parseImageUrls(glossary.image_urls),
+        ]));
+        let baseUrls;
+        if (dto.image_urls !== undefined) {
+            baseUrls = this.parseImageUrls(dto.image_urls);
         }
         else if (dto.remove_image === 'true' || dto.remove_image === '1') {
-            if (glossary.image_url)
-                await this.deleteUploadedFile(glossary.image_url);
-            imageUrl = null;
-            if (dto.image_urls === undefined || !dto.image_urls || dto.image_urls.trim() === '' || dto.image_urls.trim() === '[]') {
-                nextImageUrls = null;
-            }
+            baseUrls = [];
         }
-        if (dto.image_urls !== undefined) {
-            const cleanUrls = dto.image_urls && dto.image_urls.trim() !== '' && dto.image_urls.trim() !== '[]' ? dto.image_urls.trim() : null;
-            nextImageUrls = cleanUrls;
-            if (!cleanUrls && !file) {
-                if (glossary.image_url)
-                    await this.deleteUploadedFile(glossary.image_url);
-                imageUrl = null;
-            }
-            else if (cleanUrls && !file) {
-                try {
-                    const parsed = JSON.parse(cleanUrls);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        imageUrl = parsed[0];
-                    }
-                }
-                catch {
-                    const first = cleanUrls.split(',')[0]?.trim();
-                    if (first)
-                        imageUrl = first;
-                }
+        else {
+            baseUrls = [...oldUrls];
+        }
+        const finalUrls = Array.from(new Set([...baseUrls, ...uploadedUrls]));
+        const imageUrl = finalUrls[0] || null;
+        const nextImageUrls = finalUrls.length > 0 ? JSON.stringify(finalUrls) : null;
+        const finalSet = new Set(finalUrls);
+        for (const oldUrl of oldUrls) {
+            if (!finalSet.has(oldUrl)) {
+                await this.deleteUploadedFile(oldUrl);
             }
         }
         glossary.parent_id = nextParentId;
@@ -183,9 +211,14 @@ let GlossaryService = class GlossaryService {
         const glossary = await this.glossaryRepo.findOne({ where: { id } });
         if (!glossary)
             throw new common_1.NotFoundException('Glossary term not found.');
+        const urlsToDelete = Array.from(new Set([
+            ...(glossary.image_url ? [glossary.image_url] : []),
+            ...this.parseImageUrls(glossary.image_urls),
+        ]));
         await this.glossaryRepo.remove(glossary);
-        if (glossary.image_url)
-            await this.deleteUploadedFile(glossary.image_url);
+        for (const url of urlsToDelete) {
+            await this.deleteUploadedFile(url);
+        }
         return { message: 'Glossary term deleted successfully.' };
     }
 };

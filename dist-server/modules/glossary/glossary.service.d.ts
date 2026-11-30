@@ -8,13 +8,15 @@ export declare class GlossaryService {
     private storageService;
     constructor(glossaryRepo: Repository<Glossary>, storageService: StorageService);
     private deleteUploadedFile;
+    private parseImageUrls;
+    private normalizeFiles;
     private validateNoCycle;
     getAllGlossaries(): Promise<Glossary[]>;
-    createGlossary(dto: CreateGlossaryDto, file?: Express.Multer.File): Promise<{
+    createGlossary(dto: CreateGlossaryDto, filesInput?: Express.Multer.File | Express.Multer.File[]): Promise<{
         message: string;
         glossary: Glossary;
     }>;
-    updateGlossary(id: number, dto: UpdateGlossaryDto, file?: Express.Multer.File): Promise<{
+    updateGlossary(id: number, dto: UpdateGlossaryDto, filesInput?: Express.Multer.File | Express.Multer.File[]): Promise<{
         message: string;
         glossary: Glossary;
     }>;

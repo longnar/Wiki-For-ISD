@@ -84,11 +84,13 @@ let GlossaryController = class GlossaryController {
     getAllGlossaries() {
         return this.glossaryService.getAllGlossaries();
     }
-    createGlossary(dto, file) {
-        return this.glossaryService.createGlossary(dto, file);
+    createGlossary(dto, files) {
+        const allFiles = [...(files?.images || []), ...(files?.image || [])];
+        return this.glossaryService.createGlossary(dto, allFiles);
     }
-    updateGlossary(id, dto, file) {
-        return this.glossaryService.updateGlossary(id, dto, file);
+    updateGlossary(id, dto, files) {
+        const allFiles = [...(files?.images || []), ...(files?.image || [])];
+        return this.glossaryService.updateGlossary(id, dto, allFiles);
     }
     deleteGlossary(id) {
         return this.glossaryService.deleteGlossary(id);
@@ -107,11 +109,14 @@ __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, jwt_auth_guard_1.RolesGuard),
     (0, roles_decorator_1.Roles)('admin'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image', multerOptions)),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileFieldsInterceptor)([
+        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
+    ], multerOptions)),
     (0, swagger_1.ApiConsumes)('multipart/form-data'),
     (0, swagger_1.ApiOperation)({ summary: 'Thêm thuật ngữ Glossary mới (Admin)' }),
     __param(0, (0, common_1.Body)()),
-    __param(1, (0, common_1.UploadedFile)()),
+    __param(1, (0, common_1.UploadedFiles)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_glossary_dto_1.CreateGlossaryDto, Object]),
     __metadata("design:returntype", void 0)
@@ -121,12 +126,15 @@ __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, jwt_auth_guard_1.RolesGuard),
     (0, roles_decorator_1.Roles)('admin'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image', multerOptions)),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileFieldsInterceptor)([
+        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
+    ], multerOptions)),
     (0, swagger_1.ApiConsumes)('multipart/form-data'),
     (0, swagger_1.ApiOperation)({ summary: 'Cập nhật thuật ngữ Glossary (Admin)' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
-    __param(2, (0, common_1.UploadedFile)()),
+    __param(2, (0, common_1.UploadedFiles)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number, update_glossary_dto_1.UpdateGlossaryDto, Object]),
     __metadata("design:returntype", void 0)

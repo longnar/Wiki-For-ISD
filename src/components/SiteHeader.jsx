@@ -3,6 +3,7 @@ import gameLogo from '../assets/branding/IdolShowdownNF_logo.png'
 
 export default function SiteHeader({
   onNavigateHome,
+  onNavigateSelection,
   onNavigateNews,
   onNavigateContacts,
   dbCharacters = [],
@@ -29,6 +30,11 @@ export default function SiteHeader({
 
       {/* Cụm menu điều hướng bên phải */}
       <nav className="main-nav" aria-label="Điều hướng chính">
+        {onNavigateSelection && (
+          <button type="button" className="nav-link" onClick={onNavigateSelection}>
+            Frame Data
+          </button>
+        )}
         <a
           className="nav-link"
           href="https://www.idolshowdownreplay.games"

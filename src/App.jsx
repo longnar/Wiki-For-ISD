@@ -430,6 +430,7 @@ function App() {
   const renderSharedHeader = () => (
     <SiteHeader
       onNavigateHome={() => setActivePage('home')}
+      onNavigateSelection={() => setActivePage('selection')}
       onNavigateNews={() => setActivePage('news')}
       onNavigateContacts={() => setActivePage('contacts')}
       dbCharacters={dbCharacters}
