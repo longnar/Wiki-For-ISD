@@ -38,7 +38,7 @@
   border-radius: 9999px;
   color: #ffffff;
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
 
 .figma-detail-char-name {
   margin: 0;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -115,7 +115,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 15px;
+  font-size: 20px;
   color: #e2e8f0;
   margin-top: 2px;
 }
@@ -130,7 +130,7 @@
   background: rgba(255, 255, 255, 0.22);
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -260,9 +260,9 @@
   background: rgba(20, 184, 166, 0.2);
   border: 1px solid rgba(94, 234, 212, 0.5);
   color: #5eead4;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -292,7 +292,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 18px;
   color: #5eead4;
   font-weight: 700;
 }
@@ -301,7 +301,7 @@
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
+  font-size: 18px;
   cursor: pointer;
 }
 
@@ -314,7 +314,7 @@
   flex-wrap: wrap;
   gap: 5px;
   align-items: center;
-  font-size: 11px;
+  font-size: 16px;
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -322,9 +322,9 @@
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ccfbf1;
-  padding: 2px 7px;
+  padding: 4px 10px;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 16px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -336,7 +336,7 @@
 }
 
 .figma-teal-tag-arch {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.06em;
   color: #5eead4;
@@ -344,7 +344,7 @@
 }
 
 .figma-teal-char-title {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 900;
   letter-spacing: 0.03em;
   color: #ffffff;
@@ -360,7 +360,7 @@
 
 .figma-detail-section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -368,12 +368,12 @@
 }
 
 .figma-detail-btn-small {
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: 8px;
   background: rgba(94, 234, 212, 0.2);
   border: 1px solid rgba(94, 234, 212, 0.5);
   color: #ccfbf1;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -400,8 +400,8 @@
 
 .figma-wiki-stats-header {
   background: rgba(22, 62, 96, 0.85);
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 10px 14px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: #7dd3fc;
@@ -415,8 +415,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 20px;
+  line-height: 1.45;
 }
 
 .figma-wiki-stat-row {
@@ -445,9 +445,9 @@
 }
 
 .figma-wiki-stat-subnote {
-  font-size: 11px;
+  font-size: 16px;
   color: #93c5fd;
-  line-height: 1.35;
+  line-height: 1.4;
   padding-left: 2px;
 }
 
@@ -458,7 +458,7 @@
 }
 
 .figma-wiki-reversal-value {
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 900;
   color: #f87171;
   letter-spacing: 0.03em;
@@ -480,7 +480,7 @@
 }
 
 .figma-detail-edit-field label {
-  font-size: 11px;
+  font-size: 18px;
   font-weight: 700;
   color: #cbd5e1;
   text-transform: uppercase;
@@ -493,7 +493,7 @@
   background: rgba(20, 50, 75, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 20px;
   outline: none;
 }
 
@@ -515,7 +515,7 @@
   background: #0284c7;
   border: none;
   color: #fff;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -527,7 +527,7 @@
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -562,13 +562,13 @@
 }
 
 .figma-detail-search-input {
-  width: 250px;
+  width: 260px;
   padding: 8px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.15);
   border: 1.5px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 20px;
   outline: none;
 }
 
@@ -597,7 +597,7 @@
   background: transparent;
   border: none;
   color: #e2e8f0;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -631,7 +631,7 @@
   background: transparent;
   border: none;
   color: #e2e8f0;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -653,7 +653,7 @@
   background: rgba(34, 197, 94, 0.3);
   border: 1.5px solid #22c55e;
   color: #bbf7d0;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -683,7 +683,7 @@
 .figma-framedata-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 20px;
   text-align: center;
   white-space: nowrap;
 }
@@ -693,16 +693,16 @@
   color: #7dd3fc;
   font-weight: 800;
   letter-spacing: 0.03em;
-  padding: 12px 10px;
+  padding: 12px 8px;
   position: sticky;
   top: 0;
   z-index: 5;
   border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-  font-size: 13px;
+  font-size: 20px;
 }
 
 .figma-framedata-table td {
-  padding: 10px 12px;
+  padding: 10px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
@@ -719,18 +719,18 @@
 .col-move-name {
   text-align: left;
   font-weight: 700;
-  padding-left: 16px !important;
+  padding-left: 14px !important;
 }
 
 .col-move-title {
   color: #ffffff;
   font-weight: 800;
   margin-right: 8px;
-  font-size: 15px;
+  font-size: 22px;
 }
 
 .col-move-version {
-  font-size: 12px;
+  font-size: 18px;
   color: #cbd5e1;
   font-weight: 500;
 }
@@ -738,9 +738,9 @@
 /* Guard badges */
 .guard-badge {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
@@ -793,61 +793,61 @@
 
 .adv-hkd {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 2px 8px;
   background: rgba(168, 85, 247, 0.25);
   border: 1px solid rgba(168, 85, 247, 0.6);
   border-radius: 4px;
   color: #d8b4fe !important;
   font-weight: 900;
-  font-size: 11px;
+  font-size: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .adv-skd {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 2px 8px;
   background: rgba(245, 158, 11, 0.25);
   border: 1px solid rgba(245, 158, 11, 0.6);
   border-radius: 4px;
   color: #fde047 !important;
   font-weight: 900;
-  font-size: 11px;
+  font-size: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .adv-launch {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 2px 8px;
   background: rgba(56, 189, 248, 0.25);
   border: 1px solid rgba(56, 189, 248, 0.6);
   border-radius: 4px;
   color: #7dd3fc !important;
   font-weight: 900;
-  font-size: 11px;
+  font-size: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .adv-special {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 2px 8px;
   background: rgba(236, 72, 153, 0.25);
   border: 1px solid rgba(236, 72, 153, 0.6);
   border-radius: 4px;
   color: #f472b6 !important;
   font-weight: 800;
-  font-size: 11px;
+  font-size: 18px;
 }
 
 .figma-expand-btn {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 6px;
   background: rgba(56, 189, 248, 0.25);
   border: 1px solid rgba(56, 189, 248, 0.5);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -861,22 +861,22 @@
 .figma-table-expanded-drawer {
   background: rgba(16, 45, 72, 0.75);
   border-bottom: 2px solid rgba(56, 189, 248, 0.5);
-  padding: 14px 18px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .figma-drawer-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: 20px;
   color: #ffffff;
 }
 
 .figma-drawer-version-tag {
-  font-size: 12px;
+  font-size: 18px;
   background: rgba(255, 255, 255, 0.2);
   padding: 2px 10px;
   border-radius: 5px;
@@ -886,11 +886,11 @@
 .figma-drawer-stances-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .figma-drawer-subheading {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 800;
   color: #7dd3fc;
   text-transform: uppercase;
@@ -899,7 +899,7 @@
 .figma-substance-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 20px;
   text-align: center;
   background: rgba(10, 30, 50, 0.4);
   border-radius: 8px;
@@ -910,7 +910,7 @@
   background: rgba(25, 65, 95, 0.7);
   padding: 8px 10px;
   color: #cbd5e1;
-  font-size: 12px;
+  font-size: 20px;
 }
 
 .figma-substance-table td {
@@ -922,11 +922,11 @@
 .figma-drawer-description {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .figma-drawer-prop-title {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 800;
   color: #fde047;
   text-transform: uppercase;
@@ -934,16 +934,16 @@
 
 .figma-drawer-prop-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 20px;
   color: #ffffff;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .figma-drawer-desc-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 20px;
   color: #cbd5e1;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -988,18 +988,18 @@
 }
 
 .figma-mizuumi-notation {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 900;
   letter-spacing: 0.04em;
   color: #ffffff;
 }
 
 .figma-mizuumi-version-badge {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
 }
 
@@ -1010,24 +1010,24 @@
 }
 
 .figma-mizuumi-subtable th {
-  padding: 9px 8px;
-  font-size: 12px;
+  padding: 10px 8px;
+  font-size: 20px;
   background: rgba(22, 62, 96, 0.85);
 }
 
 .figma-mizuumi-subtable td {
-  padding: 9px 8px;
-  font-size: 13px;
+  padding: 10px 8px;
+  font-size: 20px;
 }
 
 .figma-mizuumi-card-properties {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 13px;
+  font-size: 20px;
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.4);
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
 }
 
@@ -1042,11 +1042,11 @@
 }
 
 .figma-mizuumi-card-desc {
-  font-size: 13px;
+  font-size: 20px;
   color: #e2e8f0;
-  line-height: 1.5;
+  line-height: 1.55;
   background: rgba(0, 0, 0, 0.2);
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 10px;
 }
 
@@ -1054,7 +1054,7 @@
   padding: 50px;
   text-align: center;
   color: #e2e8f0;
-  font-size: 15px;
+  font-size: 20px;
 }
 
 /* Nút thao tác Admin */
@@ -1066,23 +1066,23 @@
 }
 
 .btn-table-edit {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 6px;
   background: rgba(234, 179, 8, 0.3);
   border: 1px solid #eab308;
   color: #fef08a;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .btn-table-delete {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 6px;
   background: rgba(239, 68, 68, 0.3);
   border: 1px solid #ef4444;
   color: #fca5a5;
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1119,7 +1119,7 @@
 
 .figma-detail-modal-title {
   margin: 0;
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.03em;
   color: #38bdf8;
@@ -1156,7 +1156,7 @@
 }
 
 .figma-detail-section-title {
-  font-size: 13px;
+  font-size: 20px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1176,7 +1176,7 @@
 }
 
 .figma-preview-label {
-  font-size: 12px;
+  font-size: 18px;
   color: #94a3b8;
   font-weight: 600;
 }
@@ -1208,7 +1208,7 @@
   border: none;
   border-radius: 6px;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
   padding: 5px 10px;
   cursor: pointer;
@@ -1233,9 +1233,9 @@
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(249, 115, 22, 0.35));
   border: 1px solid rgba(239, 68, 68, 0.6);
   color: #fca5a5;
-  font-size: 10px;
+  font-size: 16px;
   font-weight: 800;
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 9999px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1298,7 +1298,7 @@
   transition: opacity 0.2s ease;
   color: #ffffff;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 18px;
 }
 
 .figma-drawer-hitbox-preview:hover .figma-drawer-hitbox-overlay {
@@ -1306,7 +1306,7 @@
 }
 
 .figma-drawer-hitbox-caption {
-  font-size: 12px;
+  font-size: 18px;
   color: #cbd5e1;
   font-style: italic;
 }
@@ -1378,10 +1378,10 @@
   background: rgba(239, 68, 68, 0.85);
   backdrop-filter: blur(4px);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 5px;
   z-index: 2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -1394,9 +1394,9 @@
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #38bdf8;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -1418,17 +1418,17 @@
 }
 
 .figma-hitbox-empty-icon {
-  font-size: 28px;
+  font-size: 32px;
   opacity: 0.6;
 }
 
 .figma-hitbox-empty-text {
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .figma-mizuumi-hitbox-subnote {
-  font-size: 12px;
+  font-size: 18px;
   color: #cbd5e1;
   font-style: italic;
   padding: 0 4px;
@@ -1492,22 +1492,22 @@
 .figma-lightbox-badge {
   background: linear-gradient(135deg, #ef4444, #f97316);
   color: #ffffff;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 6px;
 }
 
 .figma-lightbox-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 800;
   color: #ffffff;
 }
 
 .figma-lightbox-version {
-  font-size: 13px;
+  font-size: 18px;
   color: #38bdf8;
   font-weight: 600;
 }
@@ -1516,13 +1516,13 @@
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1562,11 +1562,11 @@
 }
 
 .figma-lightbox-caption {
-  font-size: 13px;
+  font-size: 20px;
   color: #e2e8f0;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 6px 16px;
+  padding: 8px 18px;
   border-radius: 9999px;
   font-weight: 600;
 }
@@ -1611,7 +1611,7 @@
 
   .figma-detail-back-btn {
     padding: 6px 14px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .figma-detail-container {
@@ -1742,7 +1742,7 @@
   color: #a7f3d0;
   border-radius: 999px;
   padding: 6px 14px;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -1792,17 +1792,17 @@
 
 .figma-mizuumi-modal-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
   color: #38bdf8;
   letter-spacing: -0.01em;
 }
 
 .figma-mizuumi-modal-char-badge {
-  font-size: 13px;
+  font-size: 18px;
   color: #cbd5e1;
   background: rgba(255, 255, 255, 0.08);
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -1811,7 +1811,7 @@
   background: transparent;
   border: none;
   color: #94a3b8;
-  font-size: 26px;
+  font-size: 28px;
   cursor: pointer;
   line-height: 1;
   transition: color 0.2s ease;
@@ -1827,7 +1827,7 @@
   color: #fca5a5;
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -1844,12 +1844,12 @@
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: 12px;
-  padding: 10px 14px;
+  padding: 12px 16px;
 }
 
 .figma-mizuumi-guide-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.5;
   color: #bae6fd;
 }
@@ -1871,7 +1871,7 @@
   padding: 12px 14px;
   color: #e2e8f0;
   font-family: Consolas, Monaco, "Courier New", monospace;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.5;
   resize: vertical;
   min-height: 280px;
@@ -1899,7 +1899,7 @@
   background: #0284c7;
   border: 1px solid #38bdf8;
   color: #fff;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -1938,8 +1938,8 @@
 }
 
 .figma-mizuumi-stat-pill {
-  font-size: 12px;
-  padding: 3px 8px;
+  font-size: 18px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid transparent;
 }
@@ -1978,8 +1978,8 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   color: #cbd5e1;
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: 5px 12px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -2005,7 +2005,7 @@
 .figma-mizuumi-preview-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 18px;
   text-align: center;
 }
 
@@ -2022,7 +2022,7 @@
   font-weight: 700;
   border-bottom: 2px solid rgba(255, 255, 255, 0.15);
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 18px;
   letter-spacing: 0.04em;
 }
 
@@ -2047,9 +2047,9 @@
 
 .figma-mizuumi-badge-status {
   display: inline-block;
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -2075,18 +2075,18 @@
   display: inline-block;
   margin-left: 6px;
   background: rgba(255, 255, 255, 0.1);
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 16px;
   color: #94a3b8;
   font-weight: normal;
 }
 
 .figma-mizuumi-type-pill {
   display: inline-block;
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 16px;
   text-transform: capitalize;
 }
 
