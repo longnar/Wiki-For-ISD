@@ -2,7 +2,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin: 0 16px;
+  margin: 0 8px;
   font-family: inherit;
 }
 
@@ -12,15 +12,15 @@
   background: #ffffff;
   border: 1px solid #000000;
   border-radius: 4px;
-  padding: 4px 10px;
-  width: 250px;
-  height: 36px;
+  padding: 3px 8px;
+  width: 170px;
+  height: 32px;
   box-sizing: border-box;
   transition: width 0.2s ease, border-color 0.2s ease;
 }
 
 .header-search-input-box:focus-within {
-  width: 310px;
+  width: 220px;
   border-color: #000000;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }

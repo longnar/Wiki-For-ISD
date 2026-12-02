@@ -2,7 +2,7 @@ import React from 'react';
 import './Footer.css';
 import gameLogo from '../assets/branding/IdolShowdownNF_logo.png';
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ onNavigate, onOpenReport }) {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -53,6 +53,13 @@ export default function Footer({ onNavigate }) {
                 Liên hệ & Góp ý
               </button>
             </li>
+            {onOpenReport && (
+              <li>
+                <button type="button" onClick={onOpenReport}>
+                  Báo lỗi & Đề xuất tính năng
+                </button>
+              </li>
+            )}
           </ul>
         </div>
 

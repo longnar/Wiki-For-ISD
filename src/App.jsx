@@ -9,10 +9,13 @@ import selectionFrame from './assets/decorative/selection-frame.svg'
 import selectionPolygon from './assets/decorative/selection-polygon.svg'
 import { decodeBase64Image } from './utils/decodeImage'
 import { api, getValidToken } from './api/client'
+import { reportApi } from './api/report.api'
 import GlossaryBasicScreen from './components/glossary/GlossaryBasicScreen'
 import GlossaryAdvancedScreen from './components/glossary/GlossaryAdvancedScreen'
 import CharacterSelectGrid from './components/character/CharacterSelectGrid'
 import NewsScreen from './components/news/NewsScreen'
+import ReportModal from './components/report/ReportModal'
+import AdminReportsModal from './components/report/AdminReportsModal'
 import Footer from './components/Footer'
 import HeaderSearchBar from './components/HeaderSearchBar'
 import SiteHeader from './components/SiteHeader'
@@ -25,6 +28,9 @@ function App() {
   const [activePage, setActivePage] = useState('home')
   const [selectedGlossaryId, setSelectedGlossaryId] = useState(null)
   const [isLoginOpen, setIsLoginOpen] = useState(false)
+  const [isReportOpen, setIsReportOpen] = useState(false)
+  const [isAdminReportsOpen, setIsAdminReportsOpen] = useState(false)
+  const [pendingReportsCount, setPendingReportsCount] = useState(0)
   // Chỉ coi là đã đăng nhập khi token còn hạn (token hết hạn bị xóa ngay khi tải trang)
   const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(getValidToken()))
   const [loginError, setLoginError] = useState('')
@@ -426,6 +432,44 @@ function App() {
     }
   }, [activePage])
 
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setPendingReportsCount(0)
+      return
+    }
+    reportApi
+      .listAdmin({ status: 'pending' })
+      .then((res) => {
+        if (res?.counts && typeof res.counts.pending === 'number') {
+          setPendingReportsCount(res.counts.pending)
+        }
+      })
+      .catch(() => {})
+  }, [isAuthenticated])
+
+  const getReportPageContext = () => {
+    switch (activePage) {
+      case 'selection':
+        return selectedCharacter?.name
+          ? `Nhân vật / Frame Data: ${selectedCharacter.name}`
+          : 'Màn hình chọn nhân vật'
+      case 'glossary':
+        return 'Glossary (Chọn cấp độ)'
+      case 'glossary-basic':
+      case 'glossary-basic-view':
+        return 'Glossary Cơ Bản'
+      case 'glossary-advanced':
+      case 'glossary-advanced-view':
+        return 'Glossary Nâng Cao'
+      case 'news':
+        return 'Tin tức / Patch Notes'
+      case 'contacts':
+        return 'Liên hệ'
+      default:
+        return 'Trang chủ'
+    }
+  }
+
 
   const renderSharedHeader = () => (
     <SiteHeader
@@ -433,6 +477,9 @@ function App() {
       onNavigateSelection={() => setActivePage('selection')}
       onNavigateNews={() => setActivePage('news')}
       onNavigateContacts={() => setActivePage('contacts')}
+      onOpenReport={() => setIsReportOpen(true)}
+      onOpenAdminReports={() => setIsAdminReportsOpen(true)}
+      pendingReportsCount={pendingReportsCount}
       dbCharacters={dbCharacters}
       searchGlossaries={searchGlossaries}
       searchNews={searchNews}
@@ -541,7 +588,7 @@ function App() {
         </section>
       </main>
 
-      <Footer onNavigate={(page) => setActivePage(page)} />
+      <Footer onNavigate={(page) => setActivePage(page)} onOpenReport={() => setIsReportOpen(true)} />
     </>
   )
 
@@ -803,6 +850,24 @@ function App() {
           </form>
         </section>
       </div>
+
+      <ReportModal
+        isOpen={isReportOpen}
+        onClose={() => setIsReportOpen(false)}
+        pageContext={getReportPageContext()}
+      />
+
+      {isAuthenticated && (
+        <AdminReportsModal
+          isOpen={isAdminReportsOpen}
+          onClose={() => setIsAdminReportsOpen(false)}
+          onCountsChanged={(counts) => {
+            if (typeof counts?.pending === 'number') {
+              setPendingReportsCount(counts.pending)
+            }
+          }}
+        />
+      )}
     </div>
   )
 }
