@@ -358,8 +358,8 @@
 /* More info button: 'Chi Tiết' (Chuẩn hóa kích thước vừa vặn, bo viền thanh thoát) */
 .figma-more-info-btn {
   margin-top: 22px;
-  width: min(300px, 100%);
-  padding: 0 22px;
+  width: min(210px, 100%);
+  padding: 0 18px;
   white-space: nowrap;
   height: 54px;
   border-radius: 16px;

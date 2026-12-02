@@ -1244,86 +1244,95 @@ footer:not(.main-footer) {
 
 .login-modal-panel {
   position: relative;
-  width: min(1050px, 54.6875vw);
-  aspect-ratio: 1050 / 854;
+  width: min(460px, 90vw);
   height: auto;
   max-height: calc(100% - 40px);
-  border-radius: 30px;
-  background: rgba(0, 0, 0, 0.51);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+  padding: 36px 34px 32px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
 }
 
 .login-modal-logo {
   position: absolute;
-  top: -5.83%;
-  left: -15.14%;
-  width: 40.29%;
+  top: -36px;
+  left: -36px;
+  width: 120px;
   height: auto;
+  pointer-events: none;
 }
 
 .login-close {
   position: absolute;
   z-index: 1;
-  top: 18px;
-  right: 24px;
-  width: 42px;
-  height: 42px;
+  top: 14px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
   color: #fff;
   background: transparent;
   border: 0;
-  font: 400 38px/1 Arial, sans-serif;
+  font: 400 28px/1 Arial, sans-serif;
   cursor: pointer;
 }
 
 .login-modal-form {
   display: flex;
   flex-direction: column;
-  width: 76.29%;
-  height: 100%;
+  width: 100%;
   margin: 0 auto;
-  padding-top: 20.1%;
+  padding-top: 8px;
   color: #fff;
-  font: 500 clamp(14px, 2.5vw, 48px)/1 "Pixelify Sans", monospace;
+  font-family: var(--font-body);
+  font-size: 18px;
 }
 
 .login-modal-form h1 {
-  margin: 0 auto 8%;
-  font: inherit;
-  font-size: clamp(14px, 2.5vw, 48px);
-  line-height: 0.94;
+  margin: 0 auto 22px;
+  font-family: var(--font-title);
+  font-size: 28px;
+  line-height: 1.1;
   text-align: center;
 }
 
 .login-modal-form label {
-  margin-bottom: 12px;
+  margin-bottom: 6px;
+  font-size: 18px;
 }
 
 .login-modal-form input {
   width: 100%;
-  height: 70px;
-  margin-bottom: 42px;
-  padding: 0 20px;
+  height: 44px;
+  margin-bottom: 18px;
+  padding: 0 14px;
   color: #222;
   background: #fff;
   border: 0;
-  border-radius: 0;
-  font: 400 28px/1 Arial, sans-serif;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 18px;
 }
 
 .login-modal-form input:focus {
-  outline: 4px solid #70e6f3;
+  outline: 3px solid #70e6f3;
   outline-offset: 2px;
 }
 
 .login-modal-form button {
-  width: min(533px, 70%);
-  height: 96px;
-  margin: 10px auto 0;
+  width: min(210px, 100%);
+  height: 48px;
+  margin: 8px auto 0;
   color: #000;
   background: #3c9ca7;
   border: 0;
-  border-radius: 30px;
-  font: 500 clamp(30px, 2.5vw, 48px)/1 "Pixelify Sans", monospace;
+  border-radius: 14px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -1551,28 +1560,29 @@ footer:not(.main-footer) {
 
   .login-modal-panel {
     width: calc(100% - 24px);
+    padding: 28px 22px 24px;
   }
 
   .login-modal-form {
-    width: calc(100% - 40px);
-    padding-top: 130px;
-    font-size: 24px;
+    width: 100%;
+    padding-top: 8px;
+    font-size: 18px;
   }
 
   .login-modal-form h1 {
-    margin-bottom: 52px;
-    font-size: 27px;
+    margin-bottom: 18px;
+    font-size: 24px;
   }
 
   .login-modal-form input {
-    height: 58px;
-    margin-bottom: 30px;
+    height: 42px;
+    margin-bottom: 16px;
   }
 
   .login-modal-form button {
     width: 100%;
-    height: 70px;
-    font-size: 30px;
+    height: 46px;
+    font-size: 18px;
   }
 }
 

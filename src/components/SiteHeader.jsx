@@ -6,6 +6,9 @@ export default function SiteHeader({
   onNavigateSelection,
   onNavigateNews,
   onNavigateContacts,
+  onOpenReport,
+  onOpenAdminReports,
+  pendingReportsCount = 0,
   dbCharacters = [],
   searchGlossaries = [],
   searchNews = [],
@@ -49,6 +52,24 @@ export default function SiteHeader({
         <button type="button" className="nav-link" onClick={onNavigateContacts}>
           Contacts
         </button>
+        {onOpenReport && (
+          <button type="button" className="nav-link" onClick={onOpenReport}>
+            Report
+          </button>
+        )}
+        {isAuthenticated && onOpenAdminReports && (
+          <button
+            type="button"
+            className="nav-link header-report-btn"
+            onClick={onOpenAdminReports}
+            title="Quản lý báo cáo từ người dùng"
+          >
+            <span>QL Report</span>
+            {pendingReportsCount > 0 && (
+              <span className="header-report-badge">{pendingReportsCount}</span>
+            )}
+          </button>
+        )}
         <HeaderSearchBar
           characters={dbCharacters}
           glossaries={searchGlossaries}

@@ -52,11 +52,13 @@ const character_base_stat_entity_1 = require("./entities/character-base-stat.ent
 const glossary_entity_1 = require("./entities/glossary.entity");
 const security_audit_log_entity_1 = require("./entities/security-audit-log.entity");
 const news_entity_1 = require("./entities/news.entity");
+const report_entity_1 = require("./entities/report.entity");
 const auth_module_1 = require("./modules/auth/auth.module");
 const character_module_1 = require("./modules/character/character.module");
 const glossary_module_1 = require("./modules/glossary/glossary.module");
 const security_module_1 = require("./modules/security/security.module");
 const news_module_1 = require("./modules/news/news.module");
+const report_module_1 = require("./modules/report/report.module");
 const storage_module_1 = require("./modules/storage/storage.module");
 const app_controller_1 = require("./app.controller");
 let AppModule = class AppModule {
@@ -81,7 +83,7 @@ exports.AppModule = AppModule = __decorate([
                         username: configService.get('DB_USER') || 'root',
                         password: configService.get('DB_PASSWORD') || '',
                         database: configService.get('DB_NAME') || 'idol_showdown_wiki',
-                        entities: [user_entity_1.User, character_entity_1.Character, character_move_entity_1.CharacterMove, character_base_stat_entity_1.CharacterBaseStat, glossary_entity_1.Glossary, security_audit_log_entity_1.SecurityAuditLog, news_entity_1.News],
+                        entities: [user_entity_1.User, character_entity_1.Character, character_move_entity_1.CharacterMove, character_base_stat_entity_1.CharacterBaseStat, glossary_entity_1.Glossary, security_audit_log_entity_1.SecurityAuditLog, news_entity_1.News, report_entity_1.Report],
                         synchronize: false,
                         logging: false,
                         ssl: useSsl
@@ -111,6 +113,7 @@ exports.AppModule = AppModule = __decorate([
             glossary_module_1.GlossaryModule,
             security_module_1.SecurityModule,
             news_module_1.NewsModule,
+            report_module_1.ReportModule,
         ],
         controllers: [app_controller_1.AppController],
     })
