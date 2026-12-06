@@ -4,6 +4,7 @@ import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets
 import { getFallbackDetails } from '../../data/characterFallbackData';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import MizuumiImportModal from './MizuumiImportModal';
+import { getMoveSectionKey, groupMovesBySection } from '../../utils/moveSections';
 import './CharacterDetailView.css';
 
 export default function CharacterDetailView({ character, isAuthenticated = false, onBack, onCharacterUpdated }) {
@@ -323,45 +324,23 @@ export default function CharacterDetailView({ character, isAuthenticated = false
   const splitProperties = (text) =>
     String(text || '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
 
-  // Lọc danh sách đòn đánh
+  // Các mục đòn giống command list trong game (Normals, Command Normals, Special Attacks...)
+  const allSections = groupMovesBySection(moves);
+
+  // Lọc danh sách đòn đánh theo ô tìm kiếm + mục đang chọn, rồi chia lại theo mục
+  const q = searchQuery.toLowerCase().trim();
   const filteredMoves = moves.filter((m) => {
-    const q = searchQuery.toLowerCase().trim();
     const nameMatch =
       m.CHAR_MOVE.toLowerCase().includes(q) ||
       (m.version && m.version.toLowerCase().includes(q)) ||
       (m.description && m.description.toLowerCase().includes(q));
 
     if (!nameMatch) return false;
-    if (categoryFilter === 'ALL') return true;
-
-    if (categoryFilter === 'NORMAL') {
-      return (
-        m.move_type === 'normal' ||
-        m.move_type === 'command_normal' ||
-        /^[2456]?[LMH]|j\.[2456]?[LMH]/i.test(m.CHAR_MOVE)
-      );
-    }
-    if (categoryFilter === 'THROW') {
-      return (
-        m.move_type === 'throw' ||
-        /throw|grab|vật/i.test(m.CHAR_MOVE) ||
-        m.guard === 'Throw'
-      );
-    }
-    if (categoryFilter === 'SPECIAL') {
-      return (
-        m.move_type === 'special' ||
-        (/236|214|623|22|41236|632146/i.test(m.CHAR_MOVE) && !/super|star/i.test(m.CHAR_MOVE))
-      );
-    }
-    if (categoryFilter === 'SUPER') {
-      return (
-        m.move_type === 'super' ||
-        /super|star|say fan/i.test(m.CHAR_MOVE)
-      );
-    }
-    return true;
+    // mục đang chọn không có ở nhân vật này (vừa đổi nhân vật) -> coi như "Tất cả"
+    if (categoryFilter === 'ALL' || !allSections.some((s) => s.key === categoryFilter)) return true;
+    return getMoveSectionKey(m) === categoryFilter;
   });
+  const moveSections = groupMovesBySection(filteredMoves);
 
   const charAvatar = getCharacterArt(character?.name);
   const charCutout = getCharacterCutout(character?.name);
@@ -713,7 +692,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
 
-              {/* Bộ lọc 5 nhóm đòn chuẩn FGC */}
+              {/* Bộ lọc theo mục của command list trong game (chỉ hiện mục nhân vật có đòn) */}
               <div className="figma-detail-filter-group" role="tablist">
                 <button
                   type="button"
@@ -722,34 +701,16 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                 >
                   Tất cả ({moves.length})
                 </button>
-                <button
-                  type="button"
-                  className={`figma-detail-filter-btn ${categoryFilter === 'NORMAL' ? 'active' : ''}`}
-                  onClick={() => setCategoryFilter('NORMAL')}
-                >
-                  Đòn thường
-                </button>
-                <button
-                  type="button"
-                  className={`figma-detail-filter-btn ${categoryFilter === 'THROW' ? 'active' : ''}`}
-                  onClick={() => setCategoryFilter('THROW')}
-                >
-                  Vật & Cơ chế
-                </button>
-                <button
-                  type="button"
-                  className={`figma-detail-filter-btn ${categoryFilter === 'SPECIAL' ? 'active' : ''}`}
-                  onClick={() => setCategoryFilter('SPECIAL')}
-                >
-                  Đòn đặc biệt
-                </button>
-                <button
-                  type="button"
-                  className={`figma-detail-filter-btn ${categoryFilter === 'SUPER' ? 'active' : ''}`}
-                  onClick={() => setCategoryFilter('SUPER')}
-                >
-                  Tuyệt kỹ
-                </button>
+                {allSections.map((s) => (
+                  <button
+                    key={s.key}
+                    type="button"
+                    className={`figma-detail-filter-btn ${categoryFilter === s.key ? 'active' : ''}`}
+                    onClick={() => setCategoryFilter(s.key)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
               </div>
 
               {/* Bộ chuyển đổi chế độ xem: Bảng tra cứu vs Thẻ Mizuumi */}
@@ -813,7 +774,14 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredMoves.map((m) => {
+                    {moveSections.map((sec) => (
+                      <Fragment key={sec.key}>
+                      <tr className="move-section-row">
+                        <td colSpan={isAuthenticated ? 10 : 9}>
+                          {sec.label} <span className="move-section-count">({sec.moves.length})</span>
+                        </td>
+                      </tr>
+                    {sec.moves.map((m) => {
                       // ghi chú luôn hiện ngay dưới đòn (giống Mizuumi), không cần bấm "Xem thêm"
                       const hasDetails = Boolean(
                         m.properties || m.description || (Array.isArray(m.stances) && m.stances.length) || getHitboxList(m).length
@@ -990,6 +958,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                         </Fragment>
                       );
                     })}
+                      </Fragment>
+                    ))}
 
                     {filteredMoves.length === 0 && (
                       <tr>
@@ -1006,7 +976,12 @@ export default function CharacterDetailView({ character, isAuthenticated = false
             {/* CHẾ ĐỘ 2: DANH SÁCH THẺ MIZUUMI WIKI (CARDS VIEW) */}
             {viewMode === 'CARDS' && (
               <div className="figma-detail-cards-scroll">
-                {filteredMoves.map((m) => (
+                {moveSections.map((sec) => (
+                  <Fragment key={sec.key}>
+                  <h4 className="move-section-heading">
+                    {sec.label} <span className="move-section-count">({sec.moves.length})</span>
+                  </h4>
+                {sec.moves.map((m) => (
                   <div key={m.id || m.CHAR_MOVE} className="figma-mizuumi-card">
                     {/* Header của thẻ */}
                     <div className="figma-mizuumi-card-header">
@@ -1201,6 +1176,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                     </div>
                   </div>
                 ))}
+                  </Fragment>
+                ))}
 
                 {filteredMoves.length === 0 && (
                   <div className="figma-empty-notice">
@@ -1241,11 +1218,13 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                     value={moveForm.move_type}
                     onChange={(e) => setMoveForm({ ...moveForm, move_type: e.target.value })}
                   >
-                    <option value="normal">Đòn thường (Normal)</option>
-                    <option value="command_normal">Command Normal</option>
-                    <option value="throw">Đòn vật (Throw)</option>
-                    <option value="special">Đòn đặc biệt (Special)</option>
-                    <option value="super">Tuyệt kỹ (Super)</option>
+                    <option value="normal">Normals (đòn thường)</option>
+                    <option value="command_normal">Command Normals</option>
+                    <option value="special">Special Attacks (đòn đặc biệt)</option>
+                    <option value="star_special">STAR Specials (EX)</option>
+                    <option value="super">Super STAR Attacks (tuyệt kỹ)</option>
+                    <option value="throw">Universal – Throw (vật)</option>
+                    <option value="universal">Universal – cơ chế chung</option>
                   </select>
                 </div>
 

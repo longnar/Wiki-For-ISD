@@ -584,6 +584,7 @@
 .figma-detail-filter-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
   background: rgba(0, 0, 0, 0.18);
   padding: 4px;
@@ -2205,4 +2206,43 @@
 
 .figma-json-import-changes li strong {
   color: #fff;
+}
+
+/* Tiêu đề mục đòn (Normals, Command Normals, Special Attacks...) giống command list trong game */
+.figma-framedata-table tr.move-section-row td,
+.figma-framedata-table tr.move-section-row:hover td {
+  text-align: left;
+  padding: 14px 16px 8px;
+  background: rgba(2, 132, 199, 0.28);
+  color: #7dd3fc;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(125, 211, 252, 0.45);
+  box-shadow: none;
+}
+
+.move-section-count {
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: none;
+}
+
+.move-section-heading {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid #38bdf8;
+  background: rgba(2, 132, 199, 0.22);
+  border-radius: 6px;
+  color: #7dd3fc;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.move-section-heading:first-child {
+  margin-top: 0;
 }

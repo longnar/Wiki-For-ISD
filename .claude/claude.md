@@ -135,6 +135,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   `c.`/`g.`, nhãn SSR); Mizuumi hay gộp nhiều nút thành 1 tên → không theo Mizuumi ở đó. Bảng quy tắc:
   `database/data/mizuumi_names.json` (khóa = input của đòn trong game). Follow-up tự động khi trúng/cinematic được
   gộp vào chiêu gốc, không tách dòng riêng. Sửa file này rồi chạy lại extractor (cần bản export game).
+- `move_type` quyết định mục hiển thị giống command list trong game (`src/utils/moveSections.js`):
+  `normal` → Normals, `command_normal` → Command Normals, `special` → Special Attacks, `star_special` → STAR Specials
+  (Moveset moveType 3), `super` → Super STAR Attacks, `throw`/`universal` → Universal. Thứ tự trong mục do frontend sắp.
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.

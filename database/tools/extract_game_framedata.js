@@ -317,6 +317,15 @@ function applyMizuumi(ch, moves, gameNames) {
       : `${nm === '@' ? gameName(base) : nm}${label ? ' – ' + label : ''} (${base})`;
     if (display !== m.CHAR_MOVE) m.aliases = [...new Set([...(m.aliases || []), m.CHAR_MOVE])];
     m.CHAR_MOVE = display;
+    // state không gắn với Moveset (vd Coco "DD S") nhưng là chiêu motion -> nhóm Special Attacks
+    const shownInput = (display.match(/\(([^()]*)\)$/) || [])[1] || '';
+    if (m.move_type === 'normal' && /^(j\.)?(\d{2,}|\[\d\])/.test(shownInput)) m.move_type = 'special';
+    // đòn có tên + input hướng (vd Korone "Orayo! (6M)") -> Command Normals
+    else if (m.move_type === 'normal' && /^[^(]+\S \((j\.)?[1-9][LMH](~[LMH])*\)$/.test(display)) m.move_type = 'command_normal';
+  }
+  // đòn thường hướng 4/6 không tên (vd Botan 4M) cũng là command normal; 3H là đòn thường (nút S khi ngồi)
+  for (const m of moves) {
+    if (m.move_type === 'normal' && /^(j\.)?[4689][LMH]$/.test(m.input)) m.move_type = 'command_normal';
     if (m.properties) m.properties = m.properties.split(', ').filter(x => !/^Biến thể/.test(x)).join(', ') || null;
   }
   for (const m of moves) { delete m._dmg; if (m.aliases && !m.aliases.length) delete m.aliases; }
@@ -475,7 +484,10 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       display = `${name}${extra ? ' – ' + extra : ''} (${baseNot})`;
     }
     moves.push({ state: st.name, CHAR_MOVE: display, input: notation, ...(alias && alias !== notation ? { aliases: [alias] } : {}), name,
-      move_type: /Throw|Grab/.test(notation) ? 'throw' : ult ? 'super' : (ms && ms.moveType >= 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
+      // nhóm như command list trong game: Command Normals / Special Attacks / STAR Specials (moveType 3, bản EX
+      // tốn meter) / Super STAR Attacks (moveType 4); đòn chung (Throw, Overhead, Burst, Superchat Reversal) = universal
+      move_type: /^(Throw|Grab)$/.test(base) ? 'throw' : UNIVERSAL[base] ? 'universal' : ult ? 'super'
+        : (ms && ms.moveType === 3 ? 'star_special' : ms && ms.moveType === 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
       DAMAGE: fmtDamage(dmg), _dmg: dmg,
       START_UP: startup, ACTIVE: active, RECOVERY: recovery,
       ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
@@ -518,7 +530,9 @@ const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
 const rank = m => {
   const i = ORDER.findIndex(o => m.input === o || m.input.startsWith(o + ' '));
   if (i >= 0) return i;
-  return 20 + ['normal', 'command_normal', 'throw', 'special', 'super'].indexOf(m.move_type) * 10 + (['Overhead', 'Guard Cancel', 'Burst'].includes(m.input) ? 50 : 0);
+  // cùng thứ tự mục với bảng trên web (src/utils/moveSections.js)
+  return 20 + ['normal', 'command_normal', 'special', 'star_special', 'super', 'throw', 'universal'].indexOf(m.move_type) * 10
+    + ['Overhead', 'Guard Cancel', 'Burst'].indexOf(m.input) + 1;
 };
 for (const r of Object.values(result)) {
   // trong cùng nhóm: xếp theo input (236L, 236M...) để chiêu cùng motion đứng cạnh nhau
