@@ -140,6 +140,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   (Moveset moveType 3), `super` → Super STAR Attacks, `throw`/`universal` → Universal. Thứ tự trong mục do frontend sắp.
 - `properties` trích từ game chỉ ghi **thuật ngữ đã có trong Glossary** (Projectile, Armor, Unblockable, Air Unblockable,
   OTG, Command Grab), không ghi startup/damage/animation/follow-up/EX (đã có ở cột hoặc tiêu đề mục).
+  Thêm `Invulnerability` / `Head|Grab|Projectile|Strike Invulnerability` / `Counter (Guard Point)` và `Self-Gatling: N`.
+- `INVULNERABILITY` (cột Kháng đòn) ghi kiểu Mizuumi `1~5 Full, 1~19 Grab`, `5~14 Head`, `8~19 Counter`: đọc cờ
+  `*Vulnerable`/`guardPoint` của Hurtbox (Hurtbox.cs) theo từng frame trong clip, trừ super freeze như startup.
+  Self-Gatling = `selfCancelLimit` của InputMove (bộ chiêu chung SharedLargeMoveset* bị bộ riêng ghi đè theo
+  animationName; Koyori g.2L dùng `overrideSelfCancelLimit` khi có SEKoyoriStance; đòn trên không không self-gatling).
 - `description`: game chỉ có en/jp → bản dịch tiếng Việt ở `database/data/move_descriptions_vi.json` (khóa = câu tiếng
   Anh của key `<Nhân vật>_<animation>_Description` trong general.dat). Extractor báo câu nào chưa dịch
   (`DUMP_MISSING_VI=<file>` để xuất danh sách). Importer giữ mô tả tiếng Việt người viết, thay mô tả tiếng Anh cũ.

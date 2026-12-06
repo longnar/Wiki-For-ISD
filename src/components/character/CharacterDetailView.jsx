@@ -324,6 +324,13 @@ export default function CharacterDetailView({ character, isAuthenticated = false
   const splitProperties = (text) =>
     String(text || '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
 
+  // Kháng đòn kiểu Mizuumi "1~5 Full, 1~19 Grab": mỗi khoảng 1 dòng
+  const renderInvul = (value) => {
+    const parts = splitProperties(value);
+    if (!parts.length) return 'None';
+    return parts.map((p, i) => <span key={i} className="col-invul-part">{p}</span>);
+  };
+
   // Các mục đòn giống command list trong game (Normals, Command Normals, Special Attacks...)
   const allSections = groupMovesBySection(moves);
 
@@ -823,7 +830,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                           <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
                           <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
                           <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
-                          <td>{m.INVULNERABILITY || 'None'}</td>
+                          <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                           {isAuthenticated && (
                             <td>
                               <div className="figma-detail-row-actions">
@@ -1138,7 +1145,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                     <td>{st.recovery}f</td>
                                     <td><span className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</span></td>
                                     <td><span className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</span></td>
-                                    <td>{m.INVULNERABILITY || 'None'}</td>
+                                    <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                                   </tr>
                                 ))
                               ) : (
@@ -1151,7 +1158,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                   <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
                                   <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
                                   <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
-                                  <td>{m.INVULNERABILITY || 'None'}</td>
+                                  <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                                 </tr>
                               )}
                             </tbody>

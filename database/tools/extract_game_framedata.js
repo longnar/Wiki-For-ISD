@@ -31,6 +31,9 @@ const CTRL = path.join(exportsDirs.find(d => fs.existsSync(path.join(d, 'Animato
 if (!A33 || !fs.existsSync(CTRL)) { console.error('Không tìm thấy AnimationClip hoặc AnimatorController trong', ROOT); process.exit(1); }
 const CLIPS = A33 + '/AnimationClip';
 const HITBOX_GUID = '8dffe0574c74f3b36b045d0c17c67d77';
+// Hurtbox.cs: cờ headVulnerable/midVulnerable/lowVulnerable/sweepVulnerable/projectileVulnerable/grabVulnerable
+const HURTBOX_GUID = 'fd11b92ea500af15a3df9d4bd9af32fc';
+const HURT_KEYS = ['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable', 'projectileVulnerable', 'grabVulnerable'];
 // attackLevel -> [hitstun, blockstun] (GameplayConstantsStandard.asset)
 const LV = { 1:[15,12], 2:[18,14], 3:[20,16], 4:[23,18], 5:[25,20], 6:[27,22], 7:[35,14], 8:[0,0] };
 const GUARD = { 0:'Mid', 1:'Low', 2:'Overhead', 3:'Throw', 4:'Throw', 5:'Mid' };
@@ -79,12 +82,19 @@ function parsePrefab(file) {
   if (prefabCache[file]) return prefabCache[file];
   const ds = docs(fs.readFileSync(file, 'utf8')); const goName = {}, goActive = {};
   for (const d of ds) if (/^1 /.test(d.body)) { goName[d.id] = (d.body.match(/\n  m_Name: (.*)/) || [])[1]; goActive[d.id] = num(d.body, 'm_IsActive', 1); }
-  const hitboxes = {}, spawnerItems = {}, refs = new Set();
+  const hitboxes = {}, spawnerItems = {}, hurtboxes = {}, moveLists = [], refs = new Set();
   let controller = null;
   for (const d of ds) {
     const go = (d.body.match(/m_GameObject: \{fileID: (-?\d+)/) || [])[1]; const n = goName[go];
     if (/^95 /.test(d.body)) controller = controller || (d.body.match(/m_Controller: \{fileID: \d+, guid: (\w+)/) || [])[1];
     if (!/^114 /.test(d.body)) continue;
+    if (d.body.includes(HURTBOX_GUID)) {
+      if (n && !hurtboxes[n]) hurtboxes[n] = { active: goActive[go], ...Object.fromEntries(HURT_KEYS.map(k => [k, num(d.body, k, 1) >= 0.5])), guardPoint: num(d.body, 'guardPoint', 0) >= 0.5 };
+      continue;
+    }
+    // MoveQueue.moveLists: bộ chiêu chung + bộ chiêu riêng, bộ sau ghi đè theo animationName
+    const ml = d.body.match(/\n  moveLists:\n((?:  - \{[^\n]*\}\n)*)/);
+    if (ml && !moveLists.length) moveLists.push(...[...ml[1].matchAll(/guid: (\w+)/g)].map(m => m[1]));
     if (d.body.includes(HITBOX_GUID)) {
       if (!n || hitboxes[n]) continue;
       const hb = Object.fromEntries(HB_KEYS.map(k => [k, num(d.body, k)]));
@@ -99,7 +109,7 @@ function parsePrefab(file) {
     // prefab được tham chiếu (vd itemCreatedOnDestroy: rocket -> vụ nổ)
     for (const m of d.body.matchAll(/\{fileID: -?\d+, guid: (\w+), type: [23]\}/g)) refs.add(m[1]);
   }
-  return (prefabCache[file] = { hitboxes, spawnerItems, controller, refs: [...refs] });
+  return (prefabCache[file] = { hitboxes, spawnerItems, hurtboxes, moveLists, controller, refs: [...refs] });
 }
 function parseMoveset(file) {
   const t = fs.readFileSync(file, 'utf8'); const out = {};
@@ -109,7 +119,12 @@ function parseMoveset(file) {
     const field = k => clean(L(clean((e.match(new RegExp('\\n    ' + k + ': (.*)')) || [])[1])));
     const alt = [...e.matchAll(/- myButtonInput: (\d+)\n\s+myMotionInput: (\d+)/g)].map(m => [+m[1], +m[2]]).find(x => x[1] > 0);
     out[anim] = { anim, displayName: field('displayName'), description: field('description'), alt,
-      moveType: num(e, 'moveType'), air: num(e, 'isAerialMove'), btn: num(e, 'myButtonInput'), mot: num(e, 'myMotionInput') };
+      moveType: num(e, 'moveType'), air: num(e, 'isAerialMove'), btn: num(e, 'myButtonInput'), mot: num(e, 'myMotionInput'),
+      // số lần tự cancel vào chính nó (Self-Gatling), InputMove.selfCancelLimit, mặc định 1 = không self-gatling
+      selfCancel: num(e, 'selfCancelLimit', 1),
+      // khi có status effect này thì dùng overrideSelfCancelLimit (vd Koyori 2L ở stance Gadget = 3)
+      selfCancelOverride: num(e, 'overrideSelfCancelLimit', 1),
+      selfCancelEffect: (e.match(/\n    statusEffectToSearchForOverrideSelfCancelLimit: \{fileID: -?\d+(?:, guid: (\w+))?/) || [])[1] || null };
   }
   return out;
 }
@@ -187,9 +202,34 @@ function analyse(clip, defaults, frames, opts = {}) {
       prev = on;
     }
   }
-  const hurt = clip.curves['Hurtboxes'] && clip.curves['Hurtboxes'].m_IsActive;
-  const inv = []; if (hurt) for (let f = 0; f < frames; f++) if (at(hurt, f) < 0.5) inv.push(f);
-  return { hits: merged, spawn, spawned, invul: ranges(inv) };
+  return { hits: merged, spawn, spawned, invul: invulFrames(clip, opts.hurtboxes || {}, frames) };
+}
+// Invuln theo Hurtbox.cs: mỗi frame xét các hurtbox đang bật (clip bật/tắt hoặc mặc định trong prefab) và cờ
+// *Vulnerable của chúng. Không hurtbox nào nhận đòn đánh + đạn = Full; chỉ không nhận đòn đánh = Strike;
+// chỉ không nhận đòn "head" (anti-air) = Head; chỉ không nhận đạn = Projectile; không hurtbox nào bị vật = Grab.
+function invulFrames(clip, hurtDefs, frames) {
+  const names = Object.keys(hurtDefs);
+  const out = { Full: [], Strike: [], Head: [], Projectile: [], Grab: [], Counter: [] };
+  if (!names.length) return out;
+  const parent = clip.curves['Hurtboxes'] && clip.curves['Hurtboxes'].m_IsActive;
+  for (let f = 0; f < frames; f++) {
+    const boxes = [];
+    if (!parent || at(parent, f) >= 0.5) for (const n of names) {
+      const c = clip.curves['Hurtboxes/' + n] || {}, d = hurtDefs[n];
+      if (!(c.m_IsActive ? at(c.m_IsActive, f) >= 0.5 : d.active)) continue;
+      boxes.push(Object.fromEntries([...HURT_KEYS, 'guardPoint'].map(k => [k, c[k] ? at(c[k], f) >= 0.5 : d[k]])));
+    }
+    const any = k => boxes.some(b => b[k]);
+    const strikeInv = !any('headVulnerable') && !any('midVulnerable') && !any('lowVulnerable') && !any('sweepVulnerable');
+    if (strikeInv && !any('projectileVulnerable')) out.Full.push(f);
+    else if (strikeInv) out.Strike.push(f);
+    else if (!any('headVulnerable')) out.Head.push(f);
+    else if (!any('projectileVulnerable')) out.Projectile.push(f);
+    if (!any('grabVulnerable')) out.Grab.push(f);
+    // guardPoint: trúng hurtbox này thì kẻ tấn công bị khựng (Mizuumi ghi "Counter")
+    if (any('guardPoint')) out.Counter.push(f);
+  }
+  return out;
 }
 
 // ---- Đạn / vật thể được sinh ra ----
@@ -246,6 +286,13 @@ const LAUNCH_KB_Y = 3;
 // Burst = nút BURST (L+M+H), GuardCancel = 6 + OVERHEAD); Grab/Throw: 5G hoặc 4G
 const UNIVERSAL = { Overhead: 'Universal Overhead (M+H)', Burst: 'Burst (L+M+H)', GuardCancel: 'Superchat Reversal (6M+H)', Throw: 'Throw (5G/4G)' };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+// guid -> file Moveset (bộ chiêu chung SharedLargeMoveset* + bộ chiêu riêng)
+const MOVESET_BY_GUID = {};
+const SE_KOYORI_STANCE = '4f7e01f417e7c7847a24472b5fbc9a60'; // MonoBehaviour/SEKoyoriStance.asset
+for (const fn of fs.readdirSync(path.join(A33, 'MonoBehaviour'))) if (/Moveset.*\.asset$/.test(fn)) {
+  const g = (fs.readFileSync(path.join(A33, 'MonoBehaviour', fn + '.meta'), 'utf8').match(/guid: (\w+)/) || [])[1];
+  if (g) MOVESET_BY_GUID[g] = path.join(A33, 'MonoBehaviour', fn);
+}
 const CHARS = { Fubuki:1, Korone:2, Sora:3, Ayame:4, Suisei:5, Coco:6, Botan:7, Aki:8, Pekora:9, Ina:10, Ollie:11, Koyori:12, Bijou:13 };
 // state không phải đòn riêng (cutscene, giữ nút, hồi phục, di chuyển...)
 const SKIP_STATE = /shortcut|cutscene|confirm|_recovery|recovery$|landing|_hold|hold$|glide|pushblock|alphacounter|fall|crouch_(reverse|inverse)|^grab \d|_land|_corner|^comet_spawn|^charge_level/i;
@@ -343,6 +390,9 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const charPrefab = parsePrefab(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`);
   const defaults = charPrefab.hitboxes;
   const moveset = parseMoveset(`${A33}/MonoBehaviour/${ch}Moveset.asset`);
+  // Self-Gatling: gộp moveLists theo thứ tự trong prefab (MoveList.AppendMoveList: bộ sau ghi đè theo animationName)
+  const selfCancel = {};
+  for (const g of charPrefab.moveLists) if (MOVESET_BY_GUID[g]) for (const [anim, m] of Object.entries(parseMoveset(MOVESET_BY_GUID[g]))) selfCancel[anim] = m;
   // state con -> state cha (theo liên kết trong behaviour), bỏ các liên kết chung như knockdown/dash
   const stateNames = new Set(states.map(s => s.name));
   const parentOf = {};
@@ -412,7 +462,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     const stanceLabel = stance ? stance[0].toUpperCase() + stance.slice(1).toLowerCase() : null;
     if (stance) notation += ' (' + stanceLabel + ')';
     const clip = parseClip(path.join(CLIPS, st.clip));
-    const a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems });
+    const a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes });
     if (!a.hits.length && a.spawn === null && !(st.name === 'Grab' || st.name === 'Throw')) continue;
     // hit của đạn: start/end tính theo frame của đòn (frame sinh đạn + frame hitbox của đạn); vật sinh ra khi nổ không có mốc thời gian
     const proj = [];
@@ -435,6 +485,15 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // super freeze: animation vẫn chạy nhưng đối thủ bị đóng băng -> startup tính sau freeze
     const freeze = st.freeze > 0 && startup > st.freeze ? st.freeze : 0;
     if (freeze) startup -= freeze;
+    // invuln: frame tính như startup (trừ super freeze), ghi kiểu Mizuumi "1~8 Full", "5~14 Head", "6~36 Grab".
+    // Đòn vật (Grab/Throw) đang túm đối thủ nên không xét.
+    const inv = {};
+    if (!/^(Grab|Throw)$/.test(st.name)) for (const [k, fr] of Object.entries(a.invul)) inv[k] = ranges([...new Set(fr.map(x => Math.max(0, x - freeze)))]);
+    const invParts = [];
+    for (const k of ['Full', 'Strike', 'Head', 'Projectile', 'Counter']) for (const [x, y] of inv[k] || []) invParts.push(`${x + 1}~${y + 1} ${k}`);
+    // Grab: chỉ ghi khi dài hơn khoảng Full (Full đã gồm cả không bị vật trong khoảng đó)
+    // đòn trên không vốn không bị vật mặt đất bắt -> không ghi Grab
+    if (!air) for (const [x, y] of inv.Grab || []) if (!(inv.Full || []).some(([p, q]) => p <= x && y <= q)) invParts.push(`${x + 1}~${y + 1} Grab`);
     const activeParts = a.hits.map(h => h.end - h.start + 1); const active = activeParts.length ? activeParts.reduce((x, y) => x + y, 0) : null;
     const endF = last ? last.end : (a.spawn ?? null);
     let recovery = endF !== null ? clip.frames - endF - 1 : null;
@@ -467,6 +526,13 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     if (guardHit && guardHit.guard === 5) props.push('Air Unblockable');
     if (guardHit && guardHit.guard === 3) props.push('Unblockable');
     if (otgOnly) props.push('OTG');
+    const INV_TERM = { Full: 'Invulnerability', Strike: 'Strike Invulnerability', Head: 'Head Invulnerability', Projectile: 'Projectile Invulnerability', Grab: 'Grab Invulnerability', Counter: 'Counter (Guard Point)' };
+    for (const k of Object.keys(INV_TERM)) if (invParts.some(p => p.endsWith(' ' + k))) props.push(INV_TERM[k]);
+    // QueuedMove.CanCancelIntoItself: đòn trên không không tự cancel được dù selfCancelLimit > 1
+    const sc = selfCancel[base];
+    // SEKoyoriStance = stance Gadget: Animator chuyển sang state *_offense khi có effect này (g.2L Self-Gatling 3)
+    const scLimit = sc ? (sc.selfCancelEffect === SE_KOYORI_STANCE && /offense/i.test(stance || '') ? sc.selfCancelOverride : sc.selfCancel) : 1;
+    if (!variant && !/^j\./.test(notation) && !(ms && ms.air) && scLimit > 1) props.push(`Self-Gatling: ${scLimit}`);
     if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
     // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
     const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
@@ -495,7 +561,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       // trường null có chủ đích (đòn OTG không bị đỡ) -> trình nhập ghi null thay vì giữ số cũ
       ...(otgOnly ? { knownNull: ['ADV_ON_BLOCK'] } : {}),
       guard: guardHit ? (GUARD[guardHit.guard] || 'Mid') : null,
-      INVULNERABILITY: a.invul.length ? a.invul.map(([x, y]) => `${x + 1}-${y + 1}`).join(', ') : 'None',
+      INVULNERABILITY: invParts.join(', ') || 'None',
       properties: props.join(', ') || null,
       // game chỉ có mô tả tiếng Anh/Nhật -> bản dịch trong move_descriptions_vi.json (khóa = câu tiếng Anh);
       // description_en để trình nhập nhận ra mô tả tiếng Anh cũ trong DB và thay bằng bản tiếng Việt

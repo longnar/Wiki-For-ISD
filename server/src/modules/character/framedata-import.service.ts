@@ -51,7 +51,7 @@ function matchMoves(gameMoves: any[], dbRows: CharacterMove[]): Map<number, Char
 
 const splitProps = (s: unknown) =>
   String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$|Projectile$|Armor( |$)|OTG$|Command Grab$|damage tính khi ném)/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$|Projectile$|Armor( |$)|OTG$|Command Grab$|damage tính khi ném|((Strike|Head|Projectile|Grab) )?Invulnerability$|Counter \(Guard Point\)$|Self-Gatling)/;
 function mergeProperties(oldProps: unknown, gameProps: unknown): string | null {
   const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
   return merged.length ? merged.join(', ') : null;

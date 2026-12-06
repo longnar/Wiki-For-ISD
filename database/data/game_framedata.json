@@ -19,7 +19,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -67,7 +67,7 @@
           "ADV_ON_HIT": "-1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -98,8 +98,8 @@
           "ADV_ON_BLOCK": -14,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "5~12 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -178,8 +178,8 @@
           "ADV_ON_BLOCK": -17,
           "ADV_ON_HIT": "-14",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "8~19 Counter",
+          "properties": "Counter (Guard Point)",
           "description": "Cú thúc cùi chỏ mạnh, đè qua đòn đánh của đối thủ.",
           "description_en": "A hefty elbow-strike that powers through the opponent's strikes.",
           "aliases": [
@@ -222,8 +222,8 @@
           "ADV_ON_BLOCK": -43,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile, Air Unblockable",
+          "INVULNERABILITY": "3~16 Head",
+          "properties": "Projectile, Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
           "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
@@ -243,8 +243,8 @@
           "ADV_ON_BLOCK": -45,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "3~16 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
           "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
@@ -264,8 +264,8 @@
           "ADV_ON_BLOCK": -45,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile, Air Unblockable",
+          "INVULNERABILITY": "3~18 Head, 1~63 Grab",
+          "properties": "Projectile, Air Unblockable, Head Invulnerability, Grab Invulnerability",
           "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
           "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
@@ -285,8 +285,8 @@
           "ADV_ON_BLOCK": -45,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "3~18 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
           "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
@@ -306,8 +306,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "4~38 Projectile",
+          "properties": "Projectile, Projectile Invulnerability",
           "description": "Cú lao xoay tròn gây Knockdown.",
           "description_en": "A spinning charge that knocks the opponent down."
         },
@@ -327,8 +327,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "7~37 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Cú lao xoay tròn gây Knockdown.",
           "description_en": "A spinning charge that knocks the opponent down."
         },
@@ -348,8 +348,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "7~38 Projectile",
+          "properties": "Projectile, Projectile Invulnerability",
           "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
           "description_en": "A long-ranged spinning charge that knocks the opponent down."
         },
@@ -369,8 +369,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "10~38 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
           "description_en": "A long-ranged spinning charge that knocks the opponent down."
         },
@@ -468,8 +468,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~8 Projectile",
+          "properties": "Projectile, Projectile Invulnerability",
           "description": "Cú lao xoay tròn trên không, đưa Fubuki di chuyển ngang và gây Knockdown.",
           "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
@@ -488,8 +488,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~8 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Cú lao xoay tròn trên không, đưa Fubuki di chuyển ngang và gây Knockdown.",
           "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
@@ -508,8 +508,8 @@
           "ADV_ON_BLOCK": -30,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "1~7 Full",
+          "properties": "Air Unblockable, Invulnerability",
           "description": "Cú lộn nhào đá ở dạng Yukkuri, có Invincible, đưa Fubuki lên không.",
           "description_en": "An invincible flip kick in Yukkuri form that leaves Fubuki airborne."
         },
@@ -542,8 +542,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~45 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Cú xoay đuôi bay lên, đưa Fubuki lên không.",
           "description_en": "A rising tail-spin that leaves Fubuki airborne."
         },
@@ -576,8 +576,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~8 Full",
+          "properties": "Projectile, Invulnerability",
           "description": "Projectile chém cực nhanh khi Fubuki hóa Kurokami. Khi trúng, Kurokami tung một loạt follow-up hủy diệt lên đối thủ.",
           "description_en": "A blisteringly fast slash projectile in Fubuki's Kurokami form. On hit, Kurokami unleashes a devastating follow-up assault on her opponent."
         },
@@ -609,8 +609,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~39 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -625,8 +625,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -641,8 +641,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -663,7 +663,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -711,7 +711,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -742,8 +742,8 @@
           "ADV_ON_BLOCK": -15,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~11 Head, 16~40 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -860,8 +860,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "3~15 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú đấm móc anti-air 8-bit nhanh, đưa Korone lên không.",
           "description_en": "A quick 8-bit anti-air uppercut that leaves Korone airborne."
         },
@@ -877,8 +877,8 @@
           "ADV_ON_BLOCK": -18,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "3~19 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú đấm móc anti-air 8-bit dài hơn và nhiều hit, đưa Korone lên không.",
           "description_en": "A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
         },
@@ -911,8 +911,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "-13",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "14~39 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Đòn cưa máy nhiều hit tầm xa hơn, vừa đánh vừa tiến lên, gây Knockdown.",
           "description_en": "A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
         },
@@ -979,8 +979,8 @@
           "ADV_ON_BLOCK": -28,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "1~24 Full",
+          "properties": "Air Unblockable, Invulnerability",
           "description": "Cú đấm móc 8-bit có Invincible, đưa Korone lên không.",
           "description_en": "An invincible 8-bit uppercut that leaves Korone airborne."
         },
@@ -1030,8 +1030,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~9 Full, 1~15 Grab",
+          "properties": "Invulnerability, Grab Invulnerability",
           "description": "Loạt cào móng đấm móc bay lên, hất đối thủ lên tận trên cao.",
           "description_en": "A rising uppercut barrage of claws that sends the opponent to the top."
         },
@@ -1047,8 +1047,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~10 Grab",
+          "properties": "Grab Invulnerability",
           "description": "Cú lao nhanh dẫn vào loạt đòn X-Potato gây damage lớn.",
           "description_en": "A quick charging attack that leads into a damaging X-Potato barrage."
         },
@@ -1080,8 +1080,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "11~37 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -1096,8 +1096,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -1112,8 +1112,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -1134,7 +1134,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -1182,7 +1182,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -1213,8 +1213,8 @@
           "ADV_ON_BLOCK": -17,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~18 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -1293,8 +1293,8 @@
           "ADV_ON_BLOCK": -3,
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~8 Head",
+          "properties": "Head Invulnerability",
           "description": "Tạo dáng nhanh để đập các đòn tiếp cận trên không. Đòn phủ vùng ngay trên đầu Sora.",
           "description_en": "A quick pose that swats air approaches. This move covers the area directly on top of her.",
           "aliases": [
@@ -1531,8 +1531,8 @@
           "ADV_ON_BLOCK": -20,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~13 Full",
+          "properties": "Invulnerability",
           "description": "Phát nổ ngôi sao tầm trung, triệu hồi 13 Hiệp sĩ Bàn Tròn trợ giúp Sora.",
           "description_en": "A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid."
         },
@@ -1564,8 +1564,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~31 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -1580,8 +1580,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -1596,8 +1596,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -1618,7 +1618,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -1666,7 +1666,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -1697,8 +1697,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~25 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -2013,8 +2013,8 @@
           "ADV_ON_BLOCK": -66,
           "ADV_ON_HIT": "-62",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "1~10 Full",
+          "properties": "Air Unblockable, Invulnerability",
           "description": "Loạt nhát chém bay lên, gây Knockdown.",
           "description_en": "A series of rising slashes that knocks down the opponent."
         },
@@ -2047,8 +2047,8 @@
           "ADV_ON_BLOCK": 0,
           "ADV_ON_HIT": "+4",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~12 Projectile",
+          "properties": "Projectile Invulnerability",
           "description": "Cú lộn nhào nhanh, Ayame bật tới xa hết một màn hình.",
           "description_en": "A quick flip attack in which Ayame hops forward a full screen distance."
         },
@@ -2121,8 +2121,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~7 Full",
+          "properties": "Invulnerability",
           "description": "Trận ẩu đả lao tới giữa các bản sao Ayame, nghiền nát bất kỳ ai bị kẹt giữa.",
           "description_en": "A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire."
         },
@@ -2154,8 +2154,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~33 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -2170,8 +2170,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -2186,8 +2186,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -2257,7 +2257,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -2288,8 +2288,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~12 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -2425,8 +2425,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "5~14 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Đòn túm trên không bay thẳng lên, gây Hard Knockdown cho đối thủ trên không. Trượt nếu đối thủ đứng dưới đất.",
           "description_en": "A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
         },
@@ -2476,8 +2476,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~6 Grab",
+          "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab cực mạnh, nhốt đối thủ vào khối xếp hình.",
           "description_en": "A powerful command grab that ensnares the opponent into a puzzle block."
         },
@@ -2513,8 +2513,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "HKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~45 Projectile",
+          "properties": "Command Grab, Projectile Invulnerability",
           "description": "Đòn túm mặt đất nhanh, giúp Suisei lách qua projectile và gây Hard Knockdown.",
           "description_en": "A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
         },
@@ -2564,8 +2564,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~35 Head",
+          "properties": "Command Grab, Head Invulnerability",
           "description": "Command Grab nhảy cao; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
           "description_en": "A high jump command grab that upon hit summons a comet to crash onto the opponent."
         },
@@ -2614,8 +2614,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "11~35 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -2630,8 +2630,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -2646,8 +2646,8 @@
           "ADV_ON_BLOCK": -30,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -2668,7 +2668,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -2716,7 +2716,7 @@
           "ADV_ON_HIT": "-1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -2747,8 +2747,8 @@
           "ADV_ON_BLOCK": -17,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "4~13 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -2847,8 +2847,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "3~16 Head",
+          "properties": "Command Grab, Head Invulnerability",
           "description": "Đòn túm anti-air góc dựng đứng.",
           "description_en": "An anti-air grab with a sharp vertical angle."
         },
@@ -2864,8 +2864,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "3~18 Head",
+          "properties": "Command Grab, Head Invulnerability",
           "description": "Đòn túm anti-air góc ngang.",
           "description_en": "An anti-air grab at a horizontal angle."
         },
@@ -2954,8 +2954,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~6 Grab",
+          "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab đổi bên, Coco biến đối thủ thành meme.",
           "description_en": "A side-switching command grab where Coco turns the opponent into a meme."
         },
@@ -2971,8 +2971,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab, Armor (1 hit), Armor chống Projectile (1 hit)",
+          "INVULNERABILITY": "31~61 Grab",
+          "properties": "Command Grab, Armor (1 hit), Armor chống Projectile (1 hit), Grab Invulnerability",
           "description": "Cưỡi khủng long velociraptor đuổi theo đối thủ, chuyển thành cú túm meme đổi bên.",
           "description_en": "Rides a velociraptor and chases the opponent. Transitions into a side-switching meme grab."
         },
@@ -2988,8 +2988,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "HKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~5 Grab",
+          "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab cực mạnh, Coco hóa rồng quật đối thủ xuống đất.",
           "description_en": "A powerful command grab in which Coco transforms into her dragon form to slam the opponent into the ground."
         },
@@ -3039,8 +3039,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab",
+          "INVULNERABILITY": "1~30 Projectile, 23~26 Grab",
+          "properties": "Command Grab, Projectile Invulnerability, Grab Invulnerability",
           "description": "Màn nhào lộn lách qua projectile (Projectile Invincible), dẫn vào cú túm meme đổi bên.",
           "description_en": "A projectile invulnerable cartwheel maneuver that leads into a side-switching meme grab."
         },
@@ -3056,8 +3056,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Command Grab, Armor",
+          "INVULNERABILITY": "1~6 Grab",
+          "properties": "Command Grab, Armor, Grab Invulnerability",
           "description": "Command Grab hủy diệt, Coco hóa rồng thật và thổi bay đối thủ.",
           "description_en": "A devastating command grab in which Coco blasts the opponent in her true dragon form."
         },
@@ -3089,8 +3089,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~33 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -3105,8 +3105,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -3121,8 +3121,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -3143,7 +3143,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -3211,7 +3211,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -3242,8 +3242,8 @@
           "ADV_ON_BLOCK": -22,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~20 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -3676,8 +3676,8 @@
           "ADV_ON_BLOCK": 2,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "3~26 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": "Chuỗi vụ nổ S.S.R.B dùng để anti-air.",
           "description_en": "An anti-air bloom of explosions of S.S.R.B."
         },
@@ -3693,8 +3693,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~13 Full",
+          "properties": "Projectile, Invulnerability",
           "description": "Botan xả hết cả kho vũ khí với tốc độ kinh hoàng.",
           "description_en": "Botan shoots through an entire arsenal of weapons with incredible speed."
         },
@@ -3710,8 +3710,8 @@
           "ADV_ON_BLOCK": -44,
           "ADV_ON_HIT": null,
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Head",
+          "properties": "Head Invulnerability",
           "description": "Cú nhảy vọt lên đánh đối thủ trên không. Khi trúng, Botan nã súng vào đối thủ từ trực thăng.",
           "description_en": "A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter."
         },
@@ -3743,8 +3743,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~36 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -3759,8 +3759,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -3775,8 +3775,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -3797,7 +3797,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -3812,8 +3812,8 @@
           "ADV_ON_BLOCK": -2,
           "ADV_ON_HIT": "+2",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "5~12 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -3864,7 +3864,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -3895,8 +3895,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Launch",
           "guard": "Low",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "6~14 Head",
+          "properties": "Projectile, Head Invulnerability",
           "description": null
         },
         {
@@ -3911,8 +3911,8 @@
           "ADV_ON_BLOCK": -7,
           "ADV_ON_HIT": "Launch",
           "guard": "Low",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~13 Head",
+          "properties": "Head Invulnerability",
           "description": null,
           "aliases": [
             "2H (mukiless)"
@@ -4054,8 +4054,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": null,
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "14~15 Full",
+          "properties": "Projectile, Invulnerability",
           "description": "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn.",
           "description_en": "A teleport that sends Aki a short distance backward.",
           "aliases": [
@@ -4074,8 +4074,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": null,
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "15~16 Full",
+          "properties": "Projectile, Invulnerability",
           "description": "Dịch chuyển đưa Aki lùi về sau một đoạn dài.",
           "description_en": "A teleport that sends Aki a long distance backwards.",
           "aliases": [
@@ -4302,8 +4302,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": null,
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~25 Full",
+          "properties": "Projectile, Invulnerability",
           "description": "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn. Có Invincible lúc đầu.",
           "description_en": "A teleport that sends Aki a short distance backwards. Aki is invulnerable on the start."
         },
@@ -4413,8 +4413,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~10 Full",
+          "properties": "Invulnerability",
           "description": "Nâng cốc tầm ngắn khiến Aki say ngủ. Khi trúng, đối thủ bị cả đoàn Rosetai dội vào, kết thúc bằng đòn chí mạng của MukiRose.",
           "description_en": "A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose."
         },
@@ -4446,8 +4446,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~35 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -4462,8 +4462,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -4478,8 +4478,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -4500,7 +4500,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -4548,7 +4548,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -4579,8 +4579,8 @@
           "ADV_ON_BLOCK": -14,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "5~14 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -4886,8 +4886,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~15 Full",
+          "properties": "Invulnerability",
           "description": "Loạt vụ nổ cực mạnh xuất hiện ở cả hai bên Pekora.",
           "description_en": "An enormous volley of powerful explosions that appears on both sides of Pekora."
         },
@@ -4919,8 +4919,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~36 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -4935,8 +4935,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -4951,8 +4951,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -4973,7 +4973,7 @@
           "ADV_ON_HIT": "+2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -5021,7 +5021,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -5052,8 +5052,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~19 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -5330,8 +5330,8 @@
           "ADV_ON_BLOCK": -17,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~11 Full",
+          "properties": "Invulnerability",
           "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
           "description_en": "A highly damaging halo charge that knocks the opponent down."
         },
@@ -5434,8 +5434,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~37 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -5450,8 +5450,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -5466,8 +5466,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -5488,7 +5488,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -5536,7 +5536,7 @@
           "ADV_ON_HIT": "-1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -5567,8 +5567,8 @@
           "ADV_ON_BLOCK": -15,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "6~15 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -5870,8 +5870,8 @@
           "ADV_ON_BLOCK": -18,
           "ADV_ON_HIT": null,
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "1~9 Full",
+          "properties": "Air Unblockable, Invulnerability",
           "description": "Cú vung túi xách tầm ngắn, biến đối thủ thành thú bông đem bán khi trúng.",
           "description_en": "A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
         },
@@ -5903,8 +5903,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~36 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -5919,8 +5919,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -5935,8 +5935,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -5957,7 +5957,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null,
           "aliases": [
             "5L (Defense)"
@@ -5976,7 +5976,7 @@
           "ADV_ON_HIT": "+3",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null,
           "aliases": [
             "5L (Offense)"
@@ -6071,7 +6071,7 @@
           "ADV_ON_HIT": "-1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null,
           "aliases": [
             "2L (Defense)"
@@ -6090,7 +6090,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null,
           "aliases": [
             "2L (Offense)"
@@ -6165,8 +6165,8 @@
           "ADV_ON_BLOCK": -18,
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "5~14 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null,
           "aliases": [
             "2H (Offense)"
@@ -6315,8 +6315,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~15 Head",
+          "properties": "Head Invulnerability",
           "description": "Lao tới chậm hơn trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ.",
           "description_en": "A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
           "aliases": [
@@ -6435,8 +6435,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~14 Full",
+          "properties": "Invulnerability",
           "description": "Lao nhanh tới trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ hất văng đối thủ.",
           "description_en": "A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
           "aliases": [
@@ -6528,8 +6528,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "6~39 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -6544,8 +6544,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -6560,8 +6560,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]
@@ -6582,7 +6582,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 3",
           "description": null
         },
         {
@@ -6630,7 +6630,7 @@
           "ADV_ON_HIT": "+3",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Self-Gatling: 2",
           "description": null
         },
         {
@@ -6661,8 +6661,8 @@
           "ADV_ON_BLOCK": -16,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "INVULNERABILITY": "4~17 Head",
+          "properties": "Air Unblockable, Head Invulnerability",
           "description": null
         },
         {
@@ -6940,8 +6940,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Armor (2 hit)",
+          "INVULNERABILITY": "7~91 Counter",
+          "properties": "Armor (2 hit), Counter (Guard Point)",
           "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
           "description_en": "A short tackle that armors through projectiles and pops up opponents on hit."
         },
@@ -6990,8 +6990,8 @@
           "ADV_ON_BLOCK": -5,
           "ADV_ON_HIT": "+2",
           "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~33 Grab",
+          "properties": "Grab Invulnerability",
           "description": null
         },
         {
@@ -7006,8 +7006,8 @@
           "ADV_ON_BLOCK": -10,
           "ADV_ON_HIT": "0",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": null,
+          "INVULNERABILITY": "1~17 Full",
+          "properties": "Invulnerability",
           "description": null
         },
         {
@@ -7022,8 +7022,8 @@
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
+          "INVULNERABILITY": "1~19 Full",
+          "properties": "Projectile, Invulnerability",
           "description": null
         }
       ]

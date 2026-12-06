@@ -2246,3 +2246,9 @@
 .move-section-heading:first-child {
   margin-top: 0;
 }
+
+/* Kháng đòn: mỗi khoảng invuln (vd "1~5 Full", "1~19 Grab") một dòng */
+.col-invul-part {
+  display: block;
+  white-space: nowrap;
+}
