@@ -1,0 +1,136 @@
+/**
+ * Nhập frame data trích từ file game (database/data/game_framedata.json) vào bảng character_moves.
+ *
+ * - Khớp nhân vật theo tên (vd "Pekora" ~ "Usada Pekora"), khớp đòn theo ký hiệu
+ *   (bỏ dấu chấm/khoảng trắng, không phân biệt hoa thường: "JL" == "j.L").
+ * - Đòn đã có: cập nhật số liệu frame, đổi ký hiệu về chuẩn chung; GIỮ ảnh hitbox,
+ *   giữ mô tả cũ nếu đã có; thuộc tính người nhập được giữ, thuộc tính từ game được gộp vào.
+ *   Số liệu game luôn được ưu tiên (Mizuumi có thể đã cũ); chỉ trường nào game không tính
+ *   được (null, vd adv đòn trên không, adv on block của đạn) thì giữ nguyên giá trị cũ.
+ * - Đòn chưa có: thêm mới.
+ * - Đòn có trong DB nhưng không có trong game: chỉ liệt kê; thêm --replace để xóa
+ *   (đòn đã gắn ảnh hitbox thì không xóa).
+ *
+ * Mặc định CHỈ CHẠY THỬ (không ghi gì). Thêm --apply để ghi vào DB.
+ *   node database/import_game_framedata.js            # chạy thử, in kế hoạch
+ *   node database/import_game_framedata.js --apply    # ghi thật
+ *   node database/import_game_framedata.js --apply --replace
+ *   node database/import_game_framedata.js --only=Pekora,Coco
+ *
+ * Kết nối DB lấy từ .env (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL, DB_CA_PATH).
+ */
+const fs = require('fs');
+const path = require('path');
+const mysql = require('mysql2/promise');
+require('dotenv').config();
+
+const args = process.argv.slice(2);
+const APPLY = args.includes('--apply');
+const REPLACE = args.includes('--replace');
+const ONLY = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean).map((s) => s.toLowerCase());
+const DATA_FILE = (args.find((a) => a.startsWith('--file=')) || '').slice(7)
+  || path.join(__dirname, 'data', 'game_framedata.json');
+
+const FIELDS = ['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK', 'ADV_ON_HIT', 'INVULNERABILITY', 'move_type', 'guard'];
+const norm = (s) => String(s || '').toLowerCase().replace(/[.\s]/g, '');
+
+// Thuộc tính: tách thành từng mục (phân cách "," hoặc "|", không tách dấu phẩy trong ngoặc).
+// Bỏ các mục do script sinh ra ở lần nhập trước, giữ mục người nhập (vd "Self-Gatling Count: 3"),
+// rồi thêm mục mới từ game -> chạy lại nhiều lần không bị lặp/dồn.
+const splitProps = (s) => String(s || '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném )/;
+function mergeProperties(oldProps, gameProps) {
+  const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
+  return merged.length ? merged.join(', ') : null;
+}
+
+async function main() {
+  const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  const host = process.env.DB_HOST || '127.0.0.1';
+  console.log(`${APPLY ? 'GHI THẬT' : 'CHẠY THỬ (không ghi)'} -> ${host}:${process.env.DB_PORT || 3306}/${process.env.DB_NAME || 'idol_showdown_wiki'}`);
+  console.log(`Nguồn: ${data.source}, tạo ngày ${data.generatedAt}\n`);
+
+  const conn = await mysql.createConnection({
+    host,
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'idol_showdown_wiki',
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 10000),
+    ssl: process.env.DB_SSL === 'true'
+      ? { ca: process.env.DB_CA_PATH ? fs.readFileSync(process.env.DB_CA_PATH, 'utf8') : undefined, rejectUnauthorized: false }
+      : undefined,
+  });
+
+  const total = { inserted: 0, updated: 0, unchanged: 0, stale: 0, deleted: 0 };
+  try {
+    const [dbChars] = await conn.query('SELECT id, name FROM characters');
+    if (APPLY) await conn.beginTransaction();
+
+    for (const [key, info] of Object.entries(data.characters)) {
+      if (ONLY.length && !ONLY.includes(key.toLowerCase())) continue;
+      // khớp nguyên từ, tránh "Aki" khớp nhầm "Nakiri Ayame"
+      const wordRe = new RegExp(`(^|[^a-z])${key}([^a-z]|$)`, 'i');
+      const dbChar = dbChars.find((c) => wordRe.test(c.name));
+      if (!dbChar) { console.log(`! Không tìm thấy nhân vật "${key}" trong DB, bỏ qua`); continue; }
+
+      const [existing] = await conn.query('SELECT * FROM character_moves WHERE character_id = ?', [dbChar.id]);
+      const byKey = new Map(existing.map((m) => [norm(m.CHAR_MOVE), m]));
+      const matched = new Set();
+      const stat = { inserted: 0, updated: 0, unchanged: 0 };
+
+      for (const mv of info.moves) {
+        const old = byKey.get(norm(mv.CHAR_MOVE));
+        const row = { ...Object.fromEntries(FIELDS.map((f) => [f, mv[f] ?? null])), version: data.version };
+        if (old) {
+          matched.add(old.id);
+          // game không tính được (adv đòn trên không, damage đạn...) -> giữ số liệu cũ, không ghi đè bằng rỗng
+          for (const f of FIELDS) if (row[f] == null || (f === 'INVULNERABILITY' && row[f] === 'None')) row[f] = old[f] ?? row[f];
+          row.CHAR_MOVE = mv.CHAR_MOVE;
+          // mô tả đã có (thường là tiếng Việt do người viết) -> giữ
+          row.description = old.description || mv.description || null;
+          row.properties = mergeProperties(old.properties, mv.properties);
+          const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));
+          if (!changed.length) { stat.unchanged++; continue; }
+          stat.updated++;
+          console.log(`  ~ ${key} ${old.CHAR_MOVE}: ${changed.map((f) => `${f} ${old[f] ?? '-'}→${row[f] ?? '-'}`).join(', ')}`);
+          if (APPLY) await conn.query('UPDATE character_moves SET ? WHERE id = ?', [row, old.id]);
+        } else {
+          stat.inserted++;
+          Object.assign(row, { character_id: dbChar.id, CHAR_NAME: key, CHAR_MOVE: mv.CHAR_MOVE, properties: mv.properties, description: mv.description });
+          console.log(`  + ${key} ${mv.CHAR_MOVE}: ${mv.START_UP ?? '-'}/${mv.ACTIVE ?? '-'}/${mv.RECOVERY ?? '-'} dmg ${mv.DAMAGE ?? '-'}`);
+          if (APPLY) await conn.query('INSERT INTO character_moves SET ?', [row]);
+        }
+      }
+
+      const stale = existing.filter((m) => !matched.has(m.id));
+      for (const m of stale) {
+        const hasImage = Boolean(m.hitbox_url || m.hitbox_urls);
+        const willDelete = REPLACE && !hasImage;
+        console.log(`  ${willDelete ? '-' : '?'} ${key} ${m.CHAR_MOVE}: không có trong dữ liệu game${hasImage ? ' (có ảnh hitbox, giữ lại)' : willDelete ? ' -> xóa' : ''}`);
+        if (willDelete) {
+          total.deleted++;
+          if (APPLY) await conn.query('DELETE FROM character_moves WHERE id = ?', [m.id]);
+        }
+      }
+      total.inserted += stat.inserted; total.updated += stat.updated; total.unchanged += stat.unchanged; total.stale += stale.length;
+      console.log(`${dbChar.name}: +${stat.inserted} mới, ~${stat.updated} cập nhật, ${stat.unchanged} giữ nguyên, ${stale.length} không có trong game\n`);
+    }
+
+    if (APPLY) await conn.commit();
+  } catch (err) {
+    if (APPLY) await conn.rollback().catch(() => {});
+    throw err;
+  } finally {
+    await conn.end();
+  }
+
+  console.log(`Tổng: +${total.inserted} mới, ~${total.updated} cập nhật, ${total.unchanged} giữ nguyên, `
+    + `${total.stale} không có trong game${REPLACE ? ` (${total.deleted} bị xóa)` : ''}.`);
+  if (!APPLY) console.log('Đây là chạy thử. Thêm --apply để ghi vào DB.');
+}
+
+main().catch((err) => {
+  console.error('Lỗi:', err.message);
+  process.exit(1);
+});

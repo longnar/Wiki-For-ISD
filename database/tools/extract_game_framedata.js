@@ -1,0 +1,366 @@
+/**
+ * Trích xuất frame data Idol Showdown từ bản export AssetRipper của game.
+ *
+ * Cách tính (đã đối chiếu với số liệu Mizuumi Wiki của Pekora):
+ *  - AnimatorController (AC_<Tên>.controller): mỗi state đòn đánh -> clip + ActionState (landingLag, armor, meter...)
+ *  - AnimationClip (.anim, 60 fps): curve m_IsActive của "Hitboxes/*" -> startup/active; độ dài clip -> recovery;
+ *    curve damage/attackLevel/blockRequirement của hitbox (thiếu thì lấy giá trị mặc định trong prefab CH_<Tên>)
+ *  - attackLevel -> hitstun/blockstun theo GameplayConstantsStandard.asset
+ *  - Adv = stun - (active của hit cuối + recovery)
+ *  - On Hit dạng chữ: isKnockdownMove/isHardKnockdown -> SKD/HKD, groundbounce/wallbounce -> Groundbounce/Wallbounce,
+ *    attackLevel LAUNCHER hoặc hitKnockback.y > 0 -> Launch
+ *  - Đạn: Spawner bật -> prefab đạn (PPtr curve) -> Animator/clip của đạn -> hitbox; vật sinh ra khi đạn nổ
+ *    (itemCreatedOnDestroy...) chỉ được cộng damage khi đạn gốc không tự gây damage
+ *  - Tên đòn & mô tả: <Tên>Moveset.asset + Languages/en/general.dat
+ *
+ * Dùng: node database/tools/extract_game_framedata.js <thư mục assets của AssetRipper> [file output]
+ *   vd: node database/tools/extract_game_framedata.js E:/unity/isdd/assets database/data/game_framedata.json
+ */
+const fs = require('fs'), path = require('path');
+const ROOT = process.argv[2];
+const OUT = process.argv[3] || path.join(__dirname, '..', 'data', 'game_framedata.json');
+const GAME_VERSION = process.env.GAME_VERSION || '6.0.2';
+if (!ROOT || !fs.existsSync(ROOT)) {
+  console.error('Thiếu đường dẫn thư mục assets. Dùng: node extract_game_framedata.js <assets_dir> [out.json]');
+  process.exit(1);
+}
+// 2 thư mục export: một chứa AnimatorController, một chứa AnimationClip/MonoBehaviour/prefab
+const exportsDirs = fs.readdirSync(ROOT).filter(d => d.startsWith('AssetRipper_export')).map(d => path.join(ROOT, d, 'ExportedProject', 'Assets'));
+const A33 = exportsDirs.find(d => fs.existsSync(path.join(d, 'AnimationClip')));
+const CTRL = path.join(exportsDirs.find(d => fs.existsSync(path.join(d, 'AnimatorController'))) || '', 'AnimatorController');
+if (!A33 || !fs.existsSync(CTRL)) { console.error('Không tìm thấy AnimationClip hoặc AnimatorController trong', ROOT); process.exit(1); }
+const CLIPS = A33 + '/AnimationClip';
+const HITBOX_GUID = '8dffe0574c74f3b36b045d0c17c67d77';
+// attackLevel -> [hitstun, blockstun] (GameplayConstantsStandard.asset)
+const LV = { 1:[15,12], 2:[18,14], 3:[20,16], 4:[23,18], 5:[25,20], 6:[27,22], 7:[35,14], 8:[0,0] };
+const GUARD = { 0:'Mid', 1:'Low', 2:'Overhead', 3:'Throw', 4:'Throw', 5:'Mid' };
+const MOT = { 0:'', 1:'6', 2:'4', 3:'8', 4:'2', 5:'3', 6:'1', 7:'9', 8:'7', 9:'236', 10:'214', 11:'22', 12:'44', 13:'66', 14:'[4]6', 15:'[2]8' };
+const BTN = { 4:'L', 5:'M', 6:'H', 7:'S', 8:'G', 14:'Overhead' };
+const NORMAL = { Standing_L:'5L', Standing_M:'5M', Standing_H:'5H', Crouching_L:'2L', Crouching_M:'2M', Crouching_H:'2H', Crouching_S:'3H',
+  Air_L:'j.L', Air_M:'j.M', Air_H:'j.H', Overhead:'Overhead', Throw:'Throw', Grab:'Grab', Burst:'Burst', GuardCancel:'Guard Cancel' };
+
+// bảng dịch tiếng Anh của game: key \x1e value \n
+const LOC = {};
+for (const line of fs.readFileSync(A33 + '/StreamingAssets/Files/Languages/en/general.dat', 'utf8').split('\n')) {
+  const i = line.indexOf('\x1e'); if (i > 0) LOC[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+}
+const L = k => (k && LOC[k]) || k;
+// guid -> clip file
+const guidToClip = {};
+for (const f of fs.readdirSync(CLIPS)) if (f.endsWith('.anim.meta')) {
+  const g = (fs.readFileSync(path.join(CLIPS, f), 'utf8').match(/guid: (\w+)/) || [])[1];
+  if (g) guidToClip[g] = f.replace(/\.meta$/, '');
+}
+const num = (s, k, d = null) => { const m = s.match(new RegExp('\\n\\s*' + k + ': (-?[\\d.]+)')); return m ? parseFloat(m[1]) : d; };
+const docs = txt => txt.split(/\n--- !u!/).map(d => ({ id: (d.match(/^\d+ &(-?\d+)/) || [])[1], body: d }));
+
+function parseController(file) {
+  const ds = docs(fs.readFileSync(file, 'utf8')); const byId = Object.fromEntries(ds.map(d => [d.id, d.body]));
+  const states = [];
+  for (const d of ds) if (/^1102 /.test(d.body)) {
+    const b = d.body; const name = (b.match(/\n  m_Name: (.*)/) || [])[1];
+    const guid = (b.match(/m_Motion: \{fileID: \d+, guid: (\w+)/) || [])[1];
+    const beh = [...(b.match(/m_StateMachineBehaviours:\n((?:  - \{fileID: -?\d+\}\n)*)/) || ['', ''])[1].matchAll(/fileID: (-?\d+)/g)].map(m => byId[m[1]]).filter(Boolean);
+    const as = beh.find(x => /landingLagFrames/.test(x)) || '';
+    states.push({ name, speed: num(b, 'm_Speed', 1), clip: guidToClip[guid], landingLag: num(as, 'landingLagFrames', 0), autoCancelOnLand: num(as, 'autoCancelOnLand', 0),
+      armor: num(as, 'hitsOfSuperArmor', 0), projArmor: num(as, 'hitsOfProjectileArmor', 0), useMeter: num(as, 'useMeter', 0), isUltimate: num(as, 'isUltimate', 0), hasAction: !!as,
+      freeze: num(as, 'useSuperFreeze', 0) ? num(as, 'freezeDurationFrames', 0) : 0 });
+  }
+  return states;
+}
+// thuộc tính Hitbox cần đọc (tên trong curve của clip = tên field trong prefab)
+const HB_KEYS = ['damage', 'attackLevel', 'blockRequirement', 'hitStunFrames', 'blockStunFrames', 'isKnockdownMove', 'isHardKnockdown',
+  'maxNumberOfHits', 'groundbounceFrames', 'groundbounceConditions', 'wallbounceFrames', 'wallbounceConditions'];
+const prefabCache = {};
+// Đọc prefab: giá trị mặc định của từng hitbox (theo tên GameObject), prefab mặc định của Spawner, Animator controller
+function parsePrefab(file) {
+  if (prefabCache[file]) return prefabCache[file];
+  const ds = docs(fs.readFileSync(file, 'utf8')); const goName = {}, goActive = {};
+  for (const d of ds) if (/^1 /.test(d.body)) { goName[d.id] = (d.body.match(/\n  m_Name: (.*)/) || [])[1]; goActive[d.id] = num(d.body, 'm_IsActive', 1); }
+  const hitboxes = {}, spawnerItems = {}, refs = new Set();
+  let controller = null;
+  for (const d of ds) {
+    const go = (d.body.match(/m_GameObject: \{fileID: (-?\d+)/) || [])[1]; const n = goName[go];
+    if (/^95 /.test(d.body)) controller = controller || (d.body.match(/m_Controller: \{fileID: \d+, guid: (\w+)/) || [])[1];
+    if (!/^114 /.test(d.body)) continue;
+    if (d.body.includes(HITBOX_GUID)) {
+      if (!n || hitboxes[n]) continue;
+      const hb = Object.fromEntries(HB_KEYS.map(k => [k, num(d.body, k)]));
+      hb['hitKnockback.y'] = parseFloat((d.body.match(/\n  hitKnockback: \{x: [-\d.eE]+, y: ([-\d.eE]+)\}/) || [])[1] || 0);
+      if (hb.groundbounceConditions == null) hb.groundbounceConditions = 2; // mặc định AIR_ONLY
+      hb.active = goActive[go];
+      hitboxes[n] = hb;
+      continue;
+    }
+    const item = (d.body.match(/\n  ItemToSpawnDemo: \{fileID: -?\d+, guid: (\w+)/) || [])[1];
+    if (item && n) spawnerItems[n] = item;
+    // prefab được tham chiếu (vd itemCreatedOnDestroy: rocket -> vụ nổ)
+    for (const m of d.body.matchAll(/\{fileID: -?\d+, guid: (\w+), type: [23]\}/g)) refs.add(m[1]);
+  }
+  return (prefabCache[file] = { hitboxes, spawnerItems, controller, refs: [...refs] });
+}
+function parseMoveset(file) {
+  const t = fs.readFileSync(file, 'utf8'); const out = {};
+  for (const e of t.split(/\n  - animationName: /).slice(1)) {
+    const anim = e.split('\n')[0].trim();
+    const clean = s => (s || '').replace(/<[^>]+>/g, '').trim();
+    const field = k => clean(L(clean((e.match(new RegExp('\\n    ' + k + ': (.*)')) || [])[1])));
+    const alt = [...e.matchAll(/- myButtonInput: (\d+)\n\s+myMotionInput: (\d+)/g)].map(m => [+m[1], +m[2]]).find(x => x[1] > 0);
+    out[anim] = { displayName: field('displayName'), description: field('description'), alt,
+      moveType: num(e, 'moveType'), air: num(e, 'isAerialMove'), btn: num(e, 'myButtonInput'), mot: num(e, 'myMotionInput') };
+  }
+  return out;
+}
+function parseClip(file) {
+  const txt = fs.readFileSync(file, 'utf8');
+  const stop = parseFloat((txt.match(/m_StopTime: ([\d.eE+-]+)/) || [])[1] || 0);
+  const s = txt.indexOf('m_FloatCurves:'), e = txt.indexOf('m_PPtrCurves:');
+  const fc = s >= 0 ? txt.slice(s, e > s ? e : undefined) : '';
+  const curves = {};
+  for (const chunk of fc.split(/\n  - curve:\n/).slice(1)) {
+    const attr = (chunk.match(/\n    attribute: (.+)/) || [])[1]; const p = ((chunk.match(/\n    path: ?(.*)/) || [])[1] || '').trim();
+    if (!attr) continue; const keys = []; const re = /time: ([\d.eE+-]+)\n\s+value: ([\d.eE+-]+)\n/g; let m;
+    while ((m = re.exec(chunk))) keys.push([parseFloat(m[1]), parseFloat(m[2])]);
+    if (keys.length) (curves[p] = curves[p] || {})[attr] = keys;
+  }
+  // PPtr curve trên Spawner: prefab đạn được gán theo thời gian (tên thuộc tính bị làm rối nên nhận theo path)
+  const pp = e >= 0 ? txt.slice(e, txt.indexOf('m_SampleRate:', e)) : '';
+  const spawnItems = {};
+  for (const chunk of pp.split(/\n  - curve:\n/).slice(1)) {
+    const p = ((chunk.match(/\n    path: ?(.*)/) || [])[1] || '').trim();
+    if (!/spawner/i.test(p) || /vfx/i.test(p)) continue;
+    spawnItems[p] = [...chunk.matchAll(/time: ([\d.eE+-]+)\n\s+value: \{fileID: -?\d+(?:, guid: (\w+))?/g)].map(m => [parseFloat(m[1]), m[2] || null]);
+  }
+  return { frames: Math.round(stop * 60), curves, spawnItems };
+}
+const at = (keys, f) => { let v = keys[0][1]; for (const [kt, kv] of keys) if (kt * 60 <= f + 0.01) v = kv; return v; };
+const ranges = arr => { const w = []; for (const f of arr) { const l = w[w.length - 1]; if (l && f === l[1] + 1) l[1] = f; else w.push([f, f]); } return w; };
+
+function makeHit(a, b, v, manualStun) {
+  return { start: a, end: b, damage: v('damage'), level: v('attackLevel'), guard: v('blockRequirement'), hs: v('hitStunFrames'), bs: v('blockStunFrames'),
+    kd: v('isKnockdownMove'), hkd: v('isHardKnockdown'), kbY: v('hitKnockback.y'),
+    gb: v('groundbounceFrames') > 0 && v('groundbounceConditions') !== 2, wb: v('wallbounceFrames') > 0 && v('wallbounceConditions') !== 2, manualStun };
+}
+function analyse(clip, defaults, frames, opts = {}) {
+  const hits = [];
+  for (const [p, attrs] of Object.entries(clip.curves)) {
+    if (!/(^|\/)hitbox/i.test(p) || !attrs.m_IsActive) continue;
+    const act = []; for (let f = 0; f < frames; f++) if (at(attrs.m_IsActive, f) >= 0.5) act.push(f);
+    if (!act.length) continue;
+    const def = defaults[p.split('/').pop()] || {};
+    for (const [a, b] of ranges(act)) {
+      const v = k => attrs[k] ? at(attrs[k], a) : def[k];
+      hits.push(makeHit(a, b, v, !!(attrs.hitStunFrames && attrs.blockStunFrames)));
+    }
+  }
+  // đạn: hitbox bật sẵn trong prefab, clip không bật/tắt -> coi như active từ frame đầu
+  if (opts.alwaysActiveDefaults && !hits.length) {
+    for (const [n, def] of Object.entries(defaults)) {
+      if (!def.active || !(def.damage > 0 || def.isKnockdownMove)) continue;
+      const attrs = Object.entries(clip.curves).find(([p]) => p.split('/').pop() === n)?.[1] || {};
+      const v = k => attrs[k] ? at(attrs[k], 0) : def[k];
+      hits.push(makeHit(0, Math.max(0, frames - 1), v, false));
+    }
+  }
+  // gom các hitbox cùng cửa sổ thời gian thành 1 hit
+  hits.sort((x, y) => x.start - y.start || (y.damage || 0) - (x.damage || 0));
+  const merged = []; for (const h of hits) { const l = merged[merged.length - 1]; if (l && h.start <= l.end) { l.end = Math.max(l.end, h.end); } else merged.push({ ...h }); }
+  // spawner (projectile) và hurtbox (invul)
+  let spawn = null; const spawned = [];
+  for (const [p, attrs] of Object.entries(clip.curves)) if (/spawner/i.test(p) && !/vfx/i.test(p) && attrs.m_IsActive) {
+    let prev = false;
+    for (let f = 0; f < frames; f++) {
+      const on = at(attrs.m_IsActive, f) >= 0.5;
+      if (on && !prev) { // Spawner vừa bật -> sinh đạn = prefab đang gán lúc đó (hoặc prefab mặc định của Spawner)
+        if (spawn === null || f < spawn) spawn = f;
+        const items = clip.spawnItems[p];
+        let item = opts.spawnerDefaults?.[p.split('/').pop()] || null;
+        if (items && items.length) { item = items[0][1]; for (const [t, g] of items) if (t * 60 <= f + 0.01) item = g; }
+        if (item) spawned.push({ frame: f, guid: item });
+      }
+      prev = on;
+    }
+  }
+  const hurt = clip.curves['Hurtboxes'] && clip.curves['Hurtboxes'].m_IsActive;
+  const inv = []; if (hurt) for (let f = 0; f < frames; f++) if (at(hurt, f) < 0.5) inv.push(f);
+  return { hits: merged, spawn, spawned, invul: ranges(inv) };
+}
+
+// ---- Đạn / vật thể được sinh ra ----
+const prefabIndex = {}, ctrlIndex = {};
+(function indexAssets() {
+  const walk = dir => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (e.name.endsWith('.prefab.meta')) { const g = (fs.readFileSync(p, 'utf8').match(/guid: (\w+)/) || [])[1]; if (g) prefabIndex[g] = p.slice(0, -5); }
+  } };
+  walk(path.join(A33, 'GameObject'));
+  for (const f of fs.readdirSync(CTRL)) if (f.endsWith('.controller.meta')) {
+    const g = (fs.readFileSync(path.join(CTRL, f), 'utf8').match(/guid: (\w+)/) || [])[1]; if (g) ctrlIndex[g] = path.join(CTRL, f.slice(0, -5));
+  }
+})();
+const projCache = {};
+// Trả về các hit của 1 prefab đạn (kể cả vật nó sinh ra khi nổ), start tính từ lúc đạn xuất hiện
+function projectileHits(guid, depth = 0, seen = new Set()) {
+  if (!prefabIndex[guid] || seen.has(guid) || depth > 3) return [];
+  seen.add(guid);
+  if (projCache[guid] && depth === 0) return projCache[guid];
+  const pf = parsePrefab(prefabIndex[guid]);
+  const name = path.basename(prefabIndex[guid], '.prefab');
+  let hits = [];
+  const clips = pf.controller && ctrlIndex[pf.controller] ? parseController(ctrlIndex[pf.controller]).map(s => s.clip).filter(Boolean) : [];
+  for (const c of [...new Set(clips)]) {
+    const clip = parseClip(path.join(CLIPS, c));
+    const a = analyse(clip, pf.hitboxes, clip.frames || 1, { alwaysActiveDefaults: true });
+    if (a.hits.length) { hits = a.hits; break; } // state mặc định thường là state đầu tiên có hitbox
+  }
+  if (!hits.length && !clips.length) hits = analyse({ frames: 1, curves: {}, spawnItems: {} }, pf.hitboxes, 1, { alwaysActiveDefaults: true }).hits;
+  hits = hits.filter(h => h.damage > 0 || h.kd).map(h => ({ ...h, src: name }));
+  // vật sinh ra khi đạn nổ/biến mất (không biết chính xác thời điểm -> chỉ lấy damage/thuộc tính)
+  // chỉ tính khi đạn gốc không tự gây damage (rocket 0 dmg -> vụ nổ 120), tránh cộng trùng (TNT 100 + vụ nổ 100)
+  if (!hits.some(h => h.damage > 0)) {
+    for (const r of pf.refs) for (const h of projectileHits(r, depth + 1, seen)) hits.push({ ...h, start: null, end: null, chained: true });
+  }
+  if (depth === 0) projCache[guid] = hits;
+  return hits;
+}
+// Nhãn On Hit theo thuộc tính hitbox (giống quy ước Mizuumi)
+function hitLabel(h) {
+  if (!h) return null;
+  if (h.kd === 1) return h.hkd === 1 ? 'HKD' : h.hkd === 2 ? 'SKD (Counter: HKD)' : 'SKD';
+  if (h.gb) return 'Groundbounce';
+  if (h.wb) return 'Wallbounce';
+  if (h.level === 7 || h.kbY > 0) return 'Launch';
+  return null;
+}
+const CHARS = { Fubuki:1, Korone:2, Sora:3, Ayame:4, Suisei:5, Coco:6, Botan:7, Aki:8, Pekora:9, Ina:10, Ollie:11, Koyori:12, Bijou:13 };
+// state không phải đòn riêng (cutscene, giữ nút, hồi phục, di chuyển...)
+const SKIP_STATE = /shortcut|cutscene|confirm|_recovery|recovery$|landing|_hold|hold$|glide|pushblock|alphacounter|fall|crouch_(reverse|inverse)|^grab \d|_land|_corner|^comet_spawn|^charge_level/i;
+function notationOf(ms) {
+  // input chính là S không hướng (Ollie) -> dùng input thay thế có hướng
+  let btn = ms.btn, mot = ms.mot;
+  if (btn === 7 && ms.alt && [4, 5, 6].includes(ms.alt[0])) { btn = ms.alt[0]; mot = ms.alt[1]; }
+  if (!BTN[btn]) return null; // không có nút bấm -> không phải đòn nhập trực tiếp
+  return (ms.air ? 'j.' : '') + (MOT[mot] || (ms.air ? '' : '5')) + BTN[btn];
+}
+const result = {};
+for (const [ch, wikiId] of Object.entries(CHARS)) {
+  const states = parseController(`${CTRL}/AC_${ch}.controller`);
+  const charPrefab = parsePrefab(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`);
+  const defaults = charPrefab.hitboxes;
+  const moveset = parseMoveset(`${A33}/MonoBehaviour/${ch}Moveset.asset`);
+  const moves = [];
+  for (const st of states) {
+    if (!st.clip || !st.hasAction || SKIP_STATE.test(st.name)) continue;
+    const stance = (st.name.match(/_(offense|defense)$/i) || [])[1];
+    // "Air_Swirl 0" là bản sao của "Air_Swirl" trong Animator -> coi như "Air_Swirl"; "Fubuki_X" -> "X"
+    const base = (stance ? st.name.slice(0, -stance.length - 1) : st.name).replace(/ \d+$/, '').replace(new RegExp('^' + ch + '_', 'i'), '');
+    let ms = moveset[base] || moveset[base + 'E'] || moveset[base + 'C'];
+    let notation = NORMAL[base] || (ms && notationOf(ms));
+    let variant = null;
+    if (!notation) {
+      // biến thể / follow-up: tìm tên state gốc dài nhất là tiền tố (vd QCF_L_rekka_2 -> 236L)
+      const keys = [...Object.keys(NORMAL), ...Object.keys(moveset)].sort((x, y) => y.length - x.length);
+      const k = keys.find(k => base.toLowerCase().startsWith(k.toLowerCase()) && base.length > k.length);
+      variant = (k ? base.slice(k.length) : base).replace(/^[_\s!]+/, '').replace(/_/g, ' ').trim();
+      if (!k && /ult|callin|jumpwhiff/i.test(base)) continue;
+      if (k) { ms = moveset[k] || null; notation = NORMAL[k] || notationOf(moveset[k]); }
+      else notation = '';
+      notation = (notation ? notation + ' ' : '') + (k ? `(${variant})` : variant);
+      if (process.env.DEBUG_SKIP) console.error('VARIANT', ch, st.name, '->', notation);
+    }
+    if (stance) notation += ' (' + stance[0].toUpperCase() + stance.slice(1).toLowerCase() + ')';
+    const clip = parseClip(path.join(CLIPS, st.clip));
+    const a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems });
+    if (!a.hits.length && a.spawn === null && !(st.name === 'Grab' || st.name === 'Throw')) continue;
+    // hit của đạn: start/end tính theo frame của đòn (frame sinh đạn + frame hitbox của đạn); vật sinh ra khi nổ không có mốc thời gian
+    const proj = [];
+    // prefab mang tên nhân vật khác (vd Spawner của Ina còn sót "Pekora mortar") -> dữ liệu rác, bỏ qua
+    const foreign = new RegExp('(^|[^a-z])(' + Object.keys(CHARS).filter(c => c !== ch).join('|') + ')', 'i');
+    for (const s of a.spawned) for (const h of projectileHits(s.guid)) {
+      if (foreign.test(h.src)) continue;
+      proj.push({ ...h, start: h.start == null ? null : s.frame + h.start, end: h.end == null ? null : s.frame + h.end });
+    }
+    const air = /^j\./.test(notation);
+    const first = a.hits[0], last = a.hits[a.hits.length - 1];
+    const projTimed = proj.filter(h => h.start != null).sort((x, y) => x.start - y.start);
+    const firstAny = [first, projTimed[0]].filter(Boolean).sort((x, y) => x.start - y.start)[0];
+    const lastAny = proj.length ? proj[proj.length - 1] : last;
+    let startup = firstAny ? firstAny.start + 1 : (a.spawn !== null ? a.spawn + 1 : null);
+    // super freeze: animation vẫn chạy nhưng đối thủ bị đóng băng -> startup tính sau freeze
+    const freeze = st.freeze > 0 && startup > st.freeze ? st.freeze : 0;
+    if (freeze) startup -= freeze;
+    const activeParts = a.hits.map(h => h.end - h.start + 1); const active = activeParts.length ? activeParts.reduce((x, y) => x + y, 0) : null;
+    const endF = last ? last.end : (a.spawn ?? null);
+    let recovery = endF !== null ? clip.frames - endF - 1 : null;
+    if (air && st.autoCancelOnLand) recovery = st.landingLag;
+    const stun = h => { const lv = LV[h.level]; return lv ? { hs: lv[0], bs: lv[1] } : { hs: h.hs, bs: h.bs }; };
+    let onBlock = null, onHit = null;
+    const ult = !!(st.isUltimate || (ms && ms.moveType === 4));
+    // adv dạng số chỉ tính được khi hit cuối là hitbox trên người nhân vật (đạn phụ thuộc khoảng cách bay)
+    if (!proj.length && last && !air && !/Throw|Grab/.test(notation) && (LV[last.level] || (last.level === 0 && last.manualStun)) && GUARD[last.guard] !== 'Throw') {
+      const s = stun(last); const tail = (last.end - last.start + 1) + recovery;
+      onBlock = s.bs != null ? s.bs - tail : null; onHit = s.hs != null ? s.hs - tail : null;
+      if (ult) onHit = null;
+      if (typeof onHit === 'number') onHit = (onHit > 0 ? '+' : '') + onHit;
+    }
+    // knockdown / bounce / launch thay cho số
+    if (!/Throw|Grab/.test(notation)) onHit = hitLabel(lastAny) || onHit;
+    const dmg = [...a.hits, ...proj].map(h => h.damage).filter(x => x != null && x > 0);
+    const props = [];
+    if (a.spawn !== null) props.push('Projectile (spawn f' + (a.spawn + 1) + ')');
+    if (proj.length) {
+      const bySrc = {};
+      for (const h of proj) if (h.damage > 0) (bySrc[h.src] = bySrc[h.src] || []).push(h.damage);
+      if (Object.keys(bySrc).length) props.push('Đạn: ' + Object.entries(bySrc).map(([s, d]) => `${s.replace(/_/g, ' ')} ${d.join('+')}`).join('; '));
+    }
+    if (st.armor > 0) props.push(`Super Armor (${st.armor} hit)`);
+    if (st.projArmor > 0) props.push(`Projectile Armor (${st.projArmor} hit)`);
+    if (a.hits.length > 1) props.push(`${a.hits.length} hits (active ${activeParts.join(',')}; damage ${a.hits.map(h => h.damage || 0).join('+')})`);
+    const guardHit = first || proj[0];
+    if (guardHit && guardHit.guard === 5) props.push('Air Unblockable');
+    if (guardHit && guardHit.guard === 3) props.push('Unblockable');
+    if (ms && ms.moveType === 3) props.push('EX');
+    if (ult) props.push('Ultimate');
+    if (freeze) props.push(`Super freeze ${freeze}f (startup tính sau freeze)`);
+    if (st.useMeter) props.push('Tốn meter');
+    if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
+    const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName : null;
+    const desc = ms && !/_Desc/.test(ms.description) ? ms.description : null;
+    moves.push({ state: st.name, CHAR_MOVE: notation, name,
+      move_type: /Throw|Grab/.test(notation) ? 'throw' : ult ? 'super' : (ms && ms.moveType >= 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
+      DAMAGE: dmg.length ? dmg.reduce((x, y) => x + y, 0) : null,
+      START_UP: startup, ACTIVE: active, RECOVERY: recovery,
+      ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
+      guard: guardHit ? (GUARD[guardHit.guard] || 'Mid') : null,
+      INVULNERABILITY: a.invul.length ? a.invul.map(([x, y]) => `${x + 1}-${y + 1}`).join(', ') : 'None',
+      properties: props.join(', ') || null,
+      description: [name, desc].filter(Boolean).join(': ') || null });
+  }
+  // trùng ký hiệu: giống hệt frame data -> bỏ bản sau; khác -> thêm tên state cho phân biệt
+  const seen = {};
+  for (const m of [...moves]) {
+    const k = m.CHAR_MOVE.toLowerCase(), sig = [m.START_UP, m.ACTIVE, m.RECOVERY, m.DAMAGE].join('/');
+    if (seen[k] === sig) { moves.splice(moves.indexOf(m), 1); continue; }
+    if (seen[k]) m.CHAR_MOVE += ` (${m.state.replace(/_/g, ' ')})`;
+    seen[k] = seen[k] || sig;
+  }
+  const g = moves.find(m => m.state === 'Grab'), t = moves.find(m => m.state === 'Throw');
+  // state Grab = đòn túm (startup), state Throw = hoạt ảnh ném (damage) -> gộp thành 1 dòng
+  if (g && t) { g.CHAR_MOVE = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
+  result[ch] = { wikiId, moves };
+}
+const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
+const rank = m => {
+  const i = ORDER.findIndex(o => m.CHAR_MOVE === o || m.CHAR_MOVE.startsWith(o + ' '));
+  if (i >= 0) return i;
+  return 20 + ['normal', 'command_normal', 'throw', 'special', 'super'].indexOf(m.move_type) * 10 + (/Overhead|Guard Cancel|Burst/.test(m.CHAR_MOVE) ? 50 : 0);
+};
+for (const r of Object.values(result)) {
+  r.moves.sort((x, y) => rank(x) - rank(y) || x.CHAR_MOVE.localeCompare(y.CHAR_MOVE, 'en', { numeric: true }));
+  if (!process.env.KEEP_STATE) for (const m of r.moves) delete m.state;
+}
+const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };
+fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
+for (const [ch, r] of Object.entries(result)) console.log(ch.padEnd(8), r.moves.length, 'đòn');
+console.log('Đã ghi', OUT);

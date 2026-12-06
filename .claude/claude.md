@@ -67,6 +67,9 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   ├── setup.js               # Chạy 001_initial_schema.sql
 │   ├── seed_characters.js     # Seed nhân vật + stats + moves
 │   ├── sync_all_moves.js      # Đồng bộ moves từ src/data/characterFallbackData.js vào DB
+│   ├── import_game_framedata.js # Nhập data/game_framedata.json vào character_moves (mặc định chạy thử, --apply để ghi)
+│   ├── data/game_framedata.json # Frame data 13 nhân vật trích từ file game (Idol Showdown 6.0.2)
+│   ├── tools/extract_game_framedata.js # Sinh lại game_framedata.json từ bản export AssetRipper của game
 │   └── update_admin_password.js
 ├── docs/                      # ARCHITECTURE.md, DATABASE.md, DEPLOY_AIVEN.md, tài liệu .docx
 ├── .devcontainer/             # Dev Container Node 20 + MySQL
@@ -87,6 +90,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 | `npm run build:nestjs` / `start:nestjs` | Build / chạy riêng NestJS |
 | `npm run db:up` / `db:down` / `db:logs` | Docker MySQL |
 | `npm run db:migrate` / `db:setup` | Migration / khởi tạo schema |
+| `npm run db:import-framedata [-- --apply] [-- --replace]` | Nhập frame data trích từ game (mặc định chỉ chạy thử, in kế hoạch) |
 | `npm test` | Chưa có test |
 
 URL: Frontend `http://localhost:3000`, API `http://localhost:5000`, Swagger `http://localhost:5000/api/docs`.
