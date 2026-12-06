@@ -12,11 +12,14 @@
  *  - Đạn: Spawner bật -> prefab đạn (PPtr curve) -> Animator/clip của đạn -> hitbox; vật sinh ra khi đạn nổ
  *    (itemCreatedOnDestroy...) chỉ được cộng damage khi đạn gốc không tự gây damage
  *  - Tên đòn & mô tả: <Tên>Moveset.asset + Languages/en/general.dat
+ *  - Ảnh hitbox: vẽ sprite + hurtbox/hitbox ở các frame active (chọn frame như Mizuumi, xem hitbox_render.js)
+ *    ra public/hitboxes/game/<nhân vật>/<input>.png, URL ghi vào hitbox_urls. NO_HITBOX_IMAGES=1 để bỏ qua bước vẽ.
  *
  * Dùng: node database/tools/extract_game_framedata.js <thư mục assets của AssetRipper> [file output]
  *   vd: node database/tools/extract_game_framedata.js E:/unity/isdd/assets database/data/game_framedata.json
  */
 const fs = require('fs'), path = require('path');
+const { createRenderer } = require('./hitbox_render');
 const ROOT = process.argv[2];
 const OUT = process.argv[3] || path.join(__dirname, '..', 'data', 'game_framedata.json');
 const GAME_VERSION = process.env.GAME_VERSION || '6.0.2';
@@ -288,6 +291,10 @@ const UNIVERSAL = { Overhead: 'Universal Overhead (M+H)', Burst: 'Burst (L+M+H)'
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 // guid -> file Moveset (bộ chiêu chung SharedLargeMoveset* + bộ chiêu riêng)
 const MOVESET_BY_GUID = {};
+// ảnh hitbox: thư mục public của frontend, URL tương ứng
+const HITBOX_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'game');
+const HITBOX_URL = '/hitboxes/game';
+const HB = createRenderer(A33);
 const SE_KOYORI_STANCE = '4f7e01f417e7c7847a24472b5fbc9a60'; // MonoBehaviour/SEKoyoriStance.asset
 for (const fn of fs.readdirSync(path.join(A33, 'MonoBehaviour'))) if (/Moveset.*\.asset$/.test(fn)) {
   const g = (fs.readFileSync(path.join(A33, 'MonoBehaviour', fn + '.meta'), 'utf8').match(/guid: (\w+)/) || [])[1];
@@ -389,6 +396,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const states = parseController(`${CTRL}/AC_${ch}.controller`);
   const charPrefab = parsePrefab(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`);
   const defaults = charPrefab.hitboxes;
+  const hbGeom = HB.geometry(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`, HURTBOX_GUID, HITBOX_GUID);
   const moveset = parseMoveset(`${A33}/MonoBehaviour/${ch}Moveset.asset`);
   // Self-Gatling: gộp moveLists theo thứ tự trong prefab (MoveList.AppendMoveList: bộ sau ghi đè theo animationName)
   const selfCancel = {};
@@ -535,6 +543,8 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     if (!variant && !/^j\./.test(notation) && !(ms && ms.air) && scLimit > 1) props.push(`Self-Gatling: ${scLimit}`);
     if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
     // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
+    // frame để vẽ ảnh hitbox (chỉ hitbox trên người nhân vật; đạn bay theo khoảng cách nên không vẽ)
+    const hbFrames = a.hits.length ? HB.pickFrames(path.join(CLIPS, st.clip), hbGeom, a.hits) : [];
     const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
     // mô tả như command list trong game: key "<Nhân vật>_<animation>_Description" trong general.dat trước
     // (trường description của Moveset hay trỏ nhầm key, vd Coco QCB_H mang mô tả của Command Grab)
@@ -566,7 +576,8 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       // game chỉ có mô tả tiếng Anh/Nhật -> bản dịch trong move_descriptions_vi.json (khóa = câu tiếng Anh);
       // description_en để trình nhập nhận ra mô tả tiếng Anh cũ trong DB và thay bằng bản tiếng Việt
       description: desc ? (DESC_VI[desc] || (missingVi.add(desc), desc)) : null,
-      ...(desc ? { description_en: desc } : {}) });
+      ...(desc ? { description_en: desc } : {}),
+      ...(hbFrames.length ? { _hb: { clip: path.join(CLIPS, st.clip), frames: hbFrames, freeze, geom: hbGeom } } : {}) });
   }
   // trùng ký hiệu: giống hệt frame data -> bỏ bản sau; khác -> thêm tên state cho phân biệt
   const seen = {};
@@ -594,6 +605,19 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   }
   if (process.env.DUMP_GAME_NAMES) console.error(ch, JSON.stringify(gameNames));
   applyMizuumi(ch, moves, gameNames);
+  // tên file ảnh hitbox theo input ("236L (Rekka 2)" -> "236l-rekka-2"), nhiều frame thì thêm _2, _3...
+  const usedSlug = new Set();
+  for (const m of moves) {
+    if (!m._hb) continue;
+    let slug = m.input.toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'move';
+    while (usedSlug.has(slug)) slug += '-b';
+    usedSlug.add(slug);
+    const dir = ch.toLowerCase();
+    m._hb.files = m._hb.frames.map((f, i) => `${dir}/${slug}${m._hb.frames.length > 1 ? '_' + (i + 1) : ''}.png`);
+    m.hitbox_urls = m._hb.files.map((f) => `${HITBOX_URL}/${f}`);
+    // số frame tính như startup (frame 1 = frame đầu, trừ super freeze)
+    m.hitbox_caption = 'Frame ' + m._hb.frames.map((f) => Math.max(1, f + 1 - m._hb.freeze)).join(', ');
+  }
   result[ch] = { wikiId, moves };
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
@@ -612,11 +636,39 @@ for (const r of Object.values(result)) {
   r.moves.sort((x, y) => rank(x) - rank(y) || key(x).localeCompare(key(y), 'en', { numeric: true }) || x.CHAR_MOVE.localeCompare(y.CHAR_MOVE));
   if (!process.env.KEEP_STATE) for (const m of r.moves) delete m.state;
 }
-const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };
-fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
-for (const [ch, r] of Object.entries(result)) console.log(ch.padEnd(8), r.moves.length, 'đòn');
-console.log('Đã ghi', OUT);
-if (missingVi.size) {
-  console.warn(`  ! ${missingVi.size} mô tả chưa có bản dịch trong move_descriptions_vi.json (đang để tiếng Anh)`);
-  if (process.env.DUMP_MISSING_VI) fs.writeFileSync(process.env.DUMP_MISSING_VI, JSON.stringify([...missingVi], null, 2));
+// gom việc vẽ ảnh hitbox (async) rồi bỏ dữ liệu nội bộ khỏi JSON
+const hbJobs = [];
+for (const r of Object.values(result)) for (const m of r.moves) if (m._hb) {
+  m._hb.frames.forEach((f, i) => hbJobs.push({ clip: m._hb.clip, geom: m._hb.geom, frame: f, file: m._hb.files[i], move: m }));
+  delete m._hb;
 }
+(async () => {
+  // vẽ lại toàn bộ ảnh hitbox (xóa ảnh cũ để đòn đổi tên/bị bỏ không để lại file thừa).
+  // NO_HITBOX_IMAGES=1: không vẽ, chỉ giữ URL của ảnh đã có sẵn.
+  const failed = new Set();
+  if (!process.env.NO_HITBOX_IMAGES) {
+    fs.rmSync(HITBOX_DIR, { recursive: true, force: true });
+    for (const j of hbJobs) {
+      const ok = await HB.renderFrame(j.clip, j.geom, j.frame, path.join(HITBOX_DIR, j.file)).catch((e) => e);
+      if (ok !== true) {
+        failed.add(j.file);
+        console.warn(`  ! Không vẽ được ảnh hitbox ${j.file}: ${ok === false ? 'thiếu sprite' : ok.message}`);
+      }
+    }
+    console.log(`Đã vẽ ${hbJobs.length - failed.size}/${hbJobs.length} ảnh hitbox vào ${HITBOX_DIR}`);
+  } else for (const j of hbJobs) if (!fs.existsSync(path.join(HITBOX_DIR, j.file))) failed.add(j.file);
+  // bỏ URL của ảnh không có file
+  for (const j of hbJobs) {
+    if (!failed.has(j.file) || !j.move.hitbox_urls) continue;
+    j.move.hitbox_urls = j.move.hitbox_urls.filter((u) => u !== `${HITBOX_URL}/${j.file}`);
+    if (!j.move.hitbox_urls.length) { delete j.move.hitbox_urls; delete j.move.hitbox_caption; }
+  }
+  const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
+  for (const [ch, r] of Object.entries(result)) console.log(ch.padEnd(8), r.moves.length, 'đòn');
+  console.log('Đã ghi', OUT);
+  if (missingVi.size) {
+    console.warn(`  ! ${missingVi.size} mô tả chưa có bản dịch trong move_descriptions_vi.json (đang để tiếng Anh)`);
+    if (process.env.DUMP_MISSING_VI) fs.writeFileSync(process.env.DUMP_MISSING_VI, JSON.stringify([...missingVi], null, 2));
+  }
+})().catch((e) => { console.error('Lỗi:', e); process.exit(1); });

@@ -20,7 +20,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/5l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "5M",
@@ -36,7 +40,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/5m_1.png",
+            "/hitboxes/game/fubuki/5m_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 8"
         },
         {
           "CHAR_MOVE": "5H",
@@ -52,7 +61,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/5h_1.png",
+            "/hitboxes/game/fubuki/5h_2.png"
+          ],
+          "hitbox_caption": "Frame 11, 15"
         },
         {
           "CHAR_MOVE": "2L",
@@ -68,7 +82,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/2l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "2M",
@@ -84,7 +102,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/2m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "2H",
@@ -100,7 +122,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "5~12 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/2h.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "3H",
@@ -116,7 +142,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/3h.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -132,7 +162,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/jl.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -148,7 +182,13 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/jm_1.png",
+            "/hitboxes/game/fubuki/jm_2.png",
+            "/hitboxes/game/fubuki/jm_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 12, 14"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -164,7 +204,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/jh_1.png",
+            "/hitboxes/game/fubuki/jh_2.png"
+          ],
+          "hitbox_caption": "Frame 11, 15"
         },
         {
           "CHAR_MOVE": "Kon'ter (4H)",
@@ -184,7 +229,11 @@
           "description_en": "A hefty elbow-strike that powers through the opponent's strikes.",
           "aliases": [
             "4H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/4h.png"
+          ],
+          "hitbox_caption": "Frame 20"
         },
         {
           "CHAR_MOVE": "Bird Fox (j.2M)",
@@ -204,7 +253,13 @@
           "description_en": "A multi-hitting attack where Fubuki flails her arms in the air. This attack hits on both sides of Fubuki.",
           "aliases": [
             "j.2M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/j2m_1.png",
+            "/hitboxes/game/fubuki/j2m_2.png",
+            "/hitboxes/game/fubuki/j2m_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 14, 17"
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Light) – SSR (22L)",
@@ -225,7 +280,14 @@
           "INVULNERABILITY": "3~16 Head",
           "properties": "Projectile, Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
-          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
+          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22l-pachi-lucky_1.png",
+            "/hitboxes/game/fubuki/22l-pachi-lucky_2.png",
+            "/hitboxes/game/fubuki/22l-pachi-lucky_3.png",
+            "/hitboxes/game/fubuki/22l-pachi-lucky_4.png"
+          ],
+          "hitbox_caption": "Frame 5, 7, 10, 14"
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Light) (22L)",
@@ -246,7 +308,14 @@
           "INVULNERABILITY": "3~16 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
-          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
+          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22l-pachi_1.png",
+            "/hitboxes/game/fubuki/22l-pachi_2.png",
+            "/hitboxes/game/fubuki/22l-pachi_3.png",
+            "/hitboxes/game/fubuki/22l-pachi_4.png"
+          ],
+          "hitbox_caption": "Frame 5, 7, 10, 14"
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Medium) – SSR (22M)",
@@ -267,7 +336,14 @@
           "INVULNERABILITY": "3~18 Head, 1~63 Grab",
           "properties": "Projectile, Air Unblockable, Head Invulnerability, Grab Invulnerability",
           "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
-          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
+          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22m-pachi-lucky_1.png",
+            "/hitboxes/game/fubuki/22m-pachi-lucky_2.png",
+            "/hitboxes/game/fubuki/22m-pachi-lucky_3.png",
+            "/hitboxes/game/fubuki/22m-pachi-lucky_4.png"
+          ],
+          "hitbox_caption": "Frame 7, 9, 12, 16"
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Medium) (22M)",
@@ -288,7 +364,14 @@
           "INVULNERABILITY": "3~18 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
-          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
+          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22m-pachi_1.png",
+            "/hitboxes/game/fubuki/22m-pachi_2.png",
+            "/hitboxes/game/fubuki/22m-pachi_3.png",
+            "/hitboxes/game/fubuki/22m-pachi_4.png"
+          ],
+          "hitbox_caption": "Frame 7, 9, 12, 16"
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Short) – SSR (214L)",
@@ -309,7 +392,12 @@
           "INVULNERABILITY": "4~38 Projectile",
           "properties": "Projectile, Projectile Invulnerability",
           "description": "Cú lao xoay tròn gây Knockdown.",
-          "description_en": "A spinning charge that knocks the opponent down."
+          "description_en": "A spinning charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/214l-tail-lucky_1.png",
+            "/hitboxes/game/fubuki/214l-tail-lucky_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 17"
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Short) (214L)",
@@ -330,7 +418,12 @@
           "INVULNERABILITY": "7~37 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Cú lao xoay tròn gây Knockdown.",
-          "description_en": "A spinning charge that knocks the opponent down."
+          "description_en": "A spinning charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/214l-tail-swirl_1.png",
+            "/hitboxes/game/fubuki/214l-tail-swirl_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 17"
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Far) – SSR (214M)",
@@ -351,7 +444,13 @@
           "INVULNERABILITY": "7~38 Projectile",
           "properties": "Projectile, Projectile Invulnerability",
           "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
-          "description_en": "A long-ranged spinning charge that knocks the opponent down."
+          "description_en": "A long-ranged spinning charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/214m-tail-lucky_1.png",
+            "/hitboxes/game/fubuki/214m-tail-lucky_2.png",
+            "/hitboxes/game/fubuki/214m-tail-lucky_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 18, 26"
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Far) (214M)",
@@ -372,7 +471,13 @@
           "INVULNERABILITY": "10~38 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
-          "description_en": "A long-ranged spinning charge that knocks the opponent down."
+          "description_en": "A long-ranged spinning charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/214m-tail-swirl_1.png",
+            "/hitboxes/game/fubuki/214m-tail-swirl_2.png",
+            "/hitboxes/game/fubuki/214m-tail-swirl_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 18, 26"
         },
         {
           "CHAR_MOVE": "Oruyanke (Slow) – SSR (236L)",
@@ -474,7 +579,12 @@
           "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
             "Aerial Blizzard – Lucky (j.214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/j214l-lucky_1.png",
+            "/hitboxes/game/fubuki/j214l-lucky_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 18"
         },
         {
           "CHAR_MOVE": "Aerial Blizzard (j.214L)",
@@ -494,7 +604,12 @@
           "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
             "Aerial Blizzard – Normal (j.214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/j214l-normal_1.png",
+            "/hitboxes/game/fubuki/j214l-normal_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 18"
         },
         {
           "CHAR_MOVE": "Shin Yukkuri Flip (22H)",
@@ -511,7 +626,14 @@
           "INVULNERABILITY": "1~7 Full",
           "properties": "Air Unblockable, Invulnerability",
           "description": "Cú lộn nhào đá ở dạng Yukkuri, có Invincible, đưa Fubuki lên không.",
-          "description_en": "An invincible flip kick in Yukkuri form that leaves Fubuki airborne."
+          "description_en": "An invincible flip kick in Yukkuri form that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22h_1.png",
+            "/hitboxes/game/fubuki/22h_2.png",
+            "/hitboxes/game/fubuki/22h_3.png",
+            "/hitboxes/game/fubuki/22h_4.png"
+          ],
+          "hitbox_caption": "Frame 6, 9, 12, 15"
         },
         {
           "CHAR_MOVE": "Burger Fox (22S)",
@@ -545,7 +667,14 @@
           "INVULNERABILITY": "6~45 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Cú xoay đuôi bay lên, đưa Fubuki lên không.",
-          "description_en": "A rising tail-spin that leaves Fubuki airborne."
+          "description_en": "A rising tail-spin that leaves Fubuki airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/214h_1.png",
+            "/hitboxes/game/fubuki/214h_2.png",
+            "/hitboxes/game/fubuki/214h_3.png",
+            "/hitboxes/game/fubuki/214h_4.png"
+          ],
+          "hitbox_caption": "Frame 10, 19, 26, 42"
         },
         {
           "CHAR_MOVE": "Kon-cob (236H)",
@@ -595,7 +724,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -611,7 +744,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~39 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -627,7 +764,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -643,7 +784,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -664,7 +809,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -680,7 +829,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/5m_1.png",
+            "/hitboxes/game/korone/5m_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 8"
         },
         {
           "CHAR_MOVE": "5H",
@@ -696,7 +850,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/5h.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "2L",
@@ -712,7 +870,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -728,7 +890,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/2m.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "2H",
@@ -744,7 +910,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~11 Head, 16~40 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/2h_1.png",
+            "/hitboxes/game/korone/2h_2.png"
+          ],
+          "hitbox_caption": "Frame 12, 14"
         },
         {
           "CHAR_MOVE": "3H",
@@ -760,7 +931,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/3h.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -776,7 +951,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/jl.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -792,7 +971,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/jm.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -808,7 +991,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/jh.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Orayo! (6M)",
@@ -827,7 +1014,11 @@
           "description": null,
           "aliases": [
             "6M part1"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/korone/6m-part1.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Orayo! (6M~M)",
@@ -846,7 +1037,11 @@
           "description": null,
           "aliases": [
             "6M part2"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/korone/6m-part2.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Super Koro Punch (Short) (22L)",
@@ -863,7 +1058,11 @@
           "INVULNERABILITY": "3~15 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú đấm móc anti-air 8-bit nhanh, đưa Korone lên không.",
-          "description_en": "A quick 8-bit anti-air uppercut that leaves Korone airborne."
+          "description_en": "A quick 8-bit anti-air uppercut that leaves Korone airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/22l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "Super Koro Punch (High) (22M)",
@@ -880,7 +1079,13 @@
           "INVULNERABILITY": "3~19 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Cú đấm móc anti-air 8-bit dài hơn và nhiều hit, đưa Korone lên không.",
-          "description_en": "A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
+          "description_en": "A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/22m_1.png",
+            "/hitboxes/game/korone/22m_2.png",
+            "/hitboxes/game/korone/22m_3.png"
+          ],
+          "hitbox_caption": "Frame 6, 11, 16"
         },
         {
           "CHAR_MOVE": "DOOG (Short) (214L)",
@@ -897,7 +1102,12 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Đòn cưa máy nhiều hit vừa đánh vừa tiến lên.",
-          "description_en": "An advancing multi-hit chainsaw attack."
+          "description_en": "An advancing multi-hit chainsaw attack.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/214l_1.png",
+            "/hitboxes/game/korone/214l_2.png"
+          ],
+          "hitbox_caption": "Frame 9, 21"
         },
         {
           "CHAR_MOVE": "DOOG (Far) (214M)",
@@ -914,7 +1124,14 @@
           "INVULNERABILITY": "14~39 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Đòn cưa máy nhiều hit tầm xa hơn, vừa đánh vừa tiến lên, gây Knockdown.",
-          "description_en": "A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
+          "description_en": "A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/214m_1.png",
+            "/hitboxes/game/korone/214m_2.png",
+            "/hitboxes/game/korone/214m_3.png",
+            "/hitboxes/game/korone/214m_4.png"
+          ],
+          "hitbox_caption": "Frame 14, 21, 33, 40"
         },
         {
           "CHAR_MOVE": "Yubi! (Slow) (236L)",
@@ -965,7 +1182,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú bổ nhào bằng cưa máy từ trên không.",
-          "description_en": "A diving chainsaw assault from the air."
+          "description_en": "A diving chainsaw assault from the air.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/j214l_1.png",
+            "/hitboxes/game/korone/j214l_2.png",
+            "/hitboxes/game/korone/j214l_3.png",
+            "/hitboxes/game/korone/j214l_4.png"
+          ],
+          "hitbox_caption": "Frame 10, 15, 20, 25"
         },
         {
           "CHAR_MOVE": "Super Koro Punch 64 (22H)",
@@ -982,7 +1206,14 @@
           "INVULNERABILITY": "1~24 Full",
           "properties": "Air Unblockable, Invulnerability",
           "description": "Cú đấm móc 8-bit có Invincible, đưa Korone lên không.",
-          "description_en": "An invincible 8-bit uppercut that leaves Korone airborne."
+          "description_en": "An invincible 8-bit uppercut that leaves Korone airborne.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/22h_1.png",
+            "/hitboxes/game/korone/22h_2.png",
+            "/hitboxes/game/korone/22h_3.png",
+            "/hitboxes/game/korone/22h_4.png"
+          ],
+          "hitbox_caption": "Frame 6, 10, 18, 22"
         },
         {
           "CHAR_MOVE": "DOOG ETERNAL (214H)",
@@ -999,7 +1230,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt đòn cưa máy chết người vừa đánh vừa tiến lên, xé nát đối thủ rồi hất lên.",
-          "description_en": "A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward."
+          "description_en": "A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/214h_1.png",
+            "/hitboxes/game/korone/214h_2.png",
+            "/hitboxes/game/korone/214h_3.png",
+            "/hitboxes/game/korone/214h_4.png"
+          ],
+          "hitbox_caption": "Frame 4, 43, 78, 101"
         },
         {
           "CHAR_MOVE": "Yubi Yubi! (236H)",
@@ -1033,7 +1271,14 @@
           "INVULNERABILITY": "1~9 Full, 1~15 Grab",
           "properties": "Invulnerability, Grab Invulnerability",
           "description": "Loạt cào móng đấm móc bay lên, hất đối thủ lên tận trên cao.",
-          "description_en": "A rising uppercut barrage of claws that sends the opponent to the top."
+          "description_en": "A rising uppercut barrage of claws that sends the opponent to the top.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/214s_1.png",
+            "/hitboxes/game/korone/214s_2.png",
+            "/hitboxes/game/korone/214s_3.png",
+            "/hitboxes/game/korone/214s_4.png"
+          ],
+          "hitbox_caption": "Frame 8, 38, 66, 80"
         },
         {
           "CHAR_MOVE": "X-Potato (236S)",
@@ -1050,7 +1295,11 @@
           "INVULNERABILITY": "1~10 Grab",
           "properties": "Grab Invulnerability",
           "description": "Cú lao nhanh dẫn vào loạt đòn X-Potato gây damage lớn.",
-          "description_en": "A quick charging attack that leads into a damaging X-Potato barrage."
+          "description_en": "A quick charging attack that leads into a damaging X-Potato barrage.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/236s.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -1066,7 +1315,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -1082,7 +1335,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "11~37 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -1098,7 +1355,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -1114,7 +1375,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/korone/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -1135,7 +1400,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -1151,7 +1420,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/5m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "5H",
@@ -1167,7 +1440,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/5h_1.png",
+            "/hitboxes/game/sora/5h_2.png"
+          ],
+          "hitbox_caption": "Frame 9, 13"
         },
         {
           "CHAR_MOVE": "2L",
@@ -1183,7 +1461,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -1199,7 +1481,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/2m_1.png",
+            "/hitboxes/game/sora/2m_2.png"
+          ],
+          "hitbox_caption": "Frame 10, 18"
         },
         {
           "CHAR_MOVE": "2H",
@@ -1215,7 +1502,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~18 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/2h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "3H",
@@ -1231,7 +1522,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/3h.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -1247,7 +1542,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/jl.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -1263,7 +1562,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/jm_1.png",
+            "/hitboxes/game/sora/jm_2.png"
+          ],
+          "hitbox_caption": "Frame 10, 12"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -1279,7 +1583,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/jh.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Step and Go! (6L)",
@@ -1299,7 +1607,11 @@
           "description_en": "A quick pose that swats air approaches. This move covers the area directly on top of her.",
           "aliases": [
             "6L"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/sora/6l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "VFX-Calibur - Strike Air (6M)",
@@ -1319,7 +1631,11 @@
           "description_en": "A long-ranged sword beam that sends the opponent flying backward.",
           "aliases": [
             "6M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/sora/6m.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Tokino Soda (6H)",
@@ -1339,7 +1655,12 @@
           "description_en": "An advancing roll in soda-can form that hits opponents overhead.",
           "aliases": [
             "6H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/sora/6h_1.png",
+            "/hitboxes/game/sora/6h_2.png"
+          ],
+          "hitbox_caption": "Frame 21, 31"
         },
         {
           "CHAR_MOVE": "A-ssist! (22L)",
@@ -1483,7 +1804,12 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nện đất tiến tới, lực mạnh đến mức gây Knockdown.",
-          "description_en": "An advancing ground slam that hits at such a force that it knocks down opponents."
+          "description_en": "An advancing ground slam that hits at such a force that it knocks down opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/22s_1.png",
+            "/hitboxes/game/sora/22s_2.png"
+          ],
+          "hitbox_caption": "Frame 11, 15"
         },
         {
           "CHAR_MOVE": "Role:Play (214H)",
@@ -1534,7 +1860,11 @@
           "INVULNERABILITY": "1~13 Full",
           "properties": "Invulnerability",
           "description": "Phát nổ ngôi sao tầm trung, triệu hồi 13 Hiệp sĩ Bàn Tròn trợ giúp Sora.",
-          "description_en": "A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid."
+          "description_en": "A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/236s.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -1550,7 +1880,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -1566,7 +1900,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~31 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -1582,7 +1920,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -1598,7 +1940,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/sora/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -1619,7 +1965,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -1635,7 +1985,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/5m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "5H",
@@ -1651,7 +2005,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/5h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "2L",
@@ -1667,7 +2025,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -1683,7 +2045,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/2m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "2H",
@@ -1699,7 +2065,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~25 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/2h_1.png",
+            "/hitboxes/game/ayame/2h_2.png"
+          ],
+          "hitbox_caption": "Frame 11, 23"
         },
         {
           "CHAR_MOVE": "3H",
@@ -1715,7 +2086,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/3h.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -1731,7 +2106,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/jl_1.png",
+            "/hitboxes/game/ayame/jl_2.png"
+          ],
+          "hitbox_caption": "Frame 6, 9"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -1747,7 +2127,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/jm_1.png",
+            "/hitboxes/game/ayame/jm_2.png"
+          ],
+          "hitbox_caption": "Frame 9, 21"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -1763,7 +2148,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/jh.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Demon Cutter (Grounded) (22L)",
@@ -1780,7 +2169,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát chém lớn hất đối thủ bay lên.",
-          "description_en": "A large slash that sends the opponent flying upward."
+          "description_en": "A large slash that sends the opponent flying upward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/22l.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "Demon Cutter (Rising) (22M)",
@@ -1797,7 +2190,12 @@
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
           "description": "Loạt nhát chém anti-air bay lên, hất tung đối thủ (launch). Ayame ở trên không sau đòn.",
-          "description_en": "A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward."
+          "description_en": "A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/22m_1.png",
+            "/hitboxes/game/ayame/22m_2.png"
+          ],
+          "hitbox_caption": "Frame 10, 20"
         },
         {
           "CHAR_MOVE": "Oni Flip (Close) (214L)",
@@ -1814,7 +2212,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lộn nhào đá nhanh, Ayame bật tới một đoạn ngắn.",
-          "description_en": "A quick flip-kick where Ayame hops a short distance forward."
+          "description_en": "A quick flip-kick where Ayame hops a short distance forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/214l.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Oni Flip (Far) (214M)",
@@ -1831,7 +2233,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lộn nhào nhanh, Ayame bật tới khoảng nửa màn hình.",
-          "description_en": "A quick flip attack where Ayame hops a midscreen distance forward."
+          "description_en": "A quick flip attack where Ayame hops a midscreen distance forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/214m.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) – Low (236L)",
@@ -1848,7 +2254,12 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
-          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead."
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236l-low_1.png",
+            "/hitboxes/game/ayame/236l-low_2.png"
+          ],
+          "hitbox_caption": "Frame 22, 35"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L)",
@@ -1865,7 +2276,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
-          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead."
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236l.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L~L)",
@@ -1885,7 +2300,11 @@
           "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Rekka 2 (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236l-rekka-2.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L~L~L)",
@@ -1905,7 +2324,11 @@
           "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Rekka 3 (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236l-rekka-3.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L~H)",
@@ -1925,7 +2348,11 @@
           "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Overhead (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236l-overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Far) (236M)",
@@ -1942,7 +2369,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát kiếm chậm hơn nhưng tầm xa hơn, đưa Ayame tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
-          "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
+          "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236m.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Far) (236M~M)",
@@ -1962,7 +2393,11 @@
           "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Asura's Fury (Far) – Rekka 2 (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236m-rekka-2.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Asura's Fury (Far) (236M~M~M)",
@@ -1982,7 +2417,11 @@
           "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Asura's Fury (Far) – Rekka 3 (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236m-rekka-3.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Heavenly Oni Flip (j.214L)",
@@ -1999,7 +2438,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú vồ nhanh xuống dưới, giúp Ayame tiếp cận từ trên không.",
-          "description_en": "A quick pounce downward that lets Ayame approach from the air."
+          "description_en": "A quick pounce downward that lets Ayame approach from the air.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/j214l.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Shin Demon Cutter (22H)",
@@ -2016,7 +2459,12 @@
           "INVULNERABILITY": "1~10 Full",
           "properties": "Air Unblockable, Invulnerability",
           "description": "Loạt nhát chém bay lên, gây Knockdown.",
-          "description_en": "A series of rising slashes that knocks down the opponent."
+          "description_en": "A series of rising slashes that knocks down the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/22h_1.png",
+            "/hitboxes/game/ayame/22h_2.png"
+          ],
+          "hitbox_caption": "Frame 6, 15"
         },
         {
           "CHAR_MOVE": "Karma and Shiranui (22S)",
@@ -2050,7 +2498,11 @@
           "INVULNERABILITY": "1~12 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Cú lộn nhào nhanh, Ayame bật tới xa hết một màn hình.",
-          "description_en": "A quick flip attack in which Ayame hops forward a full screen distance."
+          "description_en": "A quick flip attack in which Ayame hops forward a full screen distance.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/214h.png"
+          ],
+          "hitbox_caption": "Frame 4"
         },
         {
           "CHAR_MOVE": "Rakshasa's Wrath (236H)",
@@ -2067,7 +2519,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát kiếm nhanh vừa chém vừa tiến lên với nhiều follow-up. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
-          "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks."
+          "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236h.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Rakshasa's Wrath (236H~H)",
@@ -2087,7 +2543,11 @@
           "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Rakshasa's Wrath – Rekka 2 (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236h-rekka-2.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Rakshasa's Wrath (236H~H~H)",
@@ -2107,7 +2567,11 @@
           "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Rakshasa's Wrath – Rekka 3 (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236h-rekka-3.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "I'm the Real One! (236S)",
@@ -2124,7 +2588,14 @@
           "INVULNERABILITY": "1~7 Full",
           "properties": "Invulnerability",
           "description": "Trận ẩu đả lao tới giữa các bản sao Ayame, nghiền nát bất kỳ ai bị kẹt giữa.",
-          "description_en": "A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire."
+          "description_en": "A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/236s_1.png",
+            "/hitboxes/game/ayame/236s_2.png",
+            "/hitboxes/game/ayame/236s_3.png",
+            "/hitboxes/game/ayame/236s_4.png"
+          ],
+          "hitbox_caption": "Frame 6, 31, 51, 76"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -2140,7 +2611,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -2156,7 +2631,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "1~33 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -2172,7 +2651,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -2188,7 +2671,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -2210,7 +2697,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú đá tiến tới.",
-          "description_en": "A forward advancing kick."
+          "description_en": "A forward advancing kick.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -2226,7 +2717,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/5m.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "5H",
@@ -2242,7 +2737,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/5h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "2L",
@@ -2258,7 +2757,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -2274,7 +2777,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/2m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "2H",
@@ -2290,7 +2797,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~12 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/2h.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "3H",
@@ -2306,7 +2817,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/3h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -2322,7 +2837,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/jl.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -2338,7 +2857,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/jm.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -2354,7 +2877,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/jh_1.png",
+            "/hitboxes/game/suisei/jh_2.png"
+          ],
+          "hitbox_caption": "Frame 10, 11"
         },
         {
           "CHAR_MOVE": "Kakero (3M)",
@@ -2374,7 +2902,11 @@
           "description_en": "An advancing slide that hits low.",
           "aliases": [
             "3M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/3m.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "Starry Jet (6H)",
@@ -2394,7 +2926,11 @@
           "description_en": "A forward advancing kick.",
           "aliases": [
             "6H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/6h.png"
+          ],
+          "hitbox_caption": "Frame 19"
         },
         {
           "CHAR_MOVE": "Hoshispin (Horizontal) (22L)",
@@ -2411,7 +2947,11 @@
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
           "description": "Đòn túm trên không lao tới, làm đối thủ đang trên không nảy đất (groundbounce). Trượt nếu đối thủ đứng dưới đất.",
-          "description_en": "A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
+          "description_en": "A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/22l.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Hoshispin (Vertical) (22M)",
@@ -2428,7 +2968,11 @@
           "INVULNERABILITY": "5~14 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Đòn túm trên không bay thẳng lên, gây Hard Knockdown cho đối thủ trên không. Trượt nếu đối thủ đứng dưới đất.",
-          "description_en": "A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
+          "description_en": "A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/22m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Wicked Slice (236L)",
@@ -2445,7 +2989,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát rìu nhanh vừa chém vừa tiến lên.",
-          "description_en": "A quick advancing axe slash."
+          "description_en": "A quick advancing axe slash.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/236l.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Starry Slice (236M)",
@@ -2462,7 +3010,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Nhát rìu nhảy bổ, là đòn Overhead.",
-          "description_en": "A leaping axe slash that hits overhead."
+          "description_en": "A leaping axe slash that hits overhead.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/236m.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Tetromino Transhumanism (236G)",
@@ -2479,7 +3031,11 @@
           "INVULNERABILITY": "1~6 Grab",
           "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab cực mạnh, nhốt đối thủ vào khối xếp hình.",
-          "description_en": "A powerful command grab that ensnares the opponent into a puzzle block."
+          "description_en": "A powerful command grab that ensnares the opponent into a puzzle block.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/236g.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "Stellar Slice (j.S)",
@@ -2499,7 +3055,11 @@
           "description_en": "An aerial axe slash that hits overhead and groundbounces aerial opponents.",
           "aliases": [
             "Stellar Slice (j.236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/j236l.png"
+          ],
+          "hitbox_caption": "Frame 26"
         },
         {
           "CHAR_MOVE": "Psycho Hoshispin (22H)",
@@ -2516,7 +3076,11 @@
           "INVULNERABILITY": "1~45 Projectile",
           "properties": "Command Grab, Projectile Invulnerability",
           "description": "Đòn túm mặt đất nhanh, giúp Suisei lách qua projectile và gây Hard Knockdown.",
-          "description_en": "A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
+          "description_en": "A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/22h.png"
+          ],
+          "hitbox_caption": "Frame 21"
         },
         {
           "CHAR_MOVE": "STELLAR into the GALAXY (214H)",
@@ -2550,7 +3114,11 @@
           "INVULNERABILITY": "None",
           "properties": "Armor (1 hit)",
           "description": "Nhát rìu xoay tròn, đổi bên với đối thủ (Side Switch). Có Armor lúc startup.",
-          "description_en": "A spinning axe slash that side-switches the opponent. Can armor through moves on startup."
+          "description_en": "A spinning axe slash that side-switches the opponent. Can armor through moves on startup.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/236h.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "SPACE for Virtual GHOST (Air) (214S)",
@@ -2567,7 +3135,11 @@
           "INVULNERABILITY": "1~35 Head",
           "properties": "Command Grab, Head Invulnerability",
           "description": "Command Grab nhảy cao; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
-          "description_en": "A high jump command grab that upon hit summons a comet to crash onto the opponent."
+          "description_en": "A high jump command grab that upon hit summons a comet to crash onto the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/214s.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "SPACE for Virtual GHOST (236S)",
@@ -2584,7 +3156,11 @@
           "INVULNERABILITY": "None",
           "properties": "Command Grab",
           "description": "Command Grab lao tới nhanh; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
-          "description_en": "A fast advancing command grab that upon hit summons a comet to crash onto the opponent."
+          "description_en": "A fast advancing command grab that upon hit summons a comet to crash onto the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/236s.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -2600,7 +3176,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -2616,7 +3196,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "11~35 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -2632,7 +3216,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -2648,7 +3236,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -2669,7 +3261,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -2685,7 +3281,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Armor chống Projectile (1 hit)",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/5m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "5H",
@@ -2701,7 +3301,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/5h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "2L",
@@ -2717,7 +3321,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -2733,7 +3341,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/2m.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "2H",
@@ -2749,7 +3361,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "4~13 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/2h.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "3H",
@@ -2765,7 +3381,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/3h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -2781,7 +3401,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/jl.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -2797,7 +3421,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/jm.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -2813,7 +3441,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/jh.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Hip-Drop (j.2H)",
@@ -2833,7 +3465,11 @@
           "description_en": "A descending butt-slam from the air that halts Coco's horizontal momentum.",
           "aliases": [
             "j.2H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/coco/j2h.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Tail-Grab (High) (22L)",
@@ -2850,7 +3486,11 @@
           "INVULNERABILITY": "3~16 Head",
           "properties": "Command Grab, Head Invulnerability",
           "description": "Đòn túm anti-air góc dựng đứng.",
-          "description_en": "An anti-air grab with a sharp vertical angle."
+          "description_en": "An anti-air grab with a sharp vertical angle.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/22l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "Tail-Grab (Long) (22M)",
@@ -2867,7 +3507,11 @@
           "INVULNERABILITY": "3~18 Head",
           "properties": "Command Grab, Head Invulnerability",
           "description": "Đòn túm anti-air góc ngang.",
-          "description_en": "An anti-air grab at a horizontal angle."
+          "description_en": "An anti-air grab at a horizontal angle.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/22m.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Wide Coco (22S)",
@@ -2906,7 +3550,11 @@
           "INVULNERABILITY": "None",
           "properties": "OTG",
           "description": "Đòn AsaCoco dữ dội, chỉ trúng đối thủ đang bị Knockdown (OTG).",
-          "description_en": "An intense AsaCoco insertion that only works on knocked down opponents."
+          "description_en": "An intense AsaCoco insertion that only works on knocked down opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/22g.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Verbal Roasting (Orange) (214L)",
@@ -2923,7 +3571,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Luồng lửa thiêu đốt đối thủ.",
-          "description_en": "A burst of flames that burns the opponent."
+          "description_en": "A burst of flames that burns the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/214l.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Verbal Roasting (Blue) (214M)",
@@ -2957,7 +3609,11 @@
           "INVULNERABILITY": "1~6 Grab",
           "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab đổi bên, Coco biến đối thủ thành meme.",
-          "description_en": "A side-switching command grab where Coco turns the opponent into a meme."
+          "description_en": "A side-switching command grab where Coco turns the opponent into a meme.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/214g.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "Arc-haic Assault (236M)",
@@ -2974,7 +3630,11 @@
           "INVULNERABILITY": "31~61 Grab",
           "properties": "Command Grab, Armor (1 hit), Armor chống Projectile (1 hit), Grab Invulnerability",
           "description": "Cưỡi khủng long velociraptor đuổi theo đối thủ, chuyển thành cú túm meme đổi bên.",
-          "description_en": "Rides a velociraptor and chases the opponent. Transitions into a side-switching meme grab."
+          "description_en": "Rides a velociraptor and chases the opponent. Transitions into a side-switching meme grab.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236m.png"
+          ],
+          "hitbox_caption": "Frame 31"
         },
         {
           "CHAR_MOVE": "Essence of Dragon Drop (236G)",
@@ -2991,7 +3651,11 @@
           "INVULNERABILITY": "1~5 Grab",
           "properties": "Command Grab, Grab Invulnerability",
           "description": "Command Grab cực mạnh, Coco hóa rồng quật đối thủ xuống đất.",
-          "description_en": "A powerful command grab in which Coco transforms into her dragon form to slam the opponent into the ground."
+          "description_en": "A powerful command grab in which Coco transforms into her dragon form to slam the opponent into the ground.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236g.png"
+          ],
+          "hitbox_caption": "Frame 4"
         },
         {
           "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
@@ -3008,7 +3672,14 @@
           "INVULNERABILITY": "None",
           "properties": "Command Grab",
           "description": "Cú quật đuôi anti-air, trúng được cả đối thủ đang bị Knockdown.",
-          "description_en": "An anti-air tail-slam attack that also hits opponents who are knocked down."
+          "description_en": "An anti-air tail-slam attack that also hits opponents who are knocked down.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/22h_1.png",
+            "/hitboxes/game/coco/22h_2.png",
+            "/hitboxes/game/coco/22h_3.png",
+            "/hitboxes/game/coco/22h_4.png"
+          ],
+          "hitbox_caption": "Frame 9, 10, 12, 14"
         },
         {
           "CHAR_MOVE": "Essence of Verbal Roasting (214H)",
@@ -3042,7 +3713,11 @@
           "INVULNERABILITY": "1~30 Projectile, 23~26 Grab",
           "properties": "Command Grab, Projectile Invulnerability, Grab Invulnerability",
           "description": "Màn nhào lộn lách qua projectile (Projectile Invincible), dẫn vào cú túm meme đổi bên.",
-          "description_en": "A projectile invulnerable cartwheel maneuver that leads into a side-switching meme grab."
+          "description_en": "A projectile invulnerable cartwheel maneuver that leads into a side-switching meme grab.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236h.png"
+          ],
+          "hitbox_caption": "Frame 25"
         },
         {
           "CHAR_MOVE": "Essence of True Form: Just Like a Dragon (236S)",
@@ -3059,7 +3734,11 @@
           "INVULNERABILITY": "1~6 Grab",
           "properties": "Command Grab, Armor, Grab Invulnerability",
           "description": "Command Grab hủy diệt, Coco hóa rồng thật và thổi bay đối thủ.",
-          "description_en": "A devastating command grab in which Coco blasts the opponent in her true dragon form."
+          "description_en": "A devastating command grab in which Coco blasts the opponent in her true dragon form.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236s.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -3075,7 +3754,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -3091,7 +3774,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~33 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -3107,7 +3794,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -3123,7 +3814,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/coco/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -3144,7 +3839,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/5l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "5M",
@@ -3160,7 +3859,13 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/5m_1.png",
+            "/hitboxes/game/botan/5m_2.png",
+            "/hitboxes/game/botan/5m_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 15, 21"
         },
         {
           "CHAR_MOVE": "5M~M",
@@ -3180,7 +3885,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/5m-follow-up.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "5H",
@@ -3196,7 +3905,13 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/5h_1.png",
+            "/hitboxes/game/botan/5h_2.png",
+            "/hitboxes/game/botan/5h_3.png"
+          ],
+          "hitbox_caption": "Frame 13, 17, 21"
         },
         {
           "CHAR_MOVE": "2L",
@@ -3212,7 +3927,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/2l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "2M",
@@ -3228,7 +3947,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/2m.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "2H",
@@ -3244,7 +3967,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~20 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/2h.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "3H",
@@ -3260,7 +3987,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/3h.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -3276,7 +4007,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/jl.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -3292,7 +4027,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/jm.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -3308,7 +4047,13 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/jh_1.png",
+            "/hitboxes/game/botan/jh_2.png",
+            "/hitboxes/game/botan/jh_3.png"
+          ],
+          "hitbox_caption": "Frame 14, 20, 26"
         },
         {
           "CHAR_MOVE": "4M",
@@ -3324,7 +4069,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/4m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Mag Dump (4H)",
@@ -3364,7 +4113,11 @@
           "description_en": "A far-reaching knife slash that Botan leans into.",
           "aliases": [
             "6M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/botan/6m.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Aerial Takedown (j.G)",
@@ -3384,7 +4137,11 @@
           "description_en": "An airgrab that sends the opponent to the ground.",
           "aliases": [
             "j.G"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/botan/jg.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Lead Curtain (j.2H)",
@@ -3404,7 +4161,13 @@
           "description_en": "A series of aerial gunshots that halts Botan's horizontal momentum.",
           "aliases": [
             "j.2H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/botan/j2h_1.png",
+            "/hitboxes/game/botan/j2h_2.png",
+            "/hitboxes/game/botan/j2h_3.png"
+          ],
+          "hitbox_caption": "Frame 12, 16, 20"
         },
         {
           "CHAR_MOVE": "Tactical Roll (22L)",
@@ -3421,7 +4184,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Động tác né đưa Botan lùi về sau. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22l.png"
+          ],
+          "hitbox_caption": "Frame 1"
         },
         {
           "CHAR_MOVE": "Tactical Roll (22L~L)",
@@ -3463,7 +4230,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22m-flip-strike-follow-up.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Lioness Leap (22M~H)",
@@ -3484,7 +4255,11 @@
           "INVULNERABILITY": "None",
           "properties": "Command Grab",
           "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22m-flip-throw-follow-up.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Quickscope (Low) (214L)",
@@ -3569,7 +4344,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Đòn rút lui, Botan xả súng để tự đẩy mình ra xa đối thủ.",
-          "description_en": "A retreating attack where Botan sprays her guns to propel herself away from the opponent."
+          "description_en": "A retreating attack where Botan sprays her guns to propel herself away from the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/j214l.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Shield Stomp (j.236L)",
@@ -3586,7 +4365,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Đòn trên không kéo đối thủ xuống bằng khiên chống bạo động.",
-          "description_en": "An aerial attack that drags the opponent down with a riot shield."
+          "description_en": "An aerial attack that drags the opponent down with a riot shield.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/j236l.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~M)",
@@ -3607,7 +4390,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22h-flip-strike-follow-up-ex.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~H)",
@@ -3628,7 +4415,11 @@
           "INVULNERABILITY": "None",
           "properties": "Command Grab",
           "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22h-flip-throw-follow-up-ex.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Trials Ascending (22S)",
@@ -3645,7 +4436,14 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile, Armor (3 hit)",
           "description": "Đòn tiến tới có Armor, Botan lao lên bằng xe đẩy siêu thị.",
-          "description_en": "An advancing armored attack where Botan charges forward in her shopping cart."
+          "description_en": "An advancing armored attack where Botan charges forward in her shopping cart.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22s_1.png",
+            "/hitboxes/game/botan/22s_2.png",
+            "/hitboxes/game/botan/22s_3.png",
+            "/hitboxes/game/botan/22s_4.png"
+          ],
+          "hitbox_caption": "Frame 7, 17, 37, 46"
         },
         {
           "CHAR_MOVE": "MLG Trickshot (214H)",
@@ -3662,7 +4460,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Phát bắn tỉa bay cao, có thể trúng đối thủ ở bất kỳ đâu trên màn hình.",
-          "description_en": "A high-flying sniper shot that can hit the opponent anywhere on screen."
+          "description_en": "A high-flying sniper shot that can hit the opponent anywhere on screen.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/214h.png"
+          ],
+          "hitbox_caption": "Frame 22"
         },
         {
           "CHAR_MOVE": "S.S.R.B (236H)",
@@ -3679,7 +4481,14 @@
           "INVULNERABILITY": "3~26 Head",
           "properties": "Air Unblockable, Head Invulnerability",
           "description": "Chuỗi vụ nổ S.S.R.B dùng để anti-air.",
-          "description_en": "An anti-air bloom of explosions of S.S.R.B."
+          "description_en": "An anti-air bloom of explosions of S.S.R.B.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/236h_1.png",
+            "/hitboxes/game/botan/236h_2.png",
+            "/hitboxes/game/botan/236h_3.png",
+            "/hitboxes/game/botan/236h_4.png"
+          ],
+          "hitbox_caption": "Frame 12, 15, 18, 21"
         },
         {
           "CHAR_MOVE": "Gun Game (214S)",
@@ -3696,7 +4505,11 @@
           "INVULNERABILITY": "1~13 Full",
           "properties": "Projectile, Invulnerability",
           "description": "Botan xả hết cả kho vũ khí với tốc độ kinh hoàng.",
-          "description_en": "Botan shoots through an entire arsenal of weapons with incredible speed."
+          "description_en": "Botan shoots through an entire arsenal of weapons with incredible speed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/214s.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Get To Da Choppa! (236S)",
@@ -3713,7 +4526,11 @@
           "INVULNERABILITY": "1~17 Head",
           "properties": "Head Invulnerability",
           "description": "Cú nhảy vọt lên đánh đối thủ trên không. Khi trúng, Botan nã súng vào đối thủ từ trực thăng.",
-          "description_en": "A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter."
+          "description_en": "A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/236s.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -3729,7 +4546,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -3745,7 +4566,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~36 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -3761,7 +4586,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -3777,7 +4606,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/botan/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -3798,7 +4631,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -3814,7 +4651,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "5~12 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/5m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "5H",
@@ -3830,7 +4671,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/5h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "5H – Mukiless",
@@ -3849,7 +4694,11 @@
           "description": null,
           "aliases": [
             "5H (mukiless)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/5h-mukiless.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "2L",
@@ -3865,7 +4714,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -3881,7 +4734,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2m.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "2H",
@@ -3897,7 +4754,11 @@
           "guard": "Low",
           "INVULNERABILITY": "6~14 Head",
           "properties": "Projectile, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2h.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "2H – Mukiless",
@@ -3916,7 +4777,11 @@
           "description": null,
           "aliases": [
             "2H (mukiless)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2h-mukiless.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "3H",
@@ -3932,7 +4797,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/3h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -3948,7 +4817,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/jl.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -3964,7 +4837,13 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/jm_1.png",
+            "/hitboxes/game/aki/jm_2.png",
+            "/hitboxes/game/aki/jm_3.png"
+          ],
+          "hitbox_caption": "Frame 13, 19, 25"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -3980,7 +4859,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/jh_1.png",
+            "/hitboxes/game/aki/jh_2.png"
+          ],
+          "hitbox_caption": "Frame 16, 18"
         },
         {
           "CHAR_MOVE": "Aki-Chopper (3M)",
@@ -4000,7 +4884,13 @@
           "description_en": "A far-reaching twintail strike that hits opponents at a specific spacing far from Aki.",
           "aliases": [
             "3M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/3m_1.png",
+            "/hitboxes/game/aki/3m_2.png",
+            "/hitboxes/game/aki/3m_3.png"
+          ],
+          "hitbox_caption": "Frame 16, 18, 19"
         },
         {
           "CHAR_MOVE": "Twin Tail Hook (6M)",
@@ -4020,7 +4910,11 @@
           "description_en": "A boomerang-like twintail strike that brings the opponent in when it connects.",
           "aliases": [
             "6M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/6m.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Aki-Drill (j.2M)",
@@ -4040,7 +4934,11 @@
           "description_en": "A spinning divekick that sends Aki spiraling downward.",
           "aliases": [
             "j.2M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/j2m.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Elven Flash (Close) ([2]8L)",
@@ -4416,7 +5314,11 @@
           "INVULNERABILITY": "1~10 Full",
           "properties": "Invulnerability",
           "description": "Nâng cốc tầm ngắn khiến Aki say ngủ. Khi trúng, đối thủ bị cả đoàn Rosetai dội vào, kết thúc bằng đòn chí mạng của MukiRose.",
-          "description_en": "A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose."
+          "description_en": "A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236s.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -4432,7 +5334,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -4448,7 +5354,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~35 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -4464,7 +5374,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -4480,7 +5394,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/aki/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -4501,7 +5419,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -4517,7 +5439,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/5m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "5H",
@@ -4533,7 +5459,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/5h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "2L",
@@ -4549,7 +5479,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -4565,7 +5499,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/2m.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "2H",
@@ -4581,7 +5519,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "5~14 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/2h_1.png",
+            "/hitboxes/game/pekora/2h_2.png"
+          ],
+          "hitbox_caption": "Frame 12, 14"
         },
         {
           "CHAR_MOVE": "3H",
@@ -4597,7 +5540,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/3h.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -4613,7 +5560,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/jl.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -4629,7 +5580,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/jm.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -4645,7 +5600,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/jh.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Super Pekora Soccer! (6H)",
@@ -4665,7 +5624,11 @@
           "description_en": "A powerful kick that can send explosives flying away.",
           "aliases": [
             "6H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/6h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Great War Backfire! (Aerial) (j.2H)",
@@ -4685,7 +5648,11 @@
           "description_en": "A misfire that allows Pekora to juggle herself in the air.",
           "aliases": [
             "j.2H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/j2h.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Red) (22L)",
@@ -4770,7 +5737,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt đấm dồn dập, có thể đưa Pekora tiến lên hoặc lùi lại một chút.",
-          "description_en": "A flurry of punches that can move Pekora slightly forward or backward."
+          "description_en": "A flurry of punches that can move Pekora slightly forward or backward.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/236l_1.png",
+            "/hitboxes/game/pekora/236l_2.png",
+            "/hitboxes/game/pekora/236l_3.png",
+            "/hitboxes/game/pekora/236l_4.png"
+          ],
+          "hitbox_caption": "Frame 13, 23, 28, 38"
         },
         {
           "CHAR_MOVE": "Pek-ORA!!! (236M)",
@@ -4787,7 +5761,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú đấm vung lao tới làm đối thủ nảy (bounce).",
-          "description_en": "A lunging haymaker that bounces opponents."
+          "description_en": "A lunging haymaker that bounces opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/236m.png"
+          ],
+          "hitbox_caption": "Frame 21"
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Air) (j.S)",
@@ -4821,7 +5799,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Đòn bom hai mũi: phóng bom đỏ nổ khi chạm thẳng về phía trước và bom xanh hẹn giờ theo đường vòng cung lên trên.",
-          "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc."
+          "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/22h.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -4872,7 +5854,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt đấm liên tục vừa đánh vừa tiến lên, kết thúc bằng cú đấm vung lao tới.",
-          "description_en": "A surge of repeated advancing punches followed by a lunging haymaker."
+          "description_en": "A surge of repeated advancing punches followed by a lunging haymaker.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/236h_1.png",
+            "/hitboxes/game/pekora/236h_2.png",
+            "/hitboxes/game/pekora/236h_3.png",
+            "/hitboxes/game/pekora/236h_4.png"
+          ],
+          "hitbox_caption": "Frame 11, 21, 31, 47"
         },
         {
           "CHAR_MOVE": "GIGABOOM (236S)",
@@ -4889,7 +5878,14 @@
           "INVULNERABILITY": "1~15 Full",
           "properties": "Invulnerability",
           "description": "Loạt vụ nổ cực mạnh xuất hiện ở cả hai bên Pekora.",
-          "description_en": "An enormous volley of powerful explosions that appears on both sides of Pekora."
+          "description_en": "An enormous volley of powerful explosions that appears on both sides of Pekora.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/236s_1.png",
+            "/hitboxes/game/pekora/236s_2.png",
+            "/hitboxes/game/pekora/236s_3.png",
+            "/hitboxes/game/pekora/236s_4.png"
+          ],
+          "hitbox_caption": "Frame 9, 19, 34, 44"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -4905,7 +5901,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -4921,7 +5921,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~36 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -4937,7 +5941,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -4953,7 +5961,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -4974,7 +5986,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/5l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "5M",
@@ -4990,7 +6006,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/5m.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "5H",
@@ -5006,7 +6026,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/5h.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "2L",
@@ -5022,7 +6046,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "2M",
@@ -5038,7 +6066,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2m.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "2H",
@@ -5054,7 +6086,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~19 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2h_1.png",
+            "/hitboxes/game/ina/2h_2.png"
+          ],
+          "hitbox_caption": "Frame 15, 16"
         },
         {
           "CHAR_MOVE": "3H",
@@ -5070,7 +6107,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/3h.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -5086,7 +6127,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/jl.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -5102,7 +6147,13 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/jm_1.png",
+            "/hitboxes/game/ina/jm_2.png",
+            "/hitboxes/game/ina/jm_3.png"
+          ],
+          "hitbox_caption": "Frame 11, 19, 27"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -5118,7 +6169,14 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/jh_1.png",
+            "/hitboxes/game/ina/jh_2.png",
+            "/hitboxes/game/ina/jh_3.png",
+            "/hitboxes/game/ina/jh_4.png"
+          ],
+          "hitbox_caption": "Frame 15, 19, 25, 29"
         },
         {
           "CHAR_MOVE": "j.S",
@@ -5137,7 +6195,13 @@
           "description": null,
           "aliases": [
             "jS"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ina/js_1.png",
+            "/hitboxes/game/ina/js_2.png",
+            "/hitboxes/game/ina/js_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 16, 22"
         },
         {
           "CHAR_MOVE": "Bonkai! (3M)",
@@ -5157,7 +6221,11 @@
           "description_en": "An overhead crowbar strike that opens up crouching opponents.",
           "aliases": [
             "3M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ina/3m.png"
+          ],
+          "hitbox_caption": "Frame 24"
         },
         {
           "CHAR_MOVE": "Throwing Shade (4M)",
@@ -5177,7 +6245,14 @@
           "description_en": "A short ranged umbrella opening that hits twice and can block projectiles.",
           "aliases": [
             "4M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ina/4m_1.png",
+            "/hitboxes/game/ina/4m_2.png",
+            "/hitboxes/game/ina/4m_3.png",
+            "/hitboxes/game/ina/4m_4.png"
+          ],
+          "hitbox_caption": "Frame 6, 7, 15, 17"
         },
         {
           "CHAR_MOVE": "Call to Arms (4H)",
@@ -5197,7 +6272,11 @@
           "description_en": "A long tentacle swipe aimed at a 45-degree angle.",
           "aliases": [
             "4H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ina/4h.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Stagger-Ring Assault (Light) ([2]8L)",
@@ -5214,7 +6293,13 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
-          "description_en": "A highly damaging halo charge that knocks the opponent down."
+          "description_en": "A highly damaging halo charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2-8l_1.png",
+            "/hitboxes/game/ina/2-8l_2.png",
+            "/hitboxes/game/ina/2-8l_3.png"
+          ],
+          "hitbox_caption": "Frame 12, 20, 28"
         },
         {
           "CHAR_MOVE": "Stagger-Ring Assault (Medium) ([2]8M)",
@@ -5231,7 +6316,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
-          "description_en": "A highly damaging halo charge that knocks the opponent down."
+          "description_en": "A highly damaging halo charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2-8m_1.png",
+            "/hitboxes/game/ina/2-8m_2.png",
+            "/hitboxes/game/ina/2-8m_3.png",
+            "/hitboxes/game/ina/2-8m_4.png"
+          ],
+          "hitbox_caption": "Frame 15, 23, 39, 49"
         },
         {
           "CHAR_MOVE": "AO-ter God Blast (Slow) ([4]6L)",
@@ -5282,7 +6374,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
-          "description_en": "A series of advancing brush strikes."
+          "description_en": "A series of advancing brush strikes.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/214l_1.png",
+            "/hitboxes/game/ina/214l_2.png",
+            "/hitboxes/game/ina/214l_3.png",
+            "/hitboxes/game/ina/214l_4.png"
+          ],
+          "hitbox_caption": "Frame 12, 20, 23, 31"
         },
         {
           "CHAR_MOVE": "The Art of Wah! (Medium) (214M)",
@@ -5299,7 +6398,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
-          "description_en": "A series of advancing brush strikes."
+          "description_en": "A series of advancing brush strikes.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/214m_1.png",
+            "/hitboxes/game/ina/214m_2.png",
+            "/hitboxes/game/ina/214m_3.png",
+            "/hitboxes/game/ina/214m_4.png"
+          ],
+          "hitbox_caption": "Frame 20, 28, 39, 47"
         },
         {
           "CHAR_MOVE": "Let's Tako-bout it (214S)",
@@ -5333,7 +6439,14 @@
           "INVULNERABILITY": "1~11 Full",
           "properties": "Invulnerability",
           "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
-          "description_en": "A highly damaging halo charge that knocks the opponent down."
+          "description_en": "A highly damaging halo charge that knocks the opponent down.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/2-8h_1.png",
+            "/hitboxes/game/ina/2-8h_2.png",
+            "/hitboxes/game/ina/2-8h_3.png",
+            "/hitboxes/game/ina/2-8h_4.png"
+          ],
+          "hitbox_caption": "Frame 10, 26, 34, 50"
         },
         {
           "CHAR_MOVE": "AO that's Gotta Hurt! ([4]6H)",
@@ -5387,7 +6500,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
-          "description_en": "A series of advancing brush strikes."
+          "description_en": "A series of advancing brush strikes.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/214h_1.png",
+            "/hitboxes/game/ina/214h_2.png",
+            "/hitboxes/game/ina/214h_3.png",
+            "/hitboxes/game/ina/214h_4.png"
+          ],
+          "hitbox_caption": "Frame 9, 25, 45, 61"
         },
         {
           "CHAR_MOVE": "Forbidden Inkantation (236S)",
@@ -5420,7 +6540,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -5436,7 +6560,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~37 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -5452,7 +6580,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -5468,7 +6600,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ina/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -5489,7 +6625,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -5505,7 +6645,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/5m.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "5H",
@@ -5521,7 +6665,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/5h.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "2L",
@@ -5537,7 +6685,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/2l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "2M",
@@ -5553,7 +6705,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/2m.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "2H",
@@ -5569,7 +6725,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "6~15 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/2h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "3H",
@@ -5585,7 +6745,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/3h.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -5601,7 +6765,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/jl.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -5617,7 +6785,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/jm.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -5633,7 +6805,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/jh.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "Corpse Hopping! (Forward) (22L)",
@@ -5684,7 +6860,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lao nhanh về phía trước.",
-          "description_en": "A quick charge forward."
+          "description_en": "A quick charge forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/214l.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "RadiOllie! (Shockwave) (236L)",
@@ -5737,7 +6917,11 @@
           "description": null,
           "aliases": [
             "236G"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/236g.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Check Please! (Knight) (j.214L)",
@@ -5754,7 +6938,12 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Triệu hồi quân cờ đưa Ollie tiến tới rồi bay lên.",
-          "description_en": "Summons a chess piece which moves Ollie forward, then upward."
+          "description_en": "Summons a chess piece which moves Ollie forward, then upward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/j214l_1.png",
+            "/hitboxes/game/ollie/j214l_2.png"
+          ],
+          "hitbox_caption": "Frame 8, 20"
         },
         {
           "CHAR_MOVE": "Check Please! (Rook) (j.214M)",
@@ -5771,7 +6960,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Triệu hồi quân cờ đưa Ollie tiến thẳng về phía trước.",
-          "description_en": "Summons a chess piece which moves Ollie straight forward."
+          "description_en": "Summons a chess piece which moves Ollie straight forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/j214m.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "GRAVE DANGER!! (22H)",
@@ -5805,7 +6998,12 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Rút khẩu súng trường từ dưới váy Ollie. Cần thời gian nạp nhưng bắn ra một phát cực mạnh đập đối thủ vào tường.",
-          "description_en": "Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall."
+          "description_en": "Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22s_1.png",
+            "/hitboxes/game/ollie/22s_2.png"
+          ],
+          "hitbox_caption": "Frame 15, 61"
         },
         {
           "CHAR_MOVE": "GACHIKOI RUSH!! (214H)",
@@ -5822,7 +7020,12 @@
           "INVULNERABILITY": "None",
           "properties": "Armor (3 hit)",
           "description": "Cú lao nhiều hit có Armor, đưa Ollie tiến lên.",
-          "description_en": "A multi-hitting armored charge that advances Ollie forward."
+          "description_en": "A multi-hitting armored charge that advances Ollie forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/214h_1.png",
+            "/hitboxes/game/ollie/214h_2.png"
+          ],
+          "hitbox_caption": "Frame 7, 11"
         },
         {
           "CHAR_MOVE": "ZOMBANWA!! (236H)",
@@ -5856,7 +7059,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Triệu hồi quân cờ đưa Ollie lao chéo xuống dưới. Làm đối thủ nảy đất (groundbounce).",
-          "description_en": "Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces opponents."
+          "description_en": "Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces opponents.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/j214h.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "COLLECTOR’S REVENGE!!! (236S)",
@@ -5873,7 +7080,11 @@
           "INVULNERABILITY": "1~9 Full",
           "properties": "Air Unblockable, Invulnerability",
           "description": "Cú vung túi xách tầm ngắn, biến đối thủ thành thú bông đem bán khi trúng.",
-          "description_en": "A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
+          "description_en": "A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/236s.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -5889,7 +7100,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -5905,7 +7120,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~36 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -5921,7 +7140,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -5937,7 +7160,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -5961,7 +7188,11 @@
           "description": null,
           "aliases": [
             "5L (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5l-defense.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "g.5L",
@@ -5980,7 +7211,11 @@
           "description": null,
           "aliases": [
             "5L (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5l-offense.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "c.5M",
@@ -5999,7 +7234,11 @@
           "description": null,
           "aliases": [
             "5M (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5m-defense.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "g.5M",
@@ -6018,7 +7257,11 @@
           "description": null,
           "aliases": [
             "5M (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5m-offense.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "c.5H",
@@ -6037,7 +7280,11 @@
           "description": null,
           "aliases": [
             "5H (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5h-defense.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "g.5H",
@@ -6056,7 +7303,11 @@
           "description": null,
           "aliases": [
             "5H (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/5h-offense.png"
+          ],
+          "hitbox_caption": "Frame 20"
         },
         {
           "CHAR_MOVE": "c.2L",
@@ -6075,7 +7326,11 @@
           "description": null,
           "aliases": [
             "2L (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2l-defense.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "g.2L",
@@ -6094,7 +7349,11 @@
           "description": null,
           "aliases": [
             "2L (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2l-offense.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "c.2M",
@@ -6113,7 +7372,11 @@
           "description": null,
           "aliases": [
             "2M (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2m-defense.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "g.2M",
@@ -6132,7 +7395,11 @@
           "description": null,
           "aliases": [
             "2M (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2m-offense.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "c.2H",
@@ -6151,7 +7418,11 @@
           "description": null,
           "aliases": [
             "2H (Defense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2h-defense.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "g.2H",
@@ -6170,7 +7441,12 @@
           "description": null,
           "aliases": [
             "2H (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/2h-offense_1.png",
+            "/hitboxes/game/koyori/2h-offense_2.png"
+          ],
+          "hitbox_caption": "Frame 13, 15"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -6186,7 +7462,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/jl.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -6202,7 +7482,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/jm.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -6218,7 +7502,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/jh.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Back Pile Bunker (g.4H)",
@@ -6238,7 +7526,11 @@
           "description_en": "A retreating heavy attack.",
           "aliases": [
             "4H (Offense)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/4h-offense.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Koyo-Jet (Vertical) (c.214L)",
@@ -6258,7 +7550,11 @@
           "description_en": "A quick jetpack propelled headbutt.",
           "aliases": [
             "Koyo-Copter (Vertical) – Defense (214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214l-defense.png"
+          ],
+          "hitbox_caption": "Frame 38"
         },
         {
           "CHAR_MOVE": "Koyo-Jet (Horizontal) (c.214M)",
@@ -6281,7 +7577,11 @@
           "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Koyo-Copter (Horizontal) – Defense (214M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214m-defense.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Chemical X: Living Popsicle (c.236L)",
@@ -6301,7 +7601,11 @@
           "description_en": "A quick rush forwards on a roomba.",
           "aliases": [
             "Roomba Rush – Defense (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236l-defense.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Chemical Y: Living Lightbulb (c.236M)",
@@ -6321,7 +7625,11 @@
           "description_en": "A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
           "aliases": [
             "Roomba Rush (Joshu) – Defense (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236m-defense.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Koyo-Copter (Vertical) (g.214L)",
@@ -6341,7 +7649,12 @@
           "description_en": "A quick jetpack propelled headbutt.",
           "aliases": [
             "Koyo-Copter (Vertical) – Offense (214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214l-offense_1.png",
+            "/hitboxes/game/koyori/214l-offense_2.png"
+          ],
+          "hitbox_caption": "Frame 22, 26"
         },
         {
           "CHAR_MOVE": "Koyo-Copter (Horizontal) (g.214M)",
@@ -6361,7 +7674,11 @@
           "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Koyo-Copter (Horizontal) – Offense (214M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214m-offense.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "Roomba Rush (g.236L)",
@@ -6381,7 +7698,11 @@
           "description_en": "A quick rush forwards on a roomba.",
           "aliases": [
             "Roomba Rush – Offense (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236l-offense.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Roomba Rush (Joshu) (g.236M)",
@@ -6401,7 +7722,11 @@
           "description_en": "A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
           "aliases": [
             "Roomba Rush (Joshu) – Offense (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236m-offense.png"
+          ],
+          "hitbox_caption": "Frame 19"
         },
         {
           "CHAR_MOVE": "Super Koyo Blast-Off! (c.214H)",
@@ -6421,7 +7746,11 @@
           "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Super Koyo Chopper! – Defense (214H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214h-defense.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Chemical Z: Living Matchstick (c.236H)",
@@ -6441,7 +7770,11 @@
           "description_en": "A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
           "aliases": [
             "Joshu Joust! – Defense (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236h-defense.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Super Koyo Chopper! (g.214H)",
@@ -6461,7 +7794,11 @@
           "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Super Koyo Chopper! – Offense (214H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/214h-offense.png"
+          ],
+          "hitbox_caption": "Frame 28"
         },
         {
           "CHAR_MOVE": "Joshu Joust! (g.236H)",
@@ -6481,7 +7818,11 @@
           "description_en": "A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
           "aliases": [
             "Joshu Joust! – Offense (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236h-offense.png"
+          ],
+          "hitbox_caption": "Frame 4"
         },
         {
           "CHAR_MOVE": "MAYO BEAM!!! (236S)",
@@ -6498,7 +7839,14 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Khẩu pháo cực mạnh bắn tia mayonnaise khổng lồ vào đối thủ.",
-          "description_en": "A powerful cannon that fires a large mayonnaise beam at the opponent."
+          "description_en": "A powerful cannon that fires a large mayonnaise beam at the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/236s_1.png",
+            "/hitboxes/game/koyori/236s_2.png",
+            "/hitboxes/game/koyori/236s_3.png",
+            "/hitboxes/game/koyori/236s_4.png"
+          ],
+          "hitbox_caption": "Frame 11, 21, 37, 51"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -6514,7 +7862,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -6530,7 +7882,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "6~39 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -6546,7 +7902,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -6562,7 +7922,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     },
@@ -6583,7 +7947,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 3",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/5l.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "5M",
@@ -6599,7 +7967,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/5m.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "5H",
@@ -6615,7 +7987,13 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/5h_1.png",
+            "/hitboxes/game/bijou/5h_2.png",
+            "/hitboxes/game/bijou/5h_3.png"
+          ],
+          "hitbox_caption": "Frame 10, 12, 14"
         },
         {
           "CHAR_MOVE": "2L",
@@ -6631,7 +8009,11 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "Self-Gatling: 2",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/2l.png"
+          ],
+          "hitbox_caption": "Frame 6"
         },
         {
           "CHAR_MOVE": "2M",
@@ -6647,7 +8029,13 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/2m_1.png",
+            "/hitboxes/game/bijou/2m_2.png",
+            "/hitboxes/game/bijou/2m_3.png"
+          ],
+          "hitbox_caption": "Frame 7, 9, 11"
         },
         {
           "CHAR_MOVE": "2H",
@@ -6663,7 +8051,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "4~17 Head",
           "properties": "Air Unblockable, Head Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/2h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "3H",
@@ -6679,7 +8071,12 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/3h_1.png",
+            "/hitboxes/game/bijou/3h_2.png"
+          ],
+          "hitbox_caption": "Frame 10, 19"
         },
         {
           "CHAR_MOVE": "j.L",
@@ -6695,7 +8092,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/jl.png"
+          ],
+          "hitbox_caption": "Frame 5"
         },
         {
           "CHAR_MOVE": "j.M",
@@ -6711,7 +8112,12 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/jm_1.png",
+            "/hitboxes/game/bijou/jm_2.png"
+          ],
+          "hitbox_caption": "Frame 11, 15"
         },
         {
           "CHAR_MOVE": "j.H",
@@ -6727,7 +8133,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/jh.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Get Beeped! (Fast) (22L)",
@@ -6744,7 +8154,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú vung búa bổ xuống, Safe khi bị block.",
-          "description_en": "A downward hammer swing that is safe when blocked."
+          "description_en": "A downward hammer swing that is safe when blocked.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/22l.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Get Beeped! (Slow) (22M)",
@@ -6761,7 +8175,11 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú vung búa bổ xuống, giúp Bijou giữ thế tấn công khi bị block.",
-          "description_en": "A downward hammer swing that lets Bijou maintain offense when blocked."
+          "description_en": "A downward hammer swing that lets Bijou maintain offense when blocked.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/22m.png"
+          ],
+          "hitbox_caption": "Frame 28"
         },
         {
           "CHAR_MOVE": "Tōmatō Slice (Horizontal) (214L)",
@@ -6781,7 +8199,11 @@
           "description_en": "A short tackle that armors through projectiles and pops up opponents on hit.",
           "aliases": [
             "Kira Kira Rush – Release (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236l-release.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Tōmatō Slice (Vertical) (214M)",
@@ -6801,7 +8223,11 @@
           "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit.",
           "aliases": [
             "Kira Kira Rush (Shield) – Release (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236m-release.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Kira Kira Rush (236L)",
@@ -6818,7 +8244,11 @@
           "INVULNERABILITY": "None",
           "properties": "Armor chống Projectile (2 hit)",
           "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit."
+          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236l.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Kira Kira Rush (Shield) (236M)",
@@ -6835,7 +8265,11 @@
           "INVULNERABILITY": "None",
           "properties": "Armor (2 hit)",
           "description": "Cú húc ngắn, chậm, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit."
+          "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236m.png"
+          ],
+          "hitbox_caption": "Frame 22"
         },
         {
           "CHAR_MOVE": "Moai Drop! (j.214L)",
@@ -6852,7 +8286,12 @@
           "INVULNERABILITY": "None",
           "properties": "Armor (2 hit)",
           "description": "Cú nện từ trên không, Bijou khựng lại giữa không trung rồi lao thẳng xuống.",
-          "description_en": "An airslam that stalls Bijou’s momentum before coming straight down."
+          "description_en": "An airslam that stalls Bijou’s momentum before coming straight down.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/j214l_1.png",
+            "/hitboxes/game/bijou/j214l_2.png"
+          ],
+          "hitbox_caption": "Frame 22, 91"
         },
         {
           "CHAR_MOVE": "Bububabu Bash! (22H)",
@@ -6869,7 +8308,13 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Loạt vung búa nhanh và mạnh, giúp Bijou giữ thế tấn công khi bị block.",
-          "description_en": "A series of fast powerful hammer swings that lets Bijou maintain offense when blocked.."
+          "description_en": "A series of fast powerful hammer swings that lets Bijou maintain offense when blocked..",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/22h_1.png",
+            "/hitboxes/game/bijou/22h_2.png",
+            "/hitboxes/game/bijou/22h_3.png"
+          ],
+          "hitbox_caption": "Frame 17, 28, 37"
         },
         {
           "CHAR_MOVE": "Biboo Tax (22S)",
@@ -6889,7 +8334,11 @@
           "description_en": "Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage.",
           "aliases": [
             "Biboo Tax – Counter (22S)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/22s-counter.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "I am the Stone that is Approaching (214H)",
@@ -6909,7 +8358,11 @@
           "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
           "aliases": [
             "Jlistening Kira Kira Rush – Release (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236h-release.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Jlistening Kira Kira Rush (236H)",
@@ -6926,7 +8379,11 @@
           "INVULNERABILITY": "None",
           "properties": "Armor (3 hit)",
           "description": "Cú húc tầm xa, nhanh, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
+          "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236h.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "Moai Moai Kyun! (j.214H)",
@@ -6943,7 +8400,12 @@
           "INVULNERABILITY": "7~91 Counter",
           "properties": "Armor (2 hit), Counter (Guard Point)",
           "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit."
+          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/j214h_1.png",
+            "/hitboxes/game/bijou/j214h_2.png"
+          ],
+          "hitbox_caption": "Frame 22, 91"
         },
         {
           "CHAR_MOVE": "Prism Break (236S)",
@@ -6960,7 +8422,11 @@
           "INVULNERABILITY": "None",
           "properties": "Armor",
           "description": "Cú lướt hết màn hình nhanh, có Armor, băm đối thủ thành 67 mảnh.",
-          "description_en": "A quick, armored full screen dash that dices opponents into 67 pieces."
+          "description_en": "A quick, armored full screen dash that dices opponents into 67 pieces.",
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/236s.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -6976,7 +8442,11 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/throw.png"
+          ],
+          "hitbox_caption": "Frame 7"
         },
         {
           "CHAR_MOVE": "Universal Overhead (M+H)",
@@ -6992,7 +8462,11 @@
           "guard": "Overhead",
           "INVULNERABILITY": "1~33 Grab",
           "properties": "Grab Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/overhead.png"
+          ],
+          "hitbox_caption": "Frame 23"
         },
         {
           "CHAR_MOVE": "Superchat Reversal (6M+H)",
@@ -7008,7 +8482,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~17 Full",
           "properties": "Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/guard-cancel.png"
+          ],
+          "hitbox_caption": "Frame 16"
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -7024,7 +8502,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "1~19 Full",
           "properties": "Projectile, Invulnerability",
-          "description": null
+          "description": null,
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/burst.png"
+          ],
+          "hitbox_caption": "Frame 16"
         }
       ]
     }
