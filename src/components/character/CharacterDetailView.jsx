@@ -895,11 +895,11 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                   </div>
                                 )}
 
-                                {/* Khung va chạm Hitbox trong Drawer */}
+                                {/* Ảnh hitbox bên trái, thuộc tính + mô tả bên phải (giống Mizuumi) */}
+                                <div className="figma-drawer-main">
                                 {getHitboxList(m).length > 0 && (
-                                  <div className="figma-drawer-hitbox-section">
-                                    <span className="figma-drawer-subheading">Khung Va Chạm (Hitbox Frame):</span>
-                                    <div className="figma-hitbox-thumbnails-grid" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                  <div className="figma-drawer-hitbox-section" title="Khung va chạm (Hitbox)">
+                                    <div className="figma-hitbox-thumbnails-grid">
                                       {getHitboxList(m).map((hUrl, hIdx) => (
                                         <div
                                           key={hIdx}
@@ -941,6 +941,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                   </div>
                                 )}
 
+                                <div className="figma-drawer-notes">
                                 {m.properties && (
                                   <div className="figma-drawer-properties">
                                     <span className="figma-drawer-prop-title">Thuộc tính:</span>
@@ -958,6 +959,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                     <p className="figma-drawer-desc-text">{m.description}</p>
                                   </div>
                                 )}
+                                </div>
+                                </div>
                               </div>
                             </td>
                           </tr>
