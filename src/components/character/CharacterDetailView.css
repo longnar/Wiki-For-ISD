@@ -720,6 +720,10 @@
   text-align: left;
   font-weight: 700;
   padding-left: 14px !important;
+  /* tên chiêu dạng "Tên trong game (236L)" có thể dài -> cho xuống dòng thay vì kéo giãn cả bảng */
+  white-space: normal;
+  min-width: 200px;
+  max-width: 340px;
 }
 
 .col-move-title {
@@ -858,6 +862,27 @@
 }
 
 /* Sub-panel mở rộng trong Table */
+/* Hàng ghi chú mở rộng nằm ngay dưới đòn được bấm "Xem Thêm" */
+.figma-framedata-table tr.figma-expanded-row td.figma-expanded-cell {
+  padding: 0;
+  white-space: normal;
+  text-align: left;
+  position: static;
+  box-shadow: none;
+  background: transparent;
+}
+
+.figma-framedata-table tr.figma-expanded-row:hover td {
+  background: transparent;
+}
+
+/* Bảng stance lồng bên trong không dùng cột dính của bảng ngoài */
+.figma-framedata-table .figma-expanded-cell td:first-child,
+.figma-framedata-table .figma-expanded-cell th:first-child {
+  position: static;
+  box-shadow: none;
+}
+
 .figma-table-expanded-drawer {
   background: rgba(16, 45, 72, 0.75);
   border-bottom: 2px solid rgba(56, 189, 248, 0.5);

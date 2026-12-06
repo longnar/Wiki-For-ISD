@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
 import { getFallbackDetails } from '../../data/characterFallbackData';
@@ -828,7 +828,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                       const hasDetails = Boolean(m.properties || m.description || m.stances || m.hitbox_url);
 
                       return (
-                        <tr key={m.id || m.CHAR_MOVE} className={isExpanded ? 'row-expanded' : ''}>
+                        <Fragment key={m.id || m.CHAR_MOVE}>
+                        <tr className={isExpanded ? 'row-expanded' : ''}>
                           <td className="col-move-name">
                             <div className="col-move-title-wrap">
                               <span className="col-move-title">{m.CHAR_MOVE}</span>
@@ -860,8 +861,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                           <td>{m.START_UP ? `${m.START_UP}f` : '-'}</td>
                           <td>{m.ACTIVE ? `${m.ACTIVE}f` : '-'}</td>
                           <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
-                          <td className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</td>
-                          <td className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</td>
+                          <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
+                          <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
                           <td>{m.INVULNERABILITY || 'None'}</td>
                           <td>
                             {hasDetails ? (
@@ -900,6 +901,115 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                             </td>
                           )}
                         </tr>
+                        {/* Ghi chú mở rộng hiện ngay dưới đòn được bấm "Xem Thêm" */}
+                        {isExpanded && (
+                          <tr className="figma-expanded-row">
+                            <td className="figma-expanded-cell" colSpan={isAuthenticated ? 11 : 10}>
+                              <div className="figma-table-expanded-drawer">
+                                <div className="figma-drawer-header">
+                                  <strong>Ghi chú chiêu thức: {m.CHAR_MOVE}</strong>
+                                  {m.version && <span className="figma-drawer-version-tag">Phiên bản: {m.version}</span>}
+                                </div>
+
+                                {/* Bảng stances nếu có */}
+                                {Array.isArray(m.stances) && m.stances.length > 0 && (
+                                  <div className="figma-drawer-stances-wrap">
+                                    <span className="figma-drawer-subheading">Các biến thể Stance:</span>
+                                    <table className="figma-substance-table">
+                                      <thead>
+                                        <tr>
+                                          <th>Stance</th>
+                                          <th>Damage</th>
+                                          <th>Guard</th>
+                                          <th>Startup</th>
+                                          <th>Active</th>
+                                          <th>Recovery</th>
+                                          <th>On Block</th>
+                                          <th>On Hit</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        {m.stances.map((st, idx) => (
+                                          <tr key={idx}>
+                                            <td style={{ fontWeight: 'bold', color: '#7dd3fc' }}>{st.name}</td>
+                                            <td>{st.damage}</td>
+                                            <td><span className={getGuardClass(st.guard)}>{st.guard || 'Mid'}</span></td>
+                                            <td>{st.startup}f</td>
+                                            <td>{st.active}f</td>
+                                            <td>{st.recovery}f</td>
+                                            <td><span className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</span></td>
+                                            <td><span className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</span></td>
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                )}
+
+                                {/* Khung va chạm Hitbox trong Drawer */}
+                                {getHitboxList(m).length > 0 && (
+                                  <div className="figma-drawer-hitbox-section">
+                                    <span className="figma-drawer-subheading">Khung Va Chạm (Hitbox Frame):</span>
+                                    <div className="figma-hitbox-thumbnails-grid" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                      {getHitboxList(m).map((hUrl, hIdx) => (
+                                        <div
+                                          key={hIdx}
+                                          className="figma-drawer-hitbox-preview"
+                                          onClick={() =>
+                                            setActiveHitboxModal({
+                                              url: hUrl,
+                                              name: `${m.CHAR_MOVE} (Frame ${hIdx + 1})`,
+                                              caption: m.hitbox_caption,
+                                              version: m.version
+                                            })
+                                          }
+                                          title="Bấm vào để phóng to toàn màn hình"
+                                          style={{ position: 'relative' }}
+                                        >
+                                          <img src={hUrl} alt={`Hitbox ${m.CHAR_MOVE} frame ${hIdx + 1}`} className="figma-drawer-hitbox-img" />
+                                          {getHitboxList(m).length > 1 && (
+                                            <span style={{
+                                              position: 'absolute',
+                                              top: '4px',
+                                              left: '4px',
+                                              background: 'rgba(0,0,0,0.75)',
+                                              color: '#38bdf8',
+                                              fontSize: '11px',
+                                              fontWeight: 'bold',
+                                              padding: '2px 6px',
+                                              borderRadius: '4px'
+                                            }}>F{hIdx + 1}</span>
+                                          )}
+                                          <div className="figma-drawer-hitbox-overlay">
+                                            <span>🔍 Xem Frame {hIdx + 1}</span>
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                    {m.hitbox_caption && (
+                                      <span className="figma-drawer-hitbox-caption">💡 {m.hitbox_caption}</span>
+                                    )}
+                                  </div>
+                                )}
+
+                                {m.properties && (
+                                  <div className="figma-drawer-properties">
+                                    <span className="figma-drawer-prop-title">Thuộc tính / Properties:</span>
+                                    <p className="figma-drawer-prop-text">• {m.properties}</p>
+                                  </div>
+                                )}
+
+                                {m.description && (
+                                  <div className="figma-drawer-description">
+                                    <span className="figma-drawer-prop-title">Chiến thuật sử dụng:</span>
+                                    <p className="figma-drawer-desc-text">{m.description}</p>
+                                  </div>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                        </Fragment>
                       );
                     })}
 
@@ -912,116 +1022,6 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                     )}
                   </tbody>
                 </table>
-
-                {/* Sub-panels cho các hàng mở rộng */}
-                {filteredMoves.map((m) => {
-                  const isExpanded = expandedMoveIds.has(m.id || m.CHAR_MOVE);
-                  if (!isExpanded) return null;
-
-                  return (
-                    <div key={`exp-${m.id || m.CHAR_MOVE}`} className="figma-table-expanded-drawer">
-                      <div className="figma-drawer-header">
-                        <strong>Ghi chú chiêu thức: {m.CHAR_MOVE}</strong>
-                        {m.version && <span className="figma-drawer-version-tag">Phiên bản: {m.version}</span>}
-                      </div>
-
-                      {/* Bảng stances nếu có */}
-                      {Array.isArray(m.stances) && m.stances.length > 0 && (
-                        <div className="figma-drawer-stances-wrap">
-                          <span className="figma-drawer-subheading">Các biến thể Stance:</span>
-                          <table className="figma-substance-table">
-                            <thead>
-                              <tr>
-                                <th>Stance</th>
-                                <th>Damage</th>
-                                <th>Guard</th>
-                                <th>Startup</th>
-                                <th>Active</th>
-                                <th>Recovery</th>
-                                <th>On Block</th>
-                                <th>On Hit</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {m.stances.map((st, idx) => (
-                                <tr key={idx}>
-                                  <td style={{ fontWeight: 'bold', color: '#7dd3fc' }}>{st.name}</td>
-                                  <td>{st.damage}</td>
-                                  <td><span className={getGuardClass(st.guard)}>{st.guard || 'Mid'}</span></td>
-                                  <td>{st.startup}f</td>
-                                  <td>{st.active}f</td>
-                                  <td>{st.recovery}f</td>
-                                  <td className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</td>
-                                  <td className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-
-                      {/* Khung va chạm Hitbox trong Drawer */}
-                      {getHitboxList(m).length > 0 && (
-                        <div className="figma-drawer-hitbox-section">
-                          <span className="figma-drawer-subheading">Khung Va Chạm (Hitbox Frame):</span>
-                          <div className="figma-hitbox-thumbnails-grid" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                            {getHitboxList(m).map((hUrl, hIdx) => (
-                              <div
-                                key={hIdx}
-                                className="figma-drawer-hitbox-preview"
-                                onClick={() =>
-                                  setActiveHitboxModal({
-                                    url: hUrl,
-                                    name: `${m.CHAR_MOVE} (Frame ${hIdx + 1})`,
-                                    caption: m.hitbox_caption,
-                                    version: m.version
-                                  })
-                                }
-                                title="Bấm vào để phóng to toàn màn hình"
-                                style={{ position: 'relative' }}
-                              >
-                                <img src={hUrl} alt={`Hitbox ${m.CHAR_MOVE} frame ${hIdx + 1}`} className="figma-drawer-hitbox-img" />
-                                {getHitboxList(m).length > 1 && (
-                                  <span style={{
-                                    position: 'absolute',
-                                    top: '4px',
-                                    left: '4px',
-                                    background: 'rgba(0,0,0,0.75)',
-                                    color: '#38bdf8',
-                                    fontSize: '11px',
-                                    fontWeight: 'bold',
-                                    padding: '2px 6px',
-                                    borderRadius: '4px'
-                                  }}>F{hIdx + 1}</span>
-                                )}
-                                <div className="figma-drawer-hitbox-overlay">
-                                  <span>🔍 Xem Frame {hIdx + 1}</span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                          {m.hitbox_caption && (
-                            <span className="figma-drawer-hitbox-caption">💡 {m.hitbox_caption}</span>
-                          )}
-                        </div>
-                      )}
-
-                      {m.properties && (
-                        <div className="figma-drawer-properties">
-                          <span className="figma-drawer-prop-title">Thuộc tính / Properties:</span>
-                          <p className="figma-drawer-prop-text">• {m.properties}</p>
-                        </div>
-                      )}
-
-                      {m.description && (
-                        <div className="figma-drawer-description">
-                          <span className="figma-drawer-prop-title">Chiến thuật sử dụng:</span>
-                          <p className="figma-drawer-desc-text">{m.description}</p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
               </div>
             )}
 
@@ -1183,8 +1183,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                     <td>{st.startup}f</td>
                                     <td>{st.active}f</td>
                                     <td>{st.recovery}f</td>
-                                    <td className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</td>
-                                    <td className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</td>
+                                    <td><span className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</span></td>
+                                    <td><span className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</span></td>
                                     <td>{m.INVULNERABILITY || 'None'}</td>
                                   </tr>
                                 ))
@@ -1196,8 +1196,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                   <td>{m.START_UP ? `${m.START_UP}f` : '-'}</td>
                                   <td>{m.ACTIVE ? `${m.ACTIVE}f` : '-'}</td>
                                   <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
-                                  <td className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</td>
-                                  <td className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</td>
+                                  <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
+                                  <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
                                   <td>{m.INVULNERABILITY || 'None'}</td>
                                 </tr>
                               )}
