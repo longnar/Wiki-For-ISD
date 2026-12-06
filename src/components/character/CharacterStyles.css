@@ -310,7 +310,7 @@
 .figma-showcase-title {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   color: #7dd3fc;
   text-transform: uppercase;
@@ -332,7 +332,7 @@
   flex-direction: column;
   gap: 12px;
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 22px;
   color: rgba(255, 255, 255, 0.95);
   line-height: 1.45;
 }
@@ -345,7 +345,7 @@
   color: #7dd3fc;
   font-weight: 700;
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: 0.02em;
 }
 
@@ -1304,7 +1304,7 @@
   }
 
   .figma-showcase-props {
-    font-size: 15px;
+    font-size: 17px;
     gap: 8px;
   }
 
@@ -1354,12 +1354,14 @@
 
   .figma-showcase-char-name {
     margin: 4px 0 12px;
-    font-size: 26px;
+    font-size: 32px;
   }
 
+  /* Font pixel Coder's Crux ở 16px nhìn như chữ 11-12px -> tăng lên 20px cho dễ đọc trên laptop */
   .figma-showcase-props {
-    gap: 8px;
-    font-size: 16px;
+    gap: 10px;
+    font-size: 20px;
+    line-height: 1.4;
   }
 
   .figma-more-info-btn {
