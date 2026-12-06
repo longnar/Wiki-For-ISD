@@ -265,9 +265,11 @@ function fmtDamage(parts) {
   if (groups.length === 1 && groups[0][1] > 1) return `${groups[0][0]}x${groups[0][1]}`;
   return `${parts.reduce((x, y) => x + y, 0)}(${groups.map(([d, n]) => n > 1 ? `${d}x${n}` : d).join(', ')})`;
 }
-// Tên chiêu theo Mizuumi + gộp follow-up/cinematic vào chiêu gốc (bảng database/data/mizuumi_names.json)
+// Tên chiêu: chuẩn theo command list trong game (tên trong Moveset, theo input); Mizuumi chỉ dùng cho
+// phần game không đặt tên (ký hiệu follow-up 236L~L, stance c./g....). Gộp follow-up/cinematic vào chiêu gốc.
+// Bảng: database/data/mizuumi_names.json
 const MIZUUMI = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'mizuumi_names.json'), 'utf8'));
-function applyMizuumi(ch, moves) {
+function applyMizuumi(ch, moves, gameNames) {
   const cfg = MIZUUMI[ch] || {};
   const used = new Set();
   const byInput = new Map(moves.map(m => [m.input, m]));
@@ -303,8 +305,16 @@ function applyMizuumi(ch, moves) {
       continue;
     }
     const base = m.input.replace(/\s*\([^)]*\)\s*$/, '');
+    // "@" / "{name}" = tên trong command list của game ứng với input gốc
+    // "@" = tên game của input gốc; trong chuỗi "=..." thì "{name}" = tên game của input gốc, "{236L}" = tên game của input đó
+    const gameName = key => {
+      const n = gameNames[key];
+      if (!n) throw new Error(`mizuumi_names.json: ${ch} "${m.input}" cần tên game của "${key}" nhưng game không có`);
+      return n;
+    };
     const [nm, label] = v.split('|');
-    const display = v.startsWith('=') ? v.slice(1) : `${nm}${label ? ' – ' + label : ''} (${base})`;
+    const display = v.startsWith('=') ? v.slice(1).replace(/\{([^}]+)\}/g, (_, k) => gameName(k === 'name' ? base : k))
+      : `${nm === '@' ? gameName(base) : nm}${label ? ' – ' + label : ''} (${base})`;
     if (display !== m.CHAR_MOVE) m.aliases = [...new Set([...(m.aliases || []), m.CHAR_MOVE])];
     m.CHAR_MOVE = display;
     if (m.properties) m.properties = m.properties.split(', ').filter(x => !/^Biến thể/.test(x)).join(', ') || null;
@@ -487,7 +497,21 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const g = moves.find(m => m.state === 'Grab'), t = moves.find(m => m.state === 'Throw');
   // state Grab = đòn túm (startup), state Throw = hoạt ảnh ném (damage) -> gộp thành 1 dòng
   if (g && t) { g.CHAR_MOVE = UNIVERSAL.Throw; g.input = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
-  applyMizuumi(ch, moves);
+  // tên trong command list của game theo input ("236L" -> "Acrobatic Array")
+  // Game tra tên theo key "<Nhân vật>_<animation>_Name" trong general.dat trước, không có mới dùng displayName
+  // của Moveset (vd Aki QCB_L: displayName chép nhầm "Good Boy", command list hiện "Bad boy").
+  // Koyori có 2 bộ chiêu: *C = Chemistry (Mizuumi ghi "c.236L"), *E = Gadget ("g.236L").
+  const gameNames = {};
+  for (const [anim, ms] of Object.entries(moveset)) {
+    const n = notationOf(ms);
+    const nm = (LOC[`${ch}_${anim}_Name`] || ms.displayName || '').replace(/<[^>]+>/g, '').replace(/^['"](.*)['"]$/, '$1').trim();
+    if (!n || !nm || /_Name$/.test(nm)) continue;
+    const mode = ch === 'Koyori' && (anim.match(/^(?:QC[FB]_[LMH]|DD_S|JS)(C|E)$/) || [])[1];
+    const key = mode ? n.replace(/^(j\.)?/, `$1${mode === 'C' ? 'c' : 'g'}.`) : n;
+    if (!gameNames[key]) gameNames[key] = nm;
+  }
+  if (process.env.DUMP_GAME_NAMES) console.error(ch, JSON.stringify(gameNames));
+  applyMizuumi(ch, moves, gameNames);
   result[ch] = { wikiId, moves };
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];

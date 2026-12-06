@@ -69,7 +69,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   ├── sync_all_moves.js      # Đồng bộ moves từ src/data/characterFallbackData.js vào DB
 │   ├── import_game_framedata.js # Nhập data/game_framedata.json vào character_moves (mặc định chạy thử, --apply để ghi)
 │   ├── data/game_framedata.json # Frame data 13 nhân vật trích từ file game (Idol Showdown 6.0.2)
-│   ├── data/mizuumi_names.json # Tên chiêu theo Mizuumi Wiki + quy tắc gộp follow-up (extractor đọc file này)
+│   ├── data/mizuumi_names.json # Quy tắc đặt tên (theo command list game) + gộp follow-up (extractor đọc file này)
 │   ├── tools/extract_game_framedata.js # Sinh lại game_framedata.json từ bản export AssetRipper của game
 │   └── update_admin_password.js
 ├── docs/                      # ARCHITECTURE.md, DATABASE.md, DEPLOY_AIVEN.md, tài liệu .docx
@@ -130,9 +130,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 
 - `character_moves.DAMAGE` là VARCHAR(100) từ migration 010: ghi damage kiểu Mizuumi (`140(40, 100)`, `20x3`).
   `ADV_ON_HIT` là VARCHAR (migration 008) để chứa `SKD`, `HKD`, `Launch`, `OTG`...
-- Tên chiêu: số liệu lấy từ game, **tên lấy theo Mizuumi** (`database/data/mizuumi_names.json`, khóa = input của
-  đòn trong game). Follow-up tự động khi trúng/cinematic được gộp vào chiêu gốc, không tách dòng riêng.
-  Thêm/đổi tên → sửa file này rồi chạy lại extractor (cần bản export game ở máy có game).
+- Tên chiêu: **chuẩn theo command list trong game** (general.dat key `<Nhân vật>_<animation>_Name`, ưu tiên hơn
+  displayName của Moveset). Mizuumi chỉ dùng cho phần game không đặt tên (ký hiệu follow-up `236L~L`, stance Koyori
+  `c.`/`g.`, nhãn SSR); Mizuumi hay gộp nhiều nút thành 1 tên → không theo Mizuumi ở đó. Bảng quy tắc:
+  `database/data/mizuumi_names.json` (khóa = input của đòn trong game). Follow-up tự động khi trúng/cinematic được
+  gộp vào chiêu gốc, không tách dòng riêng. Sửa file này rồi chạy lại extractor (cần bản export game).
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.

@@ -221,7 +221,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Yukkuri Flip – SSR (22L)",
+          "CHAR_MOVE": "Yukkuri Flip (Light) – SSR (22L)",
           "input": "22L (Pachi Lucky)",
           "aliases": [
             "Pachi Lucky",
@@ -241,7 +241,7 @@
           "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
         },
         {
-          "CHAR_MOVE": "Yukkuri Flip (22L)",
+          "CHAR_MOVE": "Yukkuri Flip (Light) (22L)",
           "input": "22L (Pachi)",
           "aliases": [
             "Pachi L",
@@ -261,7 +261,7 @@
           "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
         },
         {
-          "CHAR_MOVE": "Yukkuri Flip – SSR (22M)",
+          "CHAR_MOVE": "Yukkuri Flip (Medium) – SSR (22M)",
           "input": "22M (Pachi Lucky)",
           "aliases": [
             "Pachi M Lucky",
@@ -281,7 +281,7 @@
           "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
         },
         {
-          "CHAR_MOVE": "Yukkuri Flip (22M)",
+          "CHAR_MOVE": "Yukkuri Flip (Medium) (22M)",
           "input": "22M (Pachi)",
           "aliases": [
             "Pachi M",
@@ -301,7 +301,7 @@
           "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
         },
         {
-          "CHAR_MOVE": "Yukkuri Flip (22H)",
+          "CHAR_MOVE": "Shin Yukkuri Flip (22H)",
           "input": "22H",
           "name": "Shin Yukkuri Flip",
           "move_type": "special",
@@ -314,10 +314,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable, EX, Tốn meter, Follow-up khi trúng: startup 2f – damage 70",
-          "description": "Shin Yukkuri Flip: An invincible flip kick in Yukkuri form that leaves Fubuki airborne. It can get her out of a tricky spot on defense, but has a long recovery.",
-          "aliases": [
-            "Shin Yukkuri Flip (22H)"
-          ]
+          "description": "Shin Yukkuri Flip: An invincible flip kick in Yukkuri form that leaves Fubuki airborne. It can get her out of a tricky spot on defense, but has a long recovery."
         },
         {
           "CHAR_MOVE": "Burger Fox (22S)",
@@ -336,7 +333,7 @@
           "description": "Burger Fox: A juicy buff that grants guaranteed SSR Luck for Fubuki's next special attack."
         },
         {
-          "CHAR_MOVE": "Blizzard Swirl – SSR (214L)",
+          "CHAR_MOVE": "Blizzard Swirl (Short) – SSR (214L)",
           "input": "214L (Tail Lucky)",
           "aliases": [
             "Tail Lucky",
@@ -356,7 +353,7 @@
           "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
         },
         {
-          "CHAR_MOVE": "Blizzard Swirl (214L)",
+          "CHAR_MOVE": "Blizzard Swirl (Short) (214L)",
           "input": "214L (Tail Swirl)",
           "aliases": [
             "Tail Swirl L",
@@ -376,7 +373,7 @@
           "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
         },
         {
-          "CHAR_MOVE": "Blizzard Swirl – SSR (214M)",
+          "CHAR_MOVE": "Blizzard Swirl (Far) – SSR (214M)",
           "input": "214M (Tail Lucky)",
           "aliases": [
             "Tail Lucky M",
@@ -396,7 +393,7 @@
           "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
         },
         {
-          "CHAR_MOVE": "Blizzard Swirl (214M)",
+          "CHAR_MOVE": "Blizzard Swirl (Far) (214M)",
           "input": "214M (Tail Swirl)",
           "aliases": [
             "Tail Swirl M",
@@ -416,7 +413,7 @@
           "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
         },
         {
-          "CHAR_MOVE": "Blizzard Swirl (214H)",
+          "CHAR_MOVE": "Rising Blizzard (214H)",
           "input": "214H",
           "name": "Rising Blizzard",
           "move_type": "special",
@@ -429,13 +426,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "5 hits (active 2,2,2,2,2; damage 25+25+28+30+40), EX, Tốn meter",
-          "description": "Rising Blizzard: A rising tail spin that is good for extending or ending combos, especially near the corner.",
-          "aliases": [
-            "Rising Blizzard (214H)"
-          ]
+          "description": "Rising Blizzard: A rising tail spin that is good for extending or ending combos, especially near the corner."
         },
         {
-          "CHAR_MOVE": "Orunyanke – SSR (236L)",
+          "CHAR_MOVE": "Oruyanke (Slow) – SSR (236L)",
           "input": "236L (Sukonbu)",
           "aliases": [
             "Sukonbu",
@@ -455,11 +449,10 @@
           "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
         },
         {
-          "CHAR_MOVE": "Orunyanke (236L)",
+          "CHAR_MOVE": "Oruyanke (Slow) (236L)",
           "input": "236L",
           "aliases": [
-            "Oruyanke L",
-            "Oruyanke (Slow) (236L)"
+            "Oruyanke L"
           ],
           "name": "Oruyanke (Slow)",
           "move_type": "special",
@@ -475,7 +468,7 @@
           "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
         },
         {
-          "CHAR_MOVE": "Orunyanke – SSR (236M)",
+          "CHAR_MOVE": "Oruyanke (Fast) – SSR (236M)",
           "input": "236M (Sukonbu)",
           "aliases": [
             "Sukonbu M",
@@ -495,11 +488,10 @@
           "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
         },
         {
-          "CHAR_MOVE": "Orunyanke (236M)",
+          "CHAR_MOVE": "Oruyanke (Fast) (236M)",
           "input": "236M",
           "aliases": [
-            "Oruyanke M",
-            "Oruyanke (Fast) (236M)"
+            "Oruyanke M"
           ],
           "name": "Oruyanke (Fast)",
           "move_type": "special",
@@ -515,7 +507,7 @@
           "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
         },
         {
-          "CHAR_MOVE": "Orunyanke (236H)",
+          "CHAR_MOVE": "Kon-cob (236H)",
           "input": "236H",
           "name": "Kon-cob",
           "move_type": "special",
@@ -528,10 +520,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f13), Đạn: Corncob 60, EX, Tốn meter",
-          "description": "Kon-cob: A husky corn projectile that plows through one-hit projectiles. It keeps the opponent stunned for a long time when it connects.",
-          "aliases": [
-            "Kon-cob (236H)"
-          ]
+          "description": "Kon-cob: A husky corn projectile that plows through one-hit projectiles. It keeps the opponent stunned for a long time when it connects."
         },
         {
           "CHAR_MOVE": "Aerial Blizzard – SSR (j.214L)",
@@ -572,7 +561,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Kurokami (236S)",
+          "CHAR_MOVE": "Kurokami! (236S)",
           "input": "236S",
           "name": "Kurokami!",
           "move_type": "super",
@@ -585,10 +574,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f114), Đạn: Fubuki slash 20, Ultimate, Super freeze 107f (startup tính sau freeze), Tốn meter",
-          "description": "Kurokami!: A blisteringly fast slash projectile in Fubuki's Kurokami transformation. If the slash lands, Kurokami unleashes a devastating followup assault on her opponent. This attack's combination of invincible startup, high-speed, and range is perfect for contesting projectiles and attacks.",
-          "aliases": [
-            "Kurokami! (236S)"
-          ]
+          "description": "Kurokami!: A blisteringly fast slash projectile in Fubuki's Kurokami transformation. If the slash lands, Kurokami unleashes a devastating followup assault on her opponent. This attack's combination of invincible startup, high-speed, and range is perfect for contesting projectiles and attacks."
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -858,7 +844,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Super Koro Punch (22L)",
+          "CHAR_MOVE": "Super Koro Punch (Short) (22L)",
           "input": "22L",
           "name": "Super Koro Punch (Short)",
           "move_type": "special",
@@ -871,13 +857,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
-          "description": "Super Koro Punch (Short): A quick 8-bit anti-air uppercut that leaves Korone airborne.",
-          "aliases": [
-            "Super Koro Punch (Short) (22L)"
-          ]
+          "description": "Super Koro Punch (Short): A quick 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "Super Koro Punch (22M)",
+          "CHAR_MOVE": "Super Koro Punch (High) (22M)",
           "input": "22M",
           "name": "Super Koro Punch (High)",
           "move_type": "special",
@@ -890,13 +873,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "3 hits (active 4,4,4; damage 46+46+46), Air Unblockable",
-          "description": "Super Koro Punch (High): A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne.",
-          "aliases": [
-            "Super Koro Punch (High) (22M)"
-          ]
+          "description": "Super Koro Punch (High): A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "Super Koro Punch (22H)",
+          "CHAR_MOVE": "Super Koro Punch 64 (22H)",
           "input": "22H",
           "name": "Super Koro Punch 64",
           "move_type": "special",
@@ -909,13 +889,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "5 hits (active 3,3,3,3,3; damage 28+28+28+28+28), Air Unblockable, EX, Super freeze 61f (startup tính sau freeze), Tốn meter",
-          "description": "Super Koro Punch 64: An invincible 8-bit uppercut that leaves Korone airborne.",
-          "aliases": [
-            "Super Koro Punch 64 (22H)"
-          ]
+          "description": "Super Koro Punch 64: An invincible 8-bit uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "DOOG (214L)",
+          "CHAR_MOVE": "DOOG (Short) (214L)",
           "input": "214L",
           "name": "DOOG (Short)",
           "move_type": "special",
@@ -928,13 +905,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 3,3; damage 10+10)",
-          "description": "DOOG (Short): An advancing multi-hit chainsaw attack that knocks the opponent down.",
-          "aliases": [
-            "DOOG (Short) (214L)"
-          ]
+          "description": "DOOG (Short): An advancing multi-hit chainsaw attack that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "DOOG (214M)",
+          "CHAR_MOVE": "DOOG (Far) (214M)",
           "input": "214M",
           "name": "DOOG (Far)",
           "move_type": "special",
@@ -947,13 +921,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "4 hits (active 3,3,3,3; damage 8+8+8+8)",
-          "description": "DOOG (Far): A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down.",
-          "aliases": [
-            "DOOG (Far) (214M)"
-          ]
+          "description": "DOOG (Far): A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "DOOG (214H)",
+          "CHAR_MOVE": "DOOG ETERNAL (214H)",
           "input": "214H",
           "name": "DOOG ETERNAL",
           "move_type": "special",
@@ -966,13 +937,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "9 hits (active 3,3,3,3,3,3,3,3,4; damage 5+5+5+5+5+5+5+5+20), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "DOOG ETERNAL: A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward.",
-          "aliases": [
-            "DOOG ETERNAL (214H)"
-          ]
+          "description": "DOOG ETERNAL: A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward."
         },
         {
-          "CHAR_MOVE": "Yubi! (236L)",
+          "CHAR_MOVE": "Yubi! (Slow) (236L)",
           "input": "236L",
           "name": "Yubi! (Slow)",
           "move_type": "special",
@@ -985,13 +953,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f18), Đạn: Korone Yubi L 60",
-          "description": "Yubi! (Slow): A forward-moving \"finger-gun\" projectile that controls ground space.",
-          "aliases": [
-            "Yubi! (Slow) (236L)"
-          ]
+          "description": "Yubi! (Slow): A forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "Yubi! (236M)",
+          "CHAR_MOVE": "Yubi! (Fast) (236M)",
           "input": "236M",
           "name": "Yubi! (Fast)",
           "move_type": "special",
@@ -1004,13 +969,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f16), Đạn: Korone Yubi M 60",
-          "description": "Yubi! (Fast): A fast, forward-moving \"finger-gun\" projectile that controls ground space.",
-          "aliases": [
-            "Yubi! (Fast) (236M)"
-          ]
+          "description": "Yubi! (Fast): A fast, forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "Yubi! (236H)",
+          "CHAR_MOVE": "Yubi Yubi! (236H)",
           "input": "236H",
           "name": "Yubi Yubi!",
           "move_type": "special",
@@ -1023,10 +985,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f13), Đạn: Korone Yubi EX 75, EX, Tốn meter",
-          "description": "Yubi Yubi!: A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles.",
-          "aliases": [
-            "Yubi Yubi! (236H)"
-          ]
+          "description": "Yubi Yubi!: A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles."
         },
         {
           "CHAR_MOVE": "DOOG From Above (j.214L)",
@@ -1045,7 +1004,7 @@
           "description": "DOOG From Above: A diving chainsaw assault from the air."
         },
         {
-          "CHAR_MOVE": "Furious Claws (214S)",
+          "CHAR_MOVE": "Put your claws up! (214S)",
           "input": "214S",
           "name": "Put your claws up!",
           "move_type": "super",
@@ -1058,10 +1017,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "5 hits (active 8,6,6,6,6; damage 40+35+35+35+67), Ultimate, Tốn meter",
-          "description": "Put your claws up!: A rising uppercut barrage of claws that sends the opponent to the top.",
-          "aliases": [
-            "Put your claws up! (214S)"
-          ]
+          "description": "Put your claws up!: A rising uppercut barrage of claws that sends the opponent to the top."
         },
         {
           "CHAR_MOVE": "X-Potato (236S)",
@@ -1366,7 +1322,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "A-chan! (22L)",
+          "CHAR_MOVE": "A-ssist! (22L)",
           "input": "22L",
           "name": "A-ssist!",
           "move_type": "special",
@@ -1379,13 +1335,10 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f1)",
-          "description": "A-ssist!: A-chan appears to boost Sora upward.",
-          "aliases": [
-            "A-ssist! (22L)"
-          ]
+          "description": "A-ssist!: A-chan appears to boost Sora upward."
         },
         {
-          "CHAR_MOVE": "A-chan! (22M)",
+          "CHAR_MOVE": "A-egis Reflector! (22M)",
           "input": "22M",
           "name": "A-egis Reflector!",
           "move_type": "special",
@@ -1398,13 +1351,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f6), Đạn: Achan reflector 30, Hất nhẹ lên (knockback dọc 2)",
-          "description": "A-egis Reflector!: A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles.",
-          "aliases": [
-            "A-egis Reflector! (22M)"
-          ]
+          "description": "A-egis Reflector!: A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles."
         },
         {
-          "CHAR_MOVE": "A-chan! (22H)",
+          "CHAR_MOVE": "A-nnotations! (22H)",
           "input": "22H",
           "name": "A-nnotations!",
           "move_type": "special",
@@ -1417,10 +1367,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f1), Đạn: Achan walk 15, EX, Tốn meter",
-          "description": "A-nnotations!: A-chan travels forward to pressure the opponent with her intense note-taking.",
-          "aliases": [
-            "A-nnotations! (22H)"
-          ]
+          "description": "A-nnotations!: A-chan travels forward to pressure the opponent with her intense note-taking."
         },
         {
           "CHAR_MOVE": "Rakka-Chan (22S)",
@@ -1439,7 +1386,7 @@
           "description": "Rakka-Chan: An advancing ground slam that hits at such a force that it knocks down opponents."
         },
         {
-          "CHAR_MOVE": "Re:Play (214L)",
+          "CHAR_MOVE": "Re:Play (Stationary) (214L)",
           "input": "214L (Set Mine)",
           "aliases": [
             "SetMine",
@@ -1459,7 +1406,7 @@
           "description": "Re:Play (Stationary): A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it."
         },
         {
-          "CHAR_MOVE": "Re:Play (214M)",
+          "CHAR_MOVE": "Re:Play (Traveling) (214M)",
           "input": "214M (Set Mine)",
           "aliases": [
             "SetMineM",
@@ -1479,7 +1426,7 @@
           "description": "Re:Play (Traveling): A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it."
         },
         {
-          "CHAR_MOVE": "Re:Play (214H)",
+          "CHAR_MOVE": "Role:Play (214H)",
           "input": "214H",
           "name": "Role:Play",
           "move_type": "special",
@@ -1492,13 +1439,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f11), Đạn: SoraMineEXDet 120, EX, Tốn meter",
-          "description": "Role:Play: A fast-flying musical mine from Sora's piano that detonates on contact.",
-          "aliases": [
-            "Role:Play (214H)"
-          ]
+          "description": "Role:Play: A fast-flying musical mine from Sora's piano that detonates on contact."
         },
         {
-          "CHAR_MOVE": "On Stage! (236L)",
+          "CHAR_MOVE": "On Stage! (Low) (236L)",
           "input": "236L",
           "name": "On Stage! (Low)",
           "move_type": "special",
@@ -1511,13 +1455,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f18), Đạn: SoraProjectile1 70",
-          "description": "On Stage! (Low): A slow, low-traveling note projectile that gains more hits as it travels.",
-          "aliases": [
-            "On Stage! (Low) (236L)"
-          ]
+          "description": "On Stage! (Low): A slow, low-traveling note projectile that gains more hits as it travels."
         },
         {
-          "CHAR_MOVE": "On Stage! (236M)",
+          "CHAR_MOVE": "On Stage! (High) (236M)",
           "input": "236M",
           "name": "On Stage! (High)",
           "move_type": "special",
@@ -1530,13 +1471,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f15), Đạn: SoraProjectile2 18",
-          "description": "On Stage! (High): A fast, high-traveling note projectile.",
-          "aliases": [
-            "On Stage! (High) (236M)"
-          ]
+          "description": "On Stage! (High): A fast, high-traveling note projectile."
         },
         {
-          "CHAR_MOVE": "On Stage! (236H)",
+          "CHAR_MOVE": "Parallel Time (236H)",
           "input": "236H",
           "name": "Parallel Time",
           "move_type": "special",
@@ -1549,10 +1487,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f15), Đạn: SoraProjectile3 35, EX, Tốn meter",
-          "description": "Parallel Time: A heavy, multi-hit note projectile with a slow travel speed.",
-          "aliases": [
-            "Parallel Time (236H)"
-          ]
+          "description": "Parallel Time: A heavy, multi-hit note projectile with a slow travel speed."
         },
         {
           "CHAR_MOVE": "Blue Sky Symphony (236S)",
@@ -1800,7 +1735,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Demon Cutter (22L)",
+          "CHAR_MOVE": "Demon Cutter (Grounded) (22L)",
           "input": "22L",
           "name": "Demon Cutter (Grounded)",
           "move_type": "special",
@@ -1813,13 +1748,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Demon Cutter (Grounded): A large slash that sends the opponent flying upward.",
-          "aliases": [
-            "Demon Cutter (Grounded) (22L)"
-          ]
+          "description": "Demon Cutter (Grounded): A large slash that sends the opponent flying upward."
         },
         {
-          "CHAR_MOVE": "Demon Cutter (22M)",
+          "CHAR_MOVE": "Demon Cutter (Rising) (22M)",
           "input": "22M",
           "name": "Demon Cutter (Rising)",
           "move_type": "special",
@@ -1832,13 +1764,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 6,4; damage 75+68), Air Unblockable, Trúng đòn tự chuyển sang follow-up",
-          "description": "Demon Cutter (Rising): A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward.",
-          "aliases": [
-            "Demon Cutter (Rising) (22M)"
-          ]
+          "description": "Demon Cutter (Rising): A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward."
         },
         {
-          "CHAR_MOVE": "Demon Cutter (22H)",
+          "CHAR_MOVE": "Shin Demon Cutter (22H)",
           "input": "22H",
           "name": "Shin Demon Cutter",
           "move_type": "special",
@@ -1851,10 +1780,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 5,11; damage 65+30), Air Unblockable, Hất nhẹ lên (knockback dọc 1), EX, Super freeze 30f (startup tính sau freeze), Tốn meter, Follow-up khi trúng: startup 16f – damage 65",
-          "description": "Shin Demon Cutter: An series of rising slashes that groundbounces the opponent.",
-          "aliases": [
-            "Shin Demon Cutter (22H)"
-          ]
+          "description": "Shin Demon Cutter: An series of rising slashes that groundbounces the opponent."
         },
         {
           "CHAR_MOVE": "Karma and Shiranui (22S)",
@@ -1873,7 +1799,7 @@
           "description": "Karma and Shiranui: An unblockable wisp projectile that does no damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack."
         },
         {
-          "CHAR_MOVE": "Oni Flip (214L)",
+          "CHAR_MOVE": "Oni Flip (Close) (214L)",
           "input": "214L",
           "name": "Oni Flip (Close)",
           "move_type": "special",
@@ -1886,13 +1812,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Oni Flip (Close): A quick flip-kick where Ayame hops a short distance forward.",
-          "aliases": [
-            "Oni Flip (Close) (214L)"
-          ]
+          "description": "Oni Flip (Close): A quick flip-kick where Ayame hops a short distance forward."
         },
         {
-          "CHAR_MOVE": "Oni Flip (214M)",
+          "CHAR_MOVE": "Oni Flip (Far) (214M)",
           "input": "214M",
           "name": "Oni Flip (Far)",
           "move_type": "special",
@@ -1905,13 +1828,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Oni Flip (Far): A quick flip attack where Ayame hops a midscreen distance forward.",
-          "aliases": [
-            "Oni Flip (Far) (214M)"
-          ]
+          "description": "Oni Flip (Far): A quick flip attack where Ayame hops a midscreen distance forward."
         },
         {
-          "CHAR_MOVE": "Oni Flip (214H)",
+          "CHAR_MOVE": "Shin Oni Flip (214H)",
           "input": "214H",
           "name": "Shin Oni Flip",
           "move_type": "special",
@@ -1924,13 +1844,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Shin Oni Flip: A quick flip attack in which Ayame hops forward a full screen distance.",
-          "aliases": [
-            "Shin Oni Flip (214H)"
-          ]
+          "description": "Shin Oni Flip: A quick flip attack in which Ayame hops forward a full screen distance."
         },
         {
-          "CHAR_MOVE": "Asura's Fury – Low (236L)",
+          "CHAR_MOVE": "Asura's Fury (Close) – Low (236L)",
           "input": "236L (Low)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
@@ -1943,13 +1860,10 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 3,2; damage 80+80), Follow-up khi trúng: startup 11f – damage 65",
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks.",
-          "aliases": [
-            "Asura's Fury (Close) – Low (236L)"
-          ]
+          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236L)",
+          "CHAR_MOVE": "Asura's Fury (Close) (236L)",
           "input": "236L",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
@@ -1962,13 +1876,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks.",
-          "aliases": [
-            "Asura's Fury (Close) (236L)"
-          ]
+          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236L~L)",
+          "CHAR_MOVE": "Asura's Fury (Close) (236L~L)",
           "input": "236L (rekka 2)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
@@ -1987,7 +1898,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236L~L~L)",
+          "CHAR_MOVE": "Asura's Fury (Close) (236L~L~L)",
           "input": "236L (rekka 3)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
@@ -2006,7 +1917,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236L~H)",
+          "CHAR_MOVE": "Asura's Fury (Close) (236L~H)",
           "input": "236L (Overhead)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
@@ -2025,7 +1936,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236M)",
+          "CHAR_MOVE": "Asura's Fury (Far) (236M)",
           "input": "236M",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
@@ -2038,13 +1949,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
-          "aliases": [
-            "Asura's Fury (Far) (236M)"
-          ]
+          "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236M~M)",
+          "CHAR_MOVE": "Asura's Fury (Far) (236M~M)",
           "input": "236M (rekka 2)",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
@@ -2063,7 +1971,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236M~M~M)",
+          "CHAR_MOVE": "Asura's Fury (Far) (236M~M~M)",
           "input": "236M (rekka 3)",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
@@ -2082,7 +1990,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236H)",
+          "CHAR_MOVE": "Rakshasa's Wrath (236H)",
           "input": "236H",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
@@ -2095,13 +2003,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "EX, Tốn meter",
-          "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low.",
-          "aliases": [
-            "Rakshasa's Wrath (236H)"
-          ]
+          "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low."
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236H~H)",
+          "CHAR_MOVE": "Rakshasa's Wrath (236H~H)",
           "input": "236H (rekka 2)",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
@@ -2120,7 +2025,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Asura's Fury (236H~H~H)",
+          "CHAR_MOVE": "Rakshasa's Wrath (236H~H~H)",
           "input": "236H (rekka 3)",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
@@ -2438,7 +2343,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Hoshispin – Horizontal (22L)",
+          "CHAR_MOVE": "Hoshispin (Horizontal) (22L)",
           "input": "22L",
           "name": "Hoshispin (Horizontal)",
           "move_type": "special",
@@ -2451,13 +2356,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable, Follow-up khi trúng: startup 32f – damage 86",
-          "description": "Hoshispin (Horizontal): A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents.",
-          "aliases": [
-            "Hoshispin (Horizontal) (22L)"
-          ]
+          "description": "Hoshispin (Horizontal): A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
         },
         {
-          "CHAR_MOVE": "Hoshispin – Vertical (22M)",
+          "CHAR_MOVE": "Hoshispin (Vertical) (22M)",
           "input": "22M",
           "name": "Hoshispin (Vertical)",
           "move_type": "special",
@@ -2470,10 +2372,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable, Follow-up khi trúng: startup 58f – damage 94",
-          "description": "Hoshispin (Vertical): A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents.",
-          "aliases": [
-            "Hoshispin (Vertical) (22M)"
-          ]
+          "description": "Hoshispin (Vertical): A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
         },
         {
           "CHAR_MOVE": "Psycho Hoshispin (22H)",
@@ -2591,7 +2490,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "SPACE for Virtual GHOST (214S)",
+          "CHAR_MOVE": "SPACE for Virtual GHOST (Air) (214S)",
           "input": "214S",
           "name": "SPACE for Virtual GHOST (Air)",
           "move_type": "super",
@@ -2604,10 +2503,7 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "Ultimate, Tốn meter, Follow-up khi trúng: startup 182f – damage 30",
-          "description": "SPACE for Virtual GHOST (Air): A high jump command grab that upon hit summons a comet to crash onto the opponent.",
-          "aliases": [
-            "SPACE for Virtual GHOST (Air) (214S)"
-          ]
+          "description": "SPACE for Virtual GHOST (Air): A high jump command grab that upon hit summons a comet to crash onto the opponent."
         },
         {
           "CHAR_MOVE": "SPACE for Virtual GHOST (236S)",
@@ -2893,7 +2789,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Tail-Grab (22L)",
+          "CHAR_MOVE": "Tail-Grab (High) (22L)",
           "input": "22L",
           "name": "Tail-Grab (High)",
           "move_type": "special",
@@ -2906,13 +2802,10 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "Unblockable, Follow-up khi trúng: startup 12f – damage 170",
-          "description": "Tail-Grab (High): An anti-air grab at a steep angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents.",
-          "aliases": [
-            "Tail-Grab (High) (22L)"
-          ]
+          "description": "Tail-Grab (High): An anti-air grab at a steep angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
         },
         {
-          "CHAR_MOVE": "Tail-Grab (22M)",
+          "CHAR_MOVE": "Tail-Grab (Long) (22M)",
           "input": "22M",
           "name": "Tail-Grab (Long)",
           "move_type": "special",
@@ -2925,13 +2818,10 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "Unblockable, Follow-up khi trúng: startup 12f – damage 170",
-          "description": "Tail-Grab (Long): An anti-air grab at a horizontal angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents.",
-          "aliases": [
-            "Tail-Grab (Long) (22M)"
-          ]
+          "description": "Tail-Grab (Long): An anti-air grab at a horizontal angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
         },
         {
-          "CHAR_MOVE": "Tail-Grab (22H)",
+          "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
           "input": "22H",
           "name": "Essence of Insertion: Tail-Slam",
           "move_type": "special",
@@ -2944,10 +2834,7 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 4,4; damage 0+0), Unblockable, EX, Tốn meter, Follow-up khi trúng: startup 9f – damage 180(120, 60)",
-          "description": "Essence of Insertion: Tail-Slam: A tail-slam attack that can both grab aerial and grounded opponents alike.",
-          "aliases": [
-            "Essence of Insertion: Tail-Slam (22H)"
-          ]
+          "description": "Essence of Insertion: Tail-Slam: A tail-slam attack that can both grab aerial and grounded opponents alike."
         },
         {
           "CHAR_MOVE": "Plug-In Type AsaCoco (22G)",
@@ -2969,7 +2856,7 @@
           "description": "Plug-In Type AsaCoco: An AsaCoco insertion that only works on opponents who have just been put into knockdown state. It gives Coco guaranteed damage when the opponent is knocked down, at the cost of halting her offensive momentum."
         },
         {
-          "CHAR_MOVE": "Verbal Roasting (214L)",
+          "CHAR_MOVE": "Verbal Roasting (Orange) (214L)",
           "input": "214L",
           "name": "Verbal Roasting (Orange)",
           "move_type": "special",
@@ -2982,13 +2869,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Verbal Roasting (Orange): A high-hitting firebreath that sears the opponent, leaving them with the \"burning\" status effect for a long time.",
-          "aliases": [
-            "Verbal Roasting (Orange) (214L)"
-          ]
+          "description": "Verbal Roasting (Orange): A high-hitting firebreath that sears the opponent, leaving them with the \"burning\" status effect for a long time."
         },
         {
-          "CHAR_MOVE": "Verbal Roasting (214M)",
+          "CHAR_MOVE": "Verbal Roasting (Blue) (214M)",
           "input": "214M",
           "name": "Verbal Roasting (Blue)",
           "move_type": "special",
@@ -3001,13 +2885,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f7), Đạn: CocoFireM 60",
-          "description": "Verbal Roasting (Blue): A high-hitting burst of multi-hitting flames that sears the opponent. It acts as a solid combo ender in the midrange.",
-          "aliases": [
-            "Verbal Roasting (Blue) (214M)"
-          ]
+          "description": "Verbal Roasting (Blue): A high-hitting burst of multi-hitting flames that sears the opponent. It acts as a solid combo ender in the midrange."
         },
         {
-          "CHAR_MOVE": "Verbal Roasting (214H)",
+          "CHAR_MOVE": "Essence of Verbal Roasting (214H)",
           "input": "214H",
           "name": "Essence of Verbal Roasting",
           "move_type": "special",
@@ -3020,10 +2901,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f30), Đạn: CocoFireH 60, EX, Super freeze 15f (startup tính sau freeze), Tốn meter, Follow-up khi trúng: startup 30f – damage 60",
-          "description": "Essence of Verbal Roasting: A side-switching command grab that applies the \"burning\" effect on the opponent and leaves the opponent close to Coco.",
-          "aliases": [
-            "Essence of Verbal Roasting (214H)"
-          ]
+          "description": "Essence of Verbal Roasting: A side-switching command grab that applies the \"burning\" effect on the opponent and leaves the opponent close to Coco."
         },
         {
           "CHAR_MOVE": "Sh*tpost Review (214G)",
@@ -3042,7 +2920,7 @@
           "description": "Sh*tpost Review: A side-switching meme grab that leaves the opponent close to Coco."
         },
         {
-          "CHAR_MOVE": "Acrobatic Assault (236M)",
+          "CHAR_MOVE": "Arc-haic Assault (236M)",
           "input": "236M",
           "name": "Arc-haic Assault",
           "move_type": "special",
@@ -3055,13 +2933,10 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "Super Armor (1 hit), Projectile Armor (1 hit), Follow-up khi trúng: startup 57f – damage 160",
-          "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it.",
-          "aliases": [
-            "Arc-haic Assault (236M)"
-          ]
+          "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it."
         },
         {
-          "CHAR_MOVE": "Acrobatic Assault (236H)",
+          "CHAR_MOVE": "Essence of Advancing Assault (236H)",
           "input": "236H",
           "name": "Essence of Advancing Assault",
           "move_type": "special",
@@ -3074,10 +2949,7 @@
           "guard": "Throw",
           "INVULNERABILITY": "None",
           "properties": "EX, Tốn meter, Follow-up khi trúng: startup 57f – damage 100",
-          "description": "Essence of Advancing Assault: An advancing cartwheel maneuver that slips through projectiles and ends in a powerful Dragon Drop grab. This move allows Coco to threaten a high-damage grab from a long distance.",
-          "aliases": [
-            "Essence of Advancing Assault (236H)"
-          ]
+          "description": "Essence of Advancing Assault: An advancing cartwheel maneuver that slips through projectiles and ends in a powerful Dragon Drop grab. This move allows Coco to threaten a high-damage grab from a long distance."
         },
         {
           "CHAR_MOVE": "Essence of Dragon Drop (236G)",
@@ -3585,7 +3457,7 @@
           "description": "Trials Ascending: An advancing armored attack where Botan charges forward in her shopping cart."
         },
         {
-          "CHAR_MOVE": "Quickscope (214L)",
+          "CHAR_MOVE": "Quickscope (Low) (214L)",
           "input": "214L",
           "name": "Quickscope (Low)",
           "move_type": "special",
@@ -3598,13 +3470,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f27), Đạn: botan snipe low 90",
-          "description": "Quickscope (Low): A low-hitting sniper shot from a prone position.",
-          "aliases": [
-            "Quickscope (Low) (214L)"
-          ]
+          "description": "Quickscope (Low): A low-hitting sniper shot from a prone position."
         },
         {
-          "CHAR_MOVE": "Quickscope (214M)",
+          "CHAR_MOVE": "Quickscope (High) (214M)",
           "input": "214M",
           "name": "Quickscope (High)",
           "move_type": "special",
@@ -3617,13 +3486,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f22), Đạn: botan snipe mid 90",
-          "description": "Quickscope (High): A high-angled sniper shot from crouching position.",
-          "aliases": [
-            "Quickscope (High) (214M)"
-          ]
+          "description": "Quickscope (High): A high-angled sniper shot from crouching position."
         },
         {
-          "CHAR_MOVE": "Quickscope (214H)",
+          "CHAR_MOVE": "MLG Trickshot (214H)",
           "input": "214H",
           "name": "MLG Trickshot",
           "move_type": "special",
@@ -3636,13 +3502,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f41), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "MLG Trickshot: A high-flying sniper shot that can hit the opponent anywhere on screen.",
-          "aliases": [
-            "MLG Trickshot (214H)"
-          ]
+          "description": "MLG Trickshot: A high-flying sniper shot that can hit the opponent anywhere on screen."
         },
         {
-          "CHAR_MOVE": "Poi (236L)",
+          "CHAR_MOVE": "Poi (High) (236L)",
           "input": "236L",
           "name": "Poi (High)",
           "move_type": "special",
@@ -3655,13 +3518,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f23), Đạn: Botan Poi explosion 160",
-          "description": "Poi (High): An arced grenade toss that launches the opponent on hit.",
-          "aliases": [
-            "Poi (High) (236L)"
-          ]
+          "description": "Poi (High): An arced grenade toss that launches the opponent on hit."
         },
         {
-          "CHAR_MOVE": "Poi (236M)",
+          "CHAR_MOVE": "Poi (Low) (236M)",
           "input": "236M",
           "name": "Poi (Low)",
           "move_type": "special",
@@ -3674,13 +3534,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f25), Đạn: Botan Poi explosion 160",
-          "description": "Poi (Low): A low-traveling grenade roll that launches the opponent on hit.",
-          "aliases": [
-            "Poi (Low) (236M)"
-          ]
+          "description": "Poi (Low): A low-traveling grenade roll that launches the opponent on hit."
         },
         {
-          "CHAR_MOVE": "Poi (236H)",
+          "CHAR_MOVE": "S.S.R.B (236H)",
           "input": "236H",
           "name": "S.S.R.B",
           "move_type": "special",
@@ -3693,10 +3550,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 9,6; damage 40+40), Air Unblockable, EX, Super freeze 22f (startup tính sau freeze), Tốn meter",
-          "description": "S.S.R.B: A highly damaging bloom of explosions that launches the opponent.",
-          "aliases": [
-            "S.S.R.B (236H)"
-          ]
+          "description": "S.S.R.B: A highly damaging bloom of explosions that launches the opponent."
         },
         {
           "CHAR_MOVE": "Bullet Rain (j.214L)",
@@ -4087,7 +3941,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Elven Flash ([2]8L)",
+          "CHAR_MOVE": "Elven Flash (Close) ([2]8L)",
           "input": "[2]8L",
           "name": "Elven Flash",
           "move_type": "special",
@@ -4100,10 +3954,13 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f21)",
-          "description": "Elven Flash: A teleport that sends Aki a short distance forward. Hold to teleport further."
+          "description": "Elven Flash: A teleport that sends Aki a short distance forward. Hold to teleport further.",
+          "aliases": [
+            "Elven Flash ([2]8L)"
+          ]
         },
         {
-          "CHAR_MOVE": "Elven Flash ([2]8M)",
+          "CHAR_MOVE": "Elven Flash (Far) ([2]8M)",
           "input": "[2]8M",
           "name": "Elven Flash (Vertical)",
           "move_type": "special",
@@ -4122,7 +3979,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Elven Flash ([2]8H)",
+          "CHAR_MOVE": "Elven Hyper Flash ([2]8H)",
           "input": "[2]8H",
           "name": "Elven Hyper Flash",
           "move_type": "special",
@@ -4135,10 +3992,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f22), EX, Tốn meter",
-          "description": "Elven Hyper Flash: A teleport that sends Aki into the air behind the opponent. Hold to perform a quick kick.",
-          "aliases": [
-            "Elven Hyper Flash ([2]8H)"
-          ]
+          "description": "Elven Hyper Flash: A teleport that sends Aki into the air behind the opponent. Hold to perform a quick kick."
         },
         {
           "CHAR_MOVE": "Muki Fist! (22L)",
@@ -4189,7 +4043,7 @@
           "description": "Muki Knock-Up!: A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage."
         },
         {
-          "CHAR_MOVE": "Degrade – Buffed (214L)",
+          "CHAR_MOVE": "Bad boy – Buffed (214L)",
           "input": "214L (buffed)",
           "name": "Good Boy",
           "move_type": "special",
@@ -4208,7 +4062,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Degrade (214L)",
+          "CHAR_MOVE": "Bad boy (214L)",
           "input": "214L (unbuffed)",
           "name": "Good Boy",
           "move_type": "special",
@@ -4227,7 +4081,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Degrade – Buffed (214M)",
+          "CHAR_MOVE": "Naughty Boy – Buffed (214M)",
           "input": "214M (buffed)",
           "name": "Bad Boy",
           "move_type": "special",
@@ -4246,7 +4100,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Degrade (214M)",
+          "CHAR_MOVE": "Naughty Boy (214M)",
           "input": "214M (unbuffed)",
           "name": "Bad Boy",
           "move_type": "special",
@@ -4265,7 +4119,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Degrade – Buffed (214H)",
+          "CHAR_MOVE": "Ara Ara! – Buffed (214H)",
           "input": "214H (buffed)",
           "name": "Hey Baby!",
           "move_type": "special",
@@ -4284,7 +4138,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Degrade (214H)",
+          "CHAR_MOVE": "Ara Ara! (214H)",
           "input": "214H (unbuffed)",
           "name": "Hey Baby!",
           "move_type": "special",
@@ -4303,7 +4157,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Praise – Buffed (236L)",
+          "CHAR_MOVE": "Good Boy – Buffed (236L)",
           "input": "236L (buffed)",
           "name": "Good Boy",
           "move_type": "special",
@@ -4316,13 +4170,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f18), Đạn: aki qcfL buffed beam 40",
-          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control.",
-          "aliases": [
-            "Good Boy – Buffed (236L)"
-          ]
+          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "Praise (236L)",
+          "CHAR_MOVE": "Good Boy (236L)",
           "input": "236L (unbuffed)",
           "name": "Good Boy",
           "move_type": "special",
@@ -4341,7 +4192,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Praise – Buffed (236M)",
+          "CHAR_MOVE": "Nice Boy – Buffed (236M)",
           "input": "236M (buffed)",
           "name": "Bad Boy",
           "move_type": "special",
@@ -4360,7 +4211,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Praise (236M)",
+          "CHAR_MOVE": "Nice Boy (236M)",
           "input": "236M (unbuffed)",
           "name": "Bad Boy",
           "move_type": "special",
@@ -4379,7 +4230,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Praise – Buffed (236H)",
+          "CHAR_MOVE": "Hey Baby! – Buffed (236H)",
           "input": "236H (buffed)",
           "name": "Hey Baby!",
           "move_type": "special",
@@ -4392,13 +4243,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f15), Đạn: aki qcfH buffed beam 35, EX, Tốn meter",
-          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally.",
-          "aliases": [
-            "Hey Baby! – Buffed (236H)"
-          ]
+          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
         },
         {
-          "CHAR_MOVE": "Praise (236H)",
+          "CHAR_MOVE": "Hey Baby! (236H)",
           "input": "236H (unbuffed)",
           "name": "Hey Baby!",
           "move_type": "special",
@@ -4681,7 +4529,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Great War Backfire! (j.2H)",
+          "CHAR_MOVE": "Great War Backfire! (Aerial) (j.2H)",
           "input": "j.2H",
           "name": "Great War Backfire! (Aerial)",
           "move_type": "command_normal",
@@ -4716,7 +4564,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Just a Prank, Peko... (22L)",
+          "CHAR_MOVE": "Just a Prank, Peko... (Red) (22L)",
           "input": "22L",
           "name": "Just a Prank, Peko... (Red)",
           "move_type": "special",
@@ -4729,13 +4577,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f19), Đạn: Pekora TNT 100, Hất nhẹ lên (knockback dọc 2)",
-          "description": "Just a Prank, Peko... (Red): Places a red bomb which explodes after a set period time or upon contact with the enemy.",
-          "aliases": [
-            "Just a Prank, Peko... (Red) (22L)"
-          ]
+          "description": "Just a Prank, Peko... (Red): Places a red bomb which explodes after a set period time or upon contact with the enemy."
         },
         {
-          "CHAR_MOVE": "Just a Prank, Peko... (22M)",
+          "CHAR_MOVE": "Just a Prank, Peko... (Blue) (22M)",
           "input": "22M",
           "name": "Just a Prank, Peko... (Blue)",
           "move_type": "special",
@@ -4748,13 +4593,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f19), Đạn: Pekora blue explosion 100",
-          "description": "Just a Prank, Peko... (Blue): Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy.",
-          "aliases": [
-            "Just a Prank, Peko... (Blue) (22M)"
-          ]
+          "description": "Just a Prank, Peko... (Blue): Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy."
         },
         {
-          "CHAR_MOVE": "Just a Prank, Peko... (22H)",
+          "CHAR_MOVE": "Genius Soccer Volley (22H)",
           "input": "22H",
           "name": "Genius Soccer Volley",
           "move_type": "special",
@@ -4767,10 +4609,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f17), Đạn: Pekora blue explosion 100; Pekora red explosion 100, EX, Tốn meter",
-          "description": "Genius Soccer Volley: A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc.",
-          "aliases": [
-            "Genius Soccer Volley (22H)"
-          ]
+          "description": "Genius Soccer Volley: A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc."
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -4789,7 +4628,7 @@
           "description": "HA↗HA↘HA↗: A hearty laugh that summons four exploding arrow projectiles in sequence."
         },
         {
-          "CHAR_MOVE": "Great War Rocket! (214L)",
+          "CHAR_MOVE": "Great War Rocket! (Back) (214L)",
           "input": "214L",
           "name": "Great War Rocket! (Back)",
           "move_type": "special",
@@ -4802,13 +4641,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f19), Đạn: Pekora rocket explosion 120",
-          "description": "Great War Rocket! (Back): An explosive that sends Pekora flying backward.",
-          "aliases": [
-            "Great War Rocket! (Back) (214L)"
-          ]
+          "description": "Great War Rocket! (Back): An explosive that sends Pekora flying backward."
         },
         {
-          "CHAR_MOVE": "Great War Rocket! (214M)",
+          "CHAR_MOVE": "Great War Rocket! (Leap) (214M)",
           "input": "214M",
           "name": "Great War Rocket! (Leap)",
           "move_type": "special",
@@ -4821,13 +4657,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f19), Đạn: Pekora rocket M 80",
-          "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air.",
-          "aliases": [
-            "Great War Rocket! (Leap) (214M)"
-          ]
+          "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air."
         },
         {
-          "CHAR_MOVE": "Great War Rocket! (214H)",
+          "CHAR_MOVE": "Great War Mortar! (214H)",
           "input": "214H",
           "name": "Great War Mortar!",
           "move_type": "special",
@@ -4840,10 +4673,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f30), Đạn: Pekora mortar explosion 45, EX, Tốn meter",
-          "description": "Great War Mortar!: A stationary mortar that periodically fires homing explosives in an arc.",
-          "aliases": [
-            "Great War Mortar! (214H)"
-          ]
+          "description": "Great War Mortar!: A stationary mortar that periodically fires homing explosives in an arc."
         },
         {
           "CHAR_MOVE": "Pekora Impact! (236L)",
@@ -4862,7 +4692,7 @@
           "description": "Pekora Impact!: A flurry of punches that moves Pekora slightly forward."
         },
         {
-          "CHAR_MOVE": "Pekora Impact! (236M)",
+          "CHAR_MOVE": "Pek-ORA!!! (236M)",
           "input": "236M",
           "name": "Pek-ORA!!!",
           "move_type": "special",
@@ -4875,13 +4705,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Pek-ORA!!!: A lunging haymaker that bounces opponents.",
-          "aliases": [
-            "Pek-ORA!!! (236M)"
-          ]
+          "description": "Pek-ORA!!!: A lunging haymaker that bounces opponents."
         },
         {
-          "CHAR_MOVE": "Pekora Impact! (236H)",
+          "CHAR_MOVE": "Flash Punch - Eightfold Barrage (236H)",
           "input": "236H",
           "name": "Flash Punch - Eightfold Barrage",
           "move_type": "special",
@@ -4894,13 +4721,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "7 hits (active 2,2,2,2,2,2,2; damage 10+10+10+10+10+10+60), EX, Tốn meter",
-          "description": "Flash Punch - Eightfold Barrage: A surge of repeated advancing punches followed by a lunging haymaker.",
-          "aliases": [
-            "Flash Punch - Eightfold Barrage (236H)"
-          ]
+          "description": "Flash Punch - Eightfold Barrage: A surge of repeated advancing punches followed by a lunging haymaker."
         },
         {
-          "CHAR_MOVE": "Just a Prank, Peko... (j.S)",
+          "CHAR_MOVE": "Just a Prank, Peko... (Air) (j.S)",
           "input": "j.S",
           "name": "Just a Prank, Peko... (Air)",
           "move_type": "special",
@@ -4913,10 +4737,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f25), Đạn: Pekora red explosion 100",
-          "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy.",
-          "aliases": [
-            "Just a Prank, Peko... (Air) (j.S)"
-          ]
+          "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
         },
         {
           "CHAR_MOVE": "GIGABOOM (236S)",
@@ -5240,7 +5061,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Stagger-Ring Assault ([2]8L)",
+          "CHAR_MOVE": "Stagger-Ring Assault (Light) ([2]8L)",
           "input": "[2]8L",
           "name": "Stagger-Ring Assault (Light)",
           "move_type": "special",
@@ -5253,13 +5074,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "3 hits (active 2,2,2; damage 30+30+30)",
-          "description": "Stagger-Ring Assault (Light): A highly damaging halo charge that knocks the opponent down.",
-          "aliases": [
-            "Stagger-Ring Assault (Light) ([2]8L)"
-          ]
+          "description": "Stagger-Ring Assault (Light): A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "Stagger-Ring Assault ([2]8M)",
+          "CHAR_MOVE": "Stagger-Ring Assault (Medium) ([2]8M)",
           "input": "[2]8M",
           "name": "Stagger-Ring Assault (Medium)",
           "move_type": "special",
@@ -5272,13 +5090,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "5 hits (active 2,2,2,2,2; damage 30+30+30+30+30)",
-          "description": "Stagger-Ring Assault (Medium): A highly damaging halo charge that knocks the opponent down.",
-          "aliases": [
-            "Stagger-Ring Assault (Medium) ([2]8M)"
-          ]
+          "description": "Stagger-Ring Assault (Medium): A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "Stagger-Ring Assault ([2]8H)",
+          "CHAR_MOVE": "Endless Suffer-Ring ([2]8H)",
           "input": "[2]8H",
           "name": "Endless Suffer-Ring",
           "move_type": "special",
@@ -5291,13 +5106,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "6 hits (active 2,2,2,2,2,3; damage 26+26+26+26+26+30), EX, Tốn meter",
-          "description": "Endless Suffer-Ring: A highly damaging halo charge that knocks the opponent down.",
-          "aliases": [
-            "Endless Suffer-Ring ([2]8H)"
-          ]
+          "description": "Endless Suffer-Ring: A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "AO-ter God Blast ([4]6L)",
+          "CHAR_MOVE": "AO-ter God Blast (Slow) ([4]6L)",
           "input": "[4]6L",
           "name": "AO-ter God Blast (Slow)",
           "move_type": "special",
@@ -5310,13 +5122,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f17), Đạn: Ina46L 65",
-          "description": "AO-ter God Blast (Slow): A forward moving void projectile that controls ground space.",
-          "aliases": [
-            "AO-ter God Blast (Slow) ([4]6L)"
-          ]
+          "description": "AO-ter God Blast (Slow): A forward moving void projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "AO-ter God Blast ([4]6M)",
+          "CHAR_MOVE": "AO-ter God Blast (Fast) ([4]6M)",
           "input": "[4]6M",
           "name": "AO-ter God Blast (Fast)",
           "move_type": "special",
@@ -5329,13 +5138,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f13), Đạn: Ina46M 65",
-          "description": "AO-ter God Blast (Fast): A swift, forward moving void projectile that controls ground space.",
-          "aliases": [
-            "AO-ter God Blast (Fast) ([4]6M)"
-          ]
+          "description": "AO-ter God Blast (Fast): A swift, forward moving void projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "AO-ter God Blast ([4]6H)",
+          "CHAR_MOVE": "AO that's Gotta Hurt! ([4]6H)",
           "input": "[4]6H",
           "name": "AO that's Gotta Hurt!",
           "move_type": "special",
@@ -5348,10 +5154,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f13), Đạn: Ina46H 35, EX, Tốn meter",
-          "description": "AO that's Gotta Hurt!: A swift, multi-hit void projectile that overpowers single-hit projectiles.",
-          "aliases": [
-            "AO that's Gotta Hurt! ([4]6H)"
-          ]
+          "description": "AO that's Gotta Hurt!: A swift, multi-hit void projectile that overpowers single-hit projectiles."
         },
         {
           "CHAR_MOVE": "Two much to Tako-bout (22S)",
@@ -5373,7 +5176,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "The Art of Wah! (214L)",
+          "CHAR_MOVE": "The Art of Wah (Light) (214L)",
           "input": "214L",
           "name": "The Art of Wah (Light)",
           "move_type": "special",
@@ -5386,13 +5189,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "6 hits (active 2,2,2,2,2,2; damage 15+15+15+15+15+15)",
-          "description": "The Art of Wah (Light): A series of advancing brush strikes.",
-          "aliases": [
-            "The Art of Wah (Light) (214L)"
-          ]
+          "description": "The Art of Wah (Light): A series of advancing brush strikes."
         },
         {
-          "CHAR_MOVE": "The Art of Wah! (214M)",
+          "CHAR_MOVE": "The Art of Wah! (Medium) (214M)",
           "input": "214M",
           "name": "The Art of Wah! (Medium)",
           "move_type": "special",
@@ -5405,13 +5205,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "8 hits (active 2,2,2,2,2,2,2,2; damage 15+15+15+15+15+15+15+15)",
-          "description": "The Art of Wah! (Medium): A series of advancing brush strikes.",
-          "aliases": [
-            "The Art of Wah! (Medium) (214M)"
-          ]
+          "description": "The Art of Wah! (Medium): A series of advancing brush strikes."
         },
         {
-          "CHAR_MOVE": "The Art of Wah! (214H)",
+          "CHAR_MOVE": "Wah never changes! (214H)",
           "input": "214H",
           "name": "Wah never changes!",
           "move_type": "special",
@@ -5424,10 +5221,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "12 hits (active 2,2,2,2,2,2,2,2,2,2,2,2; damage 12+12+12+12+12+12+12+12+12+12+12+12), EX, Tốn meter",
-          "description": "Wah never changes!: A series of advancing brush strikes.",
-          "aliases": [
-            "Wah never changes! (214H)"
-          ]
+          "description": "Wah never changes!: A series of advancing brush strikes."
         },
         {
           "CHAR_MOVE": "Let's Tako-bout it (214S)",
@@ -5675,7 +5469,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "WANGY WANGY!! (236G)",
+          "CHAR_MOVE": "Superchat Hug (236G)",
           "input": "236G",
           "name": "RadiOllie! (Shockwave)",
           "move_type": "normal",
@@ -5710,7 +5504,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Corpse Hopping! (22L)",
+          "CHAR_MOVE": "Corpse Hopping! (Forward) (22L)",
           "input": "22L",
           "name": "Corpse Hopping! (Forward)",
           "move_type": "special",
@@ -5723,13 +5517,10 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f2)",
-          "description": "Corpse Hopping! (Forward): A quick hop forward that can cross up the opponent.",
-          "aliases": [
-            "Corpse Hopping! (Forward) (22L)"
-          ]
+          "description": "Corpse Hopping! (Forward): A quick hop forward that can cross up the opponent."
         },
         {
-          "CHAR_MOVE": "Corpse Hopping! (22M)",
+          "CHAR_MOVE": "Corpse Hopping! (Backward) (22M)",
           "input": "22M",
           "name": "Corpse Hopping! (Backward)",
           "move_type": "special",
@@ -5742,13 +5533,10 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f2)",
-          "description": "Corpse Hopping! (Backward): A quick hop backward.",
-          "aliases": [
-            "Corpse Hopping! (Backward) (22M)"
-          ]
+          "description": "Corpse Hopping! (Backward): A quick hop backward."
         },
         {
-          "CHAR_MOVE": "Corpse Hopping! (22H)",
+          "CHAR_MOVE": "GRAVE DANGER!! (22H)",
           "input": "22H",
           "name": "GRAVE DANGER!!",
           "move_type": "special",
@@ -5761,10 +5549,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f24), EX, Tốn meter",
-          "description": "GRAVE DANGER!!: A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent.",
-          "aliases": [
-            "GRAVE DANGER!! (22H)"
-          ]
+          "description": "GRAVE DANGER!!: A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
         },
         {
           "CHAR_MOVE": "CHARGE RIFLE!! (22S)",
@@ -5783,7 +5568,7 @@
           "description": "CHARGE RIFLE!!: Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall."
         },
         {
-          "CHAR_MOVE": "Braaains! (214L)",
+          "CHAR_MOVE": "Braaains! (Quick) (214L)",
           "input": "214L",
           "name": "Braaains! (Quick)",
           "move_type": "special",
@@ -5796,13 +5581,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Braaains! (Quick): A quick armored charge forward.",
-          "aliases": [
-            "Braaains! (Quick) (214L)"
-          ]
+          "description": "Braaains! (Quick): A quick armored charge forward."
         },
         {
-          "CHAR_MOVE": "Braaains! (214H)",
+          "CHAR_MOVE": "GACHIKOI RUSH!! (214H)",
           "input": "214H",
           "name": "GACHIKOI RUSH!!",
           "move_type": "special",
@@ -5815,13 +5597,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Super Armor (3 hit), 2 hits (active 3,2; damage 60+70), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "GACHIKOI RUSH!!: A multi-hitting armored charge that advances Ollie forward.",
-          "aliases": [
-            "GACHIKOI RUSH!! (214H)"
-          ]
+          "description": "GACHIKOI RUSH!!: A multi-hitting armored charge that advances Ollie forward."
         },
         {
-          "CHAR_MOVE": "RadiOllie! (236L)",
+          "CHAR_MOVE": "RadiOllie! (Shockwave) (236L)",
           "input": "236L",
           "name": "RadiOllie! (Shockwave)",
           "move_type": "special",
@@ -5834,13 +5613,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f20), Đạn: Ollie proj 214L 70+70+70",
-          "description": "RadiOllie! (Shockwave): A megaphone shout that emits a deafening ground shockwave.",
-          "aliases": [
-            "RadiOllie! (Shockwave) (236L)"
-          ]
+          "description": "RadiOllie! (Shockwave): A megaphone shout that emits a deafening ground shockwave."
         },
         {
-          "CHAR_MOVE": "RadiOllie! (236M)",
+          "CHAR_MOVE": "RadiOllie! (Ring) (236M)",
           "input": "236M",
           "name": "RadiOllie! (Ring)",
           "move_type": "special",
@@ -5853,13 +5629,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f20), Đạn: Ollie proj 214M 70",
-          "description": "RadiOllie! (Ring): A megaphone shout that emits a green shockwave which hits after a short delay.",
-          "aliases": [
-            "RadiOllie! (Ring) (236M)"
-          ]
+          "description": "RadiOllie! (Ring): A megaphone shout that emits a green shockwave which hits after a short delay."
         },
         {
-          "CHAR_MOVE": "RadiOllie! (236H)",
+          "CHAR_MOVE": "ZOMBANWA!! (236H)",
           "input": "236H",
           "name": "ZOMBANWA!!",
           "move_type": "special",
@@ -5872,13 +5645,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile (spawn f20), Đạn: Ollie proj 214H 70+70+70, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "ZOMBANWA!!: A loud megaphone shout that emits a purple shockwave which hits once, then hits again after a delay.",
-          "aliases": [
-            "ZOMBANWA!! (236H)"
-          ]
+          "description": "ZOMBANWA!!: A loud megaphone shout that emits a purple shockwave which hits once, then hits again after a delay."
         },
         {
-          "CHAR_MOVE": "Check Please! (j.214L)",
+          "CHAR_MOVE": "Check Please! (Knight) (j.214L)",
           "input": "j.214L",
           "name": "Check Please! (Knight)",
           "move_type": "special",
@@ -5891,13 +5661,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "2 hits (active 8,4; damage 30+40)",
-          "description": "Check Please! (Knight): Summons a chess piece which moves Ollie forward, then upward.",
-          "aliases": [
-            "Check Please! (Knight) (j.214L)"
-          ]
+          "description": "Check Please! (Knight): Summons a chess piece which moves Ollie forward, then upward."
         },
         {
-          "CHAR_MOVE": "Check Please! (j.214M)",
+          "CHAR_MOVE": "Check Please! (Rook) (j.214M)",
           "input": "j.214M",
           "name": "Check Please! (Rook)",
           "move_type": "special",
@@ -5910,13 +5677,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Check Please! (Rook): Summons a chess piece which moves Ollie straight forward.",
-          "aliases": [
-            "Check Please! (Rook) (j.214M)"
-          ]
+          "description": "Check Please! (Rook): Summons a chess piece which moves Ollie straight forward."
         },
         {
-          "CHAR_MOVE": "Check Please! (j.214H)",
+          "CHAR_MOVE": "CHECKMATE!! (j.214H)",
           "input": "j.214H",
           "name": "CHECKMATE!!",
           "move_type": "special",
@@ -5929,13 +5693,10 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": "EX, Tốn meter",
-          "description": "CHECKMATE!!: Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces aerial opponents.",
-          "aliases": [
-            "CHECKMATE!! (j.214H)"
-          ]
+          "description": "CHECKMATE!!: Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces aerial opponents."
         },
         {
-          "CHAR_MOVE": "COLLECTOR'S REVENGE!!! (236S)",
+          "CHAR_MOVE": "COLLECTOR’S REVENGE!!! (236S)",
           "input": "236S",
           "name": "COLLECTOR’S REVENGE!!!",
           "move_type": "super",
@@ -5948,10 +5709,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable, Ultimate, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "COLLECTOR’S REVENGE!!!: A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact.",
-          "aliases": [
-            "COLLECTOR’S REVENGE!!! (236S)"
-          ]
+          "description": "COLLECTOR’S REVENGE!!!: A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -6318,7 +6076,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Koyo-Copter (c.214L)",
+          "CHAR_MOVE": "Koyo-Jet (Vertical) (c.214L)",
           "input": "214L (Defense)",
           "name": "Koyo-Copter (Vertical)",
           "move_type": "special",
@@ -6337,7 +6095,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Koyo-Copter (c.214M)",
+          "CHAR_MOVE": "Koyo-Jet (Horizontal) (c.214M)",
           "input": "214M (Defense)",
           "name": "Koyo-Copter (Horizontal)",
           "move_type": "special",
@@ -6359,7 +6117,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Super Koyo Chopper! (c.214H)",
+          "CHAR_MOVE": "Super Koyo Blast-Off! (c.214H)",
           "input": "214H (Defense)",
           "name": "Super Koyo Chopper!",
           "move_type": "special",
@@ -6378,7 +6136,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Roomba Rush (c.236L)",
+          "CHAR_MOVE": "Chemical X: Living Popsicle (c.236L)",
           "input": "236L (Defense)",
           "name": "Roomba Rush",
           "move_type": "special",
@@ -6397,7 +6155,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Roomba Rush (c.236M)",
+          "CHAR_MOVE": "Chemical Y: Living Lightbulb (c.236M)",
           "input": "236M (Defense)",
           "name": "Roomba Rush (Joshu)",
           "move_type": "special",
@@ -6416,7 +6174,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Joshu Joust! (c.236H)",
+          "CHAR_MOVE": "Chemical Z: Living Matchstick (c.236H)",
           "input": "236H (Defense)",
           "name": "Joshu Joust!",
           "move_type": "special",
@@ -6435,7 +6193,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Koyo-Copter (g.214L)",
+          "CHAR_MOVE": "Koyo-Copter (Vertical) (g.214L)",
           "input": "214L (Offense)",
           "name": "Koyo-Copter (Vertical)",
           "move_type": "special",
@@ -6454,7 +6212,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Koyo-Copter (g.214M)",
+          "CHAR_MOVE": "Koyo-Copter (Horizontal) (g.214M)",
           "input": "214M (Offense)",
           "name": "Koyo-Copter (Horizontal)",
           "move_type": "special",
@@ -6511,7 +6269,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Roomba Rush (g.236M)",
+          "CHAR_MOVE": "Roomba Rush (Joshu) (g.236M)",
           "input": "236M (Offense)",
           "name": "Roomba Rush (Joshu)",
           "move_type": "special",
@@ -6549,7 +6307,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Mayo Beam (236S)",
+          "CHAR_MOVE": "MAYO BEAM!!! (236S)",
           "input": "236S",
           "name": "MAYO BEAM!!!",
           "move_type": "super",
@@ -6562,10 +6320,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "20 hits (active 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1; damage 12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12), Hất nhẹ lên (knockback dọc 0.5), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
-          "description": "MAYO BEAM!!!: A powerful cannon that fires a large mayonnaise beam at the opponent.",
-          "aliases": [
-            "MAYO BEAM!!! (236S)"
-          ]
+          "description": "MAYO BEAM!!!: A powerful cannon that fires a large mayonnaise beam at the opponent."
         },
         {
           "CHAR_MOVE": "Burst (L+M+H)",
@@ -6797,7 +6552,7 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Get Beeped! (22L)",
+          "CHAR_MOVE": "Get Beeped! (Fast) (22L)",
           "input": "22L",
           "name": "Get Beeped! (Fast)",
           "move_type": "special",
@@ -6810,13 +6565,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Get Beeped! (Fast): A downward hammer swing that is safe when blocked.",
-          "aliases": [
-            "Get Beeped! (Fast) (22L)"
-          ]
+          "description": "Get Beeped! (Fast): A downward hammer swing that is safe when blocked."
         },
         {
-          "CHAR_MOVE": "Get Beeped! (22M)",
+          "CHAR_MOVE": "Get Beeped! (Slow) (22M)",
           "input": "22M",
           "name": "Get Beeped! (Slow)",
           "move_type": "special",
@@ -6829,13 +6581,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Trúng đòn tự chuyển sang follow-up",
-          "description": "Get Beeped! (Slow): A downward hammer swing that lets Bijou maintain offense when blocked.",
-          "aliases": [
-            "Get Beeped! (Slow) (22M)"
-          ]
+          "description": "Get Beeped! (Slow): A downward hammer swing that lets Bijou maintain offense when blocked."
         },
         {
-          "CHAR_MOVE": "Get Beeped! (22H)",
+          "CHAR_MOVE": "Bububabu Bash! (22H)",
           "input": "22H",
           "name": "Bububabu Bash!",
           "move_type": "special",
@@ -6848,10 +6597,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "3 hits (active 2,2,2; damage 60+60+60), EX, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "Bububabu Bash!: A series of fast powerful hammer swings that lets Bijou maintain offense when blocked..",
-          "aliases": [
-            "Bububabu Bash! (22H)"
-          ]
+          "description": "Bububabu Bash!: A series of fast powerful hammer swings that lets Bijou maintain offense when blocked.."
         },
         {
           "CHAR_MOVE": "Biboo Tax (22S)",
@@ -6873,7 +6619,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Tōmatō Slice (214L)",
+          "CHAR_MOVE": "Tōmatō Slice (Horizontal) (214L)",
           "input": "236L (release)",
           "name": "Kira Kira Rush",
           "move_type": "special",
@@ -6892,7 +6638,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Tōmatō Slice (214M)",
+          "CHAR_MOVE": "Tōmatō Slice (Vertical) (214M)",
           "input": "236M (release)",
           "name": "Kira Kira Rush (Shield)",
           "move_type": "special",
@@ -6911,7 +6657,7 @@
           ]
         },
         {
-          "CHAR_MOVE": "Tōmatō Slice (214H)",
+          "CHAR_MOVE": "I am the Stone that is Approaching (214H)",
           "input": "236H (release)",
           "name": "Jlistening Kira Kira Rush",
           "move_type": "special",
@@ -6946,7 +6692,7 @@
           "description": "Kira Kira Rush: A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "Kira Kira Rush (236M)",
+          "CHAR_MOVE": "Kira Kira Rush (Shield) (236M)",
           "input": "236M",
           "name": "Kira Kira Rush (Shield)",
           "move_type": "special",
@@ -6959,13 +6705,10 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Super Armor (2 hit), Trúng đòn tự chuyển sang follow-up",
-          "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit.",
-          "aliases": [
-            "Kira Kira Rush (Shield) (236M)"
-          ]
+          "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "Kira Kira Rush (236H)",
+          "CHAR_MOVE": "Jlistening Kira Kira Rush (236H)",
           "input": "236H",
           "name": "Jlistening Kira Kira Rush",
           "move_type": "special",
@@ -6978,10 +6721,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Super Armor (3 hit), EX, Tốn meter",
-          "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
-          "aliases": [
-            "Jlistening Kira Kira Rush (236H)"
-          ]
+          "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
         },
         {
           "CHAR_MOVE": "Moai Drop! (j.214L)",
@@ -7000,7 +6740,7 @@
           "description": "Moai Drop!: An airslam that stalls Bijou’s momentum before coming straight down."
         },
         {
-          "CHAR_MOVE": "Moai Drop! (j.214H)",
+          "CHAR_MOVE": "Moai Moai Kyun! (j.214H)",
           "input": "j.214H",
           "name": "Moai Moai Kyun!",
           "move_type": "special",
@@ -7013,10 +6753,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Super Armor (2 hit), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Moai Moai Kyun!: A short tackle that armors through projectiles and pops up opponents on hit.",
-          "aliases": [
-            "Moai Moai Kyun! (j.214H)"
-          ]
+          "description": "Moai Moai Kyun!: A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
           "CHAR_MOVE": "Prism Break (236S)",
