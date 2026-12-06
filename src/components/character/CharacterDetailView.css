@@ -138,7 +138,7 @@
 /* Layout 2 cột chính */
 .figma-detail-main-layout {
   display: flex;
-  gap: 22px;
+  gap: 16px;
   flex: 1;
   min-height: 0;
 }
@@ -149,7 +149,7 @@
    ========================================================= */
 
 .figma-detail-stats-panel.figma-teal-card {
-  width: clamp(340px, 25%, 400px);
+  width: clamp(290px, 21%, 360px);
   height: 100%;
   max-height: 100%;
   background: rgba(30, 92, 102, 0.45);
@@ -543,11 +543,11 @@
   background: rgba(18, 54, 84, 0.42);
   border-radius: 28px;
   border: 1.5px solid rgba(255, 255, 255, 0.28);
-  padding: 18px 22px;
+  padding: 14px 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
   overflow: hidden;
 }
@@ -556,13 +556,15 @@
 .figma-detail-controls-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   flex-wrap: wrap;
   flex-shrink: 0;
 }
 
 .figma-detail-search-input {
   width: 260px;
+  flex: 1 1 220px;
+  max-width: 420px;
   padding: 8px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.15);
@@ -590,6 +592,10 @@
   padding: 4px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
+  /* luôn nằm hàng riêng bên dưới, thanh điều khiển chỉ còn 2 hàng */
+  order: 10;
+  flex: 1 1 100%;
+  box-sizing: border-box;
 }
 
 .figma-detail-filter-btn {
@@ -679,6 +685,8 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(15, 42, 68, 0.35);
   min-height: 0;
+  /* container để ghi chú dưới mỗi đòn lấy đúng bề rộng phần nhìn thấy (100cqw) */
+  container-type: inline-size;
 }
 
 .figma-framedata-table {
@@ -703,7 +711,7 @@
 }
 
 .figma-framedata-table td {
-  padding: 10px 8px;
+  padding: 8px 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
@@ -724,9 +732,9 @@
   /* tên chiêu dạng "Tên Mizuumi (236L)" có thể dài -> cố định bề rộng cột, cho xuống dòng
      (ô bảng bỏ qua max-width nên phải đặt width + chặn chữ không ngắt được) */
   white-space: normal;
-  width: 300px;
-  min-width: 300px;
-  max-width: 300px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
 }
 
 .col-move-title {
@@ -876,14 +884,15 @@
   background: rgba(16, 45, 72, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   border-left: 3px solid rgba(56, 189, 248, 0.6);
-  padding: 8px 20px 14px;
+  padding: 4px 16px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  /* bảng rộng hơn khung: ghi chú bám theo mép trái vùng cuộn, không trôi theo cột */
+  gap: 6px;
+  /* bảng rộng hơn khung: ghi chú rộng đúng phần nhìn thấy của vùng cuộn và bám mép trái,
+     cuộn ngang không bị cắt chữ */
   position: sticky;
   left: 0;
-  max-width: 1200px;
+  width: min(100%, calc(100cqw - 16px)); /* trừ thanh cuộn dọc */
   box-sizing: border-box;
 }
 
@@ -922,11 +931,18 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* tiêu đề và nội dung ghi chú cùng một dòng cho gọn */
 .figma-drawer-properties,
 .figma-drawer-description {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.figma-drawer-properties .figma-drawer-prop-title,
+.figma-drawer-description .figma-drawer-prop-title {
+  flex-shrink: 0;
 }
 
 .figma-drawer-prop-title {
@@ -938,10 +954,21 @@
 
 .figma-drawer-prop-list {
   margin: 0;
-  padding-left: 22px;
-  font-size: 19px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 18px;
   color: #ffffff;
-  line-height: 1.45;
+  line-height: 1.35;
+}
+
+.figma-drawer-prop-list li {
+  padding: 1px 9px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.35);
 }
 
 .figma-drawer-prop-text {
@@ -953,9 +980,9 @@
 
 .figma-drawer-desc-text {
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   color: #cbd5e1;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 /* =========================================================
@@ -2211,8 +2238,9 @@
 /* Tiêu đề mục đòn (Normals, Command Normals, Special Attacks...) giống command list trong game */
 .figma-framedata-table tr.move-section-row td,
 .figma-framedata-table tr.move-section-row:hover td {
+  position: static;
   text-align: left;
-  padding: 14px 16px 8px;
+  padding: 10px 16px 6px;
   background: rgba(2, 132, 199, 0.28);
   color: #7dd3fc;
   font-weight: 800;
@@ -2221,6 +2249,13 @@
   text-transform: uppercase;
   border-bottom: 2px solid rgba(125, 211, 252, 0.45);
   box-shadow: none;
+}
+
+/* ô tiêu đề trải hết bảng nên không dính được -> cho chữ bên trong dính mép trái */
+.move-section-label {
+  display: inline-block;
+  position: sticky;
+  left: 16px;
 }
 
 .move-section-count {
@@ -2251,4 +2286,32 @@
 .col-invul-part {
   display: block;
   white-space: nowrap;
+}
+
+/* Laptop (1201–1500px): thu nhỏ chữ và cột tên để bảng chiêu vừa khung, đỡ phải cuộn ngang */
+@media (max-width: 1500px) and (min-width: 1201px) {
+  .figma-detail-stats-panel.figma-teal-card {
+    width: 270px;
+  }
+
+  .figma-framedata-table,
+  .figma-framedata-table th {
+    font-size: 18px;
+  }
+
+  .figma-framedata-table th,
+  .figma-framedata-table td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .col-move-name {
+    width: 210px;
+    min-width: 210px;
+    max-width: 210px;
+  }
+
+  .col-move-title {
+    font-size: 19px;
+  }
 }

@@ -785,7 +785,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                       <Fragment key={sec.key}>
                       <tr className="move-section-row">
                         <td colSpan={isAuthenticated ? 10 : 9}>
-                          {sec.label} <span className="move-section-count">({sec.moves.length})</span>
+                          <span className="move-section-label">{sec.label} <span className="move-section-count">({sec.moves.length})</span></span>
                         </td>
                       </tr>
                     {sec.moves.map((m) => {
