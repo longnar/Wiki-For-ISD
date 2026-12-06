@@ -4,7 +4,7 @@ export declare class CharacterMove {
     character_id: number;
     CHAR_NAME: string;
     CHAR_MOVE: string;
-    DAMAGE: number | null;
+    DAMAGE: string | null;
     START_UP: number | null;
     ACTIVE: number | null;
     RECOVERY: number | null;

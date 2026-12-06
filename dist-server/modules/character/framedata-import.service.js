@@ -15,7 +15,7 @@ const typeorm_1 = require("typeorm");
 const character_entity_1 = require("../../entities/character.entity");
 const character_move_entity_1 = require("../../entities/character-move.entity");
 const FIELDS = ['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK', 'ADV_ON_HIT', 'INVULNERABILITY', 'move_type', 'guard'];
-const INT_FIELDS = new Set(['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK']);
+const INT_FIELDS = new Set(['START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK']);
 const MAX_MOVES_PER_CHARACTER = 200;
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[.\s]/g, '');
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -44,7 +44,7 @@ function matchMoves(gameMoves, dbRows) {
     return result;
 }
 const splitProps = (s) => String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên)/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$)/;
 function mergeProperties(oldProps, gameProps) {
     const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
     return merged.length ? merged.join(', ') : null;
@@ -108,7 +108,7 @@ let FrameDataImportService = class FrameDataImportService {
                         continue;
                     const row = { version };
                     for (const f of FIELDS) {
-                        row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : 50);
+                        row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : f === 'DAMAGE' ? 100 : 50);
                     }
                     const old = pairs.get(i);
                     if (old) {

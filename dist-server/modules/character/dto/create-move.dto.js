@@ -29,11 +29,12 @@ __decorate([
     __metadata("design:type", String)
 ], CreateMoveDto.prototype, "CHAR_MOVE", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ example: 800 }),
+    (0, swagger_1.ApiPropertyOptional)({ example: '140(40, 100)', description: 'Số hoặc dạng Mizuumi: tổng(từng hit)' }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)(),
-    __metadata("design:type", Number)
+    (0, class_transformer_1.Transform)(({ value }) => (value === undefined || value === null ? value : String(value))),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(100),
+    __metadata("design:type", String)
 ], CreateMoveDto.prototype, "DAMAGE", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ example: 6 }),

@@ -1,7 +1,7 @@
 export interface ParsedMizuumiMove {
     CHAR_MOVE: string;
     CHAR_NAME?: string;
-    DAMAGE: number | null;
+    DAMAGE: string | null;
     START_UP: number | null;
     ACTIVE: number | null;
     RECOVERY: number | null;

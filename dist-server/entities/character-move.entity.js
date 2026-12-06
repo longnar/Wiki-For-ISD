@@ -32,8 +32,8 @@ __decorate([
     __metadata("design:type", String)
 ], CharacterMove.prototype, "CHAR_MOVE", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', nullable: true }),
-    __metadata("design:type", Number)
+    (0, typeorm_1.Column)({ type: 'varchar', length: 100, nullable: true }),
+    __metadata("design:type", String)
 ], CharacterMove.prototype, "DAMAGE", void 0);
 __decorate([
     (0, typeorm_1.Column)({ type: 'int', nullable: true }),

@@ -711,19 +711,21 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-.figma-framedata-table tr.row-expanded td {
-  background: rgba(56, 189, 248, 0.15);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+/* đòn có ghi chú: bỏ gạch dưới để dòng đòn và ghi chú bên dưới liền thành 1 khối */
+.figma-framedata-table tr.row-has-details td {
+  border-bottom: none;
 }
 
 .col-move-name {
   text-align: left;
   font-weight: 700;
   padding-left: 14px !important;
-  /* tên chiêu dạng "Tên trong game (236L)" có thể dài -> cho xuống dòng thay vì kéo giãn cả bảng */
+  /* tên chiêu dạng "Tên Mizuumi (236L)" có thể dài -> cố định bề rộng cột, cho xuống dòng
+     (ô bảng bỏ qua max-width nên phải đặt width + chặn chữ không ngắt được) */
   white-space: normal;
-  min-width: 200px;
-  max-width: 340px;
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
 }
 
 .col-move-title {
@@ -731,6 +733,9 @@
   font-weight: 800;
   margin-right: 8px;
   font-size: 22px;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .col-move-version {
@@ -845,24 +850,7 @@
   font-size: 18px;
 }
 
-.figma-expand-btn {
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: rgba(56, 189, 248, 0.25);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.figma-expand-btn:hover {
-  background: rgba(56, 189, 248, 0.45);
-}
-
-/* Sub-panel mở rộng trong Table */
-/* Hàng ghi chú mở rộng nằm ngay dưới đòn được bấm "Xem Thêm" */
+/* Hàng ghi chú (thuộc tính, hitbox, mô tả) luôn hiện ngay dưới đòn, giống Mizuumi */
 .figma-framedata-table tr.figma-expanded-row td.figma-expanded-cell {
   padding: 0;
   white-space: normal;
@@ -884,28 +872,18 @@
 }
 
 .figma-table-expanded-drawer {
-  background: rgba(16, 45, 72, 0.75);
-  border-bottom: 2px solid rgba(56, 189, 248, 0.5);
-  padding: 16px 20px;
+  background: rgba(16, 45, 72, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid rgba(56, 189, 248, 0.6);
+  padding: 8px 20px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.figma-drawer-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 20px;
-  color: #ffffff;
-}
-
-.figma-drawer-version-tag {
-  font-size: 18px;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 2px 10px;
-  border-radius: 5px;
-  color: #e2e8f0;
+  gap: 10px;
+  /* bảng rộng hơn khung: ghi chú bám theo mép trái vùng cuộn, không trôi theo cột */
+  position: sticky;
+  left: 0;
+  max-width: 1200px;
+  box-sizing: border-box;
 }
 
 .figma-drawer-stances-wrap {
@@ -955,6 +933,14 @@
   font-weight: 800;
   color: #fde047;
   text-transform: uppercase;
+}
+
+.figma-drawer-prop-list {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 19px;
+  color: #ffffff;
+  line-height: 1.45;
 }
 
 .figma-drawer-prop-text {
@@ -1250,8 +1236,10 @@
 
 .col-move-title-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
+  min-width: 0;
 }
 
 .figma-hitbox-indicator-badge {

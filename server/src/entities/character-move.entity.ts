@@ -15,8 +15,9 @@ export class CharacterMove {
   @Column({ length: 150 })
   CHAR_MOVE: string;
 
-  @Column({ type: 'int', nullable: true })
-  DAMAGE: number | null;
+  // dạng Mizuumi: "140(40, 100)", "20x3" hoặc số (migration 010)
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  DAMAGE: string | null;
 
   @Column({ type: 'int', nullable: true })
   START_UP: number | null;

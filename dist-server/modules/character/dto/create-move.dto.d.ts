@@ -1,7 +1,7 @@
 export declare class CreateMoveDto {
     CHAR_NAME: string;
     CHAR_MOVE: string;
-    DAMAGE?: number;
+    DAMAGE?: string;
     START_UP?: number;
     ACTIVE?: number;
     RECOVERY?: number;

@@ -17,7 +17,6 @@ export default function CharacterDetailView({ character, isAuthenticated = false
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [viewMode, setViewMode] = useState('TABLE'); // 'TABLE' | 'CARDS'
-  const [expandedMoveIds, setExpandedMoveIds] = useState(new Set());
 
   // Lightbox xem ảnh Hitbox toàn màn hình
   const [activeHitboxModal, setActiveHitboxModal] = useState(null);
@@ -219,7 +218,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
     const payload = {
       ...moveForm,
       CHAR_NAME: character?.name || 'Fighter',
-      DAMAGE: parseInt(moveForm.DAMAGE) || 0,
+      // damage dạng chữ kiểu Mizuumi: "140(40, 100)", "20x3"
+      DAMAGE: String(moveForm.DAMAGE ?? '').trim() || null,
       START_UP: parseInt(moveForm.START_UP) || 0,
       ACTIVE: parseInt(moveForm.ACTIVE) || 0,
       RECOVERY: parseInt(moveForm.RECOVERY) || 0,
@@ -319,18 +319,9 @@ export default function CharacterDetailView({ character, isAuthenticated = false
     }
   };
 
-  // Đóng/mở dòng chi tiết trong chế độ Bảng
-  const toggleRowExpand = (id) => {
-    setExpandedMoveIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
+  // Tách chuỗi thuộc tính "a, b (x, y), c" thành từng mục (không tách dấu phẩy trong ngoặc)
+  const splitProperties = (text) =>
+    String(text || '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
 
   // Lọc danh sách đòn đánh
   const filteredMoves = moves.filter((m) => {
@@ -818,18 +809,19 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                       <th>On Block</th>
                       <th>On Hit</th>
                       <th>Kháng Đòn</th>
-                      <th>Chi Tiết</th>
                       {isAuthenticated && <th>Thao Tác</th>}
                     </tr>
                   </thead>
                   <tbody>
                     {filteredMoves.map((m) => {
-                      const isExpanded = expandedMoveIds.has(m.id || m.CHAR_MOVE);
-                      const hasDetails = Boolean(m.properties || m.description || m.stances || m.hitbox_url);
+                      // ghi chú luôn hiện ngay dưới đòn (giống Mizuumi), không cần bấm "Xem thêm"
+                      const hasDetails = Boolean(
+                        m.properties || m.description || (Array.isArray(m.stances) && m.stances.length) || getHitboxList(m).length
+                      );
 
                       return (
                         <Fragment key={m.id || m.CHAR_MOVE}>
-                        <tr className={isExpanded ? 'row-expanded' : ''}>
+                        <tr className={hasDetails ? 'row-has-details' : ''}>
                           <td className="col-move-name">
                             <div className="col-move-title-wrap">
                               <span className="col-move-title">{m.CHAR_MOVE}</span>
@@ -864,20 +856,6 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                           <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
                           <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
                           <td>{m.INVULNERABILITY || 'None'}</td>
-                          <td>
-                            {hasDetails ? (
-                              <button
-                                type="button"
-                                className="figma-expand-btn"
-                                onClick={() => toggleRowExpand(m.id || m.CHAR_MOVE)}
-                                title={isExpanded ? 'Thu gọn' : 'Xem đặc tính và stances'}
-                              >
-                                {isExpanded ? 'Thu Gọn' : 'Xem Thêm'}
-                              </button>
-                            ) : (
-                              <span style={{ color: '#64748b' }}>-</span>
-                            )}
-                          </td>
                           {isAuthenticated && (
                             <td>
                               <div className="figma-detail-row-actions">
@@ -901,15 +879,11 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                             </td>
                           )}
                         </tr>
-                        {/* Ghi chú mở rộng hiện ngay dưới đòn được bấm "Xem Thêm" */}
-                        {isExpanded && (
+                        {/* Ghi chú của đòn: luôn hiện ngay bên dưới */}
+                        {hasDetails && (
                           <tr className="figma-expanded-row">
-                            <td className="figma-expanded-cell" colSpan={isAuthenticated ? 11 : 10}>
+                            <td className="figma-expanded-cell" colSpan={isAuthenticated ? 10 : 9}>
                               <div className="figma-table-expanded-drawer">
-                                <div className="figma-drawer-header">
-                                  <strong>Ghi chú chiêu thức: {m.CHAR_MOVE}</strong>
-                                  {m.version && <span className="figma-drawer-version-tag">Phiên bản: {m.version}</span>}
-                                </div>
 
                                 {/* Bảng stances nếu có */}
                                 {Array.isArray(m.stances) && m.stances.length > 0 && (
@@ -995,7 +969,11 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                 {m.properties && (
                                   <div className="figma-drawer-properties">
                                     <span className="figma-drawer-prop-title">Thuộc tính / Properties:</span>
-                                    <p className="figma-drawer-prop-text">• {m.properties}</p>
+                                    <ul className="figma-drawer-prop-list">
+                                      {splitProperties(m.properties).map((p, pIdx) => (
+                                        <li key={pIdx}>{p}</li>
+                                      ))}
+                                    </ul>
                                   </div>
                                 )}
 
@@ -1015,7 +993,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
 
                     {filteredMoves.length === 0 && (
                       <tr>
-                        <td colSpan={isAuthenticated ? 11 : 10} style={{ padding: '36px', color: '#94a3b8' }}>
+                        <td colSpan={isAuthenticated ? 10 : 9} style={{ padding: '36px', color: '#94a3b8' }}>
                           Không tìm thấy đòn đánh nào phù hợp với bộ lọc.
                         </td>
                       </tr>
@@ -1303,7 +1281,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                   <label htmlFor="move-input-dmg">Sát thương (Damage)</label>
                   <input
                     id="move-input-dmg"
-                    type="number"
+                    type="text"
+                    placeholder="vd 60 hoặc 140(40, 100)"
                     value={moveForm.DAMAGE}
                     onChange={(e) => setMoveForm({ ...moveForm, DAMAGE: e.target.value })}
                   />

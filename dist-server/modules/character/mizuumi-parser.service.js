@@ -91,7 +91,7 @@ let MizuumiParserService = class MizuumiParserService {
         return {
             CHAR_MOVE: charMove,
             CHAR_NAME: String(raw.CHAR_NAME || characterName || '').trim(),
-            DAMAGE: this.parseNumber(raw.DAMAGE ?? raw.damage ?? raw.dmg),
+            DAMAGE: this.parseAdvOnHit(raw.DAMAGE ?? raw.damage ?? raw.dmg),
             START_UP: this.parseNumber(raw.START_UP ?? raw.startup ?? raw.start_up),
             ACTIVE: this.parseNumber(raw.ACTIVE ?? raw.active),
             RECOVERY: this.parseNumber(raw.RECOVERY ?? raw.recovery),

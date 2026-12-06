@@ -1,5 +1,5 @@
-import { IsNotEmpty, IsString, IsOptional, IsInt } from 'class-validator';
-import { Type } from 'class-transformer';
+import { IsNotEmpty, IsString, IsOptional, IsInt, MaxLength } from 'class-validator';
+import { Type, Transform } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateMoveDto {
@@ -13,11 +13,12 @@ export class CreateMoveDto {
   @IsString()
   CHAR_MOVE: string;
 
-  @ApiPropertyOptional({ example: 800 })
+  @ApiPropertyOptional({ example: '140(40, 100)', description: 'Số hoặc dạng Mizuumi: tổng(từng hit)' })
   @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  DAMAGE?: number;
+  @Transform(({ value }) => (value === undefined || value === null ? value : String(value)))
+  @IsString()
+  @MaxLength(100)
+  DAMAGE?: string;
 
   @ApiPropertyOptional({ example: 6 })
   @IsOptional()

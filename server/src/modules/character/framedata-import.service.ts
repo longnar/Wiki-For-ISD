@@ -14,7 +14,8 @@ import { CharacterMove } from '../../entities/character-move.entity';
  */
 
 const FIELDS = ['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK', 'ADV_ON_HIT', 'INVULNERABILITY', 'move_type', 'guard'] as const;
-const INT_FIELDS = new Set(['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK']);
+// DAMAGE là chuỗi kiểu Mizuumi ("140(40, 100)") từ migration 010
+const INT_FIELDS = new Set(['START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_BLOCK']);
 const MAX_MOVES_PER_CHARACTER = 200;
 
 const norm = (s: unknown) => String(s ?? '').toLowerCase().replace(/[.\s]/g, '');
@@ -50,7 +51,7 @@ function matchMoves(gameMoves: any[], dbRows: CharacterMove[]): Map<number, Char
 
 const splitProps = (s: unknown) =>
   String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên)/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$)/;
 function mergeProperties(oldProps: unknown, gameProps: unknown): string | null {
   const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
   return merged.length ? merged.join(', ') : null;
@@ -139,7 +140,7 @@ export class FrameDataImportService {
           if (!charMove) continue;
           const row: Record<string, any> = { version };
           for (const f of FIELDS) {
-            row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : 50);
+            row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : f === 'DAMAGE' ? 100 : 50);
           }
 
           const old = pairs.get(i);

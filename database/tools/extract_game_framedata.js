@@ -244,7 +244,7 @@ function hitLabel(h) {
 const LAUNCH_KB_Y = 3;
 // Tên + input của các đòn chung (SharedLargeMoveset.asset: Overhead = nút OVERHEAD (M+H),
 // Burst = nút BURST (L+M+H), GuardCancel = 6 + OVERHEAD); Grab/Throw: 5G hoặc 4G
-const UNIVERSAL = { Overhead: 'Universal Overhead (M+H)', Burst: 'Burst (L+M+H)', GuardCancel: 'Guard Cancel (6M+H)', Throw: 'Throw (5G/4G)' };
+const UNIVERSAL = { Overhead: 'Universal Overhead (M+H)', Burst: 'Burst (L+M+H)', GuardCancel: 'Superchat Reversal (6M+H)', Throw: 'Throw (5G/4G)' };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const CHARS = { Fubuki:1, Korone:2, Sora:3, Ayame:4, Suisei:5, Coco:6, Botan:7, Aki:8, Pekora:9, Ina:10, Ollie:11, Koyori:12, Bijou:13 };
 // state không phải đòn riêng (cutscene, giữ nút, hồi phục, di chuyển...)
@@ -255,6 +255,62 @@ function notationOf(ms) {
   if (btn === 7 && ms.alt && [4, 5, 6].includes(ms.alt[0])) { btn = ms.alt[0]; mot = ms.alt[1]; }
   if (!BTN[btn]) return null; // không có nút bấm -> không phải đòn nhập trực tiếp
   return (ms.air ? 'j.' : '') + (MOT[mot] || (ms.air ? '' : '5')) + BTN[btn];
+}
+// Damage theo kiểu Mizuumi: 1 hit -> số; nhiều hit -> "tổng(từng hit)", hit liên tiếp bằng nhau gộp "18x16"
+function fmtDamage(parts) {
+  if (!parts.length) return null;
+  if (parts.length === 1) return parts[0];
+  const groups = [];
+  for (const d of parts) { const g = groups[groups.length - 1]; if (g && g[0] === d) g[1]++; else groups.push([d, 1]); }
+  if (groups.length === 1 && groups[0][1] > 1) return `${groups[0][0]}x${groups[0][1]}`;
+  return `${parts.reduce((x, y) => x + y, 0)}(${groups.map(([d, n]) => n > 1 ? `${d}x${n}` : d).join(', ')})`;
+}
+// Tên chiêu theo Mizuumi + gộp follow-up/cinematic vào chiêu gốc (bảng database/data/mizuumi_names.json)
+const MIZUUMI = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'mizuumi_names.json'), 'utf8'));
+function applyMizuumi(ch, moves) {
+  const cfg = MIZUUMI[ch] || {};
+  const used = new Set();
+  const byInput = new Map(moves.map(m => [m.input, m]));
+  const remove = m => moves.splice(moves.indexOf(m), 1);
+  // 1) gộp / bỏ
+  for (const m of [...moves]) {
+    if (!(m.input in cfg)) continue;
+    used.add(m.input);
+    const v = cfg[m.input];
+    if (v === null) { remove(m); continue; }
+    if (typeof v === 'string' && v.startsWith('+')) {
+      const p = byInput.get(v.slice(1));
+      if (!p) throw new Error(`mizuumi_names.json: ${ch} "${m.input}" gộp vào "${v.slice(1)}" không tồn tại`);
+      // đòn túm (không damage) vẫn ghi 0 như Mizuumi: 170(0, 170)
+      const grab = p.guard === 'Throw' || /Unblockable/.test(p.properties || '');
+      p._dmg = [...(p._dmg.length || !grab ? p._dmg : [0]), ...m._dmg];
+      p.DAMAGE = fmtDamage(p._dmg);
+      // kết quả khi trúng lấy theo đoạn cuối (KD, Launch...)
+      if (m.ADV_ON_HIT != null && !/^[+-]?\d+$/.test(String(m.ADV_ON_HIT))) p.ADV_ON_HIT = m.ADV_ON_HIT;
+      const props = (p.properties || '').split(', ').filter(x => x && !/^Biến thể|^Trúng đòn tự chuyển/.test(x));
+      // không dùng dấu phẩy ngoài ngoặc: thuộc tính được tách theo dấu phẩy khi hiển thị
+      if (m._dmg.length) props.push(`Follow-up khi trúng: startup ${m.START_UP ?? '-'}f – damage ${fmtDamage(m._dmg)}`);
+      p.properties = [...new Set(props)].join(', ') || null;
+      // không lấy aliases của follow-up: tránh chiêu gốc khớp nhầm dòng follow-up cũ trong DB
+      remove(m);
+    }
+  }
+  // 2) đổi tên
+  for (const m of moves) {
+    const v = cfg[m.input];
+    if (typeof v !== 'string' || v.startsWith('+')) {
+      if (v === undefined && m.move_type !== 'normal' && !/^(Throw|Overhead|Burst|Guard Cancel)$/.test(m.input)) console.warn(`  ! ${ch}: "${m.input}" (${m.CHAR_MOVE}) chưa có tên Mizuumi`);
+      continue;
+    }
+    const base = m.input.replace(/\s*\([^)]*\)\s*$/, '');
+    const [nm, label] = v.split('|');
+    const display = v.startsWith('=') ? v.slice(1) : `${nm}${label ? ' – ' + label : ''} (${base})`;
+    if (display !== m.CHAR_MOVE) m.aliases = [...new Set([...(m.aliases || []), m.CHAR_MOVE])];
+    m.CHAR_MOVE = display;
+    if (m.properties) m.properties = m.properties.split(', ').filter(x => !/^Biến thể/.test(x)).join(', ') || null;
+  }
+  for (const m of moves) { delete m._dmg; if (m.aliases && !m.aliases.length) delete m.aliases; }
+  for (const k of Object.keys(cfg)) if (!used.has(k) && !moves.some(m => m.input === k)) console.warn(`  ! ${ch}: mizuumi_names.json có "${k}" nhưng game không có đòn này`);
 }
 const result = {};
 for (const [ch, wikiId] of Object.entries(CHARS)) {
@@ -410,7 +466,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     }
     moves.push({ state: st.name, CHAR_MOVE: display, input: notation, ...(alias && alias !== notation ? { aliases: [alias] } : {}), name,
       move_type: /Throw|Grab/.test(notation) ? 'throw' : ult ? 'super' : (ms && ms.moveType >= 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
-      DAMAGE: dmg.length ? dmg.reduce((x, y) => x + y, 0) : null,
+      DAMAGE: fmtDamage(dmg), _dmg: dmg,
       START_UP: startup, ACTIVE: active, RECOVERY: recovery,
       ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
       // trường null có chủ đích (đòn OTG không bị đỡ) -> trình nhập ghi null thay vì giữ số cũ
@@ -431,6 +487,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const g = moves.find(m => m.state === 'Grab'), t = moves.find(m => m.state === 'Throw');
   // state Grab = đòn túm (startup), state Throw = hoạt ảnh ném (damage) -> gộp thành 1 dòng
   if (g && t) { g.CHAR_MOVE = UNIVERSAL.Throw; g.input = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
+  applyMizuumi(ch, moves);
   result[ch] = { wikiId, moves };
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
@@ -441,7 +498,10 @@ const rank = m => {
 };
 for (const r of Object.values(result)) {
   // trong cùng nhóm: xếp theo input (236L, 236M...) để chiêu cùng motion đứng cạnh nhau
-  r.moves.sort((x, y) => rank(x) - rank(y) || x.input.localeCompare(y.input, 'en', { numeric: true }));
+  // khóa sắp xếp = input trong tên hiển thị (đã theo Mizuumi), vd "Tōmatō Slice (214L)" -> "214L"
+  // nút xếp theo L, M, H, S, G (thay vì abc)
+  const key = m => ((m.CHAR_MOVE.match(/\(([^()]*)\)$/) || [])[1] || m.input).replace(/[LMHSG]/g, c => 'LMHSG'.indexOf(c));
+  r.moves.sort((x, y) => rank(x) - rank(y) || key(x).localeCompare(key(y), 'en', { numeric: true }) || x.CHAR_MOVE.localeCompare(y.CHAR_MOVE));
   if (!process.env.KEEP_STATE) for (const m of r.moves) delete m.state;
 }
 const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };

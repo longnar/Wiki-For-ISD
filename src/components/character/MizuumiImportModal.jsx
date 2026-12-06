@@ -40,7 +40,7 @@ function localParseWikitext(raw, characterName) {
     moves.push({
       CHAR_MOVE: cmd,
       CHAR_NAME: characterName || 'Fighter',
-      DAMAGE: parseNum(rawProps['damage'] || rawProps['dmg']),
+      DAMAGE: parseAdvHit(rawProps['damage'] || rawProps['dmg']),
       START_UP: parseNum(rawProps['startup'] || rawProps['start_up']),
       ACTIVE: parseNum(rawProps['active']),
       RECOVERY: parseNum(rawProps['recovery'] || rawProps['rec']),

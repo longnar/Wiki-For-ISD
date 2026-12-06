@@ -199,7 +199,7 @@ let CharacterService = class CharacterService {
                 character_id: characterId,
                 CHAR_NAME: m.CHAR_NAME || '',
                 CHAR_MOVE: m.CHAR_MOVE,
-                DAMAGE: m.DAMAGE ?? null,
+                DAMAGE: m.DAMAGE != null && m.DAMAGE !== '' ? String(m.DAMAGE) : null,
                 START_UP: m.START_UP ?? null,
                 ACTIVE: m.ACTIVE ?? null,
                 RECOVERY: m.RECOVERY ?? null,
