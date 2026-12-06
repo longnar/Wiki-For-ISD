@@ -19,8 +19,32 @@ const INT_FIELDS = new Set(['DAMAGE', 'START_UP', 'ACTIVE', 'RECOVERY', 'ADV_ON_
 const MAX_MOVES_PER_CHARACTER = 200;
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[.\s]/g, '');
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function matchMoves(gameMoves, dbRows) {
+    const result = new Map();
+    const used = new Set();
+    const outside = (s) => norm(String(s ?? '').replace(/\([^)]*\)/g, ''));
+    const inside = (s) => [...String(s ?? '').matchAll(/\(([^)]*)\)/g)].map((m) => norm(m[1]));
+    const passes = [
+        (g, r) => norm(r.CHAR_MOVE) === norm(g?.CHAR_MOVE),
+        (g, r) => [g?.input, ...(Array.isArray(g?.aliases) ? g.aliases : [])].some((x) => x != null && norm(r.CHAR_MOVE) === norm(x)),
+        (g, r) => g?.input != null && !/[()]/.test(String(g.input))
+            && (outside(r.CHAR_MOVE) === norm(g.input) || inside(r.CHAR_MOVE).includes(norm(g.input))),
+    ];
+    for (const test of passes) {
+        gameMoves.forEach((g, i) => {
+            if (result.has(i))
+                return;
+            const r = dbRows.find((row) => !used.has(row.id) && test(g, row));
+            if (r) {
+                result.set(i, r);
+                used.add(r.id);
+            }
+        });
+    }
+    return result;
+}
 const splitProps = (s) => String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném )/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên)/;
 function mergeProperties(oldProps, gameProps) {
     const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
     return merged.length ? merged.join(', ') : null;
@@ -76,9 +100,9 @@ let FrameDataImportService = class FrameDataImportService {
                 result.characterId = dbChar.id;
                 result.characterName = dbChar.name;
                 const existing = await moveRepo.find({ where: { character_id: dbChar.id } });
-                const byKey = new Map(existing.map((m) => [norm(m.CHAR_MOVE), m]));
+                const pairs = matchMoves(moves, existing);
                 const matched = new Set();
-                for (const mv of moves) {
+                for (const [i, mv] of moves.entries()) {
                     const charMove = str(mv?.CHAR_MOVE, 150);
                     if (!charMove)
                         continue;
@@ -86,10 +110,12 @@ let FrameDataImportService = class FrameDataImportService {
                     for (const f of FIELDS) {
                         row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : 50);
                     }
-                    const old = byKey.get(norm(charMove));
-                    if (old && !matched.has(old.id)) {
+                    const old = pairs.get(i);
+                    if (old) {
                         matched.add(old.id);
                         for (const f of FIELDS) {
+                            if (Array.isArray(mv.knownNull) && mv.knownNull.includes(f))
+                                continue;
                             if (row[f] == null || (f === 'INVULNERABILITY' && row[f] === 'None'))
                                 row[f] = old[f] ?? row[f];
                         }

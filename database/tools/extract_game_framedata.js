@@ -62,7 +62,9 @@ function parseController(file) {
     const guid = (b.match(/m_Motion: \{fileID: \d+, guid: (\w+)/) || [])[1];
     const beh = [...(b.match(/m_StateMachineBehaviours:\n((?:  - \{fileID: -?\d+\}\n)*)/) || ['', ''])[1].matchAll(/fileID: (-?\d+)/g)].map(m => byId[m[1]]).filter(Boolean);
     const as = beh.find(x => /landingLagFrames/.test(x)) || '';
-    states.push({ name, speed: num(b, 'm_Speed', 1), clip: guidToClip[guid], landingLag: num(as, 'landingLagFrames', 0), autoCancelOnLand: num(as, 'autoCancelOnLand', 0),
+    // state con mà behaviour chuyển sang (stateToTransitionTo, transitionOnHitConfirmName, stateName...)
+    const links = []; for (const x of beh) for (const m of x.matchAll(/\n\s+-? ?(\w+): ([^\n{]+)/g)) links.push({ field: m[1], to: m[2].trim() });
+    states.push({ name, links, speed: num(b, 'm_Speed', 1), clip: guidToClip[guid], landingLag: num(as, 'landingLagFrames', 0), autoCancelOnLand: num(as, 'autoCancelOnLand', 0),
       armor: num(as, 'hitsOfSuperArmor', 0), projArmor: num(as, 'hitsOfProjectileArmor', 0), useMeter: num(as, 'useMeter', 0), isUltimate: num(as, 'isUltimate', 0), hasAction: !!as,
       freeze: num(as, 'useSuperFreeze', 0) ? num(as, 'freezeDurationFrames', 0) : 0 });
   }
@@ -70,7 +72,7 @@ function parseController(file) {
 }
 // thuộc tính Hitbox cần đọc (tên trong curve của clip = tên field trong prefab)
 const HB_KEYS = ['damage', 'attackLevel', 'blockRequirement', 'hitStunFrames', 'blockStunFrames', 'isKnockdownMove', 'isHardKnockdown',
-  'maxNumberOfHits', 'groundbounceFrames', 'groundbounceConditions', 'wallbounceFrames', 'wallbounceConditions'];
+  'maxNumberOfHits', 'groundbounceFrames', 'groundbounceConditions', 'wallbounceFrames', 'wallbounceConditions', 'isOTGOnly'];
 const prefabCache = {};
 // Đọc prefab: giá trị mặc định của từng hitbox (theo tên GameObject), prefab mặc định của Spawner, Animator controller
 function parsePrefab(file) {
@@ -139,7 +141,8 @@ const ranges = arr => { const w = []; for (const f of arr) { const l = w[w.lengt
 function makeHit(a, b, v, manualStun) {
   return { start: a, end: b, damage: v('damage'), level: v('attackLevel'), guard: v('blockRequirement'), hs: v('hitStunFrames'), bs: v('blockStunFrames'),
     kd: v('isKnockdownMove'), hkd: v('isHardKnockdown'), kbY: v('hitKnockback.y'),
-    gb: v('groundbounceFrames') > 0 && v('groundbounceConditions') !== 2, wb: v('wallbounceFrames') > 0 && v('wallbounceConditions') !== 2, manualStun };
+    gb: v('groundbounceFrames') > 0 && v('groundbounceConditions') !== 2, wb: v('wallbounceFrames') > 0 && v('wallbounceConditions') !== 2, manualStun,
+    otgOnly: v('isOTGOnly') >= 0.5 };
 }
 function analyse(clip, defaults, frames, opts = {}) {
   const hits = [];
@@ -233,9 +236,16 @@ function hitLabel(h) {
   if (h.kd === 1) return h.hkd === 1 ? 'HKD' : h.hkd === 2 ? 'SKD (Counter: HKD)' : 'SKD';
   if (h.gb) return 'Groundbounce';
   if (h.wb) return 'Wallbounce';
-  if (h.level === 7 || h.kbY > 0) return 'Launch';
+  // Launch: attackLevel LAUNCHER hoặc hất lên đủ mạnh. Game dùng y = 4 cho knockback tung combo mặc định
+  // (defaultJuggleKnockbackY); y nhỏ (0.13–2.5) chỉ hất nhẹ, không coi là Launch.
+  if (h.level === 7 || h.kbY >= LAUNCH_KB_Y) return 'Launch';
   return null;
 }
+const LAUNCH_KB_Y = 3;
+// Tên + input của các đòn chung (SharedLargeMoveset.asset: Overhead = nút OVERHEAD (M+H),
+// Burst = nút BURST (L+M+H), GuardCancel = 6 + OVERHEAD); Grab/Throw: 5G hoặc 4G
+const UNIVERSAL = { Overhead: 'Universal Overhead (M+H)', Burst: 'Burst (L+M+H)', GuardCancel: 'Guard Cancel (6M+H)', Throw: 'Throw (5G/4G)' };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const CHARS = { Fubuki:1, Korone:2, Sora:3, Ayame:4, Suisei:5, Coco:6, Botan:7, Aki:8, Pekora:9, Ina:10, Ollie:11, Koyori:12, Bijou:13 };
 // state không phải đòn riêng (cutscene, giữ nút, hồi phục, di chuyển...)
 const SKIP_STATE = /shortcut|cutscene|confirm|_recovery|recovery$|landing|_hold|hold$|glide|pushblock|alphacounter|fall|crouch_(reverse|inverse)|^grab \d|_land|_corner|^comet_spawn|^charge_level/i;
@@ -252,6 +262,37 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const charPrefab = parsePrefab(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`);
   const defaults = charPrefab.hitboxes;
   const moveset = parseMoveset(`${A33}/MonoBehaviour/${ch}Moveset.asset`);
+  // state con -> state cha (theo liên kết trong behaviour), bỏ các liên kết chung như knockdown/dash
+  const stateNames = new Set(states.map(s => s.name));
+  const parentOf = {};
+  for (const s of states) for (const l of s.links) {
+    if (l.to === s.name || !stateNames.has(l.to) || /fasterKnockdown|breakAnimation/.test(l.field)) continue;
+    (parentOf[l.to] = parentOf[l.to] || []).push(s.name);
+  }
+  const strip = n => n.replace(/ \d+$/, '').replace(new RegExp('^' + ch + '_', 'i'), '');
+  // tìm chiêu gốc có trong moveset/NORMAL bằng cách đi ngược liên kết (BFS)
+  const ancestorOf = (name) => {
+    const seen = new Set([name]); let q = [name];
+    while (q.length) {
+      const next = [];
+      for (const n of q) for (const p of parentOf[n] || []) {
+        if (seen.has(p)) continue; seen.add(p);
+        const pb = strip(p);
+        if (NORMAL[pb] || (moveset[pb] && notationOf(moveset[pb]))) return pb;
+        next.push(p);
+      }
+      q = next;
+    }
+    return null;
+  };
+  // nhãn biến thể từ tên state con: bỏ tên chiêu gốc, ký hiệu nút/motion -> "Rekka 2", "Follow-up", "Sukonbu"...
+  const variantLabel = (child, anc) => {
+    let s = child.startsWith(anc) ? child.slice(anc.length) : child;
+    s = s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+    s = s.replace(/\b(?:DD|QCF|QCB|QCH|DF|DB)(?:EX)?\b|\b[1-9]?[LMHSG]\b/g, ' ').replace(/follow ?-?up/ig, 'Follow-up');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s ? cap(s) : 'Follow-up';
+  };
   const moves = [];
   for (const st of states) {
     if (!st.clip || !st.hasAction || SKIP_STATE.test(st.name)) continue;
@@ -260,19 +301,35 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     const base = (stance ? st.name.slice(0, -stance.length - 1) : st.name).replace(/ \d+$/, '').replace(new RegExp('^' + ch + '_', 'i'), '');
     let ms = moveset[base] || moveset[base + 'E'] || moveset[base + 'C'];
     let notation = NORMAL[base] || (ms && notationOf(ms));
-    let variant = null;
+    let variant = null, alias = null;
+    let baseNot = notation; // input gốc không kèm biến thể/stance (vd "236L")
     if (!notation) {
       // biến thể / follow-up: tìm tên state gốc dài nhất là tiền tố (vd QCF_L_rekka_2 -> 236L)
       const keys = [...Object.keys(NORMAL), ...Object.keys(moveset)].sort((x, y) => y.length - x.length);
-      const k = keys.find(k => base.toLowerCase().startsWith(k.toLowerCase()) && base.length > k.length);
+      let k = keys.find(k => base.toLowerCase().startsWith(k.toLowerCase()) && base.length > k.length);
       variant = (k ? base.slice(k.length) : base).replace(/^[_\s!]+/, '').replace(/_/g, ' ').trim();
+      if (!k) {
+        alias = variant; // tên cũ kiểu 'Oruyanke L' đã từng được nhập vào DB
+        // tên state không theo chiêu gốc (vd Fubuki "Oruyanke_L", Coco "DD_Followup") -> đi ngược liên kết Animator
+        const anc = ancestorOf(st.name);
+        if (anc) {
+          k = anc; variant = variantLabel(base, anc);
+          const nm = moveset[anc] && L(moveset[anc].displayName);
+          // state chính của chiêu (tên trùng tên chiêu, vd "Oruyanke" của "Oruyanke (Slow)") -> không coi là biến thể
+          if (nm && nm.toLowerCase().includes(variant.toLowerCase())) variant = '';
+          // đoạn cinematic của Ultimate (vd coco_ult_1) không phải đòn riêng
+          if (/^(ult\b|confirm)/i.test(variant)) continue;
+        }
+      }
       if (!k && /ult|callin|jumpwhiff/i.test(base)) continue;
       if (k) { ms = moveset[k] || null; notation = NORMAL[k] || notationOf(moveset[k]); }
       else notation = '';
-      notation = (notation ? notation + ' ' : '') + (k ? `(${variant})` : variant);
+      baseNot = notation;
+      notation = ((notation ? notation + ' ' : '') + (k ? (variant ? `(${variant})` : '') : variant)).trim();
       if (process.env.DEBUG_SKIP) console.error('VARIANT', ch, st.name, '->', notation);
     }
-    if (stance) notation += ' (' + stance[0].toUpperCase() + stance.slice(1).toLowerCase() + ')';
+    const stanceLabel = stance ? stance[0].toUpperCase() + stance.slice(1).toLowerCase() : null;
+    if (stance) notation += ' (' + stanceLabel + ')';
     const clip = parseClip(path.join(CLIPS, st.clip));
     const a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems });
     if (!a.hits.length && a.spawn === null && !(st.name === 'Grab' || st.name === 'Throw')) continue;
@@ -283,6 +340,10 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     for (const s of a.spawned) for (const h of projectileHits(s.guid)) {
       if (foreign.test(h.src)) continue;
       proj.push({ ...h, start: h.start == null ? null : s.frame + h.start, end: h.end == null ? null : s.frame + h.end });
+    }
+    // DEBUG_MOVE=<regex trên "Nhân vật/state"> -> in chi tiết hit để kiểm tra
+    if (process.env.DEBUG_MOVE && new RegExp(process.env.DEBUG_MOVE, 'i').test(`${ch}/${st.name}`)) {
+      console.error(`${ch}/${st.name}`, JSON.stringify({ frames: clip.frames, hits: a.hits, spawned: a.spawned, proj }, null, 1));
     }
     const air = /^j\./.test(notation);
     const first = a.hits[0], last = a.hits[a.hits.length - 1];
@@ -307,6 +368,9 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       if (ult) onHit = null;
       if (typeof onHit === 'number') onHit = (onHit > 0 ? '+' : '') + onHit;
     }
+    // đòn chỉ trúng đối thủ đang nằm (OTG): không bị đỡ, adv không có ý nghĩa
+    const otgOnly = !!(first && first.otgOnly);
+    if (otgOnly) { onBlock = null; onHit = 'OTG'; }
     // knockdown / bounce / launch thay cho số
     if (!/Throw|Grab/.test(notation)) onHit = hitLabel(lastAny) || onHit;
     const dmg = [...a.hits, ...proj].map(h => h.damage).filter(x => x != null && x > 0);
@@ -323,18 +387,34 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     const guardHit = first || proj[0];
     if (guardHit && guardHit.guard === 5) props.push('Air Unblockable');
     if (guardHit && guardHit.guard === 3) props.push('Unblockable');
+    if (otgOnly) props.push('OTG: chỉ trúng đối thủ đang nằm');
+    // trúng đòn -> Animator tự chuyển sang state follow-up (transitionOnHitConfirmName)
+    if (st.links.some(l => l.field === 'transitionOnHitConfirmName' && l.to && !/confirm/i.test(l.to))) props.push('Trúng đòn tự chuyển sang follow-up');
+    if (lastAny && lastAny.kbY > 0 && lastAny.kbY < LAUNCH_KB_Y && !hitLabel(lastAny)) props.push(`Hất nhẹ lên (knockback dọc ${lastAny.kbY})`);
     if (ms && ms.moveType === 3) props.push('EX');
     if (ult) props.push('Ultimate');
     if (freeze) props.push(`Super freeze ${freeze}f (startup tính sau freeze)`);
     if (st.useMeter) props.push('Tốn meter');
     if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
-    const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName : null;
+    // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
+    const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
     const desc = ms && !/_Desc/.test(ms.description) ? ms.description : null;
-    moves.push({ state: st.name, CHAR_MOVE: notation, name,
+    // Tên hiển thị: chiêu đặc biệt/EX/Ultimate = "Tên trong game (input)", biến thể/stance chèn sau tên:
+    // "Asura's Fury (Close) – Rekka 2 (236L)", trên không giữ "j." trong input: "Aerial Blizzard – Lucky (j.214L)".
+    // Đòn thường/command normal giữ ký hiệu (5L, 6H...); "input" giữ ký hiệu cũ để khớp dữ liệu đã có trong DB.
+    let display = notation;
+    if (UNIVERSAL[base]) display = UNIVERSAL[base];
+    else if (name && ms.moveType >= 2 && baseNot) {
+      const extra = [variant && cap(variant), stanceLabel].filter(Boolean).join(', ');
+      display = `${name}${extra ? ' – ' + extra : ''} (${baseNot})`;
+    }
+    moves.push({ state: st.name, CHAR_MOVE: display, input: notation, ...(alias && alias !== notation ? { aliases: [alias] } : {}), name,
       move_type: /Throw|Grab/.test(notation) ? 'throw' : ult ? 'super' : (ms && ms.moveType >= 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
       DAMAGE: dmg.length ? dmg.reduce((x, y) => x + y, 0) : null,
       START_UP: startup, ACTIVE: active, RECOVERY: recovery,
       ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
+      // trường null có chủ đích (đòn OTG không bị đỡ) -> trình nhập ghi null thay vì giữ số cũ
+      ...(otgOnly ? { knownNull: ['ADV_ON_BLOCK'] } : {}),
       guard: guardHit ? (GUARD[guardHit.guard] || 'Mid') : null,
       INVULNERABILITY: a.invul.length ? a.invul.map(([x, y]) => `${x + 1}-${y + 1}`).join(', ') : 'None',
       properties: props.join(', ') || null,
@@ -343,24 +423,25 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   // trùng ký hiệu: giống hệt frame data -> bỏ bản sau; khác -> thêm tên state cho phân biệt
   const seen = {};
   for (const m of [...moves]) {
-    const k = m.CHAR_MOVE.toLowerCase(), sig = [m.START_UP, m.ACTIVE, m.RECOVERY, m.DAMAGE].join('/');
+    const k = m.input.toLowerCase(), sig = [m.START_UP, m.ACTIVE, m.RECOVERY, m.DAMAGE].join('/');
     if (seen[k] === sig) { moves.splice(moves.indexOf(m), 1); continue; }
-    if (seen[k]) m.CHAR_MOVE += ` (${m.state.replace(/_/g, ' ')})`;
+    if (seen[k]) { const sfx = ` (${m.state.replace(/_/g, ' ')})`; m.input += sfx; m.CHAR_MOVE += sfx; }
     seen[k] = seen[k] || sig;
   }
   const g = moves.find(m => m.state === 'Grab'), t = moves.find(m => m.state === 'Throw');
   // state Grab = đòn túm (startup), state Throw = hoạt ảnh ném (damage) -> gộp thành 1 dòng
-  if (g && t) { g.CHAR_MOVE = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
+  if (g && t) { g.CHAR_MOVE = UNIVERSAL.Throw; g.input = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
   result[ch] = { wikiId, moves };
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
 const rank = m => {
-  const i = ORDER.findIndex(o => m.CHAR_MOVE === o || m.CHAR_MOVE.startsWith(o + ' '));
+  const i = ORDER.findIndex(o => m.input === o || m.input.startsWith(o + ' '));
   if (i >= 0) return i;
-  return 20 + ['normal', 'command_normal', 'throw', 'special', 'super'].indexOf(m.move_type) * 10 + (/Overhead|Guard Cancel|Burst/.test(m.CHAR_MOVE) ? 50 : 0);
+  return 20 + ['normal', 'command_normal', 'throw', 'special', 'super'].indexOf(m.move_type) * 10 + (['Overhead', 'Guard Cancel', 'Burst'].includes(m.input) ? 50 : 0);
 };
 for (const r of Object.values(result)) {
-  r.moves.sort((x, y) => rank(x) - rank(y) || x.CHAR_MOVE.localeCompare(y.CHAR_MOVE, 'en', { numeric: true }));
+  // trong cùng nhóm: xếp theo input (236L, 236M...) để chiêu cùng motion đứng cạnh nhau
+  r.moves.sort((x, y) => rank(x) - rank(y) || x.input.localeCompare(y.input, 'en', { numeric: true }));
   if (!process.env.KEEP_STATE) for (const m of r.moves) delete m.state;
 }
 const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };

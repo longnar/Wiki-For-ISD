@@ -7,7 +7,7 @@ import { CharacterMove } from '../../entities/character-move.entity';
  * Nhập frame data dạng JSON (file database/data/game_framedata.json do
  * database/tools/extract_game_framedata.js sinh ra) vào bảng character_moves.
  * Cùng quy tắc với script CLI database/import_game_framedata.js:
- * - khớp nhân vật theo tên (nguyên từ), khớp đòn theo ký hiệu (bỏ dấu chấm/khoảng trắng, không phân biệt hoa thường);
+ * - khớp nhân vật theo tên (nguyên từ), khớp đòn theo tên hoặc input - xem matchMoves();
  * - số liệu game được ưu tiên, trường game không tính được (null) thì giữ giá trị cũ;
  * - giữ ảnh hitbox, giữ mô tả cũ, gộp thuộc tính;
  * - đòn không có trong game chỉ liệt kê, replace=true mới xóa (trừ đòn có ảnh hitbox).
@@ -20,9 +20,37 @@ const MAX_MOVES_PER_CHARACTER = 200;
 const norm = (s: unknown) => String(s ?? '').toLowerCase().replace(/[.\s]/g, '');
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * Khớp đòn game với đòn trong DB (giống matchMoves trong database/import_game_framedata.js).
+ * Tên trong game có dạng "Pekora Impact! (236L)", còn "input" giữ ký hiệu cũ ("236L", "236L (rekka 2)"):
+ *  1) trùng tên;  2) tên DB trùng input hoặc tên cũ (aliases);  3) input đơn (không ngoặc) trùng phần ngoài/trong ngoặc của tên DB
+ *     (vd "5H (Tentacle Sweep)" hoặc "Pekora Impact! (236L)").
+ */
+function matchMoves(gameMoves: any[], dbRows: CharacterMove[]): Map<number, CharacterMove> {
+  const result = new Map<number, CharacterMove>();
+  const used = new Set<number>();
+  const outside = (s: unknown) => norm(String(s ?? '').replace(/\([^)]*\)/g, ''));
+  const inside = (s: unknown) => [...String(s ?? '').matchAll(/\(([^)]*)\)/g)].map((m) => norm(m[1]));
+  const passes: Array<(g: any, r: CharacterMove) => boolean> = [
+    (g, r) => norm(r.CHAR_MOVE) === norm(g?.CHAR_MOVE),
+    // tên DB trùng input hoặc tên cũ (aliases, vd 'Oruyanke L' trước khi đổi sang tên trong game)
+    (g, r) => [g?.input, ...(Array.isArray(g?.aliases) ? g.aliases : [])].some((x) => x != null && norm(r.CHAR_MOVE) === norm(x)),
+    (g, r) => g?.input != null && !/[()]/.test(String(g.input))
+      && (outside(r.CHAR_MOVE) === norm(g.input) || inside(r.CHAR_MOVE).includes(norm(g.input))),
+  ];
+  for (const test of passes) {
+    gameMoves.forEach((g, i) => {
+      if (result.has(i)) return;
+      const r = dbRows.find((row) => !used.has(row.id) && test(g, row));
+      if (r) { result.set(i, r); used.add(r.id); }
+    });
+  }
+  return result;
+}
+
 const splitProps = (s: unknown) =>
   String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném )/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên)/;
 function mergeProperties(oldProps: unknown, gameProps: unknown): string | null {
   const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
   return merged.length ? merged.join(', ') : null;
@@ -103,10 +131,10 @@ export class FrameDataImportService {
         result.characterName = dbChar.name;
 
         const existing = await moveRepo.find({ where: { character_id: dbChar.id } });
-        const byKey = new Map(existing.map((m) => [norm(m.CHAR_MOVE), m]));
+        const pairs = matchMoves(moves, existing);
         const matched = new Set<number>();
 
-        for (const mv of moves) {
+        for (const [i, mv] of moves.entries()) {
           const charMove = str(mv?.CHAR_MOVE, 150);
           if (!charMove) continue;
           const row: Record<string, any> = { version };
@@ -114,11 +142,13 @@ export class FrameDataImportService {
             row[f] = INT_FIELDS.has(f) ? int(mv[f]) : str(mv[f], f === 'INVULNERABILITY' ? 255 : 50);
           }
 
-          const old = byKey.get(norm(charMove));
-          if (old && !matched.has(old.id)) {
+          const old = pairs.get(i);
+          if (old) {
             matched.add(old.id);
-            // game không tính được (adv đòn trên không, damage đạn...) -> giữ số liệu cũ
+            // game không tính được (adv đòn trên không, damage đạn...) -> giữ số liệu cũ;
+            // knownNull: game cố ý để trống (vd adv on block của đòn OTG) -> ghi null
             for (const f of FIELDS) {
+              if (Array.isArray(mv.knownNull) && mv.knownNull.includes(f)) continue;
               if (row[f] == null || (f === 'INVULNERABILITY' && row[f] === 'None')) row[f] = (old as any)[f] ?? row[f];
             }
             row.CHAR_MOVE = charMove;

@@ -8,6 +8,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -23,6 +24,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -38,6 +40,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -53,6 +56,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": "",
           "move_type": "normal",
           "DAMAGE": 25,
@@ -68,6 +72,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -83,6 +88,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -98,6 +104,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -113,6 +120,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -128,6 +136,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -143,6 +152,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -150,14 +160,15 @@
           "ACTIVE": 51,
           "RECOVERY": 4,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 1)",
           "description": null
         },
         {
           "CHAR_MOVE": "GPAttackFollow",
+          "input": "GPAttackFollow",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -172,67 +183,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Oruyanke L",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 65,
-          "START_UP": 17,
-          "ACTIVE": null,
-          "RECOVERY": 32,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f17), Đạn: Oruyanke 65",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Oruyanke M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 65,
-          "START_UP": 15,
-          "ACTIVE": null,
-          "RECOVERY": 33,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f15), Đạn: Oruyanke m 65",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi Followup Lucky",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 60,
-          "START_UP": 5,
-          "ACTIVE": 5,
-          "RECOVERY": 15,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 2,3; damage 0+60)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi L",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 65,
-          "START_UP": 5,
-          "ACTIVE": 12,
-          "RECOVERY": 45,
-          "ADV_ON_BLOCK": -45,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Air Unblockable",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "Pachi L Followup Lucky",
+          "input": "Pachi L Followup Lucky",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -244,175 +196,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Biến thể / follow-up, 2 hits (active 2,3; damage 0+60)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi Lucky",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 75,
-          "START_UP": 5,
-          "ACTIVE": 12,
-          "RECOVERY": 43,
-          "ADV_ON_BLOCK": -43,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), Air Unblockable",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 85,
-          "START_UP": 7,
-          "ACTIVE": 12,
-          "RECOVERY": 45,
-          "ADV_ON_BLOCK": -45,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Air Unblockable",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi M Followup Lucky",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 60,
-          "START_UP": 5,
-          "ACTIVE": 5,
-          "RECOVERY": 15,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 2,3; damage 0+60)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachi M Lucky",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 95,
-          "START_UP": 7,
-          "ACTIVE": 12,
-          "RECOVERY": 45,
-          "ADV_ON_BLOCK": -45,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), Air Unblockable",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Pachipachi EX followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 70,
-          "START_UP": 2,
-          "ACTIVE": 4,
-          "RECOVERY": 113,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 1,3; damage 0+70), Unblockable",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Sukonbu",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 110,
-          "START_UP": 17,
-          "ACTIVE": null,
-          "RECOVERY": 48,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), Đạn: Sukonbu L 110",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Sukonbu M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 110,
-          "START_UP": 15,
-          "ACTIVE": null,
-          "RECOVERY": 47,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), Đạn: Sukonbu 110",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Tail Lucky",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 65,
-          "START_UP": 7,
-          "ACTIVE": 7,
-          "RECOVERY": 24,
-          "ADV_ON_BLOCK": -16,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), 2 hits (active 3,4; damage 35+30)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Tail Lucky M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 110,
-          "START_UP": 10,
-          "ACTIVE": 6,
-          "RECOVERY": 22,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f1), 3 hits (active 2,2,2; damage 35+35+40)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Tail Swirl L",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 55,
-          "START_UP": 7,
-          "ACTIVE": 7,
-          "RECOVERY": 24,
-          "ADV_ON_BLOCK": -16,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 3,4; damage 25+30)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Tail Swirl M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 90,
-          "START_UP": 10,
-          "ACTIVE": 6,
-          "RECOVERY": 22,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 3 hits (active 2,2,2; damage 25+25+40)",
           "description": null
         },
         {
           "CHAR_MOVE": "4H",
+          "input": "4H",
           "name": "Kon'ter",
           "move_type": "command_normal",
           "DAMAGE": 90,
@@ -428,6 +216,7 @@
         },
         {
           "CHAR_MOVE": "j.2M",
+          "input": "j.2M",
           "name": "Bird Fox",
           "move_type": "command_normal",
           "DAMAGE": 60,
@@ -442,7 +231,8 @@
           "description": "Bird Fox: A multi-hit attack where Fubuki flails her arms in the air. This attack hits on both sides of her, so it can help pick up combos in situations where other moves won't reach."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 150,
@@ -457,7 +247,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Shin Yukkuri Flip (22H)",
+          "input": "22H",
           "name": "Shin Yukkuri Flip",
           "move_type": "special",
           "DAMAGE": 50,
@@ -468,11 +259,145 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable, EX, Tốn meter",
+          "properties": "Air Unblockable, Trúng đòn tự chuyển sang follow-up, EX, Tốn meter",
           "description": "Shin Yukkuri Flip: An invincible flip kick in Yukkuri form that leaves Fubuki airborne. It can get her out of a tricky spot on defense, but has a long recovery."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "Shin Yukkuri Flip – Pachipachi EX Follow-up (22H)",
+          "input": "22H (Pachipachi EX Follow-up)",
+          "aliases": [
+            "Pachipachi EX followup"
+          ],
+          "name": "Shin Yukkuri Flip",
+          "move_type": "special",
+          "DAMAGE": 70,
+          "START_UP": 2,
+          "ACTIVE": 4,
+          "RECOVERY": 113,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Throw",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 1,3; damage 0+70), Unblockable, Trúng đòn tự chuyển sang follow-up, EX",
+          "description": "Shin Yukkuri Flip: An invincible flip kick in Yukkuri form that leaves Fubuki airborne. It can get her out of a tricky spot on defense, but has a long recovery."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Light) – Pachi Follow-up Lucky (22L)",
+          "input": "22L (Pachi Follow-up Lucky)",
+          "aliases": [
+            "Pachi Followup Lucky"
+          ],
+          "name": "Yukkuri Flip (Light)",
+          "move_type": "special",
+          "DAMAGE": 60,
+          "START_UP": 5,
+          "ACTIVE": 5,
+          "RECOVERY": 15,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 2,3; damage 0+60)",
+          "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Light) – Pachi Lucky (22L)",
+          "input": "22L (Pachi Lucky)",
+          "aliases": [
+            "Pachi Lucky"
+          ],
+          "name": "Yukkuri Flip (Light)",
+          "move_type": "special",
+          "DAMAGE": 75,
+          "START_UP": 5,
+          "ACTIVE": 12,
+          "RECOVERY": 43,
+          "ADV_ON_BLOCK": -43,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), Air Unblockable, Trúng đòn tự chuyển sang follow-up",
+          "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Light) – Pachi (22L)",
+          "input": "22L (Pachi)",
+          "aliases": [
+            "Pachi L"
+          ],
+          "name": "Yukkuri Flip (Light)",
+          "move_type": "special",
+          "DAMAGE": 65,
+          "START_UP": 5,
+          "ACTIVE": 12,
+          "RECOVERY": 45,
+          "ADV_ON_BLOCK": -45,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Air Unblockable",
+          "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Medium) – Pachi Follow-up Lucky (22M)",
+          "input": "22M (Pachi Follow-up Lucky)",
+          "aliases": [
+            "Pachi M Followup Lucky"
+          ],
+          "name": "Yukkuri Flip (Medium)",
+          "move_type": "special",
+          "DAMAGE": 60,
+          "START_UP": 5,
+          "ACTIVE": 5,
+          "RECOVERY": 15,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 2,3; damage 0+60)",
+          "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Medium) – Pachi Lucky (22M)",
+          "input": "22M (Pachi Lucky)",
+          "aliases": [
+            "Pachi M Lucky"
+          ],
+          "name": "Yukkuri Flip (Medium)",
+          "move_type": "special",
+          "DAMAGE": 95,
+          "START_UP": 7,
+          "ACTIVE": 12,
+          "RECOVERY": 45,
+          "ADV_ON_BLOCK": -45,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), Air Unblockable, Trúng đòn tự chuyển sang follow-up",
+          "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
+        },
+        {
+          "CHAR_MOVE": "Yukkuri Flip (Medium) – Pachi (22M)",
+          "input": "22M (Pachi)",
+          "aliases": [
+            "Pachi M"
+          ],
+          "name": "Yukkuri Flip (Medium)",
+          "move_type": "special",
+          "DAMAGE": 85,
+          "START_UP": 7,
+          "ACTIVE": 12,
+          "RECOVERY": 45,
+          "ADV_ON_BLOCK": -45,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Air Unblockable",
+          "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
+        },
+        {
+          "CHAR_MOVE": "Burger Fox (22S)",
+          "input": "22S",
           "name": "Burger Fox",
           "move_type": "special",
           "DAMAGE": null,
@@ -487,7 +412,8 @@
           "description": "Burger Fox: A juicy buff that grants guaranteed SSR Luck for Fubuki's next special attack."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Rising Blizzard (214H)",
+          "input": "214H",
           "name": "Rising Blizzard",
           "move_type": "special",
           "DAMAGE": 148,
@@ -502,7 +428,84 @@
           "description": "Rising Blizzard: A rising tail spin that is good for extending or ending combos, especially near the corner."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Blizzard Swirl (Short) – Tail Lucky (214L)",
+          "input": "214L (Tail Lucky)",
+          "aliases": [
+            "Tail Lucky"
+          ],
+          "name": "Blizzard Swirl (Short)",
+          "move_type": "special",
+          "DAMAGE": 65,
+          "START_UP": 7,
+          "ACTIVE": 7,
+          "RECOVERY": 24,
+          "ADV_ON_BLOCK": -16,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), 2 hits (active 3,4; damage 35+30)",
+          "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+        },
+        {
+          "CHAR_MOVE": "Blizzard Swirl (Short) – Tail Swirl (214L)",
+          "input": "214L (Tail Swirl)",
+          "aliases": [
+            "Tail Swirl L"
+          ],
+          "name": "Blizzard Swirl (Short)",
+          "move_type": "special",
+          "DAMAGE": 55,
+          "START_UP": 7,
+          "ACTIVE": 7,
+          "RECOVERY": 24,
+          "ADV_ON_BLOCK": -16,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 3,4; damage 25+30)",
+          "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+        },
+        {
+          "CHAR_MOVE": "Blizzard Swirl (Far) – Tail Lucky (214M)",
+          "input": "214M (Tail Lucky)",
+          "aliases": [
+            "Tail Lucky M"
+          ],
+          "name": "Blizzard Swirl (Far)",
+          "move_type": "special",
+          "DAMAGE": 110,
+          "START_UP": 10,
+          "ACTIVE": 6,
+          "RECOVERY": 22,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), 3 hits (active 2,2,2; damage 35+35+40)",
+          "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+        },
+        {
+          "CHAR_MOVE": "Blizzard Swirl (Far) – Tail Swirl (214M)",
+          "input": "214M (Tail Swirl)",
+          "aliases": [
+            "Tail Swirl M"
+          ],
+          "name": "Blizzard Swirl (Far)",
+          "move_type": "special",
+          "DAMAGE": 90,
+          "START_UP": 10,
+          "ACTIVE": 6,
+          "RECOVERY": 22,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 3 hits (active 2,2,2; damage 25+25+40)",
+          "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+        },
+        {
+          "CHAR_MOVE": "Kon-cob (236H)",
+          "input": "236H",
           "name": "Kon-cob",
           "move_type": "special",
           "DAMAGE": 60,
@@ -517,7 +520,84 @@
           "description": "Kon-cob: A husky corn projectile that plows through one-hit projectiles. It keeps the opponent stunned for a long time when it connects."
         },
         {
-          "CHAR_MOVE": "j.214L (Lucky)",
+          "CHAR_MOVE": "Oruyanke (Slow) (236L)",
+          "input": "236L",
+          "aliases": [
+            "Oruyanke L"
+          ],
+          "name": "Oruyanke (Slow)",
+          "move_type": "special",
+          "DAMAGE": 65,
+          "START_UP": 17,
+          "ACTIVE": null,
+          "RECOVERY": 32,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Projectile (spawn f17), Đạn: Oruyanke 65",
+          "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+        },
+        {
+          "CHAR_MOVE": "Oruyanke (Slow) – Sukonbu (236L)",
+          "input": "236L (Sukonbu)",
+          "aliases": [
+            "Sukonbu"
+          ],
+          "name": "Oruyanke (Slow)",
+          "move_type": "special",
+          "DAMAGE": 110,
+          "START_UP": 17,
+          "ACTIVE": null,
+          "RECOVERY": 48,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), Đạn: Sukonbu L 110",
+          "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+        },
+        {
+          "CHAR_MOVE": "Oruyanke (Fast) (236M)",
+          "input": "236M",
+          "aliases": [
+            "Oruyanke M"
+          ],
+          "name": "Oruyanke (Fast)",
+          "move_type": "special",
+          "DAMAGE": 65,
+          "START_UP": 15,
+          "ACTIVE": null,
+          "RECOVERY": 33,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Projectile (spawn f15), Đạn: Oruyanke m 65",
+          "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+        },
+        {
+          "CHAR_MOVE": "Oruyanke (Fast) – Sukonbu (236M)",
+          "input": "236M (Sukonbu)",
+          "aliases": [
+            "Sukonbu M"
+          ],
+          "name": "Oruyanke (Fast)",
+          "move_type": "special",
+          "DAMAGE": 110,
+          "START_UP": 15,
+          "ACTIVE": null,
+          "RECOVERY": 47,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), Đạn: Sukonbu 110",
+          "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+        },
+        {
+          "CHAR_MOVE": "Aerial Blizzard – Lucky (j.214L)",
+          "input": "j.214L (Lucky)",
           "name": "Aerial Blizzard",
           "move_type": "special",
           "DAMAGE": 65,
@@ -532,7 +612,8 @@
           "description": "Aerial Blizzard: An aerial spinning charge that knocks the opponent down. This maneuver is a great air mobility option and combo tool."
         },
         {
-          "CHAR_MOVE": "j.214L (Normal)",
+          "CHAR_MOVE": "Aerial Blizzard – Normal (j.214L)",
+          "input": "j.214L (Normal)",
           "name": "Aerial Blizzard",
           "move_type": "special",
           "DAMAGE": 55,
@@ -547,7 +628,8 @@
           "description": "Aerial Blizzard: An aerial spinning charge that knocks the opponent down. This maneuver is a great air mobility option and combo tool."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Kurokami! (236S)",
+          "input": "236S",
           "name": "Kurokami!",
           "move_type": "super",
           "DAMAGE": 20,
@@ -562,7 +644,8 @@
           "description": "Kurokami!: A blisteringly fast slash projectile in Fubuki's Kurokami transformation. If the slash lands, Kurokami unleashes a devastating followup assault on her opponent. This attack's combination of invincible startup, high-speed, and range is perfect for contesting projectiles and attacks."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -577,7 +660,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -585,14 +669,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -613,6 +698,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -628,6 +714,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -643,6 +730,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -658,6 +746,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -673,6 +762,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 65,
@@ -688,6 +778,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -703,6 +794,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -718,6 +810,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -733,6 +826,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -748,6 +842,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -763,6 +858,7 @@
         },
         {
           "CHAR_MOVE": "6M part1",
+          "input": "6M part1",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 44,
@@ -778,6 +874,7 @@
         },
         {
           "CHAR_MOVE": "6M part2",
+          "input": "6M part2",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 42,
@@ -792,7 +889,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 165,
@@ -807,7 +905,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Super Koro Punch 64 (22H)",
+          "input": "22H",
           "name": "Super Koro Punch 64",
           "move_type": "special",
           "DAMAGE": 140,
@@ -822,7 +921,8 @@
           "description": "Super Koro Punch 64: An invincible 8-bit uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Super Koro Punch (Short) (22L)",
+          "input": "22L",
           "name": "Super Koro Punch (Short)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -837,7 +937,8 @@
           "description": "Super Koro Punch (Short): A quick 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Super Koro Punch (High) (22M)",
+          "input": "22M",
           "name": "Super Koro Punch (High)",
           "move_type": "special",
           "DAMAGE": 138,
@@ -852,7 +953,8 @@
           "description": "Super Koro Punch (High): A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "DOOG ETERNAL (214H)",
+          "input": "214H",
           "name": "DOOG ETERNAL",
           "move_type": "special",
           "DAMAGE": 60,
@@ -867,7 +969,8 @@
           "description": "DOOG ETERNAL: A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "DOOG (Short) (214L)",
+          "input": "214L",
           "name": "DOOG (Short)",
           "move_type": "special",
           "DAMAGE": 20,
@@ -882,7 +985,8 @@
           "description": "DOOG (Short): An advancing multi-hit chainsaw attack that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "DOOG (Far) (214M)",
+          "input": "214M",
           "name": "DOOG (Far)",
           "move_type": "special",
           "DAMAGE": 32,
@@ -897,7 +1001,8 @@
           "description": "DOOG (Far): A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Yubi Yubi! (236H)",
+          "input": "236H",
           "name": "Yubi Yubi!",
           "move_type": "special",
           "DAMAGE": 75,
@@ -912,7 +1017,8 @@
           "description": "Yubi Yubi!: A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Yubi! (Slow) (236L)",
+          "input": "236L",
           "name": "Yubi! (Slow)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -927,7 +1033,8 @@
           "description": "Yubi! (Slow): A forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Yubi! (Fast) (236M)",
+          "input": "236M",
           "name": "Yubi! (Fast)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -942,7 +1049,8 @@
           "description": "Yubi! (Fast): A fast, forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "j.214L",
+          "CHAR_MOVE": "DOOG From Above (j.214L)",
+          "input": "j.214L",
           "name": "DOOG From Above",
           "move_type": "special",
           "DAMAGE": 48,
@@ -957,7 +1065,8 @@
           "description": "DOOG From Above: A diving chainsaw assault from the air."
         },
         {
-          "CHAR_MOVE": "214S",
+          "CHAR_MOVE": "Put your claws up! (214S)",
+          "input": "214S",
           "name": "Put your claws up!",
           "move_type": "super",
           "DAMAGE": 212,
@@ -972,7 +1081,8 @@
           "description": "Put your claws up!: A rising uppercut barrage of claws that sends the opponent to the top."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "X-Potato (236S)",
+          "input": "236S",
           "name": "X-Potato",
           "move_type": "super",
           "DAMAGE": 10,
@@ -987,7 +1097,8 @@
           "description": "X-Potato: A quick charging attack that leads into a damaging X-Potato barrage. If the initial attack whiffs, Korone transitions into a rising uppercut attack instead."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1002,7 +1113,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1010,14 +1122,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -1038,6 +1151,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -1053,6 +1167,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 50,
@@ -1068,6 +1183,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -1083,6 +1199,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -1098,6 +1215,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 48,
@@ -1113,6 +1231,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -1128,6 +1247,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -1143,6 +1263,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -1158,6 +1279,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -1173,6 +1295,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 75,
@@ -1188,6 +1311,7 @@
         },
         {
           "CHAR_MOVE": "air 2",
+          "input": "air 2",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -1203,6 +1327,7 @@
         },
         {
           "CHAR_MOVE": "air 3",
+          "input": "air 3",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -1217,37 +1342,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "SetMine",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 80,
-          "START_UP": 11,
-          "ACTIVE": null,
-          "RECOVERY": 31,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f11), Đạn: SoraMineDetonation 80",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "SetMineM",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 80,
-          "START_UP": 11,
-          "ACTIVE": null,
-          "RECOVERY": 31,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f11), Đạn: SoraMineDetonation 80",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "6H",
+          "input": "6H",
           "name": "Tokino Soda",
           "move_type": "command_normal",
           "DAMAGE": 100,
@@ -1263,6 +1359,7 @@
         },
         {
           "CHAR_MOVE": "6L",
+          "input": "6L",
           "name": "Step and Go!",
           "move_type": "command_normal",
           "DAMAGE": 40,
@@ -1278,6 +1375,7 @@
         },
         {
           "CHAR_MOVE": "6M",
+          "input": "6M",
           "name": "VFX-Calibur - Strike Air",
           "move_type": "command_normal",
           "DAMAGE": 100,
@@ -1292,7 +1390,8 @@
           "description": "VFX-Calibur - Strike Air: A long-ranged sword beam that sends the opponent flying backward."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 140,
@@ -1307,7 +1406,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "A-nnotations! (22H)",
+          "input": "22H",
           "name": "A-nnotations!",
           "move_type": "special",
           "DAMAGE": 15,
@@ -1322,7 +1422,8 @@
           "description": "A-nnotations!: A-chan travels forward to pressure the opponent with her intense note-taking."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "A-ssist! (22L)",
+          "input": "22L",
           "name": "A-ssist!",
           "move_type": "special",
           "DAMAGE": null,
@@ -1337,7 +1438,8 @@
           "description": "A-ssist!: A-chan appears to boost Sora upward."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "A-egis Reflector! (22M)",
+          "input": "22M",
           "name": "A-egis Reflector!",
           "move_type": "special",
           "DAMAGE": 30,
@@ -1345,14 +1447,15 @@
           "ACTIVE": null,
           "RECOVERY": 18,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f6), Đạn: Achan reflector 30",
+          "properties": "Projectile (spawn f6), Đạn: Achan reflector 30, Hất nhẹ lên (knockback dọc 2)",
           "description": "A-egis Reflector!: A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "Rakka-Chan (22S)",
+          "input": "22S",
           "name": "Rakka-Chan",
           "move_type": "special",
           "DAMAGE": 50,
@@ -1367,7 +1470,8 @@
           "description": "Rakka-Chan: An advancing ground slam that hits at such a force that it knocks down opponents."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Role:Play (214H)",
+          "input": "214H",
           "name": "Role:Play",
           "move_type": "special",
           "DAMAGE": 120,
@@ -1382,7 +1486,46 @@
           "description": "Role:Play: A fast-flying musical mine from Sora's piano that detonates on contact."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Re:Play (Stationary) – Set Mine (214L)",
+          "input": "214L (Set Mine)",
+          "aliases": [
+            "SetMine"
+          ],
+          "name": "Re:Play (Stationary)",
+          "move_type": "special",
+          "DAMAGE": 80,
+          "START_UP": 11,
+          "ACTIVE": null,
+          "RECOVERY": 31,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "Launch",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f11), Đạn: SoraMineDetonation 80",
+          "description": "Re:Play (Stationary): A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it."
+        },
+        {
+          "CHAR_MOVE": "Re:Play (Traveling) – Set Mine (214M)",
+          "input": "214M (Set Mine)",
+          "aliases": [
+            "SetMineM"
+          ],
+          "name": "Re:Play (Traveling)",
+          "move_type": "special",
+          "DAMAGE": 80,
+          "START_UP": 11,
+          "ACTIVE": null,
+          "RECOVERY": 31,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "Launch",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f11), Đạn: SoraMineDetonation 80",
+          "description": "Re:Play (Traveling): A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it."
+        },
+        {
+          "CHAR_MOVE": "Parallel Time (236H)",
+          "input": "236H",
           "name": "Parallel Time",
           "move_type": "special",
           "DAMAGE": 35,
@@ -1397,7 +1540,8 @@
           "description": "Parallel Time: A heavy, multi-hit note projectile with a slow travel speed."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "On Stage! (Low) (236L)",
+          "input": "236L",
           "name": "On Stage! (Low)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -1412,7 +1556,8 @@
           "description": "On Stage! (Low): A slow, low-traveling note projectile that gains more hits as it travels."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "On Stage! (High) (236M)",
+          "input": "236M",
           "name": "On Stage! (High)",
           "move_type": "special",
           "DAMAGE": 18,
@@ -1427,7 +1572,8 @@
           "description": "On Stage! (High): A fast, high-traveling note projectile."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Blue Sky Symphony (236S)",
+          "input": "236S",
           "name": "Blue Sky Symphony",
           "move_type": "super",
           "DAMAGE": 12,
@@ -1442,7 +1588,8 @@
           "description": "Blue Sky Symphony: A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1457,7 +1604,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1465,14 +1613,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -1493,6 +1642,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -1508,6 +1658,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -1523,6 +1674,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -1538,6 +1690,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 20,
@@ -1553,6 +1706,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 55,
@@ -1568,6 +1722,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -1583,6 +1738,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -1598,6 +1754,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -1613,6 +1770,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 86,
@@ -1628,6 +1786,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -1642,22 +1801,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "crescent h followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 65,
-          "START_UP": 16,
-          "ACTIVE": 5,
-          "RECOVERY": 6,
-          "ADV_ON_BLOCK": 11,
-          "ADV_ON_HIT": "+16",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Super freeze 30f (startup tính sau freeze)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 160,
@@ -1672,7 +1817,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Shin Demon Cutter (22H)",
+          "input": "22H",
           "name": "Shin Demon Cutter",
           "move_type": "special",
           "DAMAGE": 95,
@@ -1680,14 +1826,34 @@
           "ACTIVE": 16,
           "RECOVERY": 69,
           "ADV_ON_BLOCK": -66,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "-62",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 5,11; damage 65+30), Air Unblockable, EX, Super freeze 30f (startup tính sau freeze), Tốn meter",
+          "properties": "2 hits (active 5,11; damage 65+30), Air Unblockable, Trúng đòn tự chuyển sang follow-up, Hất nhẹ lên (knockback dọc 1), EX, Super freeze 30f (startup tính sau freeze), Tốn meter",
           "description": "Shin Demon Cutter: An series of rising slashes that groundbounces the opponent."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Shin Demon Cutter – Crescent h Follow-up (22H)",
+          "input": "22H (Crescent h Follow-up)",
+          "aliases": [
+            "crescent h followup"
+          ],
+          "name": "Shin Demon Cutter",
+          "move_type": "special",
+          "DAMAGE": 65,
+          "START_UP": 16,
+          "ACTIVE": 5,
+          "RECOVERY": 6,
+          "ADV_ON_BLOCK": 11,
+          "ADV_ON_HIT": "+16",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, EX, Super freeze 30f (startup tính sau freeze)",
+          "description": "Shin Demon Cutter: An series of rising slashes that groundbounces the opponent."
+        },
+        {
+          "CHAR_MOVE": "Demon Cutter (Grounded) (22L)",
+          "input": "22L",
           "name": "Demon Cutter (Grounded)",
           "move_type": "special",
           "DAMAGE": 75,
@@ -1702,7 +1868,8 @@
           "description": "Demon Cutter (Grounded): A large slash that sends the opponent flying upward."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Demon Cutter (Rising) (22M)",
+          "input": "22M",
           "name": "Demon Cutter (Rising)",
           "move_type": "special",
           "DAMAGE": 143,
@@ -1713,11 +1880,12 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 6,4; damage 75+68), Air Unblockable",
+          "properties": "2 hits (active 6,4; damage 75+68), Air Unblockable, Trúng đòn tự chuyển sang follow-up",
           "description": "Demon Cutter (Rising): A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "Karma and Shiranui (22S)",
+          "input": "22S",
           "name": "Karma and Shiranui",
           "move_type": "special",
           "DAMAGE": 15,
@@ -1732,7 +1900,8 @@
           "description": "Karma and Shiranui: An unblockable wisp projectile that does no damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Shin Oni Flip (214H)",
+          "input": "214H",
           "name": "Shin Oni Flip",
           "move_type": "special",
           "DAMAGE": 65,
@@ -1747,7 +1916,8 @@
           "description": "Shin Oni Flip: A quick flip attack in which Ayame hops forward a full screen distance."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "Oni Flip (Close) (214L)",
+          "input": "214L",
           "name": "Oni Flip (Close)",
           "move_type": "special",
           "DAMAGE": 75,
@@ -1762,7 +1932,8 @@
           "description": "Oni Flip (Close): A quick flip-kick where Ayame hops a short distance forward."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "Oni Flip (Far) (214M)",
+          "input": "214M",
           "name": "Oni Flip (Far)",
           "move_type": "special",
           "DAMAGE": 75,
@@ -1777,7 +1948,8 @@
           "description": "Oni Flip (Far): A quick flip attack where Ayame hops a midscreen distance forward."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Rakshasa's Wrath (236H)",
+          "input": "236H",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
           "DAMAGE": 80,
@@ -1792,7 +1964,8 @@
           "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low."
         },
         {
-          "CHAR_MOVE": "236H (rekka 2)",
+          "CHAR_MOVE": "Rakshasa's Wrath – Rekka 2 (236H)",
+          "input": "236H (rekka 2)",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
           "DAMAGE": 60,
@@ -1807,7 +1980,8 @@
           "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low."
         },
         {
-          "CHAR_MOVE": "236H (rekka 3)",
+          "CHAR_MOVE": "Rakshasa's Wrath – Rekka 3 (236H)",
+          "input": "236H (rekka 3)",
           "name": "Rakshasa's Wrath",
           "move_type": "special",
           "DAMAGE": 40,
@@ -1822,7 +1996,8 @@
           "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Asura's Fury (Close) (236L)",
+          "input": "236L",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
           "DAMAGE": 40,
@@ -1837,7 +2012,8 @@
           "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236L (Low Follow-up)",
+          "CHAR_MOVE": "Asura's Fury (Close) – Low Follow-up (236L)",
+          "input": "236L (Low Follow-up)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
           "DAMAGE": 65,
@@ -1852,7 +2028,8 @@
           "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236L (Low)",
+          "CHAR_MOVE": "Asura's Fury (Close) – Low (236L)",
+          "input": "236L (Low)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
           "DAMAGE": 160,
@@ -1867,7 +2044,24 @@
           "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236L (rekka 2)",
+          "CHAR_MOVE": "Asura's Fury (Close) – Overhead (236L)",
+          "input": "236L (Overhead)",
+          "name": "Asura's Fury (Close)",
+          "move_type": "special",
+          "DAMAGE": 60,
+          "START_UP": 23,
+          "ACTIVE": 2,
+          "RECOVERY": 19,
+          "ADV_ON_BLOCK": -9,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Overhead",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up",
+          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
+        },
+        {
+          "CHAR_MOVE": "Asura's Fury (Close) – Rekka 2 (236L)",
+          "input": "236L (rekka 2)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
           "DAMAGE": 34,
@@ -1882,7 +2076,8 @@
           "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236L (rekka 3)",
+          "CHAR_MOVE": "Asura's Fury (Close) – Rekka 3 (236L)",
+          "input": "236L (rekka 3)",
           "name": "Asura's Fury (Close)",
           "move_type": "special",
           "DAMAGE": 48,
@@ -1897,7 +2092,8 @@
           "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Asura's Fury (Far) (236M)",
+          "input": "236M",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
           "DAMAGE": 45,
@@ -1912,7 +2108,8 @@
           "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236M (rekka 2)",
+          "CHAR_MOVE": "Asura's Fury (Far) – Rekka 2 (236M)",
+          "input": "236M (rekka 2)",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
           "DAMAGE": 40,
@@ -1927,7 +2124,8 @@
           "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "236M (rekka 3)",
+          "CHAR_MOVE": "Asura's Fury (Far) – Rekka 3 (236M)",
+          "input": "236M (rekka 3)",
           "name": "Asura's Fury (Far)",
           "move_type": "special",
           "DAMAGE": 55,
@@ -1942,7 +2140,8 @@
           "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
         },
         {
-          "CHAR_MOVE": "j.214L",
+          "CHAR_MOVE": "Heavenly Oni Flip (j.214L)",
+          "input": "j.214L",
           "name": "Heavenly Oni Flip",
           "move_type": "special",
           "DAMAGE": 75,
@@ -1957,7 +2156,8 @@
           "description": "Heavenly Oni Flip: A quick pounce downward that lets Ayame approach from the air."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "I'm the Real One! (236S)",
+          "input": "236S",
           "name": "I'm the Real One!",
           "move_type": "super",
           "DAMAGE": 288,
@@ -1968,11 +2168,12 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "15 hits (active 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2; damage 19+19+19+19+19+19+19+19+19+19+19+19+19+19+22), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
+          "properties": "15 hits (active 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2; damage 19+19+19+19+19+19+19+19+19+19+19+19+19+19+22), Trúng đòn tự chuyển sang follow-up, Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
           "description": "I'm the Real One!: A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1987,7 +2188,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -1995,14 +2197,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -2015,21 +2218,6 @@
           "INVULNERABILITY": "None",
           "properties": null,
           "description": null
-        },
-        {
-          "CHAR_MOVE": "236L (Overhead)",
-          "name": "Asura's Fury (Close)",
-          "move_type": "special",
-          "DAMAGE": 60,
-          "START_UP": 23,
-          "ACTIVE": 2,
-          "RECOVERY": 19,
-          "ADV_ON_BLOCK": -9,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
         }
       ]
     },
@@ -2038,6 +2226,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": "",
           "move_type": "normal",
           "DAMAGE": 35,
@@ -2053,6 +2242,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 50,
@@ -2068,6 +2258,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -2083,6 +2274,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -2098,6 +2290,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 45,
@@ -2113,6 +2306,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -2128,6 +2322,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -2143,6 +2338,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -2158,6 +2354,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 55,
@@ -2165,14 +2362,15 @@
           "ACTIVE": 4,
           "RECOVERY": 3,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.13)",
           "description": null
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -2187,52 +2385,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Axe H Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 54,
-          "START_UP": 16,
-          "ACTIVE": 16,
-          "RECOVERY": 12,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 3,13; damage 30+24)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Axe M followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 81,
-          "START_UP": 41,
-          "ACTIVE": 35,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": -35,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Super Armor (10 hit)",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "mic followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 86,
-          "START_UP": 32,
-          "ACTIVE": 2,
-          "RECOVERY": 32,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "QCF G super",
+          "input": "QCF G super",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 15,
@@ -2243,11 +2397,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
+          "properties": "Biến thể / follow-up, Trúng đòn tự chuyển sang follow-up",
           "description": null
         },
         {
           "CHAR_MOVE": "3M",
+          "input": "3M",
           "name": "Kakero",
           "move_type": "command_normal",
           "DAMAGE": 50,
@@ -2255,14 +2410,15 @@
           "ACTIVE": 8,
           "RECOVERY": 16,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "-6",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 1)",
           "description": "Kakero: An advancing slide that hits low."
         },
         {
           "CHAR_MOVE": "6H",
+          "input": "6H",
           "name": "Starry Jet",
           "move_type": "command_normal",
           "DAMAGE": 95,
@@ -2277,8 +2433,12 @@
           "description": "Starry Jet: A forward advancing kick."
         },
         {
-          "CHAR_MOVE": "Command Throw",
-          "name": null,
+          "CHAR_MOVE": "Tetromino Transhumanism – Command Throw (236G)",
+          "input": "236G (Command Throw)",
+          "aliases": [
+            "Command Throw"
+          ],
+          "name": "Tetromino Transhumanism",
           "move_type": "throw",
           "DAMAGE": 185,
           "START_UP": 96,
@@ -2289,10 +2449,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Biến thể / follow-up, Projectile (spawn f96)",
-          "description": null
+          "description": "Tetromino Transhumanism: A powerful command grab that ensnares the opponent into a puzzle block."
         },
         {
           "CHAR_MOVE": "Command Throw super",
+          "input": "Command Throw super",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 185,
@@ -2307,7 +2468,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 160,
@@ -2322,7 +2484,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Psycho Hoshispin (22H)",
+          "input": "22H",
           "name": "Psycho Hoshispin",
           "move_type": "special",
           "DAMAGE": 25,
@@ -2333,11 +2496,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
+          "properties": "Trúng đòn tự chuyển sang follow-up, EX, Tốn meter",
           "description": "Psycho Hoshispin: A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
         },
         {
-          "CHAR_MOVE": "22H (Followup)",
+          "CHAR_MOVE": "Psycho Hoshispin – Followup (22H)",
+          "input": "22H (Followup)",
           "name": "Psycho Hoshispin",
           "move_type": "special",
           "DAMAGE": 94,
@@ -2352,7 +2516,8 @@
           "description": "Psycho Hoshispin: A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Hoshispin (Horizontal) (22L)",
+          "input": "22L",
           "name": "Hoshispin (Horizontal)",
           "move_type": "special",
           "DAMAGE": 20,
@@ -2363,11 +2528,31 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "properties": "Air Unblockable, Trúng đòn tự chuyển sang follow-up",
           "description": "Hoshispin (Horizontal): A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Hoshispin (Horizontal) – Mic Follow-up (22L)",
+          "input": "22L (Mic Follow-up)",
+          "aliases": [
+            "mic followup"
+          ],
+          "name": "Hoshispin (Horizontal)",
+          "move_type": "special",
+          "DAMAGE": 86,
+          "START_UP": 32,
+          "ACTIVE": 2,
+          "RECOVERY": 32,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up",
+          "description": "Hoshispin (Horizontal): A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
+        },
+        {
+          "CHAR_MOVE": "Hoshispin (Vertical) (22M)",
+          "input": "22M",
           "name": "Hoshispin (Vertical)",
           "move_type": "special",
           "DAMAGE": null,
@@ -2378,11 +2563,12 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable",
+          "properties": "Air Unblockable, Trúng đòn tự chuyển sang follow-up",
           "description": "Hoshispin (Vertical): A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
         },
         {
-          "CHAR_MOVE": "22M (Followup)",
+          "CHAR_MOVE": "Hoshispin (Vertical) – Followup (22M)",
+          "input": "22M (Followup)",
           "name": "Hoshispin (Vertical)",
           "move_type": "special",
           "DAMAGE": 94,
@@ -2397,7 +2583,8 @@
           "description": "Hoshispin (Vertical): A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "STELLAR into the GALAXY (214H)",
+          "input": "214H",
           "name": "STELLAR into the GALAXY",
           "move_type": "special",
           "DAMAGE": 20,
@@ -2412,7 +2599,8 @@
           "description": "STELLAR into the GALAXY: A slow, multi-hit star projectile that Suisei summons from the sky."
         },
         {
-          "CHAR_MOVE": "236G",
+          "CHAR_MOVE": "Tetromino Transhumanism (236G)",
+          "input": "236G",
           "name": "Tetromino Transhumanism",
           "move_type": "special",
           "DAMAGE": 15,
@@ -2423,11 +2611,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Tetromino Transhumanism: A powerful command grab that ensnares the opponent into a puzzle block."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Heart Harvest (236H)",
+          "input": "236H",
           "name": "Heart Harvest",
           "move_type": "special",
           "DAMAGE": 125,
@@ -2438,11 +2627,31 @@
           "ADV_ON_HIT": "Wallbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (1 hit), EX, Tốn meter",
+          "properties": "Super Armor (1 hit), Trúng đòn tự chuyển sang follow-up, EX, Tốn meter",
           "description": "Heart Harvest: A spinning axe slash that side-switches the opponent."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Heart Harvest – Axe Follow-up (236H)",
+          "input": "236H (Axe Follow-up)",
+          "aliases": [
+            "Axe H Followup"
+          ],
+          "name": "Heart Harvest",
+          "move_type": "special",
+          "DAMAGE": 54,
+          "START_UP": 16,
+          "ACTIVE": 16,
+          "RECOVERY": 12,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 3,13; damage 30+24), EX",
+          "description": "Heart Harvest: A spinning axe slash that side-switches the opponent."
+        },
+        {
+          "CHAR_MOVE": "Wicked Slice (236L)",
+          "input": "236L",
           "name": "Wicked Slice",
           "move_type": "special",
           "DAMAGE": 65,
@@ -2457,7 +2666,8 @@
           "description": "Wicked Slice: A quick advancing axe slash."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Starry Slice (236M)",
+          "input": "236M",
           "name": "Starry Slice",
           "move_type": "special",
           "DAMAGE": 80,
@@ -2468,11 +2678,31 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Starry Slice: A leaping axe slash that hits overhead."
         },
         {
-          "CHAR_MOVE": "j.236L",
+          "CHAR_MOVE": "Starry Slice – Axe Follow-up (236M)",
+          "input": "236M (Axe Follow-up)",
+          "aliases": [
+            "Axe M followup"
+          ],
+          "name": "Starry Slice",
+          "move_type": "special",
+          "DAMAGE": 81,
+          "START_UP": 41,
+          "ACTIVE": 35,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": -35,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Super Armor (10 hit)",
+          "description": "Starry Slice: A leaping axe slash that hits overhead."
+        },
+        {
+          "CHAR_MOVE": "Stellar Slice (j.236L)",
+          "input": "j.236L",
           "name": "Stellar Slice",
           "move_type": "special",
           "DAMAGE": 85,
@@ -2487,7 +2717,8 @@
           "description": "Stellar Slice: An aerial axe slash that hits overhead and groundbounces aerial opponents."
         },
         {
-          "CHAR_MOVE": "214S",
+          "CHAR_MOVE": "SPACE for Virtual GHOST (Air) (214S)",
+          "input": "214S",
           "name": "SPACE for Virtual GHOST (Air)",
           "move_type": "super",
           "DAMAGE": null,
@@ -2498,11 +2729,12 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Tốn meter",
+          "properties": "Trúng đòn tự chuyển sang follow-up, Ultimate, Tốn meter",
           "description": "SPACE for Virtual GHOST (Air): A high jump command grab that upon hit summons a comet to crash onto the opponent."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "SPACE for Virtual GHOST (236S)",
+          "input": "236S",
           "name": "SPACE for Virtual GHOST",
           "move_type": "super",
           "DAMAGE": null,
@@ -2513,11 +2745,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Tốn meter",
+          "properties": "Trúng đòn tự chuyển sang follow-up, Ultimate, Tốn meter",
           "description": "SPACE for Virtual GHOST: A lighting fast aura burst that deals slight damage. While the aura is active, input the move again to perform a fast advancing command grab. Suisei's idol skill is replaced with a powerful air grab while the aura is active."
         },
         {
-          "CHAR_MOVE": "236S (followUp vert)",
+          "CHAR_MOVE": "SPACE for Virtual GHOST – FollowUp vert (236S)",
+          "input": "236S (followUp vert)",
           "name": "SPACE for Virtual GHOST",
           "move_type": "super",
           "DAMAGE": 30,
@@ -2532,7 +2765,8 @@
           "description": "SPACE for Virtual GHOST: A lighting fast aura burst that deals slight damage. While the aura is active, input the move again to perform a fast advancing command grab. Suisei's idol skill is replaced with a powerful air grab while the aura is active."
         },
         {
-          "CHAR_MOVE": "236S (followUp)",
+          "CHAR_MOVE": "SPACE for Virtual GHOST – FollowUp (236S)",
+          "input": "236S (followUp)",
           "name": "SPACE for Virtual GHOST",
           "move_type": "super",
           "DAMAGE": 300,
@@ -2547,7 +2781,8 @@
           "description": "SPACE for Virtual GHOST: A lighting fast aura burst that deals slight damage. While the aura is active, input the move again to perform a fast advancing command grab. Suisei's idol skill is replaced with a powerful air grab while the aura is active."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -2562,7 +2797,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -2570,14 +2806,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -2598,6 +2835,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -2613,6 +2851,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 75,
@@ -2628,6 +2867,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -2635,14 +2875,15 @@
           "ACTIVE": 5,
           "RECOVERY": 24,
           "ADV_ON_BLOCK": -7,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 1.5)",
           "description": null
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -2658,6 +2899,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -2673,6 +2915,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -2688,6 +2931,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 120,
@@ -2703,6 +2947,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -2718,6 +2963,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 75,
@@ -2733,6 +2979,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": "Air Heavy",
           "move_type": "normal",
           "DAMAGE": 90,
@@ -2747,52 +2994,8 @@
           "description": "Air Heavy"
         },
         {
-          "CHAR_MOVE": "DD Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 170,
-          "START_UP": 12,
-          "ACTIVE": 1,
-          "RECOVERY": 18,
-          "ADV_ON_BLOCK": 3,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "DD Followup M",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 170,
-          "START_UP": 12,
-          "ACTIVE": 1,
-          "RECOVERY": 18,
-          "ADV_ON_BLOCK": 3,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "DD FollowupEX",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 180,
-          "START_UP": 9,
-          "ACTIVE": 31,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 1,30; damage 120+60)",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "DD S",
+          "input": "DD S",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -2807,67 +3010,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "DragonSlam",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 280,
-          "START_UP": 66,
-          "ACTIVE": 5,
-          "RECOVERY": 41,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "HKD",
-          "guard": "Throw",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Unblockable",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "QCBEX Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 60,
-          "START_UP": 30,
-          "ACTIVE": null,
-          "RECOVERY": 28,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f30), Đạn: CocoFireH 60",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "QCF followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 160,
-          "START_UP": 57,
-          "ACTIVE": 3,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": 19,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "QCH followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 100,
-          "START_UP": 57,
-          "ACTIVE": 3,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": 19,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "j.2H",
+          "input": "j.2H",
           "name": "Air Down Heavy",
           "move_type": "command_normal",
           "DAMAGE": 100,
@@ -2882,7 +3026,8 @@
           "description": "Air Down Heavy"
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 170,
@@ -2897,22 +3042,27 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22G",
+          "CHAR_MOVE": "Plug-In Type AsaCoco (22G)",
+          "input": "22G",
           "name": "Plug-In Type AsaCoco",
           "move_type": "special",
           "DAMAGE": 50,
           "START_UP": 11,
           "ACTIVE": 2,
           "RECOVERY": 39,
-          "ADV_ON_BLOCK": -19,
-          "ADV_ON_HIT": "-14",
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "OTG",
+          "knownNull": [
+            "ADV_ON_BLOCK"
+          ],
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "OTG: chỉ trúng đối thủ đang nằm, Trúng đòn tự chuyển sang follow-up",
           "description": "Plug-In Type AsaCoco: An AsaCoco insertion that only works on opponents who have just been put into knockdown state. It gives Coco guaranteed damage when the opponent is knocked down, at the cost of halting her offensive momentum."
         },
         {
-          "CHAR_MOVE": "22G (followup)",
+          "CHAR_MOVE": "Plug-In Type AsaCoco – Followup (22G)",
+          "input": "22G (followup)",
           "name": "Plug-In Type AsaCoco",
           "move_type": "special",
           "DAMAGE": 80,
@@ -2920,15 +3070,16 @@
           "ACTIVE": 15,
           "RECOVERY": 6,
           "ADV_ON_BLOCK": -3,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "+2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
+          "properties": "Biến thể / follow-up, Hất nhẹ lên (knockback dọc 0.25)",
           "description": "Plug-In Type AsaCoco: An AsaCoco insertion that only works on opponents who have just been put into knockdown state. It gives Coco guaranteed damage when the opponent is knocked down, at the cost of halting her offensive momentum."
         },
         {
-          "CHAR_MOVE": "22H",
-          "name": "'Essence of Insertion: Tail-Slam'",
+          "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
+          "input": "22H",
+          "name": "Essence of Insertion: Tail-Slam",
           "move_type": "special",
           "DAMAGE": null,
           "START_UP": 9,
@@ -2938,11 +3089,31 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 4,4; damage 0+0), Unblockable, EX, Tốn meter",
-          "description": "'Essence of Insertion: Tail-Slam': A tail-slam attack that can both grab aerial and grounded opponents alike."
+          "properties": "2 hits (active 4,4; damage 0+0), Unblockable, Trúng đòn tự chuyển sang follow-up, EX, Tốn meter",
+          "description": "Essence of Insertion: Tail-Slam: A tail-slam attack that can both grab aerial and grounded opponents alike."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Essence of Insertion: Tail-Slam – Follow-up EX (22H)",
+          "input": "22H (Follow-up EX)",
+          "aliases": [
+            "DD FollowupEX"
+          ],
+          "name": "Essence of Insertion: Tail-Slam",
+          "move_type": "special",
+          "DAMAGE": 180,
+          "START_UP": 9,
+          "ACTIVE": 31,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, 2 hits (active 1,30; damage 120+60), Hất nhẹ lên (knockback dọc 0.25), EX",
+          "description": "Essence of Insertion: Tail-Slam: A tail-slam attack that can both grab aerial and grounded opponents alike."
+        },
+        {
+          "CHAR_MOVE": "Tail-Grab (High) (22L)",
+          "input": "22L",
           "name": "Tail-Grab (High)",
           "move_type": "special",
           "DAMAGE": null,
@@ -2953,11 +3124,31 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Unblockable",
+          "properties": "Unblockable, Trúng đòn tự chuyển sang follow-up",
           "description": "Tail-Grab (High): An anti-air grab at a steep angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Tail-Grab (High) – Follow-up (22L)",
+          "input": "22L (Follow-up)",
+          "aliases": [
+            "DD Followup"
+          ],
+          "name": "Tail-Grab (High)",
+          "move_type": "special",
+          "DAMAGE": 170,
+          "START_UP": 12,
+          "ACTIVE": 1,
+          "RECOVERY": 18,
+          "ADV_ON_BLOCK": 3,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up",
+          "description": "Tail-Grab (High): An anti-air grab at a steep angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
+        },
+        {
+          "CHAR_MOVE": "Tail-Grab (Long) (22M)",
+          "input": "22M",
           "name": "Tail-Grab (Long)",
           "move_type": "special",
           "DAMAGE": null,
@@ -2968,11 +3159,31 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Unblockable",
+          "properties": "Unblockable, Trúng đòn tự chuyển sang follow-up",
           "description": "Tail-Grab (Long): An anti-air grab at a horizontal angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
         },
         {
-          "CHAR_MOVE": "214G",
+          "CHAR_MOVE": "Tail-Grab (Long) – Follow-up (22M)",
+          "input": "22M (Follow-up)",
+          "aliases": [
+            "DD Followup M"
+          ],
+          "name": "Tail-Grab (Long)",
+          "move_type": "special",
+          "DAMAGE": 170,
+          "START_UP": 12,
+          "ACTIVE": 1,
+          "RECOVERY": 18,
+          "ADV_ON_BLOCK": 3,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up",
+          "description": "Tail-Grab (Long): An anti-air grab at a horizontal angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
+        },
+        {
+          "CHAR_MOVE": "Sh*tpost Review (214G)",
+          "input": "214G",
           "name": "Sh*tpost Review",
           "move_type": "special",
           "DAMAGE": null,
@@ -2983,26 +3194,47 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Sh*tpost Review: A side-switching meme grab that leaves the opponent close to Coco."
         },
         {
-          "CHAR_MOVE": "214G (grab)",
+          "CHAR_MOVE": "Sh*tpost Review – Follow-up (214G)",
+          "input": "214G (Follow-up)",
+          "aliases": [
+            "QCF followup"
+          ],
           "name": "Sh*tpost Review",
           "move_type": "special",
-          "DAMAGE": null,
-          "START_UP": 5,
-          "ACTIVE": 2,
-          "RECOVERY": 60,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Throw",
+          "DAMAGE": 160,
+          "START_UP": 57,
+          "ACTIVE": 3,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": 19,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Biến thể / follow-up",
           "description": "Sh*tpost Review: A side-switching meme grab that leaves the opponent close to Coco."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Sh*tpost Review – Grab (214G)",
+          "input": "214G (grab)",
+          "name": "Sh*tpost Review",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": 5,
+          "ACTIVE": 2,
+          "RECOVERY": 60,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Throw",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Trúng đòn tự chuyển sang follow-up",
+          "description": "Sh*tpost Review: A side-switching meme grab that leaves the opponent close to Coco."
+        },
+        {
+          "CHAR_MOVE": "Essence of Verbal Roasting (214H)",
+          "input": "214H",
           "name": "Essence of Verbal Roasting",
           "move_type": "special",
           "DAMAGE": 60,
@@ -3013,11 +3245,31 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f30), Đạn: CocoFireH 60, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
+          "properties": "Projectile (spawn f30), Đạn: CocoFireH 60, Trúng đòn tự chuyển sang follow-up, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
           "description": "Essence of Verbal Roasting: A side-switching command grab that applies the \"burning\" effect on the opponent and leaves the opponent close to Coco."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "Essence of Verbal Roasting – Follow-up (214H)",
+          "input": "214H (Follow-up)",
+          "aliases": [
+            "QCBEX Followup"
+          ],
+          "name": "Essence of Verbal Roasting",
+          "move_type": "special",
+          "DAMAGE": 60,
+          "START_UP": 30,
+          "ACTIVE": null,
+          "RECOVERY": 28,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f30), Đạn: CocoFireH 60, EX",
+          "description": "Essence of Verbal Roasting: A side-switching command grab that applies the \"burning\" effect on the opponent and leaves the opponent close to Coco."
+        },
+        {
+          "CHAR_MOVE": "Verbal Roasting (Orange) (214L)",
+          "input": "214L",
           "name": "Verbal Roasting (Orange)",
           "move_type": "special",
           "DAMAGE": 30,
@@ -3032,7 +3284,8 @@
           "description": "Verbal Roasting (Orange): A high-hitting firebreath that sears the opponent, leaving them with the \"burning\" status effect for a long time."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "Verbal Roasting (Blue) (214M)",
+          "input": "214M",
           "name": "Verbal Roasting (Blue)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -3047,7 +3300,8 @@
           "description": "Verbal Roasting (Blue): A high-hitting burst of multi-hitting flames that sears the opponent. It acts as a solid combo ender in the midrange."
         },
         {
-          "CHAR_MOVE": "236G",
+          "CHAR_MOVE": "Essence of Dragon Drop (236G)",
+          "input": "236G",
           "name": "Essence of Dragon Drop",
           "move_type": "special",
           "DAMAGE": null,
@@ -3058,11 +3312,31 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Essence of Dragon Drop: A high damage command grab in which Coco slams the opponent in her dragon form. Use it to open up defensive opponents who are preoccupied with blocking."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Essence of Dragon Drop – Dragon Slam (236G)",
+          "input": "236G (Dragon Slam)",
+          "aliases": [
+            "DragonSlam"
+          ],
+          "name": "Essence of Dragon Drop",
+          "move_type": "special",
+          "DAMAGE": 280,
+          "START_UP": 66,
+          "ACTIVE": 5,
+          "RECOVERY": 41,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "HKD",
+          "guard": "Throw",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Unblockable",
+          "description": "Essence of Dragon Drop: A high damage command grab in which Coco slams the opponent in her dragon form. Use it to open up defensive opponents who are preoccupied with blocking."
+        },
+        {
+          "CHAR_MOVE": "Essence of Advancing Assault (236H)",
+          "input": "236H",
           "name": "Essence of Advancing Assault",
           "move_type": "special",
           "DAMAGE": 40,
@@ -3073,11 +3347,31 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
+          "properties": "Trúng đòn tự chuyển sang follow-up, EX, Tốn meter",
           "description": "Essence of Advancing Assault: An advancing cartwheel maneuver that slips through projectiles and ends in a powerful Dragon Drop grab. This move allows Coco to threaten a high-damage grab from a long distance."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Essence of Advancing Assault – Follow-up (236H)",
+          "input": "236H (Follow-up)",
+          "aliases": [
+            "QCH followup"
+          ],
+          "name": "Essence of Advancing Assault",
+          "move_type": "special",
+          "DAMAGE": 100,
+          "START_UP": 57,
+          "ACTIVE": 3,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": 19,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, EX",
+          "description": "Essence of Advancing Assault: An advancing cartwheel maneuver that slips through projectiles and ends in a powerful Dragon Drop grab. This move allows Coco to threaten a high-damage grab from a long distance."
+        },
+        {
+          "CHAR_MOVE": "Arc-haic Assault (236M)",
+          "input": "236M",
           "name": "Arc-haic Assault",
           "move_type": "special",
           "DAMAGE": null,
@@ -3088,11 +3382,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (1 hit), Projectile Armor (1 hit)",
+          "properties": "Super Armor (1 hit), Projectile Armor (1 hit), Trúng đòn tự chuyển sang follow-up",
           "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it."
         },
         {
-          "CHAR_MOVE": "236M (followup)",
+          "CHAR_MOVE": "Arc-haic Assault – Followup (236M)",
+          "input": "236M (followup)",
           "name": "Arc-haic Assault",
           "move_type": "special",
           "DAMAGE": 160,
@@ -3107,7 +3402,8 @@
           "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it."
         },
         {
-          "CHAR_MOVE": "236M (jumpwhiff)",
+          "CHAR_MOVE": "Arc-haic Assault – Jumpwhiff (236M)",
+          "input": "236M (jumpwhiff)",
           "name": "Arc-haic Assault",
           "move_type": "special",
           "DAMAGE": null,
@@ -3122,8 +3418,9 @@
           "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it."
         },
         {
-          "CHAR_MOVE": "236S",
-          "name": "'Essence of True Form: Just Like a Dragon'",
+          "CHAR_MOVE": "Essence of True Form: Just Like a Dragon (236S)",
+          "input": "236S",
+          "name": "Essence of True Form: Just Like a Dragon",
           "move_type": "super",
           "DAMAGE": null,
           "START_UP": 5,
@@ -3133,11 +3430,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (99 hit), Ultimate, Tốn meter",
-          "description": "'Essence of True Form: Just Like a Dragon': A powerful command grab in which Coco blasts the opponent in her true dragon form."
+          "properties": "Super Armor (99 hit), Trúng đòn tự chuyển sang follow-up, Ultimate, Tốn meter",
+          "description": "Essence of True Form: Just Like a Dragon: A powerful command grab in which Coco blasts the opponent in her true dragon form."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -3152,7 +3450,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -3160,14 +3459,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -3188,6 +3488,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -3203,6 +3504,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 84,
@@ -3217,7 +3519,11 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "5M Followup",
+          "CHAR_MOVE": "5M (Follow-up)",
+          "input": "5M (Follow-up)",
+          "aliases": [
+            "5M Followup"
+          ],
           "name": null,
           "move_type": "normal",
           "DAMAGE": 59,
@@ -3225,14 +3531,15 @@
           "ACTIVE": 2,
           "RECOVERY": 27,
           "ADV_ON_BLOCK": -7,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
+          "properties": "Biến thể / follow-up, Hất nhẹ lên (knockback dọc 1)",
           "description": null
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 99,
@@ -3248,6 +3555,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -3263,6 +3571,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -3278,6 +3587,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -3293,6 +3603,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -3308,6 +3619,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -3323,6 +3635,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 55,
@@ -3330,14 +3643,15 @@
           "ACTIVE": 4,
           "RECOVERY": 3,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.13)",
           "description": null
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -3353,6 +3667,7 @@
         },
         {
           "CHAR_MOVE": "4M",
+          "input": "4M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -3367,67 +3682,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Flip Strike Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 90,
-          "START_UP": 10,
-          "ACTIVE": 53,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": -39,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Flip Strike Followup EX",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 90,
-          "START_UP": 10,
-          "ACTIVE": 53,
-          "RECOVERY": 0,
-          "ADV_ON_BLOCK": -39,
-          "ADV_ON_HIT": "SKD",
-          "guard": "Overhead",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Roll L Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 90,
-          "START_UP": 17,
-          "ACTIVE": null,
-          "RECOVERY": 44,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f17), Đạn: botan snipe low 90",
-          "description": null
-        },
-        {
-          "CHAR_MOVE": "Roll M Followup",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 90,
-          "START_UP": 17,
-          "ACTIVE": null,
-          "RECOVERY": 44,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f17), Đạn: botan snipe mid 90",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "4H",
+          "input": "4H",
           "name": "Mag Dump",
           "move_type": "command_normal",
           "DAMAGE": 35,
@@ -3443,6 +3699,7 @@
         },
         {
           "CHAR_MOVE": "4H (2)",
+          "input": "4H (2)",
           "name": "Mag Dump",
           "move_type": "command_normal",
           "DAMAGE": 35,
@@ -3458,6 +3715,7 @@
         },
         {
           "CHAR_MOVE": "4H (5)",
+          "input": "4H (5)",
           "name": "Mag Dump",
           "move_type": "command_normal",
           "DAMAGE": 35,
@@ -3473,6 +3731,7 @@
         },
         {
           "CHAR_MOVE": "6M",
+          "input": "6M",
           "name": "CQC",
           "move_type": "command_normal",
           "DAMAGE": 85,
@@ -3488,6 +3747,7 @@
         },
         {
           "CHAR_MOVE": "j.2H",
+          "input": "j.2H",
           "name": "Lead Curtain",
           "move_type": "command_normal",
           "DAMAGE": 84,
@@ -3495,14 +3755,15 @@
           "ACTIVE": 6,
           "RECOVERY": 10,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 28+28+28)",
+          "properties": "3 hits (active 2,2,2; damage 28+28+28), Hất nhẹ lên (knockback dọc 1)",
           "description": "Lead Curtain: A series of aerial gunshots that halts Botan's horizontal momentum."
         },
         {
           "CHAR_MOVE": "j.G",
+          "input": "j.G",
           "name": "Aerial Takedown",
           "move_type": "command_normal",
           "DAMAGE": null,
@@ -3513,12 +3774,16 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Aerial Takedown: An airgrab that sends the opponent to the ground."
         },
         {
-          "CHAR_MOVE": "Flip Throw Followup",
-          "name": null,
+          "CHAR_MOVE": "Lightning Leap – Flip Throw Follow-up EX (22H)",
+          "input": "22H (Flip Throw Follow-up EX)",
+          "aliases": [
+            "Flip Throw Followup EX"
+          ],
+          "name": "Lightning Leap",
           "move_type": "throw",
           "DAMAGE": null,
           "START_UP": 7,
@@ -3528,12 +3793,16 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
+          "properties": "Biến thể / follow-up, Trúng đòn tự chuyển sang follow-up, EX",
+          "description": "Lightning Leap: An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
-          "CHAR_MOVE": "Flip Throw Followup EX",
-          "name": null,
+          "CHAR_MOVE": "Lioness Leap – Flip Throw Follow-up (22M)",
+          "input": "22M (Flip Throw Follow-up)",
+          "aliases": [
+            "Flip Throw Followup"
+          ],
+          "name": "Lioness Leap",
           "move_type": "throw",
           "DAMAGE": null,
           "START_UP": 7,
@@ -3543,11 +3812,12 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up",
-          "description": null
+          "properties": "Biến thể / follow-up, Trúng đòn tự chuyển sang follow-up",
+          "description": "Lioness Leap: A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 140,
@@ -3562,7 +3832,27 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Lightning Leap – Flip Strike Follow-up EX (22H)",
+          "input": "22H (Flip Strike Follow-up EX)",
+          "aliases": [
+            "Flip Strike Followup EX"
+          ],
+          "name": "Lightning Leap",
+          "move_type": "special",
+          "DAMAGE": 90,
+          "START_UP": 10,
+          "ACTIVE": 53,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": -39,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Overhead",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, EX",
+          "description": "Lightning Leap: An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+        },
+        {
+          "CHAR_MOVE": "Tactical Roll (22L)",
+          "input": "22L",
           "name": "Tactical Roll",
           "move_type": "special",
           "DAMAGE": 70,
@@ -3577,7 +3867,46 @@
           "description": "Tactical Roll: An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "Tactical Roll – Roll Follow-up (22L)",
+          "input": "22L (Roll Follow-up)",
+          "aliases": [
+            "Roll L Followup"
+          ],
+          "name": "Tactical Roll",
+          "move_type": "special",
+          "DAMAGE": 90,
+          "START_UP": 17,
+          "ACTIVE": null,
+          "RECOVERY": 44,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f17), Đạn: botan snipe low 90",
+          "description": "Tactical Roll: An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+        },
+        {
+          "CHAR_MOVE": "Lioness Leap – Flip Strike Follow-up (22M)",
+          "input": "22M (Flip Strike Follow-up)",
+          "aliases": [
+            "Flip Strike Followup"
+          ],
+          "name": "Lioness Leap",
+          "move_type": "special",
+          "DAMAGE": 90,
+          "START_UP": 10,
+          "ACTIVE": 53,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": -39,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Overhead",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up",
+          "description": "Lioness Leap: A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+        },
+        {
+          "CHAR_MOVE": "Trials Ascending (22S)",
+          "input": "22S",
           "name": "Trials Ascending",
           "move_type": "special",
           "DAMAGE": 135,
@@ -3592,7 +3921,8 @@
           "description": "Trials Ascending: An advancing armored attack where Botan charges forward in her shopping cart."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "MLG Trickshot (214H)",
+          "input": "214H",
           "name": "MLG Trickshot",
           "move_type": "special",
           "DAMAGE": 120,
@@ -3607,7 +3937,8 @@
           "description": "MLG Trickshot: A high-flying sniper shot that can hit the opponent anywhere on screen."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "Quickscope (Low) (214L)",
+          "input": "214L",
           "name": "Quickscope (Low)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -3622,7 +3953,8 @@
           "description": "Quickscope (Low): A low-hitting sniper shot from a prone position."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "Quickscope (High) (214M)",
+          "input": "214M",
           "name": "Quickscope (High)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -3637,7 +3969,8 @@
           "description": "Quickscope (High): A high-angled sniper shot from crouching position."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "S.S.R.B (236H)",
+          "input": "236H",
           "name": "S.S.R.B",
           "move_type": "special",
           "DAMAGE": 80,
@@ -3652,7 +3985,8 @@
           "description": "S.S.R.B: A highly damaging bloom of explosions that launches the opponent."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Poi (High) (236L)",
+          "input": "236L",
           "name": "Poi (High)",
           "move_type": "special",
           "DAMAGE": 160,
@@ -3667,7 +4001,8 @@
           "description": "Poi (High): An arced grenade toss that launches the opponent on hit."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Poi (Low) (236M)",
+          "input": "236M",
           "name": "Poi (Low)",
           "move_type": "special",
           "DAMAGE": 160,
@@ -3682,7 +4017,8 @@
           "description": "Poi (Low): A low-traveling grenade roll that launches the opponent on hit."
         },
         {
-          "CHAR_MOVE": "j.214L",
+          "CHAR_MOVE": "Bullet Rain (j.214L)",
+          "input": "j.214L",
           "name": "Bullet Rain",
           "move_type": "special",
           "DAMAGE": 16,
@@ -3697,7 +4033,8 @@
           "description": "Bullet Rain: A retreating attack where Botan sprays her guns to propel herself away from the opponent."
         },
         {
-          "CHAR_MOVE": "j.236L",
+          "CHAR_MOVE": "Shield Stomp (j.236L)",
+          "input": "j.236L",
           "name": "Shield Stomp",
           "move_type": "special",
           "DAMAGE": 40,
@@ -3712,7 +4049,8 @@
           "description": "Shield Stomp: An aerial attack that drags the opponent down with a riot shield."
         },
         {
-          "CHAR_MOVE": "214S",
+          "CHAR_MOVE": "Gun Game (214S)",
+          "input": "214S",
           "name": "Gun Game",
           "move_type": "super",
           "DAMAGE": 215,
@@ -3727,7 +4065,8 @@
           "description": "Gun Game: Botan shoots through an entire arsenal of weapons with incredible speed."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Get To Da Choppa! (236S)",
+          "input": "236S",
           "name": "Get To Da Choppa!",
           "move_type": "super",
           "DAMAGE": 1,
@@ -3742,7 +4081,8 @@
           "description": "Get To Da Choppa!: A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -3757,7 +4097,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -3765,14 +4106,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -3793,6 +4135,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 20,
@@ -3808,6 +4151,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 50,
@@ -3823,6 +4167,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 119,
@@ -3838,6 +4183,7 @@
         },
         {
           "CHAR_MOVE": "5H (mukiless)",
+          "input": "5H (mukiless)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 20,
@@ -3853,6 +4199,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -3860,14 +4207,15 @@
           "ACTIVE": 3,
           "RECOVERY": 11,
           "ADV_ON_BLOCK": -2,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 2)",
           "description": null
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 75,
@@ -3883,6 +4231,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 129,
@@ -3898,6 +4247,7 @@
         },
         {
           "CHAR_MOVE": "2H (mukiless)",
+          "input": "2H (mukiless)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -3913,6 +4263,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 65,
@@ -3928,6 +4279,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -3943,6 +4295,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 84,
@@ -3958,6 +4311,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -3973,6 +4327,7 @@
         },
         {
           "CHAR_MOVE": "3M",
+          "input": "3M",
           "name": "Aki-Chopper",
           "move_type": "command_normal",
           "DAMAGE": 75,
@@ -3988,6 +4343,7 @@
         },
         {
           "CHAR_MOVE": "6M",
+          "input": "6M",
           "name": "Twin Tail Hook",
           "move_type": "command_normal",
           "DAMAGE": 60,
@@ -4003,6 +4359,7 @@
         },
         {
           "CHAR_MOVE": "j.2M",
+          "input": "j.2M",
           "name": "Aki-Drill",
           "move_type": "command_normal",
           "DAMAGE": 60,
@@ -4017,7 +4374,8 @@
           "description": "Aki-Drill: A spinning divekick that sends Aki spiraling downward."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 140,
@@ -4032,7 +4390,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "[2]8H",
+          "CHAR_MOVE": "Elven Hyper Flash ([2]8H)",
+          "input": "[2]8H",
           "name": "Elven Hyper Flash",
           "move_type": "special",
           "DAMAGE": null,
@@ -4047,7 +4406,8 @@
           "description": "Elven Hyper Flash: A teleport that sends Aki into the air behind the opponent. Hold to perform a quick kick."
         },
         {
-          "CHAR_MOVE": "[2]8L",
+          "CHAR_MOVE": "Elven Flash ([2]8L)",
+          "input": "[2]8L",
           "name": "Elven Flash",
           "move_type": "special",
           "DAMAGE": null,
@@ -4062,7 +4422,8 @@
           "description": "Elven Flash: A teleport that sends Aki a short distance forward. Hold to teleport further."
         },
         {
-          "CHAR_MOVE": "[2]8M",
+          "CHAR_MOVE": "Elven Flash (Vertical) ([2]8M)",
+          "input": "[2]8M",
           "name": "Elven Flash (Vertical)",
           "move_type": "special",
           "DAMAGE": null,
@@ -4077,7 +4438,8 @@
           "description": "Elven Flash (Vertical): A teleport that sends Aki into the air right in front of the opponent. Hold to perform a quick kick."
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Muki Knock-Up! (22H)",
+          "input": "22H",
           "name": "Muki Knock-Up!",
           "move_type": "special",
           "DAMAGE": 180,
@@ -4092,7 +4454,8 @@
           "description": "Muki Knock-Up!: A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Muki Fist! (22L)",
+          "input": "22L",
           "name": "Muki Fist!",
           "move_type": "special",
           "DAMAGE": 90,
@@ -4107,7 +4470,8 @@
           "description": "Muki Fist!: A lightning-quick gut punch from MukiRose that travels a moderate distance."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Muki Pound! (22M)",
+          "input": "22M",
           "name": "Muki Pound!",
           "move_type": "special",
           "DAMAGE": 120,
@@ -4122,7 +4486,8 @@
           "description": "Muki Pound!: A slam attack from MukiRose that can hit the opponent from far away. The opponent can block this attack while standing or crouching."
         },
         {
-          "CHAR_MOVE": "214H (buffed)",
+          "CHAR_MOVE": "Hey Baby! – Buffed (214H)",
+          "input": "214H (buffed)",
           "name": "Hey Baby!",
           "move_type": "special",
           "DAMAGE": 35,
@@ -4137,7 +4502,8 @@
           "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
         },
         {
-          "CHAR_MOVE": "214H (unbuffed)",
+          "CHAR_MOVE": "Hey Baby! – Unbuffed (214H)",
+          "input": "214H (unbuffed)",
           "name": "Hey Baby!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4152,7 +4518,8 @@
           "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
         },
         {
-          "CHAR_MOVE": "214L (buffed)",
+          "CHAR_MOVE": "Good Boy – Buffed (214L)",
+          "input": "214L (buffed)",
           "name": "Good Boy",
           "move_type": "special",
           "DAMAGE": 40,
@@ -4167,7 +4534,8 @@
           "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "214L (unbuffed)",
+          "CHAR_MOVE": "Good Boy – Unbuffed (214L)",
+          "input": "214L (unbuffed)",
           "name": "Good Boy",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4182,7 +4550,8 @@
           "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "214M (buffed)",
+          "CHAR_MOVE": "Bad Boy – Buffed (214M)",
+          "input": "214M (buffed)",
           "name": "Bad Boy",
           "move_type": "special",
           "DAMAGE": 40,
@@ -4197,7 +4566,8 @@
           "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "214M (unbuffed)",
+          "CHAR_MOVE": "Bad Boy – Unbuffed (214M)",
+          "input": "214M (unbuffed)",
           "name": "Bad Boy",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4212,7 +4582,8 @@
           "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "236H (buffed)",
+          "CHAR_MOVE": "Hey Baby! – Buffed (236H)",
+          "input": "236H (buffed)",
           "name": "Hey Baby!",
           "move_type": "special",
           "DAMAGE": 35,
@@ -4227,7 +4598,8 @@
           "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
         },
         {
-          "CHAR_MOVE": "236H (unbuffed)",
+          "CHAR_MOVE": "Hey Baby! – Unbuffed (236H)",
+          "input": "236H (unbuffed)",
           "name": "Hey Baby!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4242,7 +4614,8 @@
           "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
         },
         {
-          "CHAR_MOVE": "236L (buffed)",
+          "CHAR_MOVE": "Good Boy – Buffed (236L)",
+          "input": "236L (buffed)",
           "name": "Good Boy",
           "move_type": "special",
           "DAMAGE": 40,
@@ -4257,7 +4630,8 @@
           "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "236L (unbuffed)",
+          "CHAR_MOVE": "Good Boy – Unbuffed (236L)",
+          "input": "236L (unbuffed)",
           "name": "Good Boy",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4272,7 +4646,8 @@
           "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "236M (buffed)",
+          "CHAR_MOVE": "Bad Boy – Buffed (236M)",
+          "input": "236M (buffed)",
           "name": "Bad Boy",
           "move_type": "special",
           "DAMAGE": 35,
@@ -4287,7 +4662,8 @@
           "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "236M (unbuffed)",
+          "CHAR_MOVE": "Bad Boy – Unbuffed (236M)",
+          "input": "236M (unbuffed)",
           "name": "Bad Boy",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4302,7 +4678,8 @@
           "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control."
         },
         {
-          "CHAR_MOVE": "j.S",
+          "CHAR_MOVE": "Going Down (j.S)",
+          "input": "j.S",
           "name": "Going Down",
           "move_type": "special",
           "DAMAGE": null,
@@ -4317,7 +4694,8 @@
           "description": "Going Down: An aerial teleport that sends Aki directly down. It's another tool she can use to supplement her air movement."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Bottoms Up! (236S)",
+          "input": "236S",
           "name": "Bottoms Up!",
           "move_type": "super",
           "DAMAGE": 19,
@@ -4332,7 +4710,8 @@
           "description": "Bottoms Up!: A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -4347,7 +4726,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -4355,14 +4735,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -4383,6 +4764,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -4398,6 +4780,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -4413,6 +4796,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -4428,6 +4812,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -4443,6 +4828,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -4458,6 +4844,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -4473,6 +4860,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -4488,6 +4876,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -4503,6 +4892,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -4518,6 +4908,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -4533,6 +4924,7 @@
         },
         {
           "CHAR_MOVE": "Air S HighEnough",
+          "input": "Air S HighEnough",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -4547,22 +4939,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Air S TooLow",
-          "name": null,
-          "move_type": "normal",
-          "DAMAGE": 100,
-          "START_UP": 25,
-          "ACTIVE": null,
-          "RECOVERY": 19,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
-          "guard": "Mid",
-          "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, Projectile (spawn f25), Đạn: Pekora red explosion 100",
-          "description": null
-        },
-        {
           "CHAR_MOVE": "6H",
+          "input": "6H",
           "name": "Super Pekora Soccer!",
           "move_type": "command_normal",
           "DAMAGE": 70,
@@ -4578,6 +4956,7 @@
         },
         {
           "CHAR_MOVE": "j.2H",
+          "input": "j.2H",
           "name": "Great War Backfire! (Aerial)",
           "move_type": "command_normal",
           "DAMAGE": 60,
@@ -4592,7 +4971,8 @@
           "description": "Great War Backfire! (Aerial): A misfire that allows Pekora to juggle herself in the air."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 150,
@@ -4607,7 +4987,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Genius Soccer Volley (22H)",
+          "input": "22H",
           "name": "Genius Soccer Volley",
           "move_type": "special",
           "DAMAGE": 270,
@@ -4622,7 +5003,8 @@
           "description": "Genius Soccer Volley: A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Just a Prank, Peko... (Red) (22L)",
+          "input": "22L",
           "name": "Just a Prank, Peko... (Red)",
           "move_type": "special",
           "DAMAGE": 100,
@@ -4630,14 +5012,15 @@
           "ACTIVE": null,
           "RECOVERY": 25,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f19), Đạn: Pekora TNT 100",
+          "properties": "Projectile (spawn f19), Đạn: Pekora TNT 100, Hất nhẹ lên (knockback dọc 2)",
           "description": "Just a Prank, Peko... (Red): Places a red bomb which explodes after a set period time or upon contact with the enemy."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Just a Prank, Peko... (Blue) (22M)",
+          "input": "22M",
           "name": "Just a Prank, Peko... (Blue)",
           "move_type": "special",
           "DAMAGE": 100,
@@ -4652,7 +5035,8 @@
           "description": "Just a Prank, Peko... (Blue): Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
+          "input": "22S",
           "name": "HA↗HA↘HA↗",
           "move_type": "special",
           "DAMAGE": 80,
@@ -4667,7 +5051,8 @@
           "description": "HA↗HA↘HA↗: A hearty laugh that summons four exploding arrow projectiles in sequence."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Great War Mortar! (214H)",
+          "input": "214H",
           "name": "Great War Mortar!",
           "move_type": "special",
           "DAMAGE": 45,
@@ -4682,7 +5067,8 @@
           "description": "Great War Mortar!: A stationary mortar that periodically fires homing explosives in an arc."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "Great War Rocket! (Back) (214L)",
+          "input": "214L",
           "name": "Great War Rocket! (Back)",
           "move_type": "special",
           "DAMAGE": 120,
@@ -4697,7 +5083,8 @@
           "description": "Great War Rocket! (Back): An explosive that sends Pekora flying backward."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "Great War Rocket! (Leap) (214M)",
+          "input": "214M",
           "name": "Great War Rocket! (Leap)",
           "move_type": "special",
           "DAMAGE": 80,
@@ -4712,7 +5099,8 @@
           "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air."
         },
         {
-          "CHAR_MOVE": "214M (back)",
+          "CHAR_MOVE": "Great War Rocket! (Leap) – Back (214M)",
+          "input": "214M (back)",
           "name": "Great War Rocket! (Leap)",
           "move_type": "special",
           "DAMAGE": 80,
@@ -4727,7 +5115,8 @@
           "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air."
         },
         {
-          "CHAR_MOVE": "214M (forward)",
+          "CHAR_MOVE": "Great War Rocket! (Leap) – Forward (214M)",
+          "input": "214M (forward)",
           "name": "Great War Rocket! (Leap)",
           "move_type": "special",
           "DAMAGE": 80,
@@ -4742,7 +5131,8 @@
           "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Flash Punch - Eightfold Barrage (236H)",
+          "input": "236H",
           "name": "Flash Punch - Eightfold Barrage",
           "move_type": "special",
           "DAMAGE": 120,
@@ -4757,7 +5147,8 @@
           "description": "Flash Punch - Eightfold Barrage: A surge of repeated advancing punches followed by a lunging haymaker."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Pekora Impact! (236L)",
+          "input": "236L",
           "name": "Pekora Impact!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -4772,7 +5163,8 @@
           "description": "Pekora Impact!: A flurry of punches that moves Pekora slightly forward."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Pek-ORA!!! (236M)",
+          "input": "236M",
           "name": "Pek-ORA!!!",
           "move_type": "special",
           "DAMAGE": 70,
@@ -4787,7 +5179,8 @@
           "description": "Pek-ORA!!!: A lunging haymaker that bounces opponents."
         },
         {
-          "CHAR_MOVE": "j.S",
+          "CHAR_MOVE": "Just a Prank, Peko... (Air) (j.S)",
+          "input": "j.S",
           "name": "Just a Prank, Peko... (Air)",
           "move_type": "special",
           "DAMAGE": 100,
@@ -4802,7 +5195,46 @@
           "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Just a Prank, Peko... (Air) – Air Default (j.S)",
+          "input": "j.S (Air Default)",
+          "aliases": [
+            "Air S Default"
+          ],
+          "name": "Just a Prank, Peko... (Air)",
+          "move_type": "special",
+          "DAMAGE": 100,
+          "START_UP": 25,
+          "ACTIVE": null,
+          "RECOVERY": 25,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "Launch",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f25), Đạn: Pekora red explosion 100",
+          "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
+        },
+        {
+          "CHAR_MOVE": "Just a Prank, Peko... (Air) – Air Too Low (j.S)",
+          "input": "j.S (Air Too Low)",
+          "aliases": [
+            "Air S TooLow"
+          ],
+          "name": "Just a Prank, Peko... (Air)",
+          "move_type": "special",
+          "DAMAGE": 100,
+          "START_UP": 25,
+          "ACTIVE": null,
+          "RECOVERY": 19,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "Launch",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Biến thể / follow-up, Projectile (spawn f25), Đạn: Pekora red explosion 100",
+          "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
+        },
+        {
+          "CHAR_MOVE": "GIGABOOM (236S)",
+          "input": "236S",
           "name": "GIGABOOM",
           "move_type": "super",
           "DAMAGE": 400,
@@ -4817,7 +5249,8 @@
           "description": "GIGABOOM: An enormous volley of powerful explosions that appears on both sides of Pekora."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -4832,7 +5265,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -4840,14 +5274,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -4868,6 +5303,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -4883,6 +5319,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -4898,6 +5335,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -4913,6 +5351,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -4928,6 +5367,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -4943,6 +5383,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -4958,6 +5399,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -4973,6 +5415,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -4988,6 +5431,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 75,
@@ -5003,6 +5447,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -5018,6 +5463,7 @@
         },
         {
           "CHAR_MOVE": "jS",
+          "input": "jS",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -5033,6 +5479,7 @@
         },
         {
           "CHAR_MOVE": "3M",
+          "input": "3M",
           "name": "Bonkai!",
           "move_type": "command_normal",
           "DAMAGE": 70,
@@ -5048,6 +5495,7 @@
         },
         {
           "CHAR_MOVE": "4H",
+          "input": "4H",
           "name": "Call to Arms",
           "move_type": "command_normal",
           "DAMAGE": 90,
@@ -5063,6 +5511,7 @@
         },
         {
           "CHAR_MOVE": "4M",
+          "input": "4M",
           "name": "Throwing Shade",
           "move_type": "command_normal",
           "DAMAGE": 70,
@@ -5077,7 +5526,8 @@
           "description": "Throwing Shade: A long ranged umbrella poke that lets Ina retain back-charge while attacking."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 150,
@@ -5092,7 +5542,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "[2]8H",
+          "CHAR_MOVE": "Endless Suffer-Ring ([2]8H)",
+          "input": "[2]8H",
           "name": "Endless Suffer-Ring",
           "move_type": "special",
           "DAMAGE": 160,
@@ -5107,7 +5558,8 @@
           "description": "Endless Suffer-Ring: A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "[2]8L",
+          "CHAR_MOVE": "Stagger-Ring Assault (Light) ([2]8L)",
+          "input": "[2]8L",
           "name": "Stagger-Ring Assault (Light)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -5122,7 +5574,8 @@
           "description": "Stagger-Ring Assault (Light): A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "[2]8M",
+          "CHAR_MOVE": "Stagger-Ring Assault (Medium) ([2]8M)",
+          "input": "[2]8M",
           "name": "Stagger-Ring Assault (Medium)",
           "move_type": "special",
           "DAMAGE": 150,
@@ -5137,7 +5590,8 @@
           "description": "Stagger-Ring Assault (Medium): A highly damaging halo charge that knocks the opponent down."
         },
         {
-          "CHAR_MOVE": "[4]6H",
+          "CHAR_MOVE": "AO that's Gotta Hurt! ([4]6H)",
+          "input": "[4]6H",
           "name": "AO that's Gotta Hurt!",
           "move_type": "special",
           "DAMAGE": 35,
@@ -5152,7 +5606,8 @@
           "description": "AO that's Gotta Hurt!: A swift, multi-hit void projectile that overpowers single-hit projectiles."
         },
         {
-          "CHAR_MOVE": "[4]6L",
+          "CHAR_MOVE": "AO-ter God Blast (Slow) ([4]6L)",
+          "input": "[4]6L",
           "name": "AO-ter God Blast (Slow)",
           "move_type": "special",
           "DAMAGE": 65,
@@ -5167,7 +5622,8 @@
           "description": "AO-ter God Blast (Slow): A forward moving void projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "[4]6M",
+          "CHAR_MOVE": "AO-ter God Blast (Fast) ([4]6M)",
+          "input": "[4]6M",
           "name": "AO-ter God Blast (Fast)",
           "move_type": "special",
           "DAMAGE": 65,
@@ -5182,7 +5638,8 @@
           "description": "AO-ter God Blast (Fast): A swift, forward moving void projectile that controls ground space."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "Let's Tako-bout it (22S)",
+          "input": "22S",
           "name": "Let's Tako-bout it",
           "move_type": "special",
           "DAMAGE": null,
@@ -5197,7 +5654,8 @@
           "description": "Let's Tako-bout it: Ina summons a sweet-toothed takodachi to cheer her on."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "Wah never changes! (214H)",
+          "input": "214H",
           "name": "Wah never changes!",
           "move_type": "special",
           "DAMAGE": 144,
@@ -5212,7 +5670,8 @@
           "description": "Wah never changes!: A series of advancing brush strikes."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "The Art of Wah (Light) (214L)",
+          "input": "214L",
           "name": "The Art of Wah (Light)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -5227,7 +5686,8 @@
           "description": "The Art of Wah (Light): A series of advancing brush strikes."
         },
         {
-          "CHAR_MOVE": "214M",
+          "CHAR_MOVE": "The Art of Wah! (Medium) (214M)",
+          "input": "214M",
           "name": "The Art of Wah! (Medium)",
           "move_type": "special",
           "DAMAGE": 120,
@@ -5242,7 +5702,8 @@
           "description": "The Art of Wah! (Medium): A series of advancing brush strikes."
         },
         {
-          "CHAR_MOVE": "214S",
+          "CHAR_MOVE": "Let's Tako-bout it (214S)",
+          "input": "214S",
           "name": "Let's Tako-bout it",
           "move_type": "special",
           "DAMAGE": null,
@@ -5257,7 +5718,8 @@
           "description": "Let's Tako-bout it: Ina summons a sweet-toothed takodachi to cheer her on."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Forbidden Inkantation (236S)",
+          "input": "236S",
           "name": "Forbidden Inkantation",
           "move_type": "super",
           "DAMAGE": 5,
@@ -5272,7 +5734,8 @@
           "description": "Forbidden Inkantation: The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -5287,7 +5750,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -5295,14 +5759,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -5323,6 +5788,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -5338,6 +5804,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": "",
           "move_type": "normal",
           "DAMAGE": 55,
@@ -5353,6 +5820,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -5368,6 +5836,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -5383,6 +5852,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": "",
           "move_type": "normal",
           "DAMAGE": 50,
@@ -5398,6 +5868,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 85,
@@ -5413,6 +5884,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -5428,6 +5900,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -5443,6 +5916,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": "",
           "move_type": "normal",
           "DAMAGE": 80,
@@ -5458,6 +5932,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -5473,6 +5948,7 @@
         },
         {
           "CHAR_MOVE": "236G",
+          "input": "236G",
           "name": "RadiOllie! (Shockwave)",
           "move_type": "normal",
           "DAMAGE": null,
@@ -5483,12 +5959,16 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "RadiOllie! (Shockwave)"
         },
         {
-          "CHAR_MOVE": "CommandThrow",
-          "name": null,
+          "CHAR_MOVE": "236G (Command Throw)",
+          "input": "236G (Command Throw)",
+          "aliases": [
+            "CommandThrow"
+          ],
+          "name": "RadiOllie! (Shockwave)",
           "move_type": "throw",
           "DAMAGE": 1,
           "START_UP": 50,
@@ -5499,10 +5979,11 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Biến thể / follow-up",
-          "description": null
+          "description": "RadiOllie! (Shockwave)"
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 165,
@@ -5517,7 +5998,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "GRAVE DANGER!! (22H)",
+          "input": "22H",
           "name": "GRAVE DANGER!!",
           "move_type": "special",
           "DAMAGE": null,
@@ -5532,7 +6014,8 @@
           "description": "GRAVE DANGER!!: A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Corpse Hopping! (Forward) (22L)",
+          "input": "22L",
           "name": "Corpse Hopping! (Forward)",
           "move_type": "special",
           "DAMAGE": null,
@@ -5547,7 +6030,8 @@
           "description": "Corpse Hopping! (Forward): A quick hop forward that can cross up the opponent."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Corpse Hopping! (Backward) (22M)",
+          "input": "22M",
           "name": "Corpse Hopping! (Backward)",
           "move_type": "special",
           "DAMAGE": null,
@@ -5562,7 +6046,8 @@
           "description": "Corpse Hopping! (Backward): A quick hop backward."
         },
         {
-          "CHAR_MOVE": "22S",
+          "CHAR_MOVE": "CHARGE RIFLE!! (22S)",
+          "input": "22S",
           "name": "CHARGE RIFLE!!",
           "move_type": "special",
           "DAMAGE": 126,
@@ -5577,7 +6062,8 @@
           "description": "CHARGE RIFLE!!: Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall."
         },
         {
-          "CHAR_MOVE": "214H",
+          "CHAR_MOVE": "GACHIKOI RUSH!! (214H)",
+          "input": "214H",
           "name": "GACHIKOI RUSH!!",
           "move_type": "special",
           "DAMAGE": 130,
@@ -5592,7 +6078,8 @@
           "description": "GACHIKOI RUSH!!: A multi-hitting armored charge that advances Ollie forward."
         },
         {
-          "CHAR_MOVE": "214L",
+          "CHAR_MOVE": "Braaains! (Quick) (214L)",
+          "input": "214L",
           "name": "Braaains! (Quick)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -5607,7 +6094,8 @@
           "description": "Braaains! (Quick): A quick armored charge forward."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "ZOMBANWA!! (236H)",
+          "input": "236H",
           "name": "ZOMBANWA!!",
           "move_type": "special",
           "DAMAGE": 210,
@@ -5622,7 +6110,8 @@
           "description": "ZOMBANWA!!: A loud megaphone shout that emits a purple shockwave which hits once, then hits again after a delay."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "RadiOllie! (Shockwave) (236L)",
+          "input": "236L",
           "name": "RadiOllie! (Shockwave)",
           "move_type": "special",
           "DAMAGE": 210,
@@ -5637,7 +6126,8 @@
           "description": "RadiOllie! (Shockwave): A megaphone shout that emits a deafening ground shockwave."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "RadiOllie! (Ring) (236M)",
+          "input": "236M",
           "name": "RadiOllie! (Ring)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -5652,7 +6142,8 @@
           "description": "RadiOllie! (Ring): A megaphone shout that emits a green shockwave which hits after a short delay."
         },
         {
-          "CHAR_MOVE": "j.214H",
+          "CHAR_MOVE": "CHECKMATE!! (j.214H)",
+          "input": "j.214H",
           "name": "CHECKMATE!!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -5667,7 +6158,8 @@
           "description": "CHECKMATE!!: Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces aerial opponents."
         },
         {
-          "CHAR_MOVE": "j.214L",
+          "CHAR_MOVE": "Check Please! (Knight) (j.214L)",
+          "input": "j.214L",
           "name": "Check Please! (Knight)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -5682,7 +6174,8 @@
           "description": "Check Please! (Knight): Summons a chess piece which moves Ollie forward, then upward."
         },
         {
-          "CHAR_MOVE": "j.214M",
+          "CHAR_MOVE": "Check Please! (Rook) (j.214M)",
+          "input": "j.214M",
           "name": "Check Please! (Rook)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -5697,7 +6190,8 @@
           "description": "Check Please! (Rook): Summons a chess piece which moves Ollie straight forward."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "COLLECTOR’S REVENGE!!! (236S)",
+          "input": "236S",
           "name": "COLLECTOR’S REVENGE!!!",
           "move_type": "super",
           "DAMAGE": 80,
@@ -5712,7 +6206,8 @@
           "description": "COLLECTOR’S REVENGE!!!: A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -5727,7 +6222,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -5735,14 +6231,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -5763,6 +6260,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L (Defense)",
+          "input": "5L (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -5778,6 +6276,7 @@
         },
         {
           "CHAR_MOVE": "5L (Offense)",
+          "input": "5L (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -5793,6 +6292,7 @@
         },
         {
           "CHAR_MOVE": "5M (Defense)",
+          "input": "5M (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -5808,6 +6308,7 @@
         },
         {
           "CHAR_MOVE": "5M (Offense)",
+          "input": "5M (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 50,
@@ -5823,6 +6324,7 @@
         },
         {
           "CHAR_MOVE": "5H (Defense)",
+          "input": "5H (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -5838,6 +6340,7 @@
         },
         {
           "CHAR_MOVE": "5H (Offense)",
+          "input": "5H (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -5853,6 +6356,7 @@
         },
         {
           "CHAR_MOVE": "2L (Defense)",
+          "input": "2L (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -5868,6 +6372,7 @@
         },
         {
           "CHAR_MOVE": "2L (Offense)",
+          "input": "2L (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -5883,6 +6388,7 @@
         },
         {
           "CHAR_MOVE": "2M (Defense)",
+          "input": "2M (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -5898,6 +6404,7 @@
         },
         {
           "CHAR_MOVE": "2M (Offense)",
+          "input": "2M (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 45,
@@ -5913,6 +6420,7 @@
         },
         {
           "CHAR_MOVE": "2H (Defense)",
+          "input": "2H (Defense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -5928,6 +6436,7 @@
         },
         {
           "CHAR_MOVE": "2H (Offense)",
+          "input": "2H (Offense)",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 110,
@@ -5943,6 +6452,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 40,
@@ -5958,6 +6468,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -5973,6 +6484,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -5980,14 +6492,18 @@
           "ACTIVE": 7,
           "RECOVERY": 4,
           "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 2)",
           "description": null
         },
         {
           "CHAR_MOVE": "6H (Offense)",
+          "input": "6H (Offense)",
+          "aliases": [
+            "6H"
+          ],
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -6003,6 +6519,7 @@
         },
         {
           "CHAR_MOVE": "QCF L Defense followup",
+          "input": "QCF L Defense followup",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -6018,6 +6535,7 @@
         },
         {
           "CHAR_MOVE": "4H (Offense)",
+          "input": "4H (Offense)",
           "name": "Back Pile Bunker",
           "move_type": "command_normal",
           "DAMAGE": 80,
@@ -6032,7 +6550,8 @@
           "description": "Back Pile Bunker: A retreating heavy attack."
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 150,
@@ -6047,7 +6566,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "214H (Defense)",
+          "CHAR_MOVE": "Super Koyo Chopper! – Defense (214H)",
+          "input": "214H (Defense)",
           "name": "Super Koyo Chopper!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -6062,7 +6582,8 @@
           "description": "Super Koyo Chopper!: A jetpack propelled boost into the air that ends in a stomp straight back to the ground."
         },
         {
-          "CHAR_MOVE": "214H (Offense)",
+          "CHAR_MOVE": "Super Koyo Chopper! – Offense (214H)",
+          "input": "214H (Offense)",
           "name": "Super Koyo Chopper!",
           "move_type": "special",
           "DAMAGE": 110,
@@ -6077,7 +6598,8 @@
           "description": "Super Koyo Chopper!: A jetpack propelled boost into the air that ends in a stomp straight back to the ground."
         },
         {
-          "CHAR_MOVE": "214L (Defense)",
+          "CHAR_MOVE": "Koyo-Copter (Vertical) – Defense (214L)",
+          "input": "214L (Defense)",
           "name": "Koyo-Copter (Vertical)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -6092,7 +6614,8 @@
           "description": "Koyo-Copter (Vertical): A quick jetpack propelled headbutt"
         },
         {
-          "CHAR_MOVE": "214L (Offense)",
+          "CHAR_MOVE": "Koyo-Copter (Vertical) – Offense (214L)",
+          "input": "214L (Offense)",
           "name": "Koyo-Copter (Vertical)",
           "move_type": "special",
           "DAMAGE": 70,
@@ -6107,22 +6630,27 @@
           "description": "Koyo-Copter (Vertical): A quick jetpack propelled headbutt"
         },
         {
-          "CHAR_MOVE": "214M (Defense)",
+          "CHAR_MOVE": "Koyo-Copter (Horizontal) – Defense (214M)",
+          "input": "214M (Defense)",
           "name": "Koyo-Copter (Horizontal)",
           "move_type": "special",
           "DAMAGE": 60,
           "START_UP": 15,
           "ACTIVE": 13,
           "RECOVERY": 11,
-          "ADV_ON_BLOCK": -12,
+          "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": "SKD",
+          "knownNull": [
+            "ADV_ON_BLOCK"
+          ],
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "OTG: chỉ trúng đối thủ đang nằm",
           "description": "Koyo-Copter (Horizontal): A jetpack propelled boost into the air that ends in a stomp straight back to the ground."
         },
         {
-          "CHAR_MOVE": "214M (Offense)",
+          "CHAR_MOVE": "Koyo-Copter (Horizontal) – Offense (214M)",
+          "input": "214M (Offense)",
           "name": "Koyo-Copter (Horizontal)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -6137,7 +6665,8 @@
           "description": "Koyo-Copter (Horizontal): A jetpack propelled boost into the air that ends in a stomp straight back to the ground."
         },
         {
-          "CHAR_MOVE": "236H (Defense)",
+          "CHAR_MOVE": "Joshu Joust! – Defense (236H)",
+          "input": "236H (Defense)",
           "name": "Joshu Joust!",
           "move_type": "special",
           "DAMAGE": 60,
@@ -6152,7 +6681,8 @@
           "description": "Joshu Joust!: A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying."
         },
         {
-          "CHAR_MOVE": "236H (Offense)",
+          "CHAR_MOVE": "Joshu Joust! – Offense (236H)",
+          "input": "236H (Offense)",
           "name": "Joshu Joust!",
           "move_type": "special",
           "DAMAGE": null,
@@ -6167,7 +6697,8 @@
           "description": "Joshu Joust!: A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying."
         },
         {
-          "CHAR_MOVE": "236L (Defense)",
+          "CHAR_MOVE": "Roomba Rush – Defense (236L)",
+          "input": "236L (Defense)",
           "name": "Roomba Rush",
           "move_type": "special",
           "DAMAGE": 60,
@@ -6182,7 +6713,8 @@
           "description": "Roomba Rush: A quick rush forwards on a roomba."
         },
         {
-          "CHAR_MOVE": "236L (Offense)",
+          "CHAR_MOVE": "Roomba Rush – Offense (236L)",
+          "input": "236L (Offense)",
           "name": "Roomba Rush",
           "move_type": "special",
           "DAMAGE": 70,
@@ -6197,7 +6729,8 @@
           "description": "Roomba Rush: A quick rush forwards on a roomba."
         },
         {
-          "CHAR_MOVE": "236M (Defense)",
+          "CHAR_MOVE": "Roomba Rush (Joshu) – Defense (236M)",
+          "input": "236M (Defense)",
           "name": "Roomba Rush (Joshu)",
           "move_type": "special",
           "DAMAGE": 60,
@@ -6212,7 +6745,8 @@
           "description": "Roomba Rush (Joshu): A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun."
         },
         {
-          "CHAR_MOVE": "236M (Offense)",
+          "CHAR_MOVE": "Roomba Rush (Joshu) – Offense (236M)",
+          "input": "236M (Offense)",
           "name": "Roomba Rush (Joshu)",
           "move_type": "special",
           "DAMAGE": null,
@@ -6227,7 +6761,8 @@
           "description": "Roomba Rush (Joshu): A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "MAYO BEAM!!! (236S)",
+          "input": "236S",
           "name": "MAYO BEAM!!!",
           "move_type": "super",
           "DAMAGE": 240,
@@ -6235,14 +6770,15 @@
           "ACTIVE": 23,
           "RECOVERY": 25,
           "ADV_ON_BLOCK": -6,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "20 hits (active 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1; damage 12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
+          "properties": "20 hits (active 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1; damage 12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12), Hất nhẹ lên (knockback dọc 0.5), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
           "description": "MAYO BEAM!!!: A powerful cannon that fires a large mayonnaise beam at the opponent."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -6257,7 +6793,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -6265,14 +6802,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -6293,6 +6831,7 @@
       "moves": [
         {
           "CHAR_MOVE": "5L",
+          "input": "5L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 30,
@@ -6308,6 +6847,7 @@
         },
         {
           "CHAR_MOVE": "5M",
+          "input": "5M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 80,
@@ -6323,6 +6863,7 @@
         },
         {
           "CHAR_MOVE": "5H",
+          "input": "5H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -6338,6 +6879,7 @@
         },
         {
           "CHAR_MOVE": "2L",
+          "input": "2L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 25,
@@ -6353,6 +6895,7 @@
         },
         {
           "CHAR_MOVE": "2M",
+          "input": "2M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 70,
@@ -6368,6 +6911,7 @@
         },
         {
           "CHAR_MOVE": "2H",
+          "input": "2H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 100,
@@ -6383,6 +6927,7 @@
         },
         {
           "CHAR_MOVE": "3H",
+          "input": "3H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 90,
@@ -6398,6 +6943,7 @@
         },
         {
           "CHAR_MOVE": "j.L",
+          "input": "j.L",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
@@ -6413,6 +6959,7 @@
         },
         {
           "CHAR_MOVE": "j.M",
+          "input": "j.M",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 86,
@@ -6428,6 +6975,7 @@
         },
         {
           "CHAR_MOVE": "j.H",
+          "input": "j.H",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 95,
@@ -6442,7 +6990,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Throw",
+          "CHAR_MOVE": "Throw (5G/4G)",
+          "input": "Throw",
           "name": null,
           "move_type": "throw",
           "DAMAGE": 160,
@@ -6457,7 +7006,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "22H",
+          "CHAR_MOVE": "Bububabu Bash! (22H)",
+          "input": "22H",
           "name": "Bububabu Bash!",
           "move_type": "special",
           "DAMAGE": 180,
@@ -6472,7 +7022,8 @@
           "description": "Bububabu Bash!: A series of fast powerful hammer swings that lets Bijou maintain offense when blocked.."
         },
         {
-          "CHAR_MOVE": "22L",
+          "CHAR_MOVE": "Get Beeped! (Fast) (22L)",
+          "input": "22L",
           "name": "Get Beeped! (Fast)",
           "move_type": "special",
           "DAMAGE": 80,
@@ -6487,7 +7038,8 @@
           "description": "Get Beeped! (Fast): A downward hammer swing that is safe when blocked."
         },
         {
-          "CHAR_MOVE": "22M",
+          "CHAR_MOVE": "Get Beeped! (Slow) (22M)",
+          "input": "22M",
           "name": "Get Beeped! (Slow)",
           "move_type": "special",
           "DAMAGE": 100,
@@ -6498,11 +7050,12 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Trúng đòn tự chuyển sang follow-up",
           "description": "Get Beeped! (Slow): A downward hammer swing that lets Bijou maintain offense when blocked."
         },
         {
-          "CHAR_MOVE": "22S (Counter)",
+          "CHAR_MOVE": "Biboo Tax – Counter (22S)",
+          "input": "22S (Counter)",
           "name": "Biboo Tax",
           "move_type": "special",
           "DAMAGE": 150,
@@ -6517,7 +7070,8 @@
           "description": "Biboo Tax: Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage."
         },
         {
-          "CHAR_MOVE": "236H",
+          "CHAR_MOVE": "Jlistening Kira Kira Rush (236H)",
+          "input": "236H",
           "name": "Jlistening Kira Kira Rush",
           "move_type": "special",
           "DAMAGE": 100,
@@ -6532,7 +7086,8 @@
           "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
         },
         {
-          "CHAR_MOVE": "236H (release)",
+          "CHAR_MOVE": "Jlistening Kira Kira Rush – Release (236H)",
+          "input": "236H (release)",
           "name": "Jlistening Kira Kira Rush",
           "move_type": "special",
           "DAMAGE": 42,
@@ -6547,7 +7102,8 @@
           "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
         },
         {
-          "CHAR_MOVE": "236L",
+          "CHAR_MOVE": "Kira Kira Rush (236L)",
+          "input": "236L",
           "name": "Kira Kira Rush",
           "move_type": "special",
           "DAMAGE": 80,
@@ -6562,7 +7118,8 @@
           "description": "Kira Kira Rush: A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "236L (release)",
+          "CHAR_MOVE": "Kira Kira Rush – Release (236L)",
+          "input": "236L (release)",
           "name": "Kira Kira Rush",
           "move_type": "special",
           "DAMAGE": 33,
@@ -6577,7 +7134,8 @@
           "description": "Kira Kira Rush: A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "236M",
+          "CHAR_MOVE": "Kira Kira Rush (Shield) (236M)",
+          "input": "236M",
           "name": "Kira Kira Rush (Shield)",
           "move_type": "special",
           "DAMAGE": 90,
@@ -6588,11 +7146,12 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (2 hit)",
+          "properties": "Super Armor (2 hit), Trúng đòn tự chuyển sang follow-up",
           "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "236M (release)",
+          "CHAR_MOVE": "Kira Kira Rush (Shield) – Release (236M)",
+          "input": "236M (release)",
           "name": "Kira Kira Rush (Shield)",
           "move_type": "special",
           "DAMAGE": 26,
@@ -6607,7 +7166,8 @@
           "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "j.214H",
+          "CHAR_MOVE": "Moai Moai Kyun! (j.214H)",
+          "input": "j.214H",
           "name": "Moai Moai Kyun!",
           "move_type": "special",
           "DAMAGE": 90,
@@ -6622,7 +7182,8 @@
           "description": "Moai Moai Kyun!: A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
-          "CHAR_MOVE": "j.214L",
+          "CHAR_MOVE": "Moai Drop! (j.214L)",
+          "input": "j.214L",
           "name": "Moai Drop!",
           "move_type": "special",
           "DAMAGE": 90,
@@ -6637,7 +7198,8 @@
           "description": "Moai Drop!: An airslam that stalls Bijou’s momentum before coming straight down."
         },
         {
-          "CHAR_MOVE": "236S",
+          "CHAR_MOVE": "Prism Break (236S)",
+          "input": "236S",
           "name": "Prism Break",
           "move_type": "super",
           "DAMAGE": 50,
@@ -6652,7 +7214,8 @@
           "description": "Prism Break: A quick, armored full screen dash that dices opponents into 67 pieces."
         },
         {
-          "CHAR_MOVE": "Burst",
+          "CHAR_MOVE": "Burst (L+M+H)",
+          "input": "Burst",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -6667,7 +7230,8 @@
           "description": null
         },
         {
-          "CHAR_MOVE": "Guard Cancel",
+          "CHAR_MOVE": "Guard Cancel (6M+H)",
+          "input": "Guard Cancel",
           "name": null,
           "move_type": "normal",
           "DAMAGE": null,
@@ -6675,14 +7239,15 @@
           "ACTIVE": 2,
           "RECOVERY": 23,
           "ADV_ON_BLOCK": -10,
-          "ADV_ON_HIT": "Launch",
+          "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": null,
+          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
           "description": null
         },
         {
-          "CHAR_MOVE": "Overhead",
+          "CHAR_MOVE": "Universal Overhead (M+H)",
+          "input": "Overhead",
           "name": null,
           "move_type": "normal",
           "DAMAGE": 60,
