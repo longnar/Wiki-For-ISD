@@ -936,7 +936,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
 
                                 {m.properties && (
                                   <div className="figma-drawer-properties">
-                                    <span className="figma-drawer-prop-title">Thuộc tính / Properties:</span>
+                                    <span className="figma-drawer-prop-title">Thuộc tính:</span>
                                     <ul className="figma-drawer-prop-list">
                                       {splitProperties(m.properties).map((p, pIdx) => (
                                         <li key={pIdx}>{p}</li>
@@ -947,7 +947,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
 
                                 {m.description && (
                                   <div className="figma-drawer-description">
-                                    <span className="figma-drawer-prop-title">Chiến thuật sử dụng:</span>
+                                    <span className="figma-drawer-prop-title">Mô tả:</span>
                                     <p className="figma-drawer-desc-text">{m.description}</p>
                                   </div>
                                 )}
@@ -1166,7 +1166,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                           </div>
                         )}
 
-                        {/* Mô tả chiến thuật */}
+                        {/* Mô tả chiêu */}
                         {m.description && (
                           <div className="figma-mizuumi-card-desc">
                             {m.description}
@@ -1337,11 +1337,11 @@ export default function CharacterDetailView({ character, isAuthenticated = false
               </div>
 
               <div className="figma-detail-edit-field">
-                <label htmlFor="move-input-desc">Mô tả chiến thuật (Description)</label>
+                <label htmlFor="move-input-desc">Mô tả chiêu (Description)</label>
                 <textarea
                   id="move-input-desc"
                   rows={3}
-                  placeholder="Mô tả công dụng và thời điểm dùng chiêu..."
+                  placeholder="Chiêu này làm gì: tầm đánh, hiệu ứng khi trúng..."
                   value={moveForm.description}
                   onChange={(e) => setMoveForm({ ...moveForm, description: e.target.value })}
                   style={{

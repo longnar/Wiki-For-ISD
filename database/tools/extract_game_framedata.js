@@ -108,7 +108,7 @@ function parseMoveset(file) {
     const clean = s => (s || '').replace(/<[^>]+>/g, '').trim();
     const field = k => clean(L(clean((e.match(new RegExp('\\n    ' + k + ': (.*)')) || [])[1])));
     const alt = [...e.matchAll(/- myButtonInput: (\d+)\n\s+myMotionInput: (\d+)/g)].map(m => [+m[1], +m[2]]).find(x => x[1] > 0);
-    out[anim] = { displayName: field('displayName'), description: field('description'), alt,
+    out[anim] = { anim, displayName: field('displayName'), description: field('description'), alt,
       moveType: num(e, 'moveType'), air: num(e, 'isAerialMove'), btn: num(e, 'myButtonInput'), mot: num(e, 'myMotionInput') };
   }
   return out;
@@ -268,6 +268,10 @@ function fmtDamage(parts) {
 // Tên chiêu: chuẩn theo command list trong game (tên trong Moveset, theo input); Mizuumi chỉ dùng cho
 // phần game không đặt tên (ký hiệu follow-up 236L~L, stance c./g....). Gộp follow-up/cinematic vào chiêu gốc.
 // Bảng: database/data/mizuumi_names.json
+// mô tả chiêu tiếng Việt (game chỉ có en/jp): { "<câu tiếng Anh trong game>": "<bản dịch>" }
+const DESC_VI_FILE = path.join(__dirname, '..', 'data', 'move_descriptions_vi.json');
+const DESC_VI = fs.existsSync(DESC_VI_FILE) ? JSON.parse(fs.readFileSync(DESC_VI_FILE, 'utf8')) : {};
+const missingVi = new Set();
 const MIZUUMI = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'mizuumi_names.json'), 'utf8'));
 function applyMizuumi(ch, moves, gameNames) {
   const cfg = MIZUUMI[ch] || {};
@@ -289,9 +293,8 @@ function applyMizuumi(ch, moves, gameNames) {
       p.DAMAGE = fmtDamage(p._dmg);
       // kết quả khi trúng lấy theo đoạn cuối (KD, Launch...)
       if (m.ADV_ON_HIT != null && !/^[+-]?\d+$/.test(String(m.ADV_ON_HIT))) p.ADV_ON_HIT = m.ADV_ON_HIT;
-      const props = (p.properties || '').split(', ').filter(x => x && !/^Biến thể|^Trúng đòn tự chuyển/.test(x));
-      // không dùng dấu phẩy ngoài ngoặc: thuộc tính được tách theo dấu phẩy khi hiển thị
-      if (m._dmg.length) props.push(`Follow-up khi trúng: startup ${m.START_UP ?? '-'}f – damage ${fmtDamage(m._dmg)}`);
+      // damage follow-up đã ghi trong cột Sát thương (140(40, 100)) -> không thêm thuộc tính
+      const props = (p.properties || '').split(', ').filter(x => x && !/^Biến thể/.test(x));
       p.properties = [...new Set(props)].join(', ') || null;
       // không lấy aliases của follow-up: tránh chiêu gốc khớp nhầm dòng follow-up cũ trong DB
       remove(m);
@@ -326,7 +329,10 @@ function applyMizuumi(ch, moves, gameNames) {
   // đòn thường hướng 4/6 không tên (vd Botan 4M) cũng là command normal; 3H là đòn thường (nút S khi ngồi)
   for (const m of moves) {
     if (m.move_type === 'normal' && /^(j\.)?[4689][LMH]$/.test(m.input)) m.move_type = 'command_normal';
-    if (m.properties) m.properties = m.properties.split(', ').filter(x => !/^Biến thể/.test(x)).join(', ') || null;
+    let props = (m.properties || '').split(', ').filter(x => x && !/^Biến thể/.test(x));
+    // đòn vật dạng special/super = Command Grab (đã bao hàm không đỡ được)
+    if (m.guard === 'Throw' && m.move_type !== 'throw') props = ['Command Grab', ...props.filter(x => x !== 'Unblockable')];
+    m.properties = props.join(', ') || null;
   }
   for (const m of moves) { delete m._dmg; if (m.aliases && !m.aliases.length) delete m.aliases; }
   for (const k of Object.keys(cfg)) if (!used.has(k) && !moves.some(m => m.input === k)) console.warn(`  ! ${ch}: mizuumi_names.json có "${k}" nhưng game không có đòn này`);
@@ -449,31 +455,26 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // knockdown / bounce / launch thay cho số
     if (!/Throw|Grab/.test(notation)) onHit = hitLabel(lastAny) || onHit;
     const dmg = [...a.hits, ...proj].map(h => h.damage).filter(x => x != null && x > 0);
+    // Thuộc tính = thuật ngữ đã có trong Glossary (Projectile, Armor, Unblockable, OTG, Command Grab...),
+    // không giải thích lại; số frame/damage/animation đã nằm ở các cột, mục (EX, Super) đã có tiêu đề mục.
     const props = [];
-    if (a.spawn !== null) props.push('Projectile (spawn f' + (a.spawn + 1) + ')');
-    if (proj.length) {
-      const bySrc = {};
-      for (const h of proj) if (h.damage > 0) (bySrc[h.src] = bySrc[h.src] || []).push(h.damage);
-      if (Object.keys(bySrc).length) props.push('Đạn: ' + Object.entries(bySrc).map(([s, d]) => `${s.replace(/_/g, ' ')} ${d.join('+')}`).join('; '));
-    }
-    if (st.armor > 0) props.push(`Super Armor (${st.armor} hit)`);
-    if (st.projArmor > 0) props.push(`Projectile Armor (${st.projArmor} hit)`);
-    if (a.hits.length > 1) props.push(`${a.hits.length} hits (active ${activeParts.join(',')}; damage ${a.hits.map(h => h.damage || 0).join('+')})`);
+    if (a.spawn !== null) props.push('Projectile');
+    // 99 = không giới hạn; không dùng dấu phẩy (thuộc tính được tách theo dấu phẩy)
+    const hitCount = n => (n >= 99 ? '' : ` (${n} hit)`);
+    if (st.armor > 0) props.push(`Armor${hitCount(st.armor)}`);
+    if (st.projArmor > 0) props.push(`Armor chống Projectile${hitCount(st.projArmor)}`);
     const guardHit = first || proj[0];
     if (guardHit && guardHit.guard === 5) props.push('Air Unblockable');
     if (guardHit && guardHit.guard === 3) props.push('Unblockable');
-    if (otgOnly) props.push('OTG: chỉ trúng đối thủ đang nằm');
-    // trúng đòn -> Animator tự chuyển sang state follow-up (transitionOnHitConfirmName)
-    if (st.links.some(l => l.field === 'transitionOnHitConfirmName' && l.to && !/confirm/i.test(l.to))) props.push('Trúng đòn tự chuyển sang follow-up');
-    if (lastAny && lastAny.kbY > 0 && lastAny.kbY < LAUNCH_KB_Y && !hitLabel(lastAny)) props.push(`Hất nhẹ lên (knockback dọc ${lastAny.kbY})`);
-    if (ms && ms.moveType === 3) props.push('EX');
-    if (ult) props.push('Ultimate');
-    if (freeze) props.push(`Super freeze ${freeze}f (startup tính sau freeze)`);
-    if (st.useMeter) props.push('Tốn meter');
+    if (otgOnly) props.push('OTG');
     if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
     // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
     const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
-    const desc = ms && !/_Desc/.test(ms.description) ? ms.description : null;
+    // mô tả như command list trong game: key "<Nhân vật>_<animation>_Description" trong general.dat trước
+    // (trường description của Moveset hay trỏ nhầm key, vd Coco QCB_H mang mô tả của Command Grab)
+    // Koyori: bỏ "[Gadget Stance]" ở đầu (tên chiêu đã có c./g.)
+    const locDesc = ms && (LOC[`${ch}_${ms.anim}_Description`] || '').replace(/<[^>]+>/g, '').replace(/^\[[^\]]*\]\s*/, '').trim();
+    const desc = locDesc || (ms && !/_Desc/.test(ms.description) ? ms.description : null);
     // Tên hiển thị: chiêu đặc biệt/EX/Ultimate = "Tên trong game (input)", biến thể/stance chèn sau tên:
     // "Asura's Fury (Close) – Rekka 2 (236L)", trên không giữ "j." trong input: "Aerial Blizzard – Lucky (j.214L)".
     // Đòn thường/command normal giữ ký hiệu (5L, 6H...); "input" giữ ký hiệu cũ để khớp dữ liệu đã có trong DB.
@@ -496,7 +497,10 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       guard: guardHit ? (GUARD[guardHit.guard] || 'Mid') : null,
       INVULNERABILITY: a.invul.length ? a.invul.map(([x, y]) => `${x + 1}-${y + 1}`).join(', ') : 'None',
       properties: props.join(', ') || null,
-      description: [name, desc].filter(Boolean).join(': ') || null });
+      // game chỉ có mô tả tiếng Anh/Nhật -> bản dịch trong move_descriptions_vi.json (khóa = câu tiếng Anh);
+      // description_en để trình nhập nhận ra mô tả tiếng Anh cũ trong DB và thay bằng bản tiếng Việt
+      description: desc ? (DESC_VI[desc] || (missingVi.add(desc), desc)) : null,
+      ...(desc ? { description_en: desc } : {}) });
   }
   // trùng ký hiệu: giống hệt frame data -> bỏ bản sau; khác -> thêm tên state cho phân biệt
   const seen = {};
@@ -508,7 +512,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   }
   const g = moves.find(m => m.state === 'Grab'), t = moves.find(m => m.state === 'Throw');
   // state Grab = đòn túm (startup), state Throw = hoạt ảnh ném (damage) -> gộp thành 1 dòng
-  if (g && t) { g.CHAR_MOVE = UNIVERSAL.Throw; g.input = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = 'Ném (5G/4G) – damage tính khi ném thành công'; moves.splice(moves.indexOf(t), 1); }
+  if (g && t) { g.CHAR_MOVE = UNIVERSAL.Throw; g.input = 'Throw'; g.DAMAGE = t.DAMAGE; g.guard = 'Throw'; g.move_type = 'throw'; g.properties = null; moves.splice(moves.indexOf(t), 1); }
   // tên trong command list của game theo input ("236L" -> "Acrobatic Array")
   // Game tra tên theo key "<Nhân vật>_<animation>_Name" trong general.dat trước, không có mới dùng displayName
   // của Moveset (vd Aki QCB_L: displayName chép nhầm "Good Boy", command list hiện "Bad boy").
@@ -546,3 +550,7 @@ const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/Animato
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 for (const [ch, r] of Object.entries(result)) console.log(ch.padEnd(8), r.moves.length, 'đòn');
 console.log('Đã ghi', OUT);
+if (missingVi.size) {
+  console.warn(`  ! ${missingVi.size} mô tả chưa có bản dịch trong move_descriptions_vi.json (đang để tiếng Anh)`);
+  if (process.env.DUMP_MISSING_VI) fs.writeFileSync(process.env.DUMP_MISSING_VI, JSON.stringify([...missingVi], null, 2));
+}

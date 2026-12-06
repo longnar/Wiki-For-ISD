@@ -44,7 +44,7 @@ function matchMoves(gameMoves, dbRows) {
     return result;
 }
 const splitProps = (s) => String(s ?? '').split(/\s*\|\s*|,\s*(?![^()]*\))/).map((t) => t.trim()).filter(Boolean);
-const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$)/;
+const GAME_PROP = /^(Projectile \(spawn|Projectile Armor|Super Armor|\d+ hits|Super freeze|Đạn:|Biến thể|Tốn meter|EX$|Ultimate$|Ném |OTG: |Trúng đòn tự chuyển|Hất nhẹ lên|Follow-up khi trúng|(Air )?Unblockable$|Projectile$|Armor( |$)|OTG$|Command Grab$|damage tính khi ném)/;
 function mergeProperties(oldProps, gameProps) {
     const merged = [...new Set([...splitProps(oldProps).filter((t) => !GAME_PROP.test(t)), ...splitProps(gameProps)])];
     return merged.length ? merged.join(', ') : null;
@@ -60,6 +60,15 @@ const int = (v) => {
     const n = Number(v);
     return Number.isFinite(n) ? Math.trunc(n) : null;
 };
+const squash = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const VI_CHAR = /[À-ỹ]/;
+function pickDescription(oldDesc, mv) {
+    const en = squash(mv?.description_en);
+    const old = squash(oldDesc);
+    if (!old || !VI_CHAR.test(old) || (en && old.includes(en)))
+        return str(mv?.description, 65000);
+    return String(oldDesc);
+}
 let FrameDataImportService = class FrameDataImportService {
     constructor(dataSource) {
         this.dataSource = dataSource;
@@ -120,7 +129,7 @@ let FrameDataImportService = class FrameDataImportService {
                                 row[f] = old[f] ?? row[f];
                         }
                         row.CHAR_MOVE = charMove;
-                        row.description = old.description || str(mv.description, 65000);
+                        row.description = pickDescription(old.description, mv);
                         row.properties = mergeProperties(old.properties, mv.properties);
                         const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));
                         if (!changed.length) {

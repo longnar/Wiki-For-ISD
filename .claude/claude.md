@@ -138,6 +138,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - `move_type` quyết định mục hiển thị giống command list trong game (`src/utils/moveSections.js`):
   `normal` → Normals, `command_normal` → Command Normals, `special` → Special Attacks, `star_special` → STAR Specials
   (Moveset moveType 3), `super` → Super STAR Attacks, `throw`/`universal` → Universal. Thứ tự trong mục do frontend sắp.
+- `properties` trích từ game chỉ ghi **thuật ngữ đã có trong Glossary** (Projectile, Armor, Unblockable, Air Unblockable,
+  OTG, Command Grab), không ghi startup/damage/animation/follow-up/EX (đã có ở cột hoặc tiêu đề mục).
+- `description`: game chỉ có en/jp → bản dịch tiếng Việt ở `database/data/move_descriptions_vi.json` (khóa = câu tiếng
+  Anh của key `<Nhân vật>_<animation>_Description` trong general.dat). Extractor báo câu nào chưa dịch
+  (`DUMP_MISSING_VI=<file>` để xuất danh sách). Importer giữ mô tả tiếng Việt người viết, thay mô tả tiếng Anh cũ.
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.

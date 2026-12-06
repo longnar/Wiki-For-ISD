@@ -51,7 +51,7 @@
           "ADV_ON_HIT": "-4",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 2,2; damage 30+55)",
+          "properties": null,
           "description": null
         },
         {
@@ -163,7 +163,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 1)",
+          "properties": null,
           "description": null
         },
         {
@@ -180,7 +180,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Kon'ter: A hefty elbow strike that powers through the opponent's strikes. This move is good for baiting out counterattacks from the opponent.",
+          "description": "Cú thúc cùi chỏ mạnh, đè qua đòn đánh của đối thủ.",
+          "description_en": "A hefty elbow-strike that powers through the opponent's strikes.",
           "aliases": [
             "4H"
           ]
@@ -198,8 +199,9 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 3,2,2; damage 20+20+20)",
-          "description": "Bird Fox: A multi-hit attack where Fubuki flails her arms in the air. This attack hits on both sides of her, so it can help pick up combos in situations where other moves won't reach.",
+          "properties": null,
+          "description": "Đòn nhiều hit, Fubuki vung tay loạn xạ trên không. Đánh trúng cả hai bên Fubuki.",
+          "description_en": "A multi-hitting attack where Fubuki flails her arms in the air. This attack hits on both sides of Fubuki.",
           "aliases": [
             "j.2M"
           ]
@@ -221,8 +223,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Air Unblockable, Follow-up khi trúng: startup 5f – damage 60",
-          "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
+          "properties": "Projectile, Air Unblockable",
+          "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
+          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Light) (22L)",
@@ -242,7 +245,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
-          "description": "Yukkuri Flip (Light): A quick anti-air flip in Yukkuri form that leaves Fubuki airborne."
+          "description": "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
+          "description_en": "A quick anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Medium) – SSR (22M)",
@@ -261,8 +265,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Air Unblockable, Follow-up khi trúng: startup 5f – damage 60",
-          "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
+          "properties": "Projectile, Air Unblockable",
+          "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
+          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Yukkuri Flip (Medium) (22M)",
@@ -282,7 +287,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
-          "description": "Yukkuri Flip (Medium): A high-hitting anti-air flip in Yukkuri form that leaves Fubuki airborne. This version does more damage but is slower to start and recover."
+          "description": "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
+          "description_en": "A damaging anti-air flip in yukkuri form that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Short) – SSR (214L)",
@@ -301,8 +307,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), 2 hits (active 3,4; damage 35+30)",
-          "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+          "properties": "Projectile",
+          "description": "Cú lao xoay tròn gây Knockdown.",
+          "description_en": "A spinning charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Short) (214L)",
@@ -321,8 +328,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 3,4; damage 25+30)",
-          "description": "Blizzard Swirl (Short): A spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+          "properties": null,
+          "description": "Cú lao xoay tròn gây Knockdown.",
+          "description_en": "A spinning charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Far) – SSR (214M)",
@@ -341,8 +349,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), 3 hits (active 2,2,2; damage 35+35+40)",
-          "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+          "properties": "Projectile",
+          "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
+          "description_en": "A long-ranged spinning charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Blizzard Swirl (Far) (214M)",
@@ -361,8 +370,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 25+25+40)",
-          "description": "Blizzard Swirl (Far): A risky, but long-ranged spinning charge that knocks the opponent down. This maneuver lets Fubuki slip past projectiles."
+          "properties": null,
+          "description": "Cú lao xoay tròn tầm xa, gây Knockdown.",
+          "description_en": "A long-ranged spinning charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Oruyanke (Slow) – SSR (236L)",
@@ -381,8 +391,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Đạn: Sukonbu L 110",
-          "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+          "properties": "Projectile",
+          "description": "Projectile bay về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
         },
         {
           "CHAR_MOVE": "Oruyanke (Slow) (236L)",
@@ -400,8 +411,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f17), Đạn: Oruyanke 65",
-          "description": "Oruyanke (Slow): A forward-moving projectile that controls ground space. It is a potent space control tool, as it forces the opponent to take riskier approaches.  The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+          "properties": "Projectile",
+          "description": "Projectile bay về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
         },
         {
           "CHAR_MOVE": "Oruyanke (Fast) – SSR (236M)",
@@ -420,8 +432,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Đạn: Sukonbu 110",
-          "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+          "properties": "Projectile",
+          "description": "Projectile bay nhanh về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
         },
         {
           "CHAR_MOVE": "Oruyanke (Fast) (236M)",
@@ -439,8 +452,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: Oruyanke m 65",
-          "description": "Oruyanke (Fast): A swift, forward-moving projectile that controls ground space. This version travels faster than the light version and can be mixed in to throw off an opponent's defensive timing. The SSR Sukonbu variant travels fast and knocks the opponent down on hit."
+          "properties": "Projectile",
+          "description": "Projectile bay nhanh về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
         },
         {
           "CHAR_MOVE": "Aerial Blizzard – SSR (j.214L)",
@@ -455,8 +469,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), 2 hits (active 2,2; damage 20+45)",
-          "description": "Aerial Blizzard: An aerial spinning charge that knocks the opponent down. This maneuver is a great air mobility option and combo tool.",
+          "properties": "Projectile",
+          "description": "Cú lao xoay tròn trên không, đưa Fubuki di chuyển ngang và gây Knockdown.",
+          "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
             "Aerial Blizzard – Lucky (j.214L)"
           ]
@@ -474,8 +489,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 2,2; damage 20+35)",
-          "description": "Aerial Blizzard: An aerial spinning charge that knocks the opponent down. This maneuver is a great air mobility option and combo tool.",
+          "properties": null,
+          "description": "Cú lao xoay tròn trên không, đưa Fubuki di chuyển ngang và gây Knockdown.",
+          "description_en": "An aerial spinning charge that moves Fubuki horizontally and knocks the opponent down.",
           "aliases": [
             "Aerial Blizzard – Normal (j.214L)"
           ]
@@ -493,8 +509,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable, EX, Tốn meter, Follow-up khi trúng: startup 2f – damage 70",
-          "description": "Shin Yukkuri Flip: An invincible flip kick in Yukkuri form that leaves Fubuki airborne. It can get her out of a tricky spot on defense, but has a long recovery."
+          "properties": "Air Unblockable",
+          "description": "Cú lộn nhào đá ở dạng Yukkuri, có Invincible, đưa Fubuki lên không.",
+          "description_en": "An invincible flip kick in Yukkuri form that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Burger Fox (22S)",
@@ -509,8 +526,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), EX, Tốn meter",
-          "description": "Burger Fox: A juicy buff that grants guaranteed SSR Luck for Fubuki's next special attack."
+          "properties": "Projectile",
+          "description": "Buff đảm bảo SSR Luck cho 2 special attack tiếp theo của Fubuki.",
+          "description_en": "A juicy buff that grants guaranteed SSR Luck for Fubuki's next two special attacks."
         },
         {
           "CHAR_MOVE": "Rising Blizzard (214H)",
@@ -525,8 +543,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "5 hits (active 2,2,2,2,2; damage 25+25+28+30+40), EX, Tốn meter",
-          "description": "Rising Blizzard: A rising tail spin that is good for extending or ending combos, especially near the corner."
+          "properties": null,
+          "description": "Cú xoay đuôi bay lên, đưa Fubuki lên không.",
+          "description_en": "A rising tail-spin that leaves Fubuki airborne."
         },
         {
           "CHAR_MOVE": "Kon-cob (236H)",
@@ -541,8 +560,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f13), Đạn: Corncob 60, EX, Tốn meter",
-          "description": "Kon-cob: A husky corn projectile that plows through one-hit projectiles. It keeps the opponent stunned for a long time when it connects."
+          "properties": "Projectile",
+          "description": "Projectile bắp ngô xuyên qua các projectile 1 hit.",
+          "description_en": "A husky corn projectile that plows through one-hit projectiles."
         },
         {
           "CHAR_MOVE": "Kurokami! (236S)",
@@ -557,8 +577,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f114), Đạn: Fubuki slash 20, Ultimate, Super freeze 107f (startup tính sau freeze), Tốn meter",
-          "description": "Kurokami!: A blisteringly fast slash projectile in Fubuki's Kurokami transformation. If the slash lands, Kurokami unleashes a devastating followup assault on her opponent. This attack's combination of invincible startup, high-speed, and range is perfect for contesting projectiles and attacks."
+          "properties": "Projectile",
+          "description": "Projectile chém cực nhanh khi Fubuki hóa Kurokami. Khi trúng, Kurokami tung một loạt follow-up hủy diệt lên đối thủ.",
+          "description_en": "A blisteringly fast slash projectile in Fubuki's Kurokami form. On hit, Kurokami unleashes a devastating follow-up assault on her opponent."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -573,7 +594,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -605,7 +626,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -621,7 +642,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -841,7 +862,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
-          "description": "Super Koro Punch (Short): A quick 8-bit anti-air uppercut that leaves Korone airborne."
+          "description": "Cú đấm móc anti-air 8-bit nhanh, đưa Korone lên không.",
+          "description_en": "A quick 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
           "CHAR_MOVE": "Super Koro Punch (High) (22M)",
@@ -856,8 +878,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 4,4,4; damage 46+46+46), Air Unblockable",
-          "description": "Super Koro Punch (High): A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
+          "properties": "Air Unblockable",
+          "description": "Cú đấm móc anti-air 8-bit dài hơn và nhiều hit, đưa Korone lên không.",
+          "description_en": "A longer and multi-hitting 8-bit anti-air uppercut that leaves Korone airborne."
         },
         {
           "CHAR_MOVE": "DOOG (Short) (214L)",
@@ -872,8 +895,9 @@
           "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 3,3; damage 10+10)",
-          "description": "DOOG (Short): An advancing multi-hit chainsaw attack that knocks the opponent down."
+          "properties": null,
+          "description": "Đòn cưa máy nhiều hit vừa đánh vừa tiến lên.",
+          "description_en": "An advancing multi-hit chainsaw attack."
         },
         {
           "CHAR_MOVE": "DOOG (Far) (214M)",
@@ -888,8 +912,9 @@
           "ADV_ON_HIT": "-13",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "4 hits (active 3,3,3,3; damage 8+8+8+8)",
-          "description": "DOOG (Far): A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
+          "properties": null,
+          "description": "Đòn cưa máy nhiều hit tầm xa hơn, vừa đánh vừa tiến lên, gây Knockdown.",
+          "description_en": "A longer-ranged advancing multi-hit chainsaw attack that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Yubi! (Slow) (236L)",
@@ -904,8 +929,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18), Đạn: Korone Yubi L 60",
-          "description": "Yubi! (Slow): A forward-moving \"finger-gun\" projectile that controls ground space."
+          "properties": "Projectile",
+          "description": "Projectile \"bắn tay\" bay về phía trước để kiểm soát mặt đất.",
+          "description_en": "A forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
           "CHAR_MOVE": "Yubi! (Fast) (236M)",
@@ -920,8 +946,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16), Đạn: Korone Yubi M 60",
-          "description": "Yubi! (Fast): A fast, forward-moving \"finger-gun\" projectile that controls ground space."
+          "properties": "Projectile",
+          "description": "Projectile \"bắn tay\" nhanh, bay về phía trước để kiểm soát mặt đất.",
+          "description_en": "A fast, forward-moving \"finger-gun\" projectile that controls ground space."
         },
         {
           "CHAR_MOVE": "DOOG From Above (j.214L)",
@@ -936,8 +963,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "4 hits (active 3,3,3,3; damage 12+12+12+12)",
-          "description": "DOOG From Above: A diving chainsaw assault from the air."
+          "properties": null,
+          "description": "Cú bổ nhào bằng cưa máy từ trên không.",
+          "description_en": "A diving chainsaw assault from the air."
         },
         {
           "CHAR_MOVE": "Super Koro Punch 64 (22H)",
@@ -952,8 +980,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "5 hits (active 3,3,3,3,3; damage 28+28+28+28+28), Air Unblockable, EX, Super freeze 61f (startup tính sau freeze), Tốn meter",
-          "description": "Super Koro Punch 64: An invincible 8-bit uppercut that leaves Korone airborne."
+          "properties": "Air Unblockable",
+          "description": "Cú đấm móc 8-bit có Invincible, đưa Korone lên không.",
+          "description_en": "An invincible 8-bit uppercut that leaves Korone airborne."
         },
         {
           "CHAR_MOVE": "DOOG ETERNAL (214H)",
@@ -968,8 +997,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "9 hits (active 3,3,3,3,3,3,3,3,4; damage 5+5+5+5+5+5+5+5+20), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "DOOG ETERNAL: A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward."
+          "properties": null,
+          "description": "Loạt đòn cưa máy chết người vừa đánh vừa tiến lên, xé nát đối thủ rồi hất lên.",
+          "description_en": "A deadly barrage of advancing chainsaw strikes that shreds the opponent before launching them upward."
         },
         {
           "CHAR_MOVE": "Yubi Yubi! (236H)",
@@ -984,8 +1014,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f13), Đạn: Korone Yubi EX 75, EX, Tốn meter",
-          "description": "Yubi Yubi!: A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles."
+          "properties": "Projectile",
+          "description": "Projectile \"bắn tay\" cực nhanh, đè được các projectile 1 hit.",
+          "description_en": "A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles."
         },
         {
           "CHAR_MOVE": "Put your claws up! (214S)",
@@ -1000,8 +1031,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "5 hits (active 8,6,6,6,6; damage 40+35+35+35+67), Ultimate, Tốn meter",
-          "description": "Put your claws up!: A rising uppercut barrage of claws that sends the opponent to the top."
+          "properties": null,
+          "description": "Loạt cào móng đấm móc bay lên, hất đối thủ lên tận trên cao.",
+          "description_en": "A rising uppercut barrage of claws that sends the opponent to the top."
         },
         {
           "CHAR_MOVE": "X-Potato (236S)",
@@ -1016,8 +1048,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Tốn meter",
-          "description": "X-Potato: A quick charging attack that leads into a damaging X-Potato barrage. If the initial attack whiffs, Korone transitions into a rising uppercut attack instead."
+          "properties": null,
+          "description": "Cú lao nhanh dẫn vào loạt đòn X-Potato gây damage lớn.",
+          "description_en": "A quick charging attack that leads into a damaging X-Potato barrage."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -1032,7 +1065,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -1064,7 +1097,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -1080,7 +1113,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -1165,7 +1198,7 @@
           "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 4,2; damage 23+25)",
+          "properties": null,
           "description": null
         },
         {
@@ -1262,7 +1295,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Step and Go!: A quick pose that swats air approaches. This move covers the area directly on top of her.",
+          "description": "Tạo dáng nhanh để đập các đòn tiếp cận trên không. Đòn phủ vùng ngay trên đầu Sora.",
+          "description_en": "A quick pose that swats air approaches. This move covers the area directly on top of her.",
           "aliases": [
             "6L"
           ]
@@ -1281,7 +1315,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "VFX-Calibur - Strike Air: A long-ranged sword beam that sends the opponent flying backward.",
+          "description": "Tia kiếm tầm xa hất đối thủ văng ra sau.",
+          "description_en": "A long-ranged sword beam that sends the opponent flying backward.",
           "aliases": [
             "6M"
           ]
@@ -1299,8 +1334,9 @@
           "ADV_ON_HIT": "-2",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 4,2; damage 50+50)",
-          "description": "Tokino Soda: An advancing roll in soda-can form that hits opponents overhead.",
+          "properties": null,
+          "description": "Lăn tới trong hình dạng lon soda, là đòn Overhead.",
+          "description_en": "An advancing roll in soda-can form that hits opponents overhead.",
           "aliases": [
             "6H"
           ]
@@ -1318,8 +1354,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1)",
-          "description": "A-ssist!: A-chan appears to boost Sora upward."
+          "properties": "Projectile",
+          "description": "A-chan xuất hiện đẩy Sora bay lên.",
+          "description_en": "A-chan appears to boost Sora upward."
         },
         {
           "CHAR_MOVE": "A-egis Reflector! (22M)",
@@ -1334,8 +1371,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f6), Đạn: Achan reflector 30, Hất nhẹ lên (knockback dọc 2)",
-          "description": "A-egis Reflector!: A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles."
+          "properties": "Projectile",
+          "description": "Triệu hồi A-chan đẩy đối thủ ra xa Sora và phản lại projectile bay tới.",
+          "description_en": "A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles."
         },
         {
           "CHAR_MOVE": "Re:Play (Stationary) (214L)",
@@ -1354,8 +1392,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f11), Đạn: SoraMineDetonation 80",
-          "description": "Re:Play (Stationary): A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it."
+          "properties": "Projectile",
+          "description": "Mìn âm nhạc Sora đặt ở giữa màn hình. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
+          "description_en": "A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it."
         },
         {
           "CHAR_MOVE": "Re:Play (Traveling) (214M)",
@@ -1374,8 +1413,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f11), Đạn: SoraMineDetonation 80",
-          "description": "Re:Play (Traveling): A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it."
+          "properties": "Projectile",
+          "description": "Mìn âm nhạc liên tục di chuyển về phía trước. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
+          "description_en": "A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it."
         },
         {
           "CHAR_MOVE": "On Stage! (Low) (236L)",
@@ -1390,8 +1430,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18), Đạn: SoraProjectile1 70",
-          "description": "On Stage! (Low): A slow, low-traveling note projectile that gains more hits as it travels."
+          "properties": "Projectile",
+          "description": "Projectile nốt nhạc bay thấp và chậm.",
+          "description_en": "A slow, low-traveling note projectile."
         },
         {
           "CHAR_MOVE": "On Stage! (High) (236M)",
@@ -1406,8 +1447,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: SoraProjectile2 18",
-          "description": "On Stage! (High): A fast, high-traveling note projectile."
+          "properties": "Projectile",
+          "description": "Projectile nốt nhạc bay nhanh và cao.",
+          "description_en": "A fast, high-traveling note projectile."
         },
         {
           "CHAR_MOVE": "A-nnotations! (22H)",
@@ -1422,8 +1464,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Đạn: Achan walk 15, EX, Tốn meter",
-          "description": "A-nnotations!: A-chan travels forward to pressure the opponent with her intense note-taking."
+          "properties": "Projectile",
+          "description": "A-chan tiến lên ép đối thủ bằng màn ghi chép dữ dội.",
+          "description_en": "A-chan travels forward to pressure the opponent with her intense note-taking."
         },
         {
           "CHAR_MOVE": "Rakka-Chan (22S)",
@@ -1438,8 +1481,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "Rakka-Chan: An advancing ground slam that hits at such a force that it knocks down opponents."
+          "properties": null,
+          "description": "Cú nện đất tiến tới, lực mạnh đến mức gây Knockdown.",
+          "description_en": "An advancing ground slam that hits at such a force that it knocks down opponents."
         },
         {
           "CHAR_MOVE": "Role:Play (214H)",
@@ -1454,8 +1498,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f11), Đạn: SoraMineEXDet 120, EX, Tốn meter",
-          "description": "Role:Play: A fast-flying musical mine from Sora's piano that detonates on contact."
+          "properties": "Projectile",
+          "description": "Mìn âm nhạc bay nhanh từ cây đàn piano của Sora, nổ khi chạm.",
+          "description_en": "A fast-flying musical mine from Sora's piano that detonates on contact."
         },
         {
           "CHAR_MOVE": "Parallel Time (236H)",
@@ -1470,8 +1515,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: SoraProjectile3 35, EX, Tốn meter",
-          "description": "Parallel Time: A heavy, multi-hit note projectile with a slow travel speed."
+          "properties": "Projectile",
+          "description": "Projectile nốt nhạc nặng, nhiều hit, bay chậm.",
+          "description_en": "A heavy, multi-hit note projectile with a slow travel speed."
         },
         {
           "CHAR_MOVE": "Blue Sky Symphony (236S)",
@@ -1486,8 +1532,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
-          "description": "Blue Sky Symphony: A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid."
+          "properties": null,
+          "description": "Phát nổ ngôi sao tầm trung, triệu hồi 13 Hiệp sĩ Bàn Tròn trợ giúp Sora.",
+          "description_en": "A mid-range star blast that summons the 13 Knights of the Round Table to Sora's aid."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -1502,7 +1549,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -1534,7 +1581,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -1550,7 +1597,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -1651,7 +1698,7 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 2,3; damage 45+45), Air Unblockable",
+          "properties": "Air Unblockable",
           "description": null
         },
         {
@@ -1699,7 +1746,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 4,4; damage 43+43)",
+          "properties": null,
           "description": null
         },
         {
@@ -1732,7 +1779,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Demon Cutter (Grounded): A large slash that sends the opponent flying upward."
+          "description": "Nhát chém lớn hất đối thủ bay lên.",
+          "description_en": "A large slash that sends the opponent flying upward."
         },
         {
           "CHAR_MOVE": "Demon Cutter (Rising) (22M)",
@@ -1747,8 +1795,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 6,4; damage 75+68), Air Unblockable, Trúng đòn tự chuyển sang follow-up",
-          "description": "Demon Cutter (Rising): A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward."
+          "properties": "Air Unblockable",
+          "description": "Loạt nhát chém anti-air bay lên, hất tung đối thủ (launch). Ayame ở trên không sau đòn.",
+          "description_en": "A series of rising anti-air slashes that launches the opponent. This move leaves Ayame airborne afterward."
         },
         {
           "CHAR_MOVE": "Oni Flip (Close) (214L)",
@@ -1764,7 +1813,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Oni Flip (Close): A quick flip-kick where Ayame hops a short distance forward."
+          "description": "Cú lộn nhào đá nhanh, Ayame bật tới một đoạn ngắn.",
+          "description_en": "A quick flip-kick where Ayame hops a short distance forward."
         },
         {
           "CHAR_MOVE": "Oni Flip (Far) (214M)",
@@ -1780,7 +1830,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Oni Flip (Far): A quick flip attack where Ayame hops a midscreen distance forward."
+          "description": "Cú lộn nhào nhanh, Ayame bật tới khoảng nửa màn hình.",
+          "description_en": "A quick flip attack where Ayame hops a midscreen distance forward."
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) – Low (236L)",
@@ -1795,8 +1846,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 3,2; damage 80+80), Follow-up khi trúng: startup 11f – damage 65",
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
+          "properties": null,
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead."
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L)",
@@ -1812,7 +1864,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks."
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead."
         },
         {
           "CHAR_MOVE": "Asura's Fury (Close) (236L~L)",
@@ -1828,7 +1881,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks.",
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Rekka 2 (236L)"
           ]
@@ -1847,7 +1901,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks.",
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Rekka 3 (236L)"
           ]
@@ -1866,7 +1921,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Close): A quick advancing sword slash. Press the attack button in succession for follow up attacks.",
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+          "description_en": "A quick advancing sword slash. Press the attack button in succession for follow up attacks. Depending on which button is pressed, the last follow up can hit double or low or overhead.",
           "aliases": [
             "Asura's Fury (Close) – Overhead (236L)"
           ]
@@ -1885,7 +1941,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
+          "description": "Nhát kiếm chậm hơn nhưng tầm xa hơn, đưa Ayame tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks."
         },
         {
           "CHAR_MOVE": "Asura's Fury (Far) (236M~M)",
@@ -1901,7 +1958,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
+          "description": "Nhát kiếm chậm hơn nhưng tầm xa hơn, đưa Ayame tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Asura's Fury (Far) – Rekka 2 (236M)"
           ]
@@ -1920,7 +1978,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Asura's Fury (Far): A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
+          "description": "Nhát kiếm chậm hơn nhưng tầm xa hơn, đưa Ayame tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A slower, but further-hitting sword slash that advances Ayame forward. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Asura's Fury (Far) – Rekka 3 (236M)"
           ]
@@ -1939,7 +1998,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Heavenly Oni Flip: A quick pounce downward that lets Ayame approach from the air."
+          "description": "Cú vồ nhanh xuống dưới, giúp Ayame tiếp cận từ trên không.",
+          "description_en": "A quick pounce downward that lets Ayame approach from the air."
         },
         {
           "CHAR_MOVE": "Shin Demon Cutter (22H)",
@@ -1954,8 +2014,9 @@
           "ADV_ON_HIT": "-62",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 5,11; damage 65+30), Air Unblockable, Hất nhẹ lên (knockback dọc 1), EX, Super freeze 30f (startup tính sau freeze), Tốn meter, Follow-up khi trúng: startup 16f – damage 65",
-          "description": "Shin Demon Cutter: An series of rising slashes that groundbounces the opponent."
+          "properties": "Air Unblockable",
+          "description": "Loạt nhát chém bay lên, gây Knockdown.",
+          "description_en": "A series of rising slashes that knocks down the opponent."
         },
         {
           "CHAR_MOVE": "Karma and Shiranui (22S)",
@@ -1970,8 +2031,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: ghost projectile 5; ghost projectile 2 5; ghost projectile 3 5, EX, Tốn meter",
-          "description": "Karma and Shiranui: An unblockable wisp projectile that does no damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack."
+          "properties": "Projectile",
+          "description": "Projectile đốm lửa ma, lúc đầu gây ít damage. Khi trúng, đối thủ bị gắn bom hẹn giờ, phát nổ thành đòn nhiều hit cực mạnh, kể cả khi đòn bị block.",
+          "description_en": "An wisp projectile that does little damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack even if it was blocked."
         },
         {
           "CHAR_MOVE": "Shin Oni Flip (214H)",
@@ -1986,8 +2048,9 @@
           "ADV_ON_HIT": "+4",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Shin Oni Flip: A quick flip attack in which Ayame hops forward a full screen distance."
+          "properties": null,
+          "description": "Cú lộn nhào nhanh, Ayame bật tới xa hết một màn hình.",
+          "description_en": "A quick flip attack in which Ayame hops forward a full screen distance."
         },
         {
           "CHAR_MOVE": "Rakshasa's Wrath (236H)",
@@ -2002,8 +2065,9 @@
           "ADV_ON_HIT": "-3",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low."
+          "properties": null,
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên với nhiều follow-up. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks."
         },
         {
           "CHAR_MOVE": "Rakshasa's Wrath (236H~H)",
@@ -2018,8 +2082,9 @@
           "ADV_ON_HIT": "-3",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX",
-          "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low.",
+          "properties": null,
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên với nhiều follow-up. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Rakshasa's Wrath – Rekka 2 (236H)"
           ]
@@ -2037,8 +2102,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX",
-          "description": "Rakshasa's Wrath: A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks. Depending on which direction is held, the last follow up can hit overhead or low.",
+          "properties": null,
+          "description": "Nhát kiếm nhanh vừa chém vừa tiến lên với nhiều follow-up. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+          "description_en": "A fast advancing sword slash with diverse follow up. Press the attack button in succession for follow up attacks.",
           "aliases": [
             "Rakshasa's Wrath – Rekka 3 (236H)"
           ]
@@ -2056,8 +2122,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "15 hits (active 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2; damage 19+19+19+19+19+19+19+19+19+19+19+19+19+19+22), Trúng đòn tự chuyển sang follow-up, Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
-          "description": "I'm the Real One!: A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire."
+          "properties": null,
+          "description": "Trận ẩu đả lao tới giữa các bản sao Ayame, nghiền nát bất kỳ ai bị kẹt giữa.",
+          "description_en": "A fast advancing brawl between Ayame clones that demolishes anyone in the crossfire."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -2072,7 +2139,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -2104,7 +2171,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -2120,7 +2187,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -2142,7 +2209,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A forward advancing kick."
+          "description": "Cú đá tiến tới.",
+          "description_en": "A forward advancing kick."
         },
         {
           "CHAR_MOVE": "5M",
@@ -2269,7 +2337,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.13)",
+          "properties": null,
           "description": null
         },
         {
@@ -2301,8 +2369,9 @@
           "ADV_ON_HIT": "-6",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 1)",
-          "description": "Kakero: An advancing slide that hits low.",
+          "properties": null,
+          "description": "Cú trượt chân tiến tới, là đòn Low.",
+          "description_en": "An advancing slide that hits low.",
           "aliases": [
             "3M"
           ]
@@ -2321,7 +2390,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Starry Jet: A forward advancing kick.",
+          "description": "Cú đá tiến tới.",
+          "description_en": "A forward advancing kick.",
           "aliases": [
             "6H"
           ]
@@ -2339,8 +2409,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable, Follow-up khi trúng: startup 32f – damage 86",
-          "description": "Hoshispin (Horizontal): A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
+          "properties": "Air Unblockable",
+          "description": "Đòn túm trên không lao tới, làm đối thủ đang trên không nảy đất (groundbounce). Trượt nếu đối thủ đứng dưới đất.",
+          "description_en": "A forward traveling airgrab that groundbounces aerial opponents. It will whiff on grounded opponents."
         },
         {
           "CHAR_MOVE": "Hoshispin (Vertical) (22M)",
@@ -2355,8 +2426,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable, Follow-up khi trúng: startup 58f – damage 94",
-          "description": "Hoshispin (Vertical): A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
+          "properties": "Air Unblockable",
+          "description": "Đòn túm trên không bay thẳng lên, gây Hard Knockdown cho đối thủ trên không. Trượt nếu đối thủ đứng dưới đất.",
+          "description_en": "A vertical-traveling airgrab that puts aerial opponents into a hard knockdown. It will whiff on grounded opponents."
         },
         {
           "CHAR_MOVE": "Wicked Slice (236L)",
@@ -2372,7 +2444,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Wicked Slice: A quick advancing axe slash."
+          "description": "Nhát rìu nhanh vừa chém vừa tiến lên.",
+          "description_en": "A quick advancing axe slash."
         },
         {
           "CHAR_MOVE": "Starry Slice (236M)",
@@ -2387,8 +2460,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 41f – damage 81",
-          "description": "Starry Slice: A leaping axe slash that hits overhead."
+          "properties": null,
+          "description": "Nhát rìu nhảy bổ, là đòn Overhead.",
+          "description_en": "A leaping axe slash that hits overhead."
         },
         {
           "CHAR_MOVE": "Tetromino Transhumanism (236G)",
@@ -2403,8 +2477,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 96f – damage 185",
-          "description": "Tetromino Transhumanism: A powerful command grab that ensnares the opponent into a puzzle block."
+          "properties": "Command Grab",
+          "description": "Command Grab cực mạnh, nhốt đối thủ vào khối xếp hình.",
+          "description_en": "A powerful command grab that ensnares the opponent into a puzzle block."
         },
         {
           "CHAR_MOVE": "Stellar Slice (j.S)",
@@ -2420,7 +2495,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Stellar Slice: An aerial axe slash that hits overhead and groundbounces aerial opponents.",
+          "description": "Nhát rìu trên không, là đòn Overhead và làm đối thủ trên không nảy đất (groundbounce).",
+          "description_en": "An aerial axe slash that hits overhead and groundbounces aerial opponents.",
           "aliases": [
             "Stellar Slice (j.236L)"
           ]
@@ -2438,8 +2514,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter, Follow-up khi trúng: startup 58f – damage 94",
-          "description": "Psycho Hoshispin: A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
+          "properties": "Command Grab",
+          "description": "Đòn túm mặt đất nhanh, giúp Suisei lách qua projectile và gây Hard Knockdown.",
+          "description_en": "A fast, grounded grab attack that lets Suisei slip past projectiles and leaves the opponent in a hard knockdown."
         },
         {
           "CHAR_MOVE": "STELLAR into the GALAXY (214H)",
@@ -2454,8 +2531,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18), Đạn: suisei ex 20, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "STELLAR into the GALAXY: A slow, multi-hit star projectile that Suisei summons from the sky."
+          "properties": "Projectile",
+          "description": "Projectile ngôi sao chậm, nhiều hit, Suisei triệu hồi từ trên trời.",
+          "description_en": "A slow, multi-hit star projectile that Suisei summons from the sky."
         },
         {
           "CHAR_MOVE": "Heart Harvest (236H)",
@@ -2470,8 +2548,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (1 hit), EX, Tốn meter, Follow-up khi trúng: startup 16f – damage 54(30, 24)",
-          "description": "Heart Harvest: A spinning axe slash that side-switches the opponent."
+          "properties": "Armor (1 hit)",
+          "description": "Nhát rìu xoay tròn, đổi bên với đối thủ (Side Switch). Có Armor lúc startup.",
+          "description_en": "A spinning axe slash that side-switches the opponent. Can armor through moves on startup."
         },
         {
           "CHAR_MOVE": "SPACE for Virtual GHOST (Air) (214S)",
@@ -2486,8 +2565,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Tốn meter, Follow-up khi trúng: startup 182f – damage 30",
-          "description": "SPACE for Virtual GHOST (Air): A high jump command grab that upon hit summons a comet to crash onto the opponent."
+          "properties": "Command Grab",
+          "description": "Command Grab nhảy cao; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
+          "description_en": "A high jump command grab that upon hit summons a comet to crash onto the opponent."
         },
         {
           "CHAR_MOVE": "SPACE for Virtual GHOST (236S)",
@@ -2502,8 +2582,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Tốn meter, Follow-up khi trúng: startup 21f – damage 300(280, 20)",
-          "description": "SPACE for Virtual GHOST: A lighting fast aura burst that deals slight damage. While the aura is active, input the move again to perform a fast advancing command grab. Suisei's idol skill is replaced with a powerful air grab while the aura is active."
+          "properties": "Command Grab",
+          "description": "Command Grab lao tới nhanh; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
+          "description_en": "A fast advancing command grab that upon hit summons a comet to crash onto the opponent."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -2518,7 +2599,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -2550,7 +2631,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -2566,7 +2647,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -2603,7 +2684,7 @@
           "ADV_ON_HIT": "-4",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile Armor (1 hit)",
+          "properties": "Armor chống Projectile (1 hit)",
           "description": null
         },
         {
@@ -2619,7 +2700,7 @@
           "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 1.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -2732,7 +2813,7 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Air Heavy"
+          "description": null
         },
         {
           "CHAR_MOVE": "Hip-Drop (j.2H)",
@@ -2748,7 +2829,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Air Down Heavy",
+          "description": "Cú nện mông từ trên không, khiến Coco dừng đà di chuyển ngang.",
+          "description_en": "A descending butt-slam from the air that halts Coco's horizontal momentum.",
           "aliases": [
             "j.2H"
           ]
@@ -2766,8 +2848,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Unblockable, Follow-up khi trúng: startup 12f – damage 170",
-          "description": "Tail-Grab (High): An anti-air grab at a steep angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
+          "properties": "Command Grab",
+          "description": "Đòn túm anti-air góc dựng đứng.",
+          "description_en": "An anti-air grab with a sharp vertical angle."
         },
         {
           "CHAR_MOVE": "Tail-Grab (Long) (22M)",
@@ -2782,8 +2865,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Unblockable, Follow-up khi trúng: startup 12f – damage 170",
-          "description": "Tail-Grab (Long): An anti-air grab at a horizontal angle where Coco tail-slams the opponent into a knockdown. This grab whiffs on grounded opponents."
+          "properties": "Command Grab",
+          "description": "Đòn túm anti-air góc ngang.",
+          "description_en": "An anti-air grab at a horizontal angle."
         },
         {
           "CHAR_MOVE": "Wide Coco (22S)",
@@ -2798,7 +2882,7 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Tốn meter",
+          "properties": "Projectile",
           "description": null,
           "aliases": [
             "DD S"
@@ -2820,8 +2904,9 @@
           ],
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "OTG: chỉ trúng đối thủ đang nằm, Follow-up khi trúng: startup 21f – damage 80",
-          "description": "Plug-In Type AsaCoco: An AsaCoco insertion that only works on opponents who have just been put into knockdown state. It gives Coco guaranteed damage when the opponent is knocked down, at the cost of halting her offensive momentum."
+          "properties": "OTG",
+          "description": "Đòn AsaCoco dữ dội, chỉ trúng đối thủ đang bị Knockdown (OTG).",
+          "description_en": "An intense AsaCoco insertion that only works on knocked down opponents."
         },
         {
           "CHAR_MOVE": "Verbal Roasting (Orange) (214L)",
@@ -2837,7 +2922,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Verbal Roasting (Orange): A high-hitting firebreath that sears the opponent, leaving them with the \"burning\" status effect for a long time."
+          "description": "Luồng lửa thiêu đốt đối thủ.",
+          "description_en": "A burst of flames that burns the opponent."
         },
         {
           "CHAR_MOVE": "Verbal Roasting (Blue) (214M)",
@@ -2852,8 +2938,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f7), Đạn: CocoFireM 60",
-          "description": "Verbal Roasting (Blue): A high-hitting burst of multi-hitting flames that sears the opponent. It acts as a solid combo ender in the midrange."
+          "properties": "Projectile",
+          "description": "Luồng lửa xanh dữ dội thiêu đốt đối thủ.",
+          "description_en": "An intense burst of blue flames that sears the opponent."
         },
         {
           "CHAR_MOVE": "Sh*tpost Review (214G)",
@@ -2868,8 +2955,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 57f – damage 160",
-          "description": "Sh*tpost Review: A side-switching meme grab that leaves the opponent close to Coco."
+          "properties": "Command Grab",
+          "description": "Command Grab đổi bên, Coco biến đối thủ thành meme.",
+          "description_en": "A side-switching command grab where Coco turns the opponent into a meme."
         },
         {
           "CHAR_MOVE": "Arc-haic Assault (236M)",
@@ -2884,8 +2972,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (1 hit), Projectile Armor (1 hit), Follow-up khi trúng: startup 57f – damage 160",
-          "description": "Arc-haic Assault: Coco rides her velociraptor into a side-switching meme grab. The velociraptor will tank hits for Coco while she is riding it, meaning the opponent cannot hit Coco out of it."
+          "properties": "Command Grab, Armor (1 hit), Armor chống Projectile (1 hit)",
+          "description": "Cưỡi khủng long velociraptor đuổi theo đối thủ, chuyển thành cú túm meme đổi bên.",
+          "description_en": "Rides a velociraptor and chases the opponent. Transitions into a side-switching meme grab."
         },
         {
           "CHAR_MOVE": "Essence of Dragon Drop (236G)",
@@ -2900,8 +2989,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 66f – damage 280",
-          "description": "Essence of Dragon Drop: A high damage command grab in which Coco slams the opponent in her dragon form. Use it to open up defensive opponents who are preoccupied with blocking."
+          "properties": "Command Grab",
+          "description": "Command Grab cực mạnh, Coco hóa rồng quật đối thủ xuống đất.",
+          "description_en": "A powerful command grab in which Coco transforms into her dragon form to slam the opponent into the ground."
         },
         {
           "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
@@ -2916,8 +3006,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 4,4; damage 0+0), Unblockable, EX, Tốn meter, Follow-up khi trúng: startup 9f – damage 180(120, 60)",
-          "description": "Essence of Insertion: Tail-Slam: A tail-slam attack that can both grab aerial and grounded opponents alike."
+          "properties": "Command Grab",
+          "description": "Cú quật đuôi anti-air, trúng được cả đối thủ đang bị Knockdown.",
+          "description_en": "An anti-air tail-slam attack that also hits opponents who are knocked down."
         },
         {
           "CHAR_MOVE": "Essence of Verbal Roasting (214H)",
@@ -2932,8 +3023,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f30), Đạn: CocoFireH 60, EX, Super freeze 15f (startup tính sau freeze), Tốn meter, Follow-up khi trúng: startup 30f – damage 60",
-          "description": "Essence of Verbal Roasting: A side-switching command grab that applies the \"burning\" effect on the opponent and leaves the opponent close to Coco."
+          "properties": "Projectile",
+          "description": "Projectile lửa chạy sát đất, thiêu đốt đối thủ.",
+          "description_en": "A fiery grounded projectile that burns the opponent."
         },
         {
           "CHAR_MOVE": "Essence of Advancing Assault (236H)",
@@ -2948,8 +3040,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter, Follow-up khi trúng: startup 57f – damage 100",
-          "description": "Essence of Advancing Assault: An advancing cartwheel maneuver that slips through projectiles and ends in a powerful Dragon Drop grab. This move allows Coco to threaten a high-damage grab from a long distance."
+          "properties": "Command Grab",
+          "description": "Màn nhào lộn lách qua projectile (Projectile Invincible), dẫn vào cú túm meme đổi bên.",
+          "description_en": "A projectile invulnerable cartwheel maneuver that leads into a side-switching meme grab."
         },
         {
           "CHAR_MOVE": "Essence of True Form: Just Like a Dragon (236S)",
@@ -2964,8 +3057,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (99 hit), Trúng đòn tự chuyển sang follow-up, Ultimate, Tốn meter",
-          "description": "Essence of True Form: Just Like a Dragon: A powerful command grab in which Coco blasts the opponent in her true dragon form."
+          "properties": "Command Grab, Armor",
+          "description": "Command Grab hủy diệt, Coco hóa rồng thật và thổi bay đối thủ.",
+          "description_en": "A devastating command grab in which Coco blasts the opponent in her true dragon form."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -2980,7 +3074,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -3012,7 +3106,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -3028,7 +3122,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -3065,7 +3159,7 @@
           "ADV_ON_HIT": "-8",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 28+28+28)",
+          "properties": null,
           "description": null
         },
         {
@@ -3085,7 +3179,7 @@
           "ADV_ON_HIT": "-2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 1)",
+          "properties": null,
           "description": null
         },
         {
@@ -3101,7 +3195,7 @@
           "ADV_ON_HIT": "-4",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 33+33+33)",
+          "properties": null,
           "description": null
         },
         {
@@ -3197,7 +3291,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.13)",
+          "properties": null,
           "description": null
         },
         {
@@ -3213,7 +3307,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 4,4,4; damage 30+30+30)",
+          "properties": null,
           "description": null
         },
         {
@@ -3245,8 +3339,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f21), Đạn: botan 4H bullet 35",
-          "description": "Mag Dump: A series of long-range gunshots from Botan's pistol.",
+          "properties": "Projectile",
+          "description": "Loạt đạn tầm xa từ khẩu súng lục của Botan.",
+          "description_en": "A series of long-range gunshots from Botan's pistol.",
           "aliases": [
             "4H"
           ]
@@ -3265,7 +3360,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "CQC: A far-reaching knife slash that Botan leans into.",
+          "description": "Nhát dao tầm xa, Botan nghiêng người tới chém.",
+          "description_en": "A far-reaching knife slash that Botan leans into.",
           "aliases": [
             "6M"
           ]
@@ -3283,8 +3379,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Trúng đòn tự chuyển sang follow-up",
-          "description": "Aerial Takedown: An airgrab that sends the opponent to the ground.",
+          "properties": "Command Grab",
+          "description": "Đòn túm trên không quật đối thủ xuống đất.",
+          "description_en": "An airgrab that sends the opponent to the ground.",
           "aliases": [
             "j.G"
           ]
@@ -3302,8 +3399,9 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 28+28+28), Hất nhẹ lên (knockback dọc 1)",
-          "description": "Lead Curtain: A series of aerial gunshots that halts Botan's horizontal momentum.",
+          "properties": null,
+          "description": "Loạt đạn trên không, khiến Botan dừng đà di chuyển ngang.",
+          "description_en": "A series of aerial gunshots that halts Botan's horizontal momentum.",
           "aliases": [
             "j.2H"
           ]
@@ -3322,7 +3420,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Tactical Roll: An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description": "Động tác né đưa Botan lùi về sau. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Tactical Roll (22L~L)",
@@ -3341,8 +3440,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f17), Đạn: botan snipe low 90",
-          "description": "Tactical Roll: An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "properties": "Projectile",
+          "description": "Động tác né đưa Botan lùi về sau. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Lioness Leap (22M~M)",
@@ -3362,7 +3462,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Lioness Leap: A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Lioness Leap (22M~H)",
@@ -3381,8 +3482,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Trúng đòn tự chuyển sang follow-up",
-          "description": "Lioness Leap: A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "properties": "Command Grab",
+          "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Quickscope (Low) (214L)",
@@ -3397,8 +3499,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f27), Đạn: botan snipe low 90",
-          "description": "Quickscope (Low): A low-hitting sniper shot from a prone position."
+          "properties": "Projectile",
+          "description": "Phát bắn tỉa nằm sấp, là đòn Low.",
+          "description_en": "A low-hitting sniper shot from a prone position."
         },
         {
           "CHAR_MOVE": "Quickscope (High) (214M)",
@@ -3413,8 +3516,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f22), Đạn: botan snipe mid 90",
-          "description": "Quickscope (High): A high-angled sniper shot from crouching position."
+          "properties": "Projectile",
+          "description": "Phát bắn tỉa góc cao từ tư thế ngồi.",
+          "description_en": "A high-angled sniper shot from crouching position."
         },
         {
           "CHAR_MOVE": "Poi (High) (236L)",
@@ -3429,8 +3533,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f23), Đạn: Botan Poi explosion 160",
-          "description": "Poi (High): An arced grenade toss that launches the opponent on hit."
+          "properties": "Projectile",
+          "description": "Ném lựu đạn theo đường vòng cung, hất tung đối thủ (launch) khi trúng.",
+          "description_en": "An arced grenade toss that launches the opponent on hit."
         },
         {
           "CHAR_MOVE": "Poi (Low) (236M)",
@@ -3445,8 +3550,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f25), Đạn: Botan Poi explosion 160",
-          "description": "Poi (Low): A low-traveling grenade roll that launches the opponent on hit."
+          "properties": "Projectile",
+          "description": "Lựu đạn lăn sát đất, hất tung đối thủ (launch) khi trúng.",
+          "description_en": "A low-traveling grenade roll that launches the opponent on hit."
         },
         {
           "CHAR_MOVE": "Bullet Rain (j.214L)",
@@ -3462,7 +3568,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Bullet Rain: A retreating attack where Botan sprays her guns to propel herself away from the opponent."
+          "description": "Đòn rút lui, Botan xả súng để tự đẩy mình ra xa đối thủ.",
+          "description_en": "A retreating attack where Botan sprays her guns to propel herself away from the opponent."
         },
         {
           "CHAR_MOVE": "Shield Stomp (j.236L)",
@@ -3478,7 +3585,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Shield Stomp: An aerial attack that drags the opponent down with a riot shield."
+          "description": "Đòn trên không kéo đối thủ xuống bằng khiên chống bạo động.",
+          "description_en": "An aerial attack that drags the opponent down with a riot shield."
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~M)",
@@ -3497,8 +3605,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "EX",
-          "description": "Lightning Leap: An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "properties": null,
+          "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~H)",
@@ -3517,8 +3626,9 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Trúng đòn tự chuyển sang follow-up, EX",
-          "description": "Lightning Leap: An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "properties": "Command Grab",
+          "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Trials Ascending (22S)",
@@ -3533,8 +3643,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f68), Super Armor (3 hit), 5 hits (active 7,7,7,7,7; damage 27+27+27+27+27), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Trials Ascending: An advancing armored attack where Botan charges forward in her shopping cart."
+          "properties": "Projectile, Armor (3 hit)",
+          "description": "Đòn tiến tới có Armor, Botan lao lên bằng xe đẩy siêu thị.",
+          "description_en": "An advancing armored attack where Botan charges forward in her shopping cart."
         },
         {
           "CHAR_MOVE": "MLG Trickshot (214H)",
@@ -3549,8 +3660,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f41), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "MLG Trickshot: A high-flying sniper shot that can hit the opponent anywhere on screen."
+          "properties": "Projectile",
+          "description": "Phát bắn tỉa bay cao, có thể trúng đối thủ ở bất kỳ đâu trên màn hình.",
+          "description_en": "A high-flying sniper shot that can hit the opponent anywhere on screen."
         },
         {
           "CHAR_MOVE": "S.S.R.B (236H)",
@@ -3565,8 +3677,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 9,6; damage 40+40), Air Unblockable, EX, Super freeze 22f (startup tính sau freeze), Tốn meter",
-          "description": "S.S.R.B: A highly damaging bloom of explosions that launches the opponent."
+          "properties": "Air Unblockable",
+          "description": "Chuỗi vụ nổ S.S.R.B dùng để anti-air.",
+          "description_en": "An anti-air bloom of explosions of S.S.R.B."
         },
         {
           "CHAR_MOVE": "Gun Game (214S)",
@@ -3581,8 +3694,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f45), Đạn: botan 214S bullet 10+10+10+10+10+10+10+10+10+10+10+10+10+10+10+10+10+10; botan 214S bulletFINAL 10, Ultimate, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "Gun Game: Botan shoots through an entire arsenal of weapons with incredible speed."
+          "properties": "Projectile",
+          "description": "Botan xả hết cả kho vũ khí với tốc độ kinh hoàng.",
+          "description_en": "Botan shoots through an entire arsenal of weapons with incredible speed."
         },
         {
           "CHAR_MOVE": "Get To Da Choppa! (236S)",
@@ -3597,8 +3711,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "Get To Da Choppa!: A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter."
+          "properties": null,
+          "description": "Cú nhảy vọt lên đánh đối thủ trên không. Khi trúng, Botan nã súng vào đối thủ từ trực thăng.",
+          "description_en": "A rising leap that hits aerial opponents. On hit, Botan opens fire on the opponent from her helicopter."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -3613,7 +3728,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -3645,7 +3760,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -3661,7 +3776,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -3714,7 +3829,7 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f5), Đạn: Muki 5H 99",
+          "properties": "Projectile",
           "description": null
         },
         {
@@ -3749,7 +3864,7 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 2)",
+          "properties": null,
           "description": null
         },
         {
@@ -3781,7 +3896,7 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Đạn: Muki 2H 104",
+          "properties": "Projectile",
           "description": null
         },
         {
@@ -3848,7 +3963,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 4,4,4; damage 28+28+28)",
+          "properties": null,
           "description": null
         },
         {
@@ -3881,7 +3996,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Aki-Chopper: A far-reaching twintail strike that hits opponents at a specific spacing far from Aki.",
+          "description": "Cú quất tóc hai bím tầm xa, trúng đối thủ ở một khoảng cách nhất định khá xa Aki.",
+          "description_en": "A far-reaching twintail strike that hits opponents at a specific spacing far from Aki.",
           "aliases": [
             "3M"
           ]
@@ -3900,7 +4016,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Twin Tail Hook: A boomerang-like twintail strike that brings the opponent in when it connects.",
+          "description": "Cú quất tóc hai bím như boomerang, kéo đối thủ lại gần khi trúng.",
+          "description_en": "A boomerang-like twintail strike that brings the opponent in when it connects.",
           "aliases": [
             "6M"
           ]
@@ -3919,7 +4036,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Aki-Drill: A spinning divekick that sends Aki spiraling downward.",
+          "description": "Cú divekick xoay tròn, Aki xoắn ốc lao xuống.",
+          "description_en": "A spinning divekick that sends Aki spiraling downward.",
           "aliases": [
             "j.2M"
           ]
@@ -3937,8 +4055,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f21)",
-          "description": "Elven Flash: A teleport that sends Aki a short distance forward. Hold to teleport further.",
+          "properties": "Projectile",
+          "description": "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn.",
+          "description_en": "A teleport that sends Aki a short distance backward.",
           "aliases": [
             "Elven Flash ([2]8L)"
           ]
@@ -3956,8 +4075,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f22)",
-          "description": "Elven Flash (Vertical): A teleport that sends Aki into the air right in front of the opponent. Hold to perform a quick kick.",
+          "properties": "Projectile",
+          "description": "Dịch chuyển đưa Aki lùi về sau một đoạn dài.",
+          "description_en": "A teleport that sends Aki a long distance backwards.",
           "aliases": [
             "Elven Flash (Vertical) ([2]8M)"
           ]
@@ -3975,8 +4095,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f12), Đạn: Muki QCB L 90",
-          "description": "Muki Fist!: A lightning-quick gut punch from MukiRose that travels a moderate distance."
+          "properties": "Projectile",
+          "description": "Cú đấm bụng chớp nhoáng của MukiRose, đi được một khoảng vừa phải.",
+          "description_en": "A lightning-quick gut punch from MukiRose that travels a moderate distance."
         },
         {
           "CHAR_MOVE": "Muki Pound! (22M)",
@@ -3991,8 +4112,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f5), Đạn: Muki QCB M 120",
-          "description": "Muki Pound!: A slam attack from MukiRose that can hit the opponent from far away. The opponent can block this attack while standing or crouching."
+          "properties": "Projectile",
+          "description": "Cú nện của MukiRose, trúng được đối thủ ở xa. Đòn này đỡ được cả khi block đứng lẫn block ngồi (Mid).",
+          "description_en": "A slam attack from MukiRose that can hit the opponent from far away. The opponent can block this attack while standing or crouching."
         },
         {
           "CHAR_MOVE": "Bad boy – Buffed (214L)",
@@ -4007,8 +4129,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbL buffed beam 40",
-          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile bay hơi chếch lên.",
+          "description_en": "Fires a projectile that travels slightly diagonally upward.",
           "aliases": [
             "Good Boy – Buffed (214L)"
           ]
@@ -4026,8 +4149,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbL beam 60",
-          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile bay hơi chếch lên.",
+          "description_en": "Fires a projectile that travels slightly diagonally upward.",
           "aliases": [
             "Good Boy – Unbuffed (214L)"
           ]
@@ -4045,8 +4169,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbM buffed beam 40",
-          "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhanh bay chéo lên.",
+          "description_en": "Fires a fast projectile that travels diagonally upward.",
           "aliases": [
             "Bad Boy – Buffed (214M)"
           ]
@@ -4064,8 +4189,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbM beam 60",
-          "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhanh bay chéo lên.",
+          "description_en": "Fires a fast projectile that travels diagonally upward.",
           "aliases": [
             "Bad Boy – Unbuffed (214M)"
           ]
@@ -4083,8 +4209,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18), Đạn: aki qcfL buffed beam 40",
-          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control."
+          "properties": "Projectile",
+          "description": "Bắn projectile bay hơi chếch xuống.",
+          "description_en": "Fires a projectile that travels slightly diagonally downward."
         },
         {
           "CHAR_MOVE": "Good Boy (236L)",
@@ -4099,8 +4226,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18), Đạn: aki qcfL beam 60",
-          "description": "Good Boy: A fast-traveling light beam that travels upward, hitting jumping opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile bay hơi chếch xuống.",
+          "description_en": "Fires a projectile that travels slightly diagonally downward.",
           "aliases": [
             "Good Boy – Unbuffed (236L)"
           ]
@@ -4118,8 +4246,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcfM buffed beam 35",
-          "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhanh bay chéo xuống.",
+          "description_en": "Fires a fast projectile that travels diagonally downward.",
           "aliases": [
             "Bad Boy – Buffed (236M)"
           ]
@@ -4137,8 +4266,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcfM beam 60",
-          "description": "Bad Boy: A fast-traveling light beam that travels downward, hitting grounded opponents. It is best used for mid-fullscreen space control.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhanh bay chéo xuống.",
+          "description_en": "Fires a fast projectile that travels diagonally downward.",
           "aliases": [
             "Bad Boy – Unbuffed (236M)"
           ]
@@ -4156,8 +4286,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f18)",
-          "description": "Going Down: An aerial teleport that sends Aki directly down. It's another tool she can use to supplement her air movement."
+          "properties": "Projectile",
+          "description": "Dịch chuyển trên không đưa Aki thẳng xuống dưới. Thêm một công cụ hỗ trợ di chuyển trên không.",
+          "description_en": "An aerial teleport that sends Aki directly down. It's another tool she can use to supplement her air movement."
         },
         {
           "CHAR_MOVE": "Elven Hyper Flash ([2]8H)",
@@ -4172,8 +4303,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f22), EX, Tốn meter",
-          "description": "Elven Hyper Flash: A teleport that sends Aki into the air behind the opponent. Hold to perform a quick kick."
+          "properties": "Projectile",
+          "description": "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn. Có Invincible lúc đầu.",
+          "description_en": "A teleport that sends Aki a short distance backwards. Aki is invulnerable on the start."
         },
         {
           "CHAR_MOVE": "Muki Knock-Up! (22H)",
@@ -4188,8 +4320,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f4), Đạn: Muki QCB H 80+100, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Muki Knock-Up!: A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage."
+          "properties": "Projectile",
+          "description": "Trận đánh hội đồng của MukiRose hất đối thủ lên. Tốt nhất để nối dài combo lấy thêm damage.",
+          "description_en": "A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage."
         },
         {
           "CHAR_MOVE": "Ara Ara! – Buffed (214H)",
@@ -4204,8 +4337,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbH buffed beam 35, EX, Tốn meter",
-          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhiều hit, ra chậm, bay chéo lên.",
+          "description_en": "Fires a delayed multi hit projectile that travels diagonally upward.",
           "aliases": [
             "Hey Baby! – Buffed (214H)"
           ]
@@ -4223,8 +4357,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcbH beam 60, EX, Tốn meter",
-          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhiều hit, ra chậm, bay chéo lên.",
+          "description_en": "Fires a delayed multi hit projectile that travels diagonally upward.",
           "aliases": [
             "Hey Baby! – Unbuffed (214H)"
           ]
@@ -4242,8 +4377,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcfH buffed beam 35, EX, Tốn meter",
-          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally."
+          "properties": "Projectile",
+          "description": "Bắn projectile nhiều hit bay thẳng về phía trước.",
+          "description_en": "Fires a multi-hit projectile that travels straight forward."
         },
         {
           "CHAR_MOVE": "Hey Baby! (236H)",
@@ -4258,8 +4394,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: aki qcfH beam 60, EX, Tốn meter",
-          "description": "Hey Baby!: A large, multi-hitting light beam that travels horizontally.",
+          "properties": "Projectile",
+          "description": "Bắn projectile nhiều hit bay thẳng về phía trước.",
+          "description_en": "Fires a multi-hit projectile that travels straight forward.",
           "aliases": [
             "Hey Baby! – Unbuffed (236H)"
           ]
@@ -4277,8 +4414,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Ultimate, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "Bottoms Up!: A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose."
+          "properties": null,
+          "description": "Nâng cốc tầm ngắn khiến Aki say ngủ. Khi trúng, đối thủ bị cả đoàn Rosetai dội vào, kết thúc bằng đòn chí mạng của MukiRose.",
+          "description_en": "A short-ranged mug raise that sends Aki into a drunken slumber. On hit, the opponent is bombarded by a wave of Rosetai, ending in a lethal finisher from MukiRose."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -4293,7 +4431,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -4325,7 +4463,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -4341,7 +4479,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -4523,7 +4661,8 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Super Pekora Soccer!: A powerful kick that can send explosives flying away.",
+          "description": "Cú sút cực mạnh có thể đá văng các quả bom đi xa.",
+          "description_en": "A powerful kick that can send explosives flying away.",
           "aliases": [
             "6H"
           ]
@@ -4542,7 +4681,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Great War Backfire! (Aerial): A misfire that allows Pekora to juggle herself in the air.",
+          "description": "Phát bắn hỏng giúp Pekora tự tung hứng mình trên không.",
+          "description_en": "A misfire that allows Pekora to juggle herself in the air.",
           "aliases": [
             "j.2H"
           ]
@@ -4560,8 +4700,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f19), Đạn: Pekora TNT 100, Hất nhẹ lên (knockback dọc 2)",
-          "description": "Just a Prank, Peko... (Red): Places a red bomb which explodes after a set period time or upon contact with the enemy."
+          "properties": "Projectile",
+          "description": "Đặt bom đỏ, phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
+          "description_en": "Places a red bomb which explodes after a set period time or upon contact with the enemy."
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Blue) (22M)",
@@ -4576,8 +4717,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f19), Đạn: Pekora blue explosion 100",
-          "description": "Just a Prank, Peko... (Blue): Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy."
+          "properties": "Projectile",
+          "description": "Đặt bom xanh, phát nổ sau một khoảng thời gian, không nổ khi chạm đối thủ.",
+          "description_en": "Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy."
         },
         {
           "CHAR_MOVE": "Great War Rocket! (Back) (214L)",
@@ -4592,8 +4734,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f19), Đạn: Pekora rocket explosion 120",
-          "description": "Great War Rocket! (Back): An explosive that sends Pekora flying backward."
+          "properties": "Projectile",
+          "description": "Vụ nổ đẩy Pekora bay ngược ra sau.",
+          "description_en": "An explosive that sends Pekora flying backward."
         },
         {
           "CHAR_MOVE": "Great War Rocket! (Leap) (214M)",
@@ -4608,8 +4751,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f19), Đạn: Pekora rocket M 80",
-          "description": "Great War Rocket! (Leap): An explosive that sends Pekora flying into the air."
+          "properties": "Projectile",
+          "description": "Vụ nổ đẩy Pekora bay lên không.",
+          "description_en": "An explosive that sends Pekora flying into the air."
         },
         {
           "CHAR_MOVE": "Pekora Impact! (236L)",
@@ -4624,8 +4768,9 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "6 hits (active 2,2,2,2,2,2; damage 10+10+10+10+10+10)",
-          "description": "Pekora Impact!: A flurry of punches that moves Pekora slightly forward."
+          "properties": null,
+          "description": "Loạt đấm dồn dập, có thể đưa Pekora tiến lên hoặc lùi lại một chút.",
+          "description_en": "A flurry of punches that can move Pekora slightly forward or backward."
         },
         {
           "CHAR_MOVE": "Pek-ORA!!! (236M)",
@@ -4641,7 +4786,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Pek-ORA!!!: A lunging haymaker that bounces opponents."
+          "description": "Cú đấm vung lao tới làm đối thủ nảy (bounce).",
+          "description_en": "A lunging haymaker that bounces opponents."
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Air) (j.S)",
@@ -4656,8 +4802,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f25), Đạn: Pekora red explosion 100",
-          "description": "Just a Prank, Peko... (Air): Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
+          "properties": "Projectile",
+          "description": "Đặt bom đỏ khi đang rơi từ trên không. Phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
+          "description_en": "Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
         },
         {
           "CHAR_MOVE": "Genius Soccer Volley (22H)",
@@ -4672,8 +4819,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f17), Đạn: Pekora blue explosion 100; Pekora red explosion 100, EX, Tốn meter",
-          "description": "Genius Soccer Volley: A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc."
+          "properties": "Projectile",
+          "description": "Đòn bom hai mũi: phóng bom đỏ nổ khi chạm thẳng về phía trước và bom xanh hẹn giờ theo đường vòng cung lên trên.",
+          "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc."
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -4688,8 +4836,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f15), Đạn: Pekora arrow 20; Pekora arrow2 20; Pekora arrow3 20; Pekora arrow4 20, EX, Tốn meter",
-          "description": "HA↗HA↘HA↗: A hearty laugh that summons four exploding arrow projectiles in sequence."
+          "properties": "Projectile",
+          "description": "Tràng cười sảng khoái triệu hồi 4 projectile mũi tên phát nổ liên tiếp.",
+          "description_en": "A hearty laugh that summons four exploding arrow projectiles in sequence."
         },
         {
           "CHAR_MOVE": "Great War Mortar! (214H)",
@@ -4704,8 +4853,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f30), Đạn: Pekora mortar explosion 45, EX, Tốn meter",
-          "description": "Great War Mortar!: A stationary mortar that periodically fires homing explosives in an arc."
+          "properties": "Projectile",
+          "description": "Súng cối đặt cố định, định kỳ bắn đạn nổ tự dẫn theo đường vòng cung.",
+          "description_en": "A stationary mortar that periodically fires homing explosives in an arc."
         },
         {
           "CHAR_MOVE": "Flash Punch - Eightfold Barrage (236H)",
@@ -4720,8 +4870,9 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "7 hits (active 2,2,2,2,2,2,2; damage 10+10+10+10+10+10+60), EX, Tốn meter",
-          "description": "Flash Punch - Eightfold Barrage: A surge of repeated advancing punches followed by a lunging haymaker."
+          "properties": null,
+          "description": "Loạt đấm liên tục vừa đánh vừa tiến lên, kết thúc bằng cú đấm vung lao tới.",
+          "description_en": "A surge of repeated advancing punches followed by a lunging haymaker."
         },
         {
           "CHAR_MOVE": "GIGABOOM (236S)",
@@ -4736,8 +4887,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "8 hits (active 2,1,1,1,1,1,1,1; damage 50+50+50+50+50+50+50+50), Ultimate, Super freeze 47f (startup tính sau freeze), Tốn meter",
-          "description": "GIGABOOM: An enormous volley of powerful explosions that appears on both sides of Pekora."
+          "properties": null,
+          "description": "Loạt vụ nổ cực mạnh xuất hiện ở cả hai bên Pekora.",
+          "description_en": "An enormous volley of powerful explosions that appears on both sides of Pekora."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -4752,7 +4904,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -4784,7 +4936,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -4800,7 +4952,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -4949,7 +5101,7 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 25+25+25)",
+          "properties": null,
           "description": null
         },
         {
@@ -4981,7 +5133,7 @@
           "ADV_ON_HIT": "-11",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 30+30+30)",
+          "properties": null,
           "description": null,
           "aliases": [
             "jS"
@@ -5001,7 +5153,8 @@
           "guard": "Overhead",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Bonkai!: An overhead crowbar strike that opens up crouching opponents.",
+          "description": "Cú bổ xà beng là đòn Overhead, phá đối thủ đang ngồi block.",
+          "description_en": "An overhead crowbar strike that opens up crouching opponents.",
           "aliases": [
             "3M"
           ]
@@ -5019,8 +5172,9 @@
           "ADV_ON_HIT": "+2",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 2,6; damage 30+40)",
-          "description": "Throwing Shade: A long ranged umbrella poke that lets Ina retain back-charge while attacking.",
+          "properties": null,
+          "description": "Bung ô tầm ngắn đánh 2 hit, chặn được projectile.",
+          "description_en": "A short ranged umbrella opening that hits twice and can block projectiles.",
           "aliases": [
             "4M"
           ]
@@ -5039,7 +5193,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Call to Arms: A long tentacle swipe aimed at a 45-degree angle.",
+          "description": "Cú quét xúc tu dài chếch góc 45 độ.",
+          "description_en": "A long tentacle swipe aimed at a 45-degree angle.",
           "aliases": [
             "4H"
           ]
@@ -5057,8 +5212,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 30+30+30)",
-          "description": "Stagger-Ring Assault (Light): A highly damaging halo charge that knocks the opponent down."
+          "properties": null,
+          "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
+          "description_en": "A highly damaging halo charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "Stagger-Ring Assault (Medium) ([2]8M)",
@@ -5073,8 +5229,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "5 hits (active 2,2,2,2,2; damage 30+30+30+30+30)",
-          "description": "Stagger-Ring Assault (Medium): A highly damaging halo charge that knocks the opponent down."
+          "properties": null,
+          "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
+          "description_en": "A highly damaging halo charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "AO-ter God Blast (Slow) ([4]6L)",
@@ -5089,8 +5246,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f17), Đạn: Ina46L 65",
-          "description": "AO-ter God Blast (Slow): A forward moving void projectile that controls ground space."
+          "properties": "Projectile",
+          "description": "Projectile hư không bay về phía trước để kiểm soát mặt đất.",
+          "description_en": "A forward moving void projectile that controls ground space."
         },
         {
           "CHAR_MOVE": "AO-ter God Blast (Fast) ([4]6M)",
@@ -5105,8 +5263,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f13), Đạn: Ina46M 65",
-          "description": "AO-ter God Blast (Fast): A swift, forward moving void projectile that controls ground space."
+          "properties": "Projectile",
+          "description": "Projectile hư không nhanh, bay về phía trước để kiểm soát mặt đất.",
+          "description_en": "A swift, forward moving void projectile that controls ground space."
         },
         {
           "CHAR_MOVE": "The Art of Wah (Light) (214L)",
@@ -5121,8 +5280,9 @@
           "ADV_ON_HIT": "+1",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "6 hits (active 2,2,2,2,2,2; damage 15+15+15+15+15+15)",
-          "description": "The Art of Wah (Light): A series of advancing brush strikes."
+          "properties": null,
+          "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
+          "description_en": "A series of advancing brush strikes."
         },
         {
           "CHAR_MOVE": "The Art of Wah! (Medium) (214M)",
@@ -5137,8 +5297,9 @@
           "ADV_ON_HIT": "-3",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "8 hits (active 2,2,2,2,2,2,2,2; damage 15+15+15+15+15+15+15+15)",
-          "description": "The Art of Wah! (Medium): A series of advancing brush strikes."
+          "properties": null,
+          "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
+          "description_en": "A series of advancing brush strikes."
         },
         {
           "CHAR_MOVE": "Let's Tako-bout it (214S)",
@@ -5153,8 +5314,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f7)",
-          "description": "Let's Tako-bout it: Ina summons a sweet-toothed takodachi to cheer her on."
+          "properties": "Projectile",
+          "description": "Ina triệu hồi một takodachi hảo ngọt để cổ vũ mình. Bắn các loại AO blast qua takodachi để biến nó thành các đòn tầm xa khác nhau.",
+          "description_en": "Ina summons a sweet-toothed takodachi to cheer her on. Cross the takodachi with different AO blasts to transform it into different long range attacks."
         },
         {
           "CHAR_MOVE": "Endless Suffer-Ring ([2]8H)",
@@ -5169,8 +5331,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "6 hits (active 2,2,2,2,2,3; damage 26+26+26+26+26+30), EX, Tốn meter",
-          "description": "Endless Suffer-Ring: A highly damaging halo charge that knocks the opponent down."
+          "properties": null,
+          "description": "Cú lao hào quang damage rất cao, gây Knockdown.",
+          "description_en": "A highly damaging halo charge that knocks the opponent down."
         },
         {
           "CHAR_MOVE": "AO that's Gotta Hurt! ([4]6H)",
@@ -5185,8 +5348,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f13), Đạn: Ina46H 35, EX, Tốn meter",
-          "description": "AO that's Gotta Hurt!: A swift, multi-hit void projectile that overpowers single-hit projectiles."
+          "properties": "Projectile",
+          "description": "Projectile hư không nhanh, nhiều hit, đè được các projectile 1 hit.",
+          "description_en": "A swift, multi-hit void projectile that overpowers single-hit projectiles."
         },
         {
           "CHAR_MOVE": "Two much to Tako-bout (22S)",
@@ -5201,8 +5365,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f7), EX, Tốn meter",
-          "description": "Let's Tako-bout it: Ina summons a sweet-toothed takodachi to cheer her on.",
+          "properties": "Projectile",
+          "description": "Ina triệu hồi 2 takodachi hảo ngọt để cổ vũ mình. Bắn các loại AO blast qua takodachi để biến chúng thành các đòn tầm xa khác nhau.",
+          "description_en": "Ina summons two sweet-toothed takodachi to cheer her on. Cross the takodachi with different AO blasts to transform it into different long range attacks.",
           "aliases": [
             "Let's Tako-bout it (22S)"
           ]
@@ -5220,8 +5385,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "12 hits (active 2,2,2,2,2,2,2,2,2,2,2,2; damage 12+12+12+12+12+12+12+12+12+12+12+12), EX, Tốn meter",
-          "description": "Wah never changes!: A series of advancing brush strikes."
+          "properties": null,
+          "description": "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
+          "description_en": "A series of advancing brush strikes."
         },
         {
           "CHAR_MOVE": "Forbidden Inkantation (236S)",
@@ -5236,8 +5402,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f1), Đạn: Ina homing super 5, Ultimate, Tốn meter",
-          "description": "Forbidden Inkantation: The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage."
+          "properties": "Projectile",
+          "description": "Các Ancient Ones nhốt đối thủ vào chiều không gian hư vô, gây sát thương tinh thần khủng khiếp.",
+          "description_en": "The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -5252,7 +5419,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -5284,7 +5451,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -5300,7 +5467,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -5481,8 +5648,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f2)",
-          "description": "Corpse Hopping! (Forward): A quick hop forward that can cross up the opponent."
+          "properties": "Projectile",
+          "description": "Cú nhảy tới nhanh, có thể Cross-up đối thủ. Giữ nút tấn công để nhảy xa hơn, cho phép Ollie hành động trên không.",
+          "description_en": "A quick hop forward that can cross up the opponent. Holding down the attack button will extend the jump, allowing Ollie to act in the air."
         },
         {
           "CHAR_MOVE": "Corpse Hopping! (Backward) (22M)",
@@ -5497,8 +5665,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f2)",
-          "description": "Corpse Hopping! (Backward): A quick hop backward."
+          "properties": "Projectile",
+          "description": "Cú nhảy lùi nhanh.",
+          "description_en": "A quick hop backward."
         },
         {
           "CHAR_MOVE": "Braaains! (Quick) (214L)",
@@ -5514,7 +5683,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Braaains! (Quick): A quick armored charge forward."
+          "description": "Cú lao nhanh về phía trước.",
+          "description_en": "A quick charge forward."
         },
         {
           "CHAR_MOVE": "RadiOllie! (Shockwave) (236L)",
@@ -5529,8 +5699,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f20), Đạn: Ollie proj 214L 70+70+70",
-          "description": "RadiOllie! (Shockwave): A megaphone shout that emits a deafening ground shockwave."
+          "properties": "Projectile",
+          "description": "Tiếng hét loa phát sóng xung kích chạy dọc mặt đất chói tai.",
+          "description_en": "A megaphone shout that emits a deafening ground shockwave."
         },
         {
           "CHAR_MOVE": "RadiOllie! (Ring) (236M)",
@@ -5545,8 +5716,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f20), Đạn: Ollie proj 214M 70",
-          "description": "RadiOllie! (Ring): A megaphone shout that emits a green shockwave which hits after a short delay."
+          "properties": "Projectile",
+          "description": "Tiếng hét loa phát sóng xung kích vàng, trúng sau một nhịp ngắn.",
+          "description_en": "A megaphone shout that emits a yellow shockwave which hits after a short delay."
         },
         {
           "CHAR_MOVE": "Superchat Hug (236G)",
@@ -5561,8 +5733,8 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 50f – damage 1",
-          "description": "RadiOllie! (Shockwave)",
+          "properties": "Command Grab",
+          "description": null,
           "aliases": [
             "236G"
           ]
@@ -5580,8 +5752,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 8,4; damage 30+40)",
-          "description": "Check Please! (Knight): Summons a chess piece which moves Ollie forward, then upward."
+          "properties": null,
+          "description": "Triệu hồi quân cờ đưa Ollie tiến tới rồi bay lên.",
+          "description_en": "Summons a chess piece which moves Ollie forward, then upward."
         },
         {
           "CHAR_MOVE": "Check Please! (Rook) (j.214M)",
@@ -5597,7 +5770,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Check Please! (Rook): Summons a chess piece which moves Ollie straight forward."
+          "description": "Triệu hồi quân cờ đưa Ollie tiến thẳng về phía trước.",
+          "description_en": "Summons a chess piece which moves Ollie straight forward."
         },
         {
           "CHAR_MOVE": "GRAVE DANGER!! (22H)",
@@ -5612,8 +5786,9 @@
           "ADV_ON_HIT": null,
           "guard": null,
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f24), EX, Tốn meter",
-          "description": "GRAVE DANGER!!: A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
+          "properties": "Projectile",
+          "description": "Dịch chuyển đào đất. Giữ nút để Ollie Cross-up đối thủ.",
+          "description_en": "A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
         },
         {
           "CHAR_MOVE": "CHARGE RIFLE!! (22S)",
@@ -5628,8 +5803,9 @@
           "ADV_ON_HIT": "Wallbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 45,3; damage 6+120), EX, Tốn meter",
-          "description": "CHARGE RIFLE!!: Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall."
+          "properties": null,
+          "description": "Rút khẩu súng trường từ dưới váy Ollie. Cần thời gian nạp nhưng bắn ra một phát cực mạnh đập đối thủ vào tường.",
+          "description_en": "Pulls a rifle from Ollie's underskirt. Takes some time to charge, but delivers a powerful blow to the wall."
         },
         {
           "CHAR_MOVE": "GACHIKOI RUSH!! (214H)",
@@ -5644,8 +5820,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (3 hit), 2 hits (active 3,2; damage 60+70), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "GACHIKOI RUSH!!: A multi-hitting armored charge that advances Ollie forward."
+          "properties": "Armor (3 hit)",
+          "description": "Cú lao nhiều hit có Armor, đưa Ollie tiến lên.",
+          "description_en": "A multi-hitting armored charge that advances Ollie forward."
         },
         {
           "CHAR_MOVE": "ZOMBANWA!! (236H)",
@@ -5660,8 +5837,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f20), Đạn: Ollie proj 214H 70+70+70, EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "ZOMBANWA!!: A loud megaphone shout that emits a purple shockwave which hits once, then hits again after a delay."
+          "properties": "Projectile",
+          "description": "Tiếng hét loa lớn phát sóng xung kích tím, đánh 3 hit.",
+          "description_en": "A loud megaphone shout that emits a purple shockwave which hits three times."
         },
         {
           "CHAR_MOVE": "CHECKMATE!! (j.214H)",
@@ -5676,8 +5854,9 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "CHECKMATE!!: Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces aerial opponents."
+          "properties": null,
+          "description": "Triệu hồi quân cờ đưa Ollie lao chéo xuống dưới. Làm đối thủ nảy đất (groundbounce).",
+          "description_en": "Summons a chess piece that moves Ollie diagonally downward. This attack ground bounces opponents."
         },
         {
           "CHAR_MOVE": "COLLECTOR’S REVENGE!!! (236S)",
@@ -5692,8 +5871,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Air Unblockable, Ultimate, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "COLLECTOR’S REVENGE!!!: A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
+          "properties": "Air Unblockable",
+          "description": "Cú vung túi xách tầm ngắn, biến đối thủ thành thú bông đem bán khi trúng.",
+          "description_en": "A short ranged, purse swing which transforms the opponent into a marketable plushie upon contact."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -5708,7 +5888,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -5740,7 +5920,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -5756,7 +5936,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -6037,7 +6217,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 2)",
+          "properties": null,
           "description": null
         },
         {
@@ -6054,7 +6234,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Back Pile Bunker: A retreating heavy attack.",
+          "description": "Đòn nặng vừa đánh vừa lùi.",
+          "description_en": "A retreating heavy attack.",
           "aliases": [
             "4H (Offense)"
           ]
@@ -6073,7 +6254,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Koyo-Copter (Vertical): A quick jetpack propelled headbutt",
+          "description": "Cú húc đầu nhanh bằng jetpack.",
+          "description_en": "A quick jetpack propelled headbutt.",
           "aliases": [
             "Koyo-Copter (Vertical) – Defense (214L)"
           ]
@@ -6094,8 +6276,9 @@
           ],
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "OTG: chỉ trúng đối thủ đang nằm",
-          "description": "Koyo-Copter (Horizontal): A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
+          "properties": "OTG",
+          "description": "Phóng lên không bằng jetpack rồi dậm thẳng xuống đất.",
+          "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Koyo-Copter (Horizontal) – Defense (214M)"
           ]
@@ -6113,8 +6296,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Follow-up khi trúng: startup 11f – damage 60",
-          "description": "Roomba Rush: A quick rush forwards on a roomba.",
+          "properties": null,
+          "description": "Lao nhanh tới trên robot hút bụi.",
+          "description_en": "A quick rush forwards on a roomba.",
           "aliases": [
             "Roomba Rush – Defense (236L)"
           ]
@@ -6133,7 +6317,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Roomba Rush (Joshu): A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
+          "description": "Lao tới chậm hơn trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ.",
+          "description_en": "A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
           "aliases": [
             "Roomba Rush (Joshu) – Defense (236M)"
           ]
@@ -6152,7 +6337,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Koyo-Copter (Vertical): A quick jetpack propelled headbutt",
+          "description": "Cú húc đầu nhanh bằng jetpack.",
+          "description_en": "A quick jetpack propelled headbutt.",
           "aliases": [
             "Koyo-Copter (Vertical) – Offense (214L)"
           ]
@@ -6171,7 +6357,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Koyo-Copter (Horizontal): A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
+          "description": "Phóng lên không bằng jetpack rồi dậm thẳng xuống đất.",
+          "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Koyo-Copter (Horizontal) – Offense (214M)"
           ]
@@ -6190,7 +6377,8 @@
           "guard": "Low",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Roomba Rush: A quick rush forwards on a roomba.",
+          "description": "Lao nhanh tới trên robot hút bụi.",
+          "description_en": "A quick rush forwards on a roomba.",
           "aliases": [
             "Roomba Rush – Offense (236L)"
           ]
@@ -6209,7 +6397,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Roomba Rush (Joshu): A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
+          "description": "Lao tới chậm hơn trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ.",
+          "description_en": "A slower rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun.",
           "aliases": [
             "Roomba Rush (Joshu) – Offense (236M)"
           ]
@@ -6227,8 +6416,9 @@
           "ADV_ON_HIT": "-5",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "Super Koyo Chopper!: A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
+          "properties": null,
+          "description": "Phóng lên không bằng jetpack rồi dậm thẳng xuống đất.",
+          "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Super Koyo Chopper! – Defense (214H)"
           ]
@@ -6246,8 +6436,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "Joshu Joust!: A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
+          "properties": null,
+          "description": "Lao nhanh tới trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ hất văng đối thủ.",
+          "description_en": "A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
           "aliases": [
             "Joshu Joust! – Defense (236H)"
           ]
@@ -6265,8 +6456,9 @@
           "ADV_ON_HIT": "+12",
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "EX, Tốn meter",
-          "description": "Super Koyo Chopper!: A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
+          "properties": null,
+          "description": "Phóng lên không bằng jetpack rồi dậm thẳng xuống đất.",
+          "description_en": "A jetpack propelled boost into the air that ends in a stomp straight back to the ground.",
           "aliases": [
             "Super Koyo Chopper! – Offense (214H)"
           ]
@@ -6284,8 +6476,9 @@
           "ADV_ON_HIT": "-49",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Joshu Joust!: A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
+          "properties": null,
+          "description": "Lao nhanh tới trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ hất văng đối thủ.",
+          "description_en": "A fast rush forwards on a roomba. Upon hitting the opponent, Koyori hands them an explosive Robo Joshu-kun that sends the opponent flying.",
           "aliases": [
             "Joshu Joust! – Offense (236H)"
           ]
@@ -6303,8 +6496,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "20 hits (active 4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1; damage 12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12+12), Hất nhẹ lên (knockback dọc 0.5), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
-          "description": "MAYO BEAM!!!: A powerful cannon that fires a large mayonnaise beam at the opponent."
+          "properties": null,
+          "description": "Khẩu pháo cực mạnh bắn tia mayonnaise khổng lồ vào đối thủ.",
+          "description_en": "A powerful cannon that fires a large mayonnaise beam at the opponent."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -6319,7 +6513,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -6351,7 +6545,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -6367,7 +6561,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
@@ -6484,7 +6678,7 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Low",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 3,4; damage 45+45)",
+          "properties": null,
           "description": null
         },
         {
@@ -6516,7 +6710,7 @@
           "ADV_ON_HIT": null,
           "guard": "Overhead",
           "INVULNERABILITY": "None",
-          "properties": "2 hits (active 2,3; damage 43+43)",
+          "properties": null,
           "description": null
         },
         {
@@ -6549,7 +6743,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Get Beeped! (Fast): A downward hammer swing that is safe when blocked."
+          "description": "Cú vung búa bổ xuống, Safe khi bị block.",
+          "description_en": "A downward hammer swing that is safe when blocked."
         },
         {
           "CHAR_MOVE": "Get Beeped! (Slow) (22M)",
@@ -6564,8 +6759,9 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Trúng đòn tự chuyển sang follow-up",
-          "description": "Get Beeped! (Slow): A downward hammer swing that lets Bijou maintain offense when blocked."
+          "properties": null,
+          "description": "Cú vung búa bổ xuống, giúp Bijou giữ thế tấn công khi bị block.",
+          "description_en": "A downward hammer swing that lets Bijou maintain offense when blocked."
         },
         {
           "CHAR_MOVE": "Tōmatō Slice (Horizontal) (214L)",
@@ -6581,7 +6777,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Kira Kira Rush: A short tackle that armors through projectiles and pops up opponents on hit.",
+          "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit.",
           "aliases": [
             "Kira Kira Rush – Release (236L)"
           ]
@@ -6600,7 +6797,8 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit.",
+          "description": "Cú húc ngắn, chậm, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit.",
           "aliases": [
             "Kira Kira Rush (Shield) – Release (236M)"
           ]
@@ -6618,8 +6816,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile Armor (2 hit)",
-          "description": "Kira Kira Rush: A short tackle that armors through projectiles and pops up opponents on hit."
+          "properties": "Armor chống Projectile (2 hit)",
+          "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
           "CHAR_MOVE": "Kira Kira Rush (Shield) (236M)",
@@ -6634,8 +6833,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (2 hit), Trúng đòn tự chuyển sang follow-up",
-          "description": "Kira Kira Rush (Shield): A slow, short tackle that armors through strikes and pops up opponents on hit."
+          "properties": "Armor (2 hit)",
+          "description": "Cú húc ngắn, chậm, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit."
         },
         {
           "CHAR_MOVE": "Moai Drop! (j.214L)",
@@ -6650,8 +6850,9 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (2 hit)",
-          "description": "Moai Drop!: An airslam that stalls Bijou’s momentum before coming straight down."
+          "properties": "Armor (2 hit)",
+          "description": "Cú nện từ trên không, Bijou khựng lại giữa không trung rồi lao thẳng xuống.",
+          "description_en": "An airslam that stalls Bijou’s momentum before coming straight down."
         },
         {
           "CHAR_MOVE": "Bububabu Bash! (22H)",
@@ -6666,8 +6867,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "3 hits (active 2,2,2; damage 60+60+60), EX, Super freeze 20f (startup tính sau freeze), Tốn meter",
-          "description": "Bububabu Bash!: A series of fast powerful hammer swings that lets Bijou maintain offense when blocked.."
+          "properties": null,
+          "description": "Loạt vung búa nhanh và mạnh, giúp Bijou giữ thế tấn công khi bị block.",
+          "description_en": "A series of fast powerful hammer swings that lets Bijou maintain offense when blocked.."
         },
         {
           "CHAR_MOVE": "Biboo Tax (22S)",
@@ -6682,8 +6884,9 @@
           "ADV_ON_HIT": "HKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (1 hit), EX",
-          "description": "Biboo Tax: Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage.",
+          "properties": "Armor (1 hit)",
+          "description": "Bijou tung điệu nhảy brainrot có Armor, mỗi lần đỡ được đòn sẽ hút superchat meter của đối thủ. Giữ nút để kéo dài điệu nhảy, thả nút sau khi đã đỡ đòn để phản công.",
+          "description_en": "Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage.",
           "aliases": [
             "Biboo Tax – Counter (22S)"
           ]
@@ -6701,8 +6904,9 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "EX",
-          "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
+          "properties": null,
+          "description": "Cú húc tầm xa, nhanh, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
           "aliases": [
             "Jlistening Kira Kira Rush – Release (236H)"
           ]
@@ -6720,8 +6924,9 @@
           "ADV_ON_HIT": "Launch",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (3 hit), EX, Tốn meter",
-          "description": "Jlistening Kira Kira Rush: A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
+          "properties": "Armor (3 hit)",
+          "description": "Cú húc tầm xa, nhanh, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit."
         },
         {
           "CHAR_MOVE": "Moai Moai Kyun! (j.214H)",
@@ -6736,8 +6941,9 @@
           "ADV_ON_HIT": "Groundbounce",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (2 hit), EX, Super freeze 15f (startup tính sau freeze), Tốn meter",
-          "description": "Moai Moai Kyun!: A short tackle that armors through projectiles and pops up opponents on hit."
+          "properties": "Armor (2 hit)",
+          "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
+          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit."
         },
         {
           "CHAR_MOVE": "Prism Break (236S)",
@@ -6752,8 +6958,9 @@
           "ADV_ON_HIT": null,
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Super Armor (99 hit), Ultimate, Super freeze 40f (startup tính sau freeze), Tốn meter",
-          "description": "Prism Break: A quick, armored full screen dash that dices opponents into 67 pieces."
+          "properties": "Armor",
+          "description": "Cú lướt hết màn hình nhanh, có Armor, băm đối thủ thành 67 mảnh.",
+          "description_en": "A quick, armored full screen dash that dices opponents into 67 pieces."
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -6768,7 +6975,7 @@
           "ADV_ON_HIT": null,
           "guard": "Throw",
           "INVULNERABILITY": "None",
-          "properties": "Ném (5G/4G) – damage tính khi ném thành công",
+          "properties": null,
           "description": null
         },
         {
@@ -6800,7 +7007,7 @@
           "ADV_ON_HIT": "0",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Hất nhẹ lên (knockback dọc 0.5)",
+          "properties": null,
           "description": null
         },
         {
@@ -6816,7 +7023,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Projectile (spawn f16)",
+          "properties": "Projectile",
           "description": null
         }
       ]
