@@ -167,11 +167,14 @@ function analyse(clip, defaults, frames, opts = {}) {
   const merged = []; for (const h of hits) { const l = merged[merged.length - 1]; if (l && h.start <= l.end) { l.end = Math.max(l.end, h.end); } else merged.push({ ...h }); }
   // spawner (projectile) và hurtbox (invul)
   let spawn = null; const spawned = [];
-  for (const [p, attrs] of Object.entries(clip.curves)) if (/spawner/i.test(p) && !/vfx/i.test(p) && attrs.m_IsActive) {
+  // SpawnPoint.cs: đạn được sinh khi spawnProjectileNow chuyển false -> true (Spawner phải đang bật).
+  // Clip không có spawnProjectileNow thì coi lúc Spawner bật là lúc sinh đạn.
+  for (const [p, attrs] of Object.entries(clip.curves)) if (/spawner/i.test(p) && !/vfx/i.test(p) && (attrs.m_IsActive || attrs.spawnProjectileNow)) {
+    const trig = attrs.spawnProjectileNow || attrs.m_IsActive;
     let prev = false;
     for (let f = 0; f < frames; f++) {
-      const on = at(attrs.m_IsActive, f) >= 0.5;
-      if (on && !prev) { // Spawner vừa bật -> sinh đạn = prefab đang gán lúc đó (hoặc prefab mặc định của Spawner)
+      const on = at(trig, f) >= 0.5 && (!attrs.spawnProjectileNow || !attrs.m_IsActive || at(attrs.m_IsActive, f) >= 0.5);
+      if (on && !prev) { // sinh đạn = prefab đang gán lúc đó (hoặc prefab mặc định của Spawner)
         if (spawn === null || f < spawn) spawn = f;
         const items = clip.spawnItems[p];
         let item = opts.spawnerDefaults?.[p.split('/').pop()] || null;

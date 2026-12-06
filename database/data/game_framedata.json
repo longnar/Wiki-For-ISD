@@ -363,7 +363,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 2 hits (active 3,4; damage 35+30)",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), 2 hits (active 3,4; damage 35+30)",
           "description": null
         },
         {
@@ -378,7 +378,7 @@
           "ADV_ON_HIT": "SKD",
           "guard": "Mid",
           "INVULNERABILITY": "None",
-          "properties": "Biến thể / follow-up, 3 hits (active 2,2,2; damage 35+35+40)",
+          "properties": "Biến thể / follow-up, Projectile (spawn f1), 3 hits (active 2,2,2; damage 35+35+40)",
           "description": null
         },
         {
@@ -5257,6 +5257,21 @@
           "description": "Let's Tako-bout it: Ina summons a sweet-toothed takodachi to cheer her on."
         },
         {
+          "CHAR_MOVE": "236S",
+          "name": "Forbidden Inkantation",
+          "move_type": "super",
+          "DAMAGE": 5,
+          "START_UP": 11,
+          "ACTIVE": null,
+          "RECOVERY": 62,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Projectile (spawn f1), Đạn: Ina homing super 5, Ultimate, Tốn meter",
+          "description": "Forbidden Inkantation: The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage."
+        },
+        {
           "CHAR_MOVE": "Burst",
           "name": null,
           "move_type": "normal",
@@ -5500,6 +5515,36 @@
           "INVULNERABILITY": "None",
           "properties": "Ném (5G/4G) – damage tính khi ném thành công",
           "description": null
+        },
+        {
+          "CHAR_MOVE": "22H",
+          "name": "GRAVE DANGER!!",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": 24,
+          "ACTIVE": null,
+          "RECOVERY": 9,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": "Projectile (spawn f24), EX, Tốn meter",
+          "description": "GRAVE DANGER!!: A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
+        },
+        {
+          "CHAR_MOVE": "22L",
+          "name": "Corpse Hopping! (Forward)",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": 2,
+          "ACTIVE": null,
+          "RECOVERY": 22,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": "Projectile (spawn f2)",
+          "description": "Corpse Hopping! (Forward): A quick hop forward that can cross up the opponent."
         },
         {
           "CHAR_MOVE": "22M",
