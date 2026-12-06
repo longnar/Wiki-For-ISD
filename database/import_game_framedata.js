@@ -18,6 +18,10 @@
  *   node database/import_game_framedata.js --only=Pekora,Coco
  *
  * Kết nối DB lấy từ .env (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL, DB_CA_PATH).
+ *
+ * Trên web, admin có thể nhập cùng file này qua nút "Nhập JSON" ở màn chọn nhân vật
+ * (POST /api/admin/framedata/import, logic ở server/src/modules/character/framedata-import.service.ts).
+ * Sửa quy tắc nhập thì sửa cả hai nơi.
  */
 const fs = require('fs');
 const path = require('path');

@@ -4,6 +4,7 @@ import { ApiTags, ApiOperation, ApiConsumes, ApiBearerAuth } from '@nestjs/swagg
 import { diskStorage } from 'multer';
 import * as path from 'path';
 import { CharacterService } from './character.service';
+import { FrameDataImportService } from './framedata-import.service';
 import { CreateCharacterDto } from './dto/create-character.dto';
 import { UpdateCharacterDto } from './dto/update-character.dto';
 import { CreateMoveDto, UpsertBaseStatsDto } from './dto/create-move.dto';
@@ -34,7 +35,10 @@ const multerOptions = {
 @ApiTags('Characters')
 @Controller('api')
 export class CharacterController {
-  constructor(private readonly characterService: CharacterService) {}
+  constructor(
+    private readonly characterService: CharacterService,
+    private readonly frameDataImportService: FrameDataImportService,
+  ) {}
 
   @Get('characters')
   @ApiOperation({ summary: 'Lấy danh sách nhân vật' })
@@ -169,5 +173,27 @@ export class CharacterController {
     @Body('moves') moves: any[],
   ) {
     return this.characterService.batchSaveMoves(id, moves || []);
+  }
+
+  @Post('admin/framedata/import')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Nhập frame data từ file JSON trích từ game (Admin)',
+    description: 'Body: { data: <nội dung game_framedata.json>, apply?: boolean, replace?: boolean, only?: string[] }. '
+      + 'apply=false (mặc định) chỉ chạy thử và trả về kế hoạch thay đổi.',
+  })
+  importFrameData(
+    @Body('data') data: any,
+    @Body('apply') apply?: boolean,
+    @Body('replace') replace?: boolean,
+    @Body('only') only?: string[],
+  ) {
+    return this.frameDataImportService.importFrameData(data, {
+      apply: apply === true,
+      replace: replace === true,
+      only: Array.isArray(only) ? only : [],
+    });
   }
 }

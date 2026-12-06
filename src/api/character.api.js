@@ -31,6 +31,12 @@ export const characterApi = {
       method: 'POST',
       body: JSON.stringify({ wikitext }),
     }),
+  // body: { data: <nội dung game_framedata.json>, apply?: boolean, replace?: boolean, only?: string[] }
+  importFrameData: (body) =>
+    apiRequest('/api/admin/framedata/import', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   batchSaveMoves: (id, moves) =>
     apiRequest(`/api/admin/characters/${id}/batch-moves`, {
       method: 'POST',

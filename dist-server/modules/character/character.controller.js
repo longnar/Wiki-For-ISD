@@ -52,6 +52,7 @@ const swagger_1 = require("@nestjs/swagger");
 const multer_1 = require("multer");
 const path = __importStar(require("path"));
 const character_service_1 = require("./character.service");
+const framedata_import_service_1 = require("./framedata-import.service");
 const create_character_dto_1 = require("./dto/create-character.dto");
 const update_character_dto_1 = require("./dto/update-character.dto");
 const create_move_dto_1 = require("./dto/create-move.dto");
@@ -79,8 +80,9 @@ const multerOptions = {
     },
 };
 let CharacterController = class CharacterController {
-    constructor(characterService) {
+    constructor(characterService, frameDataImportService) {
         this.characterService = characterService;
+        this.frameDataImportService = frameDataImportService;
     }
     getAllCharacters() {
         return this.characterService.getAllCharacters();
@@ -120,6 +122,13 @@ let CharacterController = class CharacterController {
     }
     batchSaveMoves(id, moves) {
         return this.characterService.batchSaveMoves(id, moves || []);
+    }
+    importFrameData(data, apply, replace, only) {
+        return this.frameDataImportService.importFrameData(data, {
+            apply: apply === true,
+            replace: replace === true,
+            only: Array.isArray(only) ? only : [],
+        });
     }
 };
 exports.CharacterController = CharacterController;
@@ -273,9 +282,28 @@ __decorate([
     __metadata("design:paramtypes", [Number, Array]),
     __metadata("design:returntype", void 0)
 ], CharacterController.prototype, "batchSaveMoves", null);
+__decorate([
+    (0, common_1.Post)('admin/framedata/import'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, jwt_auth_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('admin'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Nhập frame data từ file JSON trích từ game (Admin)',
+        description: 'Body: { data: <nội dung game_framedata.json>, apply?: boolean, replace?: boolean, only?: string[] }. '
+            + 'apply=false (mặc định) chỉ chạy thử và trả về kế hoạch thay đổi.',
+    }),
+    __param(0, (0, common_1.Body)('data')),
+    __param(1, (0, common_1.Body)('apply')),
+    __param(2, (0, common_1.Body)('replace')),
+    __param(3, (0, common_1.Body)('only')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Boolean, Boolean, Array]),
+    __metadata("design:returntype", void 0)
+], CharacterController.prototype, "importFrameData", null);
 exports.CharacterController = CharacterController = __decorate([
     (0, swagger_1.ApiTags)('Characters'),
     (0, common_1.Controller)('api'),
-    __metadata("design:paramtypes", [character_service_1.CharacterService])
+    __metadata("design:paramtypes", [character_service_1.CharacterService,
+        framedata_import_service_1.FrameDataImportService])
 ], CharacterController);
 //# sourceMappingURL=character.controller.js.map

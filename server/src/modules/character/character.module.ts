@@ -6,11 +6,12 @@ import { CharacterBaseStat } from '../../entities/character-base-stat.entity';
 import { CharacterService } from './character.service';
 import { CharacterController } from './character.controller';
 import { MizuumiParserService } from './mizuumi-parser.service';
+import { FrameDataImportService } from './framedata-import.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Character, CharacterMove, CharacterBaseStat])],
   controllers: [CharacterController],
-  providers: [CharacterService, MizuumiParserService],
+  providers: [CharacterService, MizuumiParserService, FrameDataImportService],
   exports: [CharacterService, MizuumiParserService],
 })
 export class CharacterModule {}

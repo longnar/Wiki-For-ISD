@@ -1,10 +1,12 @@
 import { CharacterService } from './character.service';
+import { FrameDataImportService } from './framedata-import.service';
 import { CreateCharacterDto } from './dto/create-character.dto';
 import { UpdateCharacterDto } from './dto/update-character.dto';
 import { CreateMoveDto, UpsertBaseStatsDto } from './dto/create-move.dto';
 export declare class CharacterController {
     private readonly characterService;
-    constructor(characterService: CharacterService);
+    private readonly frameDataImportService;
+    constructor(characterService: CharacterService, frameDataImportService: FrameDataImportService);
     getAllCharacters(): Promise<import("../../entities/character.entity").Character[]>;
     getCharacterById(id: number): Promise<import("../../entities/character.entity").Character>;
     getCharacterMoves(id: number): Promise<import("../../entities/character-move.entity").CharacterMove[]>;
@@ -48,5 +50,22 @@ export declare class CharacterController {
         inserted: number;
         updated: number;
         total: number;
+    }>;
+    importFrameData(data: any, apply?: boolean, replace?: boolean, only?: string[]): Promise<{
+        applied: boolean;
+        replace: boolean;
+        source: string;
+        version: string;
+        generatedAt: string;
+        totals: {
+            inserted: number;
+            updated: number;
+            unchanged: number;
+            stale: number;
+            deleted: number;
+            notFound: number;
+        };
+        characters: import("./framedata-import.service").FrameDataCharacterResult[];
+        message: string;
     }>;
 }

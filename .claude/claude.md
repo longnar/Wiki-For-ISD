@@ -52,7 +52,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   ├── App.css, index.css     # Style chính (KHÔNG đổi giá trị kích thước/vị trí khi refactor)
 │   ├── api/                   # client.js (apiRequest + Bearer token + object `api`), character.api.js
 │   ├── components/
-│   │   ├── character/         # CharacterSelectGrid, CharacterDetailView (frame data)
+│   │   ├── character/         # CharacterSelectGrid, CharacterDetailView (frame data), FrameDataJsonImportModal
 │   │   ├── glossary/          # GlossaryScreen (list + search + CRUD)
 │   │   └── news/              # NewsScreen (patch notes + CRUD)
 │   ├── data/                  # Dữ liệu fallback offline: characterFallbackData, glossaryData, newsData
@@ -108,6 +108,10 @@ Admin (JWT Bearer + `@Roles('admin')`):
 - `POST|PUT|DELETE /api/admin/characters[/:id]` — multipart, field ảnh `image`
 - `POST|PUT|DELETE /api/admin/characters/:id/moves[/:moveId]` — multipart/JSON, field ảnh `hitbox`
 - `PUT /api/admin/characters/:id/base-stats`
+- `POST /api/admin/framedata/import` — JSON `{ data: <game_framedata.json>, apply?, replace?, only? }`; `apply=false`
+  chỉ chạy thử, trả kế hoạch theo từng nhân vật; ghi thật trong 1 transaction. Cùng quy tắc với
+  `database/import_game_framedata.js` (logic ở `framedata-import.service.ts`, sửa thì sửa cả hai). Giao diện: nút
+  "📦 Nhập JSON" (admin) ở màn chọn nhân vật → `FrameDataJsonImportModal`. Giới hạn body JSON nâng lên 5MB trong `main.ts`.
 - `POST|PUT|DELETE /api/admin/glossaries[/:id]` — multipart, field `image`
 - `POST|PUT|DELETE /api/admin/news[/:id]` — JSON `{ title, content, version?, release_date?, is_major? }`, trả `{ message, patch }`
 - `GET /api/admin/security/logs?limit=`, `POST /api/admin/security/test-webhook`

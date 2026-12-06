@@ -1,11 +1,14 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import * as path from 'path';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // File frame data JSON (~220KB) vượt giới hạn mặc định 100KB của body-parser
+  app.useBodyParser('json', { limit: '5mb' });
 
   // Hỗ trợ reverse proxy của Render để trích xuất IP thực chính xác từ header X-Forwarded-For
   const expressApp = app.getHttpAdapter().getInstance();

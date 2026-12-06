@@ -6,6 +6,7 @@ import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import { getCharacterArt, getCharacterTpArt, preloadCharacterAssets } from '../../utils/characterAssets';
 import { CHARACTER_SELECT_BUTTONS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
 import CharacterDetailView from './CharacterDetailView';
+import FrameDataJsonImportModal from './FrameDataJsonImportModal';
 
 // Thông tin mặc định cho 13 nhân vật chuẩn bị sẵn trường hợp database chưa có đủ
 const DEFAULT_CHARACTERS_INFO = {
@@ -127,6 +128,7 @@ export default function CharacterSelectGrid({
 }) {
   // viewMode: 'diamond' (Màn hình chọn nhân vật Figma node 782:887) | 'showcase' (Màn hình chi tiết tướng Figma node 112:109)
   const [viewMode, setViewMode] = useState('diamond');
+  const [isFrameImportOpen, setIsFrameImportOpen] = useState(false);
   const [hoveredButtonKey, setHoveredButtonKey] = useState(null);
   const [activeChar, setActiveChar] = useState(null);
 
@@ -366,6 +368,18 @@ export default function CharacterSelectGrid({
                 +
               </button>
             )}
+
+            {/* Nút Admin nhập frame data từ file JSON trích từ game */}
+            {isAuthenticated && (
+              <button
+                type="button"
+                className="figma-admin-import-btn"
+                onClick={() => setIsFrameImportOpen(true)}
+                title="Nhập frame data từ file JSON (Admin)"
+              >
+                📦 Nhập JSON
+              </button>
+            )}
           </div>
         </div>
       ) : (
@@ -597,6 +611,12 @@ export default function CharacterSelectGrid({
           </div>
         </div>
       )}
+
+      {/* Modal nhập frame data từ file JSON (Admin) */}
+      <FrameDataJsonImportModal
+        isOpen={isFrameImportOpen}
+        onClose={() => setIsFrameImportOpen(false)}
+      />
     </main>
   );
 }
