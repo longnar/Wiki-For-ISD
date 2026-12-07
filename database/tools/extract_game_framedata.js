@@ -402,6 +402,9 @@ const CHARGE_MOVES = {
 const HOLD_SKIP = { Bijou: ['DD_S'] };
 // state không hitbox vẫn là chiêu riêng (Koyori đổi stance 22S, lượn j.214L theo stance)
 const KEEP_STATES = { Koyori: ['EnterStance', 'LeaveStance', 'Glide_offense', 'Glide_defense'] };
+// state dùng chung 1 mục Moveset nhưng game có tên/mô tả riêng (general.dat "<Nhân vật>_<khóa>_Name/_Description"):
+// Koyori 22S vào stance (SEKoyoriStance = Gadget) / rời stance (về Chemistry)
+const STATE_LOC = { Koyori: { EnterStance: 'DD_SE', LeaveStance: 'DD_SC' } };
 // Ảnh hitbox có thêm tư thế chuẩn bị (frame trong clip của đòn) đặt bên trái, cho đòn lao người khó hình dung
 // (Bijou 236S: frame 40 = tư thế cuối trước khi lao, ngay sau super freeze)
 const LEAD_IN = { Bijou: { '236S': 40 } };
@@ -760,11 +763,13 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       if (shots.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots, ...(phased.length ? { shotLabel: ' (Projectile, khi nổ/trúng)', phaseB: true } : {}) });
       if (process.env.DEBUG_SHOT && new RegExp(process.env.DEBUG_SHOT).test(`${ch}/${st.name}`)) console.log(ch, st.name, sf, JSON.stringify(shots, null, 1));
     }
-    const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
+    const locKey = STATE_LOC[ch]?.[st.name];
+    const name = locKey && LOC[`${ch}_${locKey}_Name`] ? LOC[`${ch}_${locKey}_Name`].replace(/<[^>]+>/g, '').trim()
+      : ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
     // mô tả như command list trong game: key "<Nhân vật>_<animation>_Description" trong general.dat trước
     // (trường description của Moveset hay trỏ nhầm key, vd Coco QCB_H mang mô tả của Command Grab)
     // Koyori: bỏ "[Gadget Stance]" ở đầu (tên chiêu đã có c./g.)
-    const locDesc = ms && (LOC[`${ch}_${ms.anim}_Description`] || '').replace(/<[^>]+>/g, '').replace(/^\[[^\]]*\]\s*/, '').trim();
+    const locDesc = ms && (LOC[`${ch}_${locKey || ms.anim}_Description`] || '').replace(/<[^>]+>/g, '').replace(/^\[[^\]]*\]\s*/, '').trim();
     const desc = locDesc || (ms && !/_Desc/.test(ms.description) ? ms.description : null);
     // Tên hiển thị: chiêu đặc biệt/EX/Ultimate = "Tên trong game (input)", biến thể/stance chèn sau tên:
     // "Asura's Fury (Close) – Rekka 2 (236L)", trên không giữ "j." trong input: "Aerial Blizzard – Lucky (j.214L)".

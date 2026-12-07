@@ -132,8 +132,18 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   `ADV_ON_HIT` là VARCHAR (migration 008) để chứa `SKD`, `HKD`, `Launch`, `OTG`...
   Đạn nhiều hit: số hit = min(`maxNumberOfHits`, `durability`) (BaseProjectile.cs trừ 1 durability mỗi lần trúng),
   damage từng hit theo list `damage`/`hitStunFrames` của đạn (UpdateProjectileHitboxProps); ngoại lệ ở `PROJ_HITS`.
-- Chiêu tụ lực (`CHARGE_MOVES` trong extractor, hiện Suisei 214L/M): mỗi cấp 1 dòng `214L`, `214L (Lv2)`, `214L (Lv3)`;
-  frame = state khởi đầu + đoạn giữ nút tới mốc lên cấp + state thả của cấp đó.
+  Hitbox đánh nhiều lần (Hitbox.cs): số hit = min(`maxNumberOfHits`, (end−start)/`framesUntilMultiHitRefreshes` + 1).
+  Node `SpawnPoint` cũng tính là spawner; spawner trung gian (prefab sinh prefab, vd Suisei 22S) được lần theo.
+- Chiêu giữ nút (đọc từ AnimatorController, không đoán):
+  - `CHARGE_MOVES` (Suisei 214L/M → `214L (Lv2/Lv3)`; Bijou 214L/M/H, Ollie 214M → `214[L]`): các mức lấy từ transition
+    điều kiện `Charge` (mode 3 `>` / 4 `<`) của state, giữ sớm nhất = max(`minimumCharge`, ngưỡng)+1 (ChargeableMove.cs);
+    frame = state khởi đầu + đoạn giữ nút + state thả của mức đó. State đích không tách dòng riêng.
+  - State có behaviour `holdRequired: 1` + `movesToCancel[].chargeRequirementFrames` → tự thêm dòng `[X]` (Coco 236[L],
+    Ollie 22[L]/22[H]); `HOLD_SKIP` bỏ qua (Bijou 22S giữ = kéo dài thế phản đòn).
+  - Chuyển state theo stack (`framesUntilStackApplied` × `targetStacksUntilTransition`, Suisei 22S → `22S (Comet)`),
+    state không clip điều hướng theo power-up (lấy nhánh mặc định `powerUpToSearchFor: {fileID: 0}`).
+  - State không hitbox vẫn giữ nếu là chiêu có trong Moveset (lướt/đổi stance/buff: Korone 22S, Aki 22S…);
+    `KEEP_STATES` ép giữ, `STATE_LOC` lấy tên/mô tả riêng (Koyori 22S vào stance = `DD_SE` Gadget, rời = `DD_SC`).
 - Tên chiêu: **chuẩn theo command list trong game** (general.dat key `<Nhân vật>_<animation>_Name`, ưu tiên hơn
   displayName của Moveset). Mizuumi chỉ dùng cho phần game không đặt tên (ký hiệu follow-up `236L~L`, stance Koyori
   `c.`/`g.`, nhãn SSR); Mizuumi hay gộp nhiều nút thành 1 tên → không theo Mizuumi ở đó. Bảng quy tắc:
@@ -159,11 +169,15 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   `SpawnAboveProjectile` → đặt ở vị trí đối thủ giả định cách 2.2; LinearProjectile dời theo `speed`/60 mỗi frame;
   vật sinh khi nổ `itemCreatedOnDestroy` → đặt tại vật gốc; CustomArcProjectile đi theo spline `controlPoints`).
   Đạn bay cao hơn đầu nhân vật → lùi tối đa 90 frame tới khi hạ xuống ngang người; đạn che >50% người → dời sang phải
-  (trừ đòn thường: giữ tầm với). `LEAD_IN` (Bijou 236S) thêm tư thế chuẩn bị đặt bên trái ảnh, caption `Frame 1→14`. Texture có thể nằm ở bản export khác → renderer đọc
+  (trừ đòn thường: giữ tầm với). Đạn tự có hitbox rồi sinh vật khác khi trúng/hết giờ (lựu đạn Botan 236L/M, mìn Sora
+  214H, Pekora 22H) → 2 ảnh: `(Projectile, đang bay)` (chỉ hitbox của đạn) + `(Projectile, khi nổ/trúng)`; renderer chạy
+  thử (`dryRun`) và bỏ ảnh "đang bay" nếu đạn không có hitbox thật (vd triệu hồi của Aki). `LEAD_IN` (Bijou 236S) thêm tư thế chuẩn bị đặt bên trái ảnh, caption `Frame 1→14`. Texture có thể nằm ở bản export khác → renderer đọc
   Sprite/Texture2D của mọi bản export. Bỏ sprite editor (`*Drawer`, `*Preview*`) và `Shadow`.
   JSON có `hitbox_urls` + `hitbox_caption` (`Frame 9, 11 (Projectile)`); importer (CLI + web) ghi vào `hitbox_url(s)`,
   giữ ảnh/caption người dùng tự upload, thay ảnh `/hitboxes/` và ảnh Mizuumi cũ. `StorageService.deleteFile` không
   xóa URL tĩnh ngoài `/uploads/`. `NO_HITBOX_IMAGES=1` để chạy extractor không vẽ ảnh; `DEBUG_SHOT=<regex>` in đạn.
+  Debug khác: `DEBUG_STATES=<regex nhân vật>` (state → clip → dòng), `DEBUG_MISSING=1` (state có hitbox mà không thành
+  dòng), `DEBUG_MOVE=<regex nhân vật/state>`, `HB_LOG=1` (log renderer).
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.

@@ -1125,7 +1125,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A low-traveling command dash that moves Korone forward.",
+          "description": "Cú lướt sát đất đưa Korone tiến về phía trước.",
           "description_en": "A low-traveling command dash that moves Korone forward."
         },
         {
@@ -1774,9 +1774,9 @@
           "description": "Mìn âm nhạc Sora đặt ở giữa màn hình. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
           "description_en": "A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it.",
           "hitbox_urls": [
-            "/hitboxes/game/sora/214l-set-mine_2.png"
+            "/hitboxes/game/sora/214l-set-mine.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 11 (Projectile)"
         },
         {
           "CHAR_MOVE": "Re:Play (Traveling) (214M)",
@@ -1799,9 +1799,9 @@
           "description": "Mìn âm nhạc liên tục di chuyển về phía trước. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
           "description_en": "A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it.",
           "hitbox_urls": [
-            "/hitboxes/game/sora/214m-set-mine_2.png"
+            "/hitboxes/game/sora/214m-set-mine.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 11 (Projectile)"
         },
         {
           "CHAR_MOVE": "On Stage! (Low) (236L)",
@@ -1859,7 +1859,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall.",
+          "description": "Sora kích nổ một quả mìn âm nhạc bất kỳ. Nếu có hai quả, mìn đứng yên được ưu tiên. Nếu không có mìn nào, dùng chiêu này sẽ khiến Sora rơi xuống.",
           "description_en": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall."
         },
         {
@@ -1876,7 +1876,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Sora can detonate a traveling musical mine. If this mine is not present, performing the move will cause Sora to fall.",
+          "description": "Sora kích nổ quả mìn âm nhạc đang di chuyển. Nếu không có quả mìn này, dùng chiêu sẽ khiến Sora rơi xuống.",
           "description_en": "Sora can detonate a traveling musical mine. If this mine is not present, performing the move will cause Sora to fall.",
           "aliases": [
             "j.214M"
@@ -3116,7 +3116,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm rất ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214l-lv2.png"
@@ -3137,7 +3137,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm rất ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214l-lv3.png"
@@ -3158,7 +3158,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm rất ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A very short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214l.png"
@@ -3179,7 +3179,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm khá ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214m-lv2.png"
@@ -3200,7 +3200,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm khá ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214m-lv3.png"
@@ -3221,7 +3221,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
+          "description": "Projectile ngôi sao tầm khá ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
           "description_en": "A moderately short-ranged star projectile that can be charged up to three stages. Each stage will give the projectile more hits.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/214m.png"
@@ -3354,7 +3354,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Projectile",
-          "description": "A three-stage aura charge that accelerates Suisei's Super Chat gain. After three pulses, Suisei summons a powerful comet storm. If Suisei interrupts the animation by moving forward or backward, she will retain her current charge level.",
+          "description": "Tụ hào quang 3 cấp giúp Suisei tăng Super Chat nhanh hơn. Sau 3 nhịp, Suisei gọi xuống một trận mưa sao chổi cực mạnh. Nếu Suisei ngắt động tác bằng cách tiến hoặc lùi, cấp tụ hiện tại vẫn được giữ.",
           "description_en": "A three-stage aura charge that accelerates Suisei's Super Chat gain. After three pulses, Suisei summons a powerful comet storm. If Suisei interrupts the animation by moving forward or backward, she will retain her current charge level.",
           "hitbox_urls": [
             "/hitboxes/game/suisei/22s-comet.png"
@@ -3870,7 +3870,7 @@
           "guard": "Throw",
           "INVULNERABILITY": "41~46 Grab",
           "properties": "Command Grab, Grab Invulnerability",
-          "description": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "description": "Cú nhào lộn tiến về phía trước. Giữ nút để thực hiện cú tóm \"meme\" đổi bên.",
           "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
           "aliases": [
             "Acrobatic Array – Charged (236L)"
@@ -3957,7 +3957,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "description": "Cú nhào lộn tiến về phía trước. Giữ nút để thực hiện cú tóm \"meme\" đổi bên.",
           "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab."
         },
         {
@@ -4016,7 +4016,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A dash that allows Coco to soar a set distance in the air.",
+          "description": "Cú lướt giúp Coco bay một quãng cố định trên không.",
           "description_en": "A dash that allows Coco to soar a set distance in the air."
         },
         {
@@ -5468,7 +5468,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A sultry belly dance that powers up Aki's light beam projectiles next three times.",
+          "description": "Điệu múa bụng quyến rũ cường hóa projectile tia sáng của Aki cho 3 lần dùng kế tiếp.",
           "description_en": "A sultry belly dance that powers up Aki's light beam projectiles next three times."
         },
         {
@@ -5491,9 +5491,9 @@
             "Good Boy – Buffed (214L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214l-buffed_2.png"
+            "/hitboxes/game/aki/214l-buffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bad boy (214L)",
@@ -5515,9 +5515,9 @@
             "Good Boy – Unbuffed (214L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214l-unbuffed_2.png"
+            "/hitboxes/game/aki/214l-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Naughty Boy – Buffed (214M)",
@@ -5539,9 +5539,9 @@
             "Bad Boy – Buffed (214M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214m-buffed_2.png"
+            "/hitboxes/game/aki/214m-buffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Naughty Boy (214M)",
@@ -5563,9 +5563,9 @@
             "Bad Boy – Unbuffed (214M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214m-unbuffed_2.png"
+            "/hitboxes/game/aki/214m-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Good Boy – Buffed (236L)",
@@ -5584,9 +5584,9 @@
           "description": "Bắn projectile bay hơi chếch xuống.",
           "description_en": "Fires a projectile that travels slightly diagonally downward.",
           "hitbox_urls": [
-            "/hitboxes/game/aki/236l-buffed_2.png"
+            "/hitboxes/game/aki/236l-buffed.png"
           ],
-          "hitbox_caption": "Frame 18 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "Good Boy (236L)",
@@ -5608,9 +5608,9 @@
             "Good Boy – Unbuffed (236L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236l-unbuffed_2.png"
+            "/hitboxes/game/aki/236l-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 18 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "Nice Boy – Buffed (236M)",
@@ -5632,9 +5632,9 @@
             "Bad Boy – Buffed (236M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236m-buffed_2.png"
+            "/hitboxes/game/aki/236m-buffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Nice Boy (236M)",
@@ -5656,9 +5656,9 @@
             "Bad Boy – Unbuffed (236M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236m-unbuffed_2.png"
+            "/hitboxes/game/aki/236m-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Going Down (j.S)",
@@ -5735,9 +5735,9 @@
             "Hey Baby! – Buffed (214H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214h-buffed_2.png"
+            "/hitboxes/game/aki/214h-buffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Ara Ara! (214H)",
@@ -5759,9 +5759,9 @@
             "Hey Baby! – Unbuffed (214H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214h-unbuffed_2.png"
+            "/hitboxes/game/aki/214h-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Hey Baby! – Buffed (236H)",
@@ -5780,9 +5780,9 @@
           "description": "Bắn projectile nhiều hit bay thẳng về phía trước.",
           "description_en": "Fires a multi-hit projectile that travels straight forward.",
           "hitbox_urls": [
-            "/hitboxes/game/aki/236h-buffed_2.png"
+            "/hitboxes/game/aki/236h-buffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Hey Baby! (236H)",
@@ -5804,9 +5804,9 @@
             "Hey Baby! – Unbuffed (236H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236h-unbuffed_2.png"
+            "/hitboxes/game/aki/236h-unbuffed.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bottoms Up! (236S)",
@@ -6331,11 +6331,11 @@
           "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc.",
           "hitbox_urls": [
             "/hitboxes/game/pekora/22h_1.png",
+            "/hitboxes/game/pekora/22h_2.png",
             "/hitboxes/game/pekora/22h_3.png",
-            "/hitboxes/game/pekora/22h_4.png",
-            "/hitboxes/game/pekora/22h_5.png"
+            "/hitboxes/game/pekora/22h_4.png"
           ],
-          "hitbox_caption": "Frame 17, 17 (Projectile, khi nổ/trúng), 19 (Projectile, đang bay), 19 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 17, 17 (Projectile), 19 (Projectile, đang bay), 19 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -7404,7 +7404,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Armor (3 hit)",
-          "description": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "description": "Cú lao tới có giáp (Armor). Giữ nút tấn công để kéo dài thời gian giáp.",
           "description_en": "An armored charge forward. Holding down the attack button to extend the armor time.",
           "aliases": [
             "Braaains! (Charged) – Charged (214M)"
@@ -7483,7 +7483,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Armor (3 hit)",
-          "description": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "description": "Cú lao tới có giáp (Armor). Giữ nút tấn công để kéo dài thời gian giáp.",
           "description_en": "An armored charge forward. Holding down the attack button to extend the armor time.",
           "hitbox_urls": [
             "/hitboxes/game/ollie/214m.png"
@@ -7569,7 +7569,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground.",
+          "description": "Rơi nhanh, triệt quán tính và đưa Ollie xuống đất ngay.",
           "description_en": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground."
         },
         {
@@ -8210,9 +8210,9 @@
           "input": "22S (Enter Stance)",
           "aliases": [
             "EnterStance",
-            "Chemistry Mode: Catalyze – Enter Stance (22S)"
+            "Gadget Mode: Activate – Enter Stance (22S)"
           ],
-          "name": "Chemistry Mode: Catalyze",
+          "name": "Gadget Mode: Activate",
           "move_type": "special",
           "DAMAGE": null,
           "START_UP": null,
@@ -8223,8 +8223,8 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Switches to Chemistry mode.",
-          "description_en": "Switches to Chemistry mode."
+          "description": "Chuyển sang Gadget mode.",
+          "description_en": "Switches to Gadget mode."
         },
         {
           "CHAR_MOVE": "Koyo-Jet (Vertical) (c.214L)",
@@ -8343,7 +8343,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Switches to Chemistry mode.",
+          "description": "Chuyển sang Chemistry mode.",
           "description_en": "Switches to Chemistry mode."
         },
         {
@@ -8461,7 +8461,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A jetpack burst that acts like a midair jump",
+          "description": "Phụt jetpack, hoạt động như một cú nhảy trên không.",
           "description_en": "A jetpack burst that acts like a midair jump"
         },
         {
@@ -8482,7 +8482,7 @@
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A jetpack burst that acts like a midair jump",
+          "description": "Phụt jetpack, hoạt động như một cú nhảy trên không.",
           "description_en": "A jetpack burst that acts like a midair jump"
         },
         {
@@ -8910,7 +8910,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém dài nhiều hit, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "aliases": [
             "Tōmatō Slice (Horizontal) – Charged (214L)"
@@ -8934,7 +8934,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": "Air Unblockable",
-          "description": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém chống không dài, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "aliases": [
             "Tōmatō Slice (Vertical) – Charged (214M)"
@@ -9000,7 +9000,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém dài nhiều hit, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
             "/hitboxes/game/bijou/214l.png"
@@ -9021,7 +9021,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém chống không dài, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
             "/hitboxes/game/bijou/214m.png"
@@ -9106,7 +9106,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém nhiều hit, gây wallbounce ở góc màn và chịu được đòn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
           "aliases": [
             "I am the Stone that is Approaching – Charged (214H)"
@@ -9138,23 +9138,6 @@
             "/hitboxes/game/bijou/22h_3.png"
           ],
           "hitbox_caption": "Frame 17, 28, 37"
-        },
-        {
-          "CHAR_MOVE": "Biboo Tax (22S)",
-          "input": "22S",
-          "name": "Biboo Tax",
-          "move_type": "star_special",
-          "DAMAGE": null,
-          "START_UP": null,
-          "ACTIVE": null,
-          "RECOVERY": null,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": null,
-          "INVULNERABILITY": "None",
-          "properties": "Armor",
-          "description": "Bijou tung điệu nhảy brainrot có Armor, mỗi lần đỡ được đòn sẽ hút superchat meter của đối thủ. Giữ nút để kéo dài điệu nhảy, thả nút sau khi đã đỡ đòn để phản công.",
-          "description_en": "Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage."
         },
         {
           "CHAR_MOVE": "Biboo Tax (22S)",
@@ -9194,7 +9177,7 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description": "Nhát chém nhiều hit, gây wallbounce ở góc màn và chịu được đòn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
           "description_en": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
             "/hitboxes/game/bijou/214h.png"
