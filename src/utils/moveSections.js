@@ -47,8 +47,11 @@ const universalKey = (m) => {
   return idx < 0 ? UNIVERSAL_ORDER.length : idx;
 };
 
-// Còn lại: theo input, nút L < M < H < S < G, số so sánh tự nhiên (22 < 214 < 236)
-const inputKey = (m) => shownInput(m).replace(/[LMHSG]/g, (c) => 'LMHSG'.indexOf(c));
+// Còn lại: theo input, nút L < M < H < S < G, số so sánh tự nhiên (22 < 214 < 236).
+// Chiêu giữ nút "214[L]" so như "214L" để đứng cạnh bản nhấn thường (ngoặc quanh số "[2]8L" là giữ hướng, giữ nguyên)
+const HELD_BUTTON = /\[([LMHSG])\]/g;
+const inputKey = (m) => shownInput(m).replace(HELD_BUTTON, '$1').replace(/[LMHSG]/g, (c) => 'LMHSG'.indexOf(c));
+const isHeld = (m) => (new RegExp(HELD_BUTTON.source).test(shownInput(m)) ? 1 : 0);
 
 const compareIn = (key) => (a, b) => {
   if (key === 'NORMAL') {
@@ -61,6 +64,9 @@ const compareIn = (key) => (a, b) => {
   } else {
     const d = inputKey(a).localeCompare(inputKey(b), 'en', { numeric: true });
     if (d) return d;
+    // cùng input: bản nhấn thường trước, bản giữ nút ngay sau
+    const h = isHeld(a) - isHeld(b);
+    if (h) return h;
   }
   // cùng input: bản gốc trước biến thể "Tên – Buffed/SSR (...)"
   const variant = (m) => (/ – /.test(m.CHAR_MOVE || '') ? 1 : 0);
