@@ -122,6 +122,8 @@ let StorageService = StorageService_1 = class StorageService {
                 this.logger.warn(`Could not delete Cloudinary asset: ${error.message}`);
             }
         }
+        if (/^\//.test(fileUrlOrPath) && !fileUrlOrPath.startsWith('/uploads/'))
+            return;
         const filename = fileUrlOrPath.replace(/^\/uploads\//, '');
         const filepath = path.join(process.cwd(), 'uploads', filename);
         fs.unlink(filepath, (err) => {

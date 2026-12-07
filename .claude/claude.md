@@ -148,6 +148,16 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - `description`: game chỉ có en/jp → bản dịch tiếng Việt ở `database/data/move_descriptions_vi.json` (khóa = câu tiếng
   Anh của key `<Nhân vật>_<animation>_Description` trong general.dat). Extractor báo câu nào chưa dịch
   (`DUMP_MISSING_VI=<file>` để xuất danh sách). Importer giữ mô tả tiếng Việt người viết, thay mô tả tiếng Anh cũ.
+- **Ảnh hitbox** vẽ từ dữ liệu game bởi `database/tools/hitbox_render.js` (gọi từ extractor, cần `sharp`):
+  `public/hitboxes/game/<nhân vật>/<input>[_n].png`, URL `/hitboxes/game/...` (ảnh tĩnh của frontend, không phải upload).
+  Chọn frame như Mizuumi: frame active đầu + mỗi khi hitbox đổi hình (tối đa 4 ảnh); hurtbox xanh, hitbox đỏ.
+  Ảnh đạn = nhân vật ở frame ném + đạn ở frame hitbox đầu của nó (đặt theo Spawner; `targetPointLocked` /
+  `SpawnAboveProjectile` → đặt ở vị trí đối thủ giả định cách 2.2; LinearProjectile dời theo `speed`/60 mỗi frame;
+  vật sinh khi nổ `itemCreatedOnDestroy` → đặt tại vật gốc). Texture có thể nằm ở bản export khác → renderer đọc
+  Sprite/Texture2D của mọi bản export. Bỏ sprite editor (`*Drawer`, `*Preview*`) và `Shadow`.
+  JSON có `hitbox_urls` + `hitbox_caption` (`Frame 9, 11 (Projectile)`); importer (CLI + web) ghi vào `hitbox_url(s)`,
+  giữ ảnh/caption người dùng tự upload, thay ảnh `/hitboxes/` và ảnh Mizuumi cũ. `StorageService.deleteFile` không
+  xóa URL tĩnh ngoài `/uploads/`. `NO_HITBOX_IMAGES=1` để chạy extractor không vẽ ảnh; `DEBUG_SHOT=<regex>` in đạn.
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.
@@ -192,7 +202,7 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Sau khi sửa `server/src` phải chạy `npm run build:nestjs` và commit `dist-server` để khớp.
 - JWT secret có giá trị mặc định hardcode nếu thiếu `JWT_SECRET` — luôn set ở prod.
 - `index.html` trỏ tới `/favicon.svg` nhưng file này không tồn tại trong `public/`.
-- Fallback data có `hitbox_url: '/hitboxes/*.svg'` nhưng thư mục `public/hitboxes/` không tồn tại.
+- Fallback data có `hitbox_url: '/hitboxes/*.svg'` nhưng các file `.svg` này không tồn tại (chỉ có `public/hitboxes/game/`).
 - Quy tắc từ README: giữ nguyên API contract khi tái cấu trúc; **không đổi giá trị kích thước/vị trí
   trong `src/App.css` và `src/index.css`** khi refactor cấu trúc.
 - Code style: frontend JSX không dấu chấm phẩy ở `App.jsx`, có dấu chấm phẩy ở các component mới;

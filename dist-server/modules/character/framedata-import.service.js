@@ -69,6 +69,35 @@ function pickDescription(oldDesc, mv) {
         return str(mv?.description, 65000);
     return String(oldDesc);
 }
+const GAME_HITBOX_URL = /^\/hitboxes\/game\/[\w\-/]+\.png$/;
+const DROP_HITBOX_URL = /^\/hitboxes\/|wiki\.gbl\.gg|mizuumi\.wiki/;
+const GAME_CAPTION = /^Frame \d/;
+const parseUrls = (list, single) => {
+    if (Array.isArray(list))
+        return list.map(String);
+    if (typeof list === 'string' && list.trim().startsWith('[')) {
+        try {
+            const parsed = JSON.parse(list);
+            if (Array.isArray(parsed))
+                return parsed.map(String);
+        }
+        catch {
+        }
+    }
+    return single ? [String(single)] : [];
+};
+function pickHitbox(old, mv) {
+    const game = (Array.isArray(mv?.hitbox_urls) ? mv.hitbox_urls : []).map(String).filter((u) => GAME_HITBOX_URL.test(u)).slice(0, 8);
+    const kept = old ? parseUrls(old.hitbox_urls, old.hitbox_url).filter((u) => u && !DROP_HITBOX_URL.test(u)) : [];
+    const list = [...new Set([...game, ...kept])].filter((u) => u.length <= 255);
+    const oldCaption = old?.hitbox_caption ? String(old.hitbox_caption) : null;
+    const caption = oldCaption && !GAME_CAPTION.test(oldCaption) ? oldCaption : (game.length ? str(mv?.hitbox_caption, 255) : null);
+    return {
+        hitbox_url: list[0] || null,
+        hitbox_urls: list.length ? JSON.stringify(list) : null,
+        hitbox_caption: caption,
+    };
+}
 let FrameDataImportService = class FrameDataImportService {
     constructor(dataSource) {
         this.dataSource = dataSource;
@@ -131,6 +160,7 @@ let FrameDataImportService = class FrameDataImportService {
                         row.CHAR_MOVE = charMove;
                         row.description = pickDescription(old.description, mv);
                         row.properties = mergeProperties(old.properties, mv.properties);
+                        Object.assign(row, pickHitbox(old, mv));
                         const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));
                         if (!changed.length) {
                             result.unchanged++;
@@ -153,6 +183,7 @@ let FrameDataImportService = class FrameDataImportService {
                             CHAR_MOVE: charMove,
                             properties: str(mv.properties, 65000),
                             description: str(mv.description, 65000),
+                            ...pickHitbox(null, mv),
                         });
                         result.changes.push({
                             type: 'insert',
@@ -164,7 +195,7 @@ let FrameDataImportService = class FrameDataImportService {
                     }
                 }
                 for (const m of existing.filter((e) => !matched.has(e.id))) {
-                    const hasImage = Boolean(m.hitbox_url || m.hitbox_urls);
+                    const hasImage = parseUrls(m.hitbox_urls, m.hitbox_url).some((u) => u && !DROP_HITBOX_URL.test(u));
                     const willDelete = replace && !hasImage;
                     result.stale++;
                     result.changes.push({

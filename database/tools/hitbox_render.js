@@ -1,14 +1,16 @@
 /**
  * Vẽ ảnh hitbox của đòn từ dữ liệu game (dùng bởi extract_game_framedata.js).
  *
- * - Sprite: curve PPtr m_Sprite của clip (path rỗng = SpriteRenderer gốc) -> Sprite/*.asset (rect, pivot, PPU)
- *   -> Texture2D/*.png (sprite sheet).
- * - Hộp: GameObject Hitboxes/HitboxN, Hurtboxes/HurtboxN là BoxCollider2D 1x1, vị trí/kích thước do Transform
- *   (m_LocalPosition / m_LocalScale) quyết định, clip animate qua m_PositionCurves / m_ScaleCurves; vài clip
- *   animate thêm m_Size / m_Offset của collider. Đơn vị world * PPU (100) = pixel của sprite.
- * - Chọn frame giống Mizuumi: frame active đầu tiên, thêm 1 ảnh mỗi khi hình dạng/vị trí hitbox đổi
- *   trong các frame active (vd Fubuki j.M có 3 ảnh), tối đa MAX_IMAGES ảnh.
- * - Màu như Mizuumi: hurtbox xanh lá, hitbox đỏ, nền trong suốt, phóng to x2 (giữ nét pixel).
+ * - Prefab (nhân vật / đạn) đọc thành cây Transform (vị trí, góc xoay z, scale) + SpriteRenderer + hộp
+ *   (Hitbox / Hurtbox = BoxCollider2D). Clip của Animator animate theo path tính từ GameObject có Animator:
+ *   m_PositionCurves / m_ScaleCurves / m_EulerCurves, float m_IsActive, m_Size / m_Offset của collider,
+ *   PPtr m_Sprite. Đơn vị world * 100 = pixel (PPU của sprite nhân vật).
+ * - Đòn đánh: sprite nhân vật + hurtbox (xanh) + hitbox (đỏ). Chọn frame như Mizuumi: frame active đầu tiên,
+ *   thêm 1 ảnh mỗi khi hitbox đổi hình dạng/vị trí (vd Fubuki j.M 3 ảnh), tối đa MAX_IMAGES ảnh.
+ * - Đạn: nhân vật ở frame ném đạn (phía sau) + đạn tại điểm Spawner (SpawnPoint.cs: vị trí + góc xoay của
+ *   Spawner; targetPointLocked = sinh ở chỗ đối thủ -> đặt cách nhân vật TARGET_DISTANCE) ở frame hitbox
+ *   đầu tiên của đạn, kèm hitbox của đạn.
+ * - Nền trong suốt, phóng to x2 (giữ nét pixel).
  */
 const fs = require('fs');
 const path = require('path');
@@ -16,19 +18,42 @@ const path = require('path');
 const MAX_IMAGES = 4;
 const SCALE = 2;
 const PAD = 6; // px (trước khi phóng to)
+const UNIT = 100; // pixel / đơn vị world
+const TARGET_DISTANCE = 2.2; // đơn vị world, vị trí giả định của đối thủ
+const HURT_GUID = 'fd11b92ea500af15a3df9d4bd9af32fc';
+const HIT_GUID = '8dffe0574c74f3b36b045d0c17c67d77';
+const SPAWN_GUID = '05ba9b1b77c733d79d98236fc3b3841f';
+// LinearProjectile.cs: speed (đơn vị/giây, 60 fps), x đổi dấu theo hướng nhân vật
+const LINEAR_GUID = '7b5d3b373c8d17f1e3609b6dae267a21';
+// SpawnAboveProjectile.cs: vật mọc ở vị trí đối thủ (x + spawnsX), y = mặt đất + 1.09 + spawnsY nếu alwaysSpawnAtGroundLevel
+const SPAWN_ABOVE_GUID = 'c8eb433d6e47a1f06c9a1e31fdf67f71';
 
-// ---------- đọc YAML của Unity (đủ dùng cho prefab / clip / sprite) ----------
+// ---------- toán 2D: ma trận affine [a, b, c, d, e, f]: x' = a x + c y + e, y' = b x + d y + f ----------
+const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+  m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+const trs = (pos, deg, sc) => {
+  const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+  return [c * sc.x, s * sc.x, -s * sc.y, c * sc.y, pos.x, pos.y];
+};
+const apply = (m, p) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+const IDENTITY = [1, 0, 0, 1, 0, 0];
+
+// ---------- đọc YAML của Unity ----------
 const docsOf = (txt) => txt.split(/\n--- !u!/).map((d) => {
   const m = d.match(/^(\d+) &(-?\d+)/);
   return { cls: m && m[1], id: m && m[2], body: d };
 });
+const NUM = '([-\\d.eE+]+|Infinity|-Infinity)';
 const vec = (s) => {
-  const m = String(s || '').match(/\{x: ([-\d.eE+]+|Infinity|-Infinity), y: ([-\d.eE+]+|Infinity|-Infinity)(?:, z: ([-\d.eE+]+|Infinity|-Infinity))?/);
-  return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : null;
+  const m = String(s || '').match(new RegExp(`\\{x: ${NUM}, y: ${NUM}(?:, z: ${NUM})?`));
+  return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]), z: m[3] != null ? parseFloat(m[3]) : 0 } : null;
 };
 const field = (body, k) => (body.match(new RegExp('\\n\\s*' + k + ': (.*)')) || [])[1];
+const quatZ = (s) => { // góc xoay quanh trục z (độ) từ quaternion
+  const m = String(s || '').match(new RegExp(`\\{x: ${NUM}, y: ${NUM}, z: ${NUM}, w: ${NUM}`));
+  return m ? (2 * Math.atan2(parseFloat(m[3]), parseFloat(m[4])) * 180) / Math.PI : 0;
+};
 
-// guid -> file trong 1 thư mục (đọc .meta)
 function indexGuids(dir, ext) {
   const map = {};
   for (const f of fs.readdirSync(dir)) {
@@ -39,12 +64,16 @@ function indexGuids(dir, ext) {
   return map;
 }
 
-function createRenderer(assetsDir) {
-  const spriteFiles = indexGuids(path.join(assetsDir, 'Sprite'), '.asset');
-  const textureFiles = indexGuids(path.join(assetsDir, 'Texture2D'), '.png');
-  const spriteCache = {}, geomCache = {}, clipCache = {}, texMeta = {};
+// assetsDirs: các thư mục Assets của bản export (texture có thể nằm ở bản export khác prefab/clip)
+function createRenderer(assetsDirs) {
+  const dirs = (Array.isArray(assetsDirs) ? assetsDirs : [assetsDirs]).filter((d) => d && fs.existsSync(d));
+  const sub = (name, ext) => Object.assign({}, ...dirs.filter((d) => fs.existsSync(path.join(d, name))).map((d) => indexGuids(path.join(d, name), ext)));
+  const spriteFiles = sub('Sprite', '.asset');
+  const textureFiles = sub('Texture2D', '.png');
+  const spriteCache = {}, treeCache = {}, clipCache = {}, texMeta = {};
 
   function sprite(guid) {
+    if (!guid) return null;
     if (guid in spriteCache) return spriteCache[guid];
     const f = spriteFiles[guid];
     if (!f) return (spriteCache[guid] = null);
@@ -53,58 +82,70 @@ function createRenderer(assetsDir) {
     const tex = (t.match(/\n    texture: \{fileID: \d+, guid: (\w+)/) || [])[1];
     if (!rect || !tex || !textureFiles[tex]) return (spriteCache[guid] = null);
     return (spriteCache[guid] = {
-      x: +rect[1], y: +rect[2], w: +rect[3], h: +rect[4],
+      guid, x: +rect[1], y: +rect[2], w: +rect[3], h: +rect[4],
       pivot: vec(field(t, 'm_Pivot')) || { x: 0.5, y: 0.5 },
       ppu: parseFloat(field(t, 'm_PixelsToUnits') || 100),
       texture: textureFiles[tex],
     });
   }
 
-  // Hộp mặc định trong prefab nhân vật: tên GameObject -> {pos, scale, offset, size, active, kind, flags}
-  function geometry(prefabFile, hurtGuid, hitGuid) {
-    if (geomCache[prefabFile]) return geomCache[prefabFile];
+  // Cây GameObject của prefab: node = { name, parent, children, pos, rot, scale, active, sprite, box, kind, strike, animator }
+  function tree(prefabFile) {
+    if (treeCache[prefabFile]) return treeCache[prefabFile];
     const ds = docsOf(fs.readFileSync(prefabFile, 'utf8'));
-    const byId = Object.fromEntries(ds.filter((d) => d.id).map((d) => [d.id, d]));
-    const goName = {}, goActive = {};
-    for (const d of ds) if (d.cls === '1') { goName[d.id] = field(d.body, 'm_Name'); goActive[d.id] = parseFloat(field(d.body, 'm_IsActive') || 1) >= 0.5; }
-    const boxes = {};
-    const get = (n) => (boxes[n] = boxes[n] || { name: n, pos: { x: 0, y: 0 }, scale: { x: 1, y: 1 }, offset: { x: 0, y: 0 }, size: { x: 1, y: 1 } });
+    const nodes = {}, trToGo = {};
+    for (const d of ds) if (d.cls === '1') nodes[d.id] = { id: d.id, name: field(d.body, 'm_Name'), active: parseFloat(field(d.body, 'm_IsActive') || 1) >= 0.5, children: [] };
+    const goOf = (d) => (d.body.match(/m_GameObject: \{fileID: (-?\d+)/) || [])[1];
+    for (const d of ds) if ((d.cls === '4' || d.cls === '224') && nodes[goOf(d)]) {
+      const n = nodes[goOf(d)];
+      trToGo[d.id] = n.id;
+      n.father = ((field(d.body, 'm_Father') || '').match(/-?\d+/) || [])[0];
+      n.pos = vec(field(d.body, 'm_LocalPosition')) || { x: 0, y: 0 };
+      n.scale = vec(field(d.body, 'm_LocalScale')) || { x: 1, y: 1 };
+      n.rot = quatZ(field(d.body, 'm_LocalRotation'));
+    }
     for (const d of ds) {
-      const go = (d.body.match(/m_GameObject: \{fileID: (-?\d+)/) || [])[1];
-      const n = goName[go];
+      const n = nodes[goOf(d)];
       if (!n) continue;
-      if (d.cls === '4' || d.cls === '224') {
-        const fa = (field(d.body, 'm_Father') || '').match(/-?\d+/);
-        const fGo = fa && byId[fa[0]] && (byId[fa[0]].body.match(/m_GameObject: \{fileID: (-?\d+)/) || [])[1];
-        const parent = goName[fGo];
-        if (!/^(Hitboxes|Hurtboxes)$/.test(parent || '') && !/^(Hitboxes|Hurtboxes)$/.test(n)) continue;
-        const b = get(n);
-        b.parent = parent; b.active = goActive[go];
-        b.pos = vec(field(d.body, 'm_LocalPosition')) || b.pos;
-        b.scale = vec(field(d.body, 'm_LocalScale')) || b.scale;
-      } else if (d.cls === '61' && boxes[n]) {
-        boxes[n].offset = vec(field(d.body, 'm_Offset')) || boxes[n].offset;
-        boxes[n].size = vec(field(d.body, 'm_Size')) || boxes[n].size;
-      } else if (d.cls === '114' && boxes[n]) {
-        if (d.body.includes(hurtGuid)) {
-          boxes[n].kind = 'hurt';
-          const flag = (k) => parseFloat(field(d.body, k) || 1) >= 0.5;
-          boxes[n].strike = ['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].some(flag);
-        } else if (d.body.includes(hitGuid)) boxes[n].kind = 'hit';
+      if (d.cls === '212') {
+        const g = (field(d.body, 'm_Sprite') || '').match(/guid: (\w+)/);
+        n.sprite = { guid: g && g[1], flipX: field(d.body, 'm_FlipX') === '1', enabled: field(d.body, 'm_Enabled') !== '0' };
+      } else if (d.cls === '61') {
+        n.box = { offset: vec(field(d.body, 'm_Offset')) || { x: 0, y: 0 }, size: vec(field(d.body, 'm_Size')) || { x: 1, y: 1 } };
+      } else if (d.cls === '95') n.animator = true;
+      else if (d.cls === '114') {
+        if (d.body.includes(HURT_GUID)) {
+          n.kind = 'hurt';
+          n.flags = Object.fromEntries(['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].map((k) => [k, parseFloat(field(d.body, k) || 1) >= 0.5]));
+        } else if (d.body.includes(HIT_GUID)) n.kind = 'hit';
+        else if (d.body.includes(SPAWN_GUID)) {
+          n.spawn = { locked: field(d.body, 'targetPointLocked') === '1', offset: vec(field(d.body, 'targetPointOffsetFromOtherPlayer')) || { x: 0, y: 0 },
+            inheritRot: field(d.body, 'inheritTransformRotation') !== '0' };
+        } else if (d.body.includes(LINEAR_GUID)) n.speed = vec(field(d.body, 'speed'));
+        else if (d.body.includes(SPAWN_ABOVE_GUID)) {
+          n.spawnAbove = { x: parseFloat(field(d.body, 'spawnsX') || 0), y: parseFloat(field(d.body, 'spawnsY') || 0), ground: field(d.body, 'alwaysSpawnAtGroundLevel') === '1' };
+        }
       }
     }
-    return (geomCache[prefabFile] = boxes);
+    let root = null;
+    for (const n of Object.values(nodes)) {
+      const p = n.father && trToGo[n.father];
+      if (p && nodes[p]) { n.parent = p; nodes[p].children.push(n.id); } else if (!root) root = n.id;
+    }
+    return (treeCache[prefabFile] = { nodes, root, file: prefabFile });
   }
 
-  // Curve của clip: float (step/hermite), vector (position/scale), sprite
+  // Curve của clip
   function clipData(file) {
+    if (!file) return { pos: {}, scale: {}, euler: {}, floats: {}, sprites: {} };
     if (clipCache[file]) return clipCache[file];
     const txt = fs.readFileSync(file, 'utf8');
-    const section = (name, next) => {
+    const section = (name) => {
       const s = txt.indexOf('\n  ' + name + ':');
       if (s < 0) return '';
-      const e = txt.indexOf('\n  ' + next + ':', s);
-      return txt.slice(s, e > s ? e : undefined);
+      const rest = txt.slice(s + 3);
+      const e = rest.search(/\n  [A-Za-z_]+:/);
+      return e >= 0 ? rest.slice(0, e) : rest;
     };
     const vectorCurves = (sec) => {
       const out = {};
@@ -118,30 +159,29 @@ function createRenderer(assetsDir) {
       }
       return out;
     };
-    const pos = vectorCurves(section('m_PositionCurves', 'm_ScaleCurves'));
-    const scale = vectorCurves(section('m_ScaleCurves', 'm_FloatCurves'));
     const floats = {};
-    for (const chunk of section('m_FloatCurves', 'm_PPtrCurves').split(/\n  - curve:\n/).slice(1)) {
+    for (const chunk of section('m_FloatCurves').split(/\n  - curve:\n/).slice(1)) {
       const attr = (chunk.match(/\n    attribute: (.+)/) || [])[1];
       const p = ((chunk.match(/\n    path: ?(.*)/) || [])[1] || '').trim();
       if (!attr) continue;
       const keys = [];
-      const re = /time: ([\d.eE+-]+)\n\s+value: ([-\d.eE+]+)\n\s+inSlope: ([-\d.eE+]+|Infinity|-Infinity)\n\s+outSlope: ([-\d.eE+]+|Infinity|-Infinity)/g;
+      const re = new RegExp(`time: ([\\d.eE+-]+)\\n\\s+value: ${NUM}\\n\\s+inSlope: ${NUM}\\n\\s+outSlope: ${NUM}`, 'g');
       let m;
       while ((m = re.exec(chunk))) keys.push({ t: parseFloat(m[1]), v: parseFloat(m[2]), in: parseFloat(m[3]), out: parseFloat(m[4]) });
       if (keys.length) (floats[p] = floats[p] || {})[attr] = keys;
     }
-    let sprites = [];
-    for (const chunk of section('m_PPtrCurves', 'm_SampleRate').split(/\n  - curve:\n/).slice(1)) {
+    const sprites = {};
+    for (const chunk of section('m_PPtrCurves').split(/\n  - curve:\n/).slice(1)) {
       const attr = (chunk.match(/\n    attribute: (.+)/) || [])[1];
       const p = ((chunk.match(/\n    path: ?(.*)/) || [])[1] || '').trim();
-      if (attr !== 'm_Sprite' || p) continue;
-      sprites = [...chunk.matchAll(/time: ([\d.eE+-]+)\n\s+value: \{fileID: -?\d+(?:, guid: (\w+))?/g)].map((x) => [parseFloat(x[1]), x[2] || null]);
+      if (attr !== 'm_Sprite') continue;
+      sprites[p] = [...chunk.matchAll(/time: ([\d.eE+-]+)\n\s+value: \{fileID: -?\d+(?:, guid: (\w+))?/g)].map((x) => [parseFloat(x[1]), x[2] || null]);
     }
-    return (clipCache[file] = { pos, scale, floats, sprites });
+    return (clipCache[file] = { pos: vectorCurves(section('m_PositionCurves')), scale: vectorCurves(section('m_ScaleCurves')),
+      euler: vectorCurves(section('m_EulerCurves')), floats, sprites });
   }
 
-  // Đánh giá curve kiểu Unity (Hermite, slope vô hạn = giữ giá trị) tại frame f (60 fps)
+  // Curve kiểu Unity (Hermite, slope vô hạn = giữ giá trị) tại frame f (60 fps)
   const evalKeys = (keys, f, comp) => {
     const t = f / 60, val = (k) => (comp ? k.v[comp] : k.v), sl = (k, w) => (comp ? k[w][comp] : k[w]);
     if (t <= keys[0].t + 1e-6) return val(keys[0]);
@@ -159,109 +199,231 @@ function createRenderer(assetsDir) {
   };
   const stepKeys = (keys, f) => { let v = keys[0].v; for (const k of keys) if (k.t * 60 <= f + 0.01) v = k.v; return v; };
 
-  // Các hộp đang bật tại frame f (toạ độ world, tâm + kích thước)
-  function boxesAt(clip, geom, f) {
-    const out = [];
-    const containerOn = (name) => { const c = clip.floats[name] && clip.floats[name].m_IsActive; return c ? stepKeys(c, f) >= 0.5 : (geom[name] ? geom[name].active !== false : true); };
-    const containerPos = (name) => { const k = clip.pos[name]; const d = (geom[name] && geom[name].pos) || { x: 0, y: 0 }; return k ? { x: evalKeys(k, f, 'x'), y: evalKeys(k, f, 'y') } : d; };
-    for (const b of Object.values(geom)) {
-      if (!b.kind || !b.parent) continue;
-      if (b.kind === 'hit' && !/^Hitbox\d*$/i.test(b.name)) continue;
-      if (b.kind === 'hurt' && !b.strike) continue;
-      const p = `${b.parent}/${b.name}`;
-      const fl = clip.floats[p] || {};
-      const on = fl.m_IsActive ? stepKeys(fl.m_IsActive, f) >= 0.5 : (b.kind === 'hurt' ? b.active !== false : false);
-      if (!on || !containerOn(b.parent)) continue;
-      const pos = clip.pos[p] ? { x: evalKeys(clip.pos[p], f, 'x'), y: evalKeys(clip.pos[p], f, 'y') } : b.pos;
-      const sc = clip.scale[p] ? { x: evalKeys(clip.scale[p], f, 'x'), y: evalKeys(clip.scale[p], f, 'y') } : b.scale;
+  /**
+   * Dựng cảnh của 1 prefab tại frame f: các lớp sprite + hộp (toạ độ world) + ma trận từng node theo path.
+   * opts: { base: ma trận gốc, onlyRootSprite (nhân vật: chỉ sprite chính), hurt: vẽ hurtbox, hitFilter }
+   */
+  function scene(t, clipFile, f, opts = {}) {
+    const clip = clipData(clipFile);
+    const layers = [], boxes = [], matrices = {};
+    const animNode = Object.values(t.nodes).find((n) => n.animator) || t.nodes[t.root];
+    // node tắt vẫn tính ma trận (Spawner thường chỉ bật đúng frame sinh đạn), chỉ không vẽ
+    const walk = (id, parentM, relPath, underAnim, hidden = false) => {
+      const n = t.nodes[id];
+      const isAnim = n.id === animNode.id;
+      const p = isAnim ? '' : underAnim ? (relPath ? relPath + '/' : '') + n.name : null;
+      const fl = (p != null && clip.floats[p]) || {};
+      const active = !hidden && (fl.m_IsActive ? stepKeys(fl.m_IsActive, f) >= 0.5 : n.active);
+      const pk = p != null && clip.pos[p], sk = p != null && clip.scale[p], ek = p != null && clip.euler[p];
+      const pos = pk ? { x: evalKeys(pk, f, 'x'), y: evalKeys(pk, f, 'y') } : n.pos || { x: 0, y: 0 };
+      const sc = sk ? { x: evalKeys(sk, f, 'x'), y: evalKeys(sk, f, 'y') } : n.scale || { x: 1, y: 1 };
+      const rot = ek ? evalKeys(ek, f, 'z') : n.rot || 0;
+      const m = id === t.root ? mul(parentM, trs({ x: 0, y: 0 }, 0, sc)) : mul(parentM, trs(pos, rot, sc));
+      matrices[p != null ? p : n.name] = m;
       const num = (k, d) => (fl[k] ? evalKeys(fl[k], f) : d);
-      const size = { x: num('m_Size.x', b.size.x), y: num('m_Size.y', b.size.y) };
-      const off = { x: num('m_Offset.x', b.offset.x), y: num('m_Offset.y', b.offset.y) };
-      const cp = containerPos(b.parent);
-      const w = Math.abs(size.x * sc.x), h = Math.abs(size.y * sc.y);
-      if (w < 1e-4 || h < 1e-4) continue;
-      out.push({ kind: b.kind, name: b.name, cx: cp.x + pos.x + off.x * sc.x, cy: cp.y + pos.y + off.y * sc.y, w, h });
-    }
-    return out;
+      if (!active) { for (const c of n.children) walk(c, m, p, underAnim || isAnim, true); return; }
+      // HitboxDrawer / PreviewCharacter / GrabPreview: sprite chỉ dùng trong editor; Shadow: bóng đổ (game tô đen)
+      if (n.sprite && n.sprite.enabled && !/drawer|preview|^shadow(?![a-z])/i.test(n.name) && (!opts.onlyRootSprite || id === t.root)) {
+        const keys = p != null && clip.sprites[p];
+        let g = n.sprite.guid;
+        if (keys) for (const [kt, kg] of keys) if (kt * 60 <= f + 0.01) g = kg;
+        const sp = sprite(g);
+        const flip = fl.m_FlipX ? stepKeys(fl.m_FlipX, f) >= 0.5 : n.sprite.flipX;
+        if (sp) layers.push({ name: p != null ? p : n.name, root: id === t.root, sprite: sp, m: flip ? mul(m, [-1, 0, 0, 1, 0, 0]) : m });
+      }
+      if (n.box && (n.kind === 'hit' || (n.kind === 'hurt' && opts.hurt)) && (!opts.hitFilter || n.kind !== 'hit' || opts.hitFilter(n.name))) {
+        const strike = n.kind !== 'hurt' || ['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].some((k) => (fl[k] ? stepKeys(fl[k], f) >= 0.5 : n.flags[k]));
+        const size = { x: num('m_Size.x', n.box.size.x), y: num('m_Size.y', n.box.size.y) };
+        const off = { x: num('m_Offset.x', n.box.offset.x), y: num('m_Offset.y', n.box.offset.y) };
+        if (strike && Math.abs(size.x * sc.x) > 1e-4 && Math.abs(size.y * sc.y) > 1e-4) {
+          const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => apply(m, { x: off.x + (u * size.x) / 2, y: off.y + (v * size.y) / 2 }));
+          boxes.push({ kind: n.kind, name: n.name, pts });
+        }
+      }
+      for (const c of n.children) walk(c, m, p, underAnim || isAnim);
+    };
+    walk(t.root, opts.base || IDENTITY, '', t.root === animNode.id);
+    return { layers, boxes, matrices, floats: clip.floats };
   }
 
-  const spriteAt = (clip, f) => {
-    let g = null;
-    for (const [t, guid] of clip.sprites) if (t * 60 <= f + 0.01) g = guid;
-    return g && sprite(g);
+  // hitbox trên người nhân vật: tên Hitbox, Hitbox2... (bỏ HitboxRaycast)
+  const charHit = (name) => /^Hitbox\d*$/i.test(name);
+  // Sprite chính + sprite con chạm vào hitbox (tóc/vũ khí/hiệu ứng chém là phần của đòn, vd AttackHair của Aki 3M);
+  // sprite con khác (vật trang trí, nhân vật phụ chờ sẵn...) bỏ qua
+  const bbox = (pts) => ({ x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) });
+  const spriteBox = (L) => {
+    const sp = L.sprite, px = sp.pivot.x * sp.w, py = sp.pivot.y * sp.h;
+    return bbox([[0, 0], [sp.w, 0], [sp.w, sp.h], [0, sp.h]].map(([x, y]) => apply(L.m, { x: (x - px) / sp.ppu, y: (y - py) / sp.ppu })));
+  };
+  const overlap = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const charScene = (prefabFile, clipFile, f) => {
+    const sc = scene(tree(prefabFile), clipFile, f, { hurt: true, hitFilter: charHit });
+    const hits = sc.boxes.filter((b) => b.kind === 'hit').map((b) => bbox(b.pts));
+    sc.layers = sc.layers.filter((L) => L.root || hits.some((h) => overlap(h, spriteBox(L))));
+    return sc;
   };
 
   // Chọn frame (giống Mizuumi): đầu mỗi cửa sổ active + mỗi khi hitbox đổi hình dạng/vị trí
-  function pickFrames(clipFile, geom, hits) {
-    const clip = clipData(clipFile);
+  function pickFrames(prefabFile, clipFile, hits) {
     const frames = [];
     let prevSig = null, prevF = -2;
     const active = [...new Set(hits.flatMap((h) => Array.from({ length: h.end - h.start + 1 }, (_, i) => h.start + i)))].sort((a, b) => a - b);
     for (const f of active) {
-      const hb = boxesAt(clip, geom, f).filter((b) => b.kind === 'hit');
+      const hb = charScene(prefabFile, clipFile, f).boxes.filter((b) => b.kind === 'hit');
       if (!hb.length) { prevSig = null; prevF = f; continue; }
-      const sig = hb.map((b) => [b.cx, b.cy, b.w, b.h].map((v) => Math.round(v * 50)).join(',')).sort().join('|');
+      const sig = hb.map((b) => b.pts.map((q) => `${Math.round(q.x * 50)},${Math.round(q.y * 50)}`).join(';')).sort().join('|');
       if (f !== prevF + 1 || sig !== prevSig) frames.push(f);
       prevSig = sig; prevF = f;
     }
     if (frames.length <= MAX_IMAGES) return frames;
-    // quá nhiều (đòn nhiều hit): lấy đều, giữ frame đầu và cuối
     return Array.from({ length: MAX_IMAGES }, (_, i) => frames[Math.round((i * (frames.length - 1)) / (MAX_IMAGES - 1))]);
   }
 
-  async function texture(file) {
-    if (!texMeta[file]) {
-      const sharp = require('sharp');
-      texMeta[file] = await sharp(file).metadata();
+  // Ma trận gốc của vật được sinh: điểm Spawner tại frame bắn (SpawnPoint.SpawnAtPoint).
+  // base: ma trận gốc của prefab chứa Spawner (nhân vật = IDENTITY, vật gọi ra = vị trí của nó)
+  function spawnBase(prefabFile, clipFile, f, spawnerPath, base = IDENTITY) {
+    const t = tree(prefabFile);
+    if (!spawnerPath) return base; // vật sinh ra khi nổ: đặt tại chỗ vật gốc
+    const sc = scene(t, clipFile, f, { onlyRootSprite: true, base });
+    const m = sc.matrices[spawnerPath] || sc.matrices[spawnerPath.split('/').pop()];
+    const node = Object.values(t.nodes).find((n) => n.name === spawnerPath.split('/').pop() && n.spawn);
+    const fl = sc.floats[spawnerPath] || {};
+    const locked = fl.targetPointLocked ? stepKeys(fl.targetPointLocked, f) >= 0.5 : node && node.spawn && node.spawn.locked;
+    if (locked) {
+      // vị trí đối thủ giả định (đứng cách nhân vật TARGET_DISTANCE, cùng độ cao gốc)
+      const o = (node && node.spawn.offset) || { x: 0, y: 0 };
+      return trs({ x: TARGET_DISTANCE + o.x, y: o.y }, 0, { x: 1, y: 1 });
     }
+    if (!m) return null;
+    const rot = !node || node.spawn.inheritRot ? (Math.atan2(m[1], m[0]) * 180) / Math.PI : 0;
+    return trs({ x: m[4], y: m[5] }, rot, { x: 1, y: 1 });
+  }
+
+  async function texture(file) {
+    if (!texMeta[file]) texMeta[file] = await require('sharp')(file).metadata();
     return texMeta[file];
   }
 
-  // Vẽ 1 frame ra file PNG. Trả về false nếu thiếu sprite.
-  async function renderFrame(clipFile, geom, f, outFile) {
+  // Cắt sprite khỏi sprite sheet + bỏ viền trong suốt; trả về ảnh và hình chữ nhật (đơn vị local của sprite)
+  async function spriteImage(sp) {
     const sharp = require('sharp');
-    const clip = clipData(clipFile);
-    const sp = spriteAt(clip, f);
-    if (!sp) return false;
     const meta = await texture(sp.texture);
-    const ppu = sp.ppu;
-    // toạ độ pixel: gốc = gốc nhân vật, y hướng lên
-    const sx0 = -sp.pivot.x * sp.w, sy0 = -sp.pivot.y * sp.h;
-    const boxes = boxesAt(clip, geom, f).map((b) => ({ ...b, x0: (b.cx - b.w / 2) * ppu, y0: (b.cy - b.h / 2) * ppu, x1: (b.cx + b.w / 2) * ppu, y1: (b.cy + b.h / 2) * ppu }));
-    // khung ảnh: bao sprite (phần có hình) + các hộp
-    // rect của sprite (y tính từ đáy texture) có thể lẹm ra ngoài texture 1px -> cắt trong phạm vi ảnh
     const left = Math.max(0, Math.round(sp.x)), top = Math.max(0, Math.round(meta.height - sp.y - sp.h));
     const width = Math.min(meta.width - left, Math.round(sp.w)), height = Math.min(meta.height - top, Math.round(sp.h));
-    if (width <= 0 || height <= 0) return false;
+    if (width <= 0 || height <= 0) return null;
     const crop = await sharp(sp.texture).extract({ left, top, width, height }).png().toBuffer();
+    // sprite trong suốt hoàn toàn (frame trống) -> bỏ, không thì nó nới rộng khung ảnh
+    const st = await sharp(crop).ensureAlpha().stats();
+    if (st.channels[3] && st.channels[3].max === 0) return null;
     const trim = await sharp(crop).trim({ threshold: 0 }).toBuffer({ resolveWithObject: true }).catch(() => null);
-    let ix0 = sx0, iy0 = sy0, ix1 = sx0 + sp.w, iy1 = sy0 + sp.h;
-    if (trim && trim.info.trimOffsetLeft != null) {
-      ix0 = sx0 - trim.info.trimOffsetLeft; ix1 = ix0 + trim.info.width;
-      const top = -trim.info.trimOffsetTop; // khoảng cách từ mép trên sprite
-      iy1 = sy0 + sp.h - top; iy0 = iy1 - trim.info.height;
+    let x0 = 0, yTop = 0, w = width, h = height, data = crop;
+    if (trim && trim.info.trimOffsetLeft != null) { x0 = -trim.info.trimOffsetLeft; yTop = -trim.info.trimOffsetTop; w = trim.info.width; h = trim.info.height; data = trim.data; }
+    // toạ độ local (đơn vị world của sprite, gốc = pivot, y hướng lên)
+    const px = sp.pivot.x * sp.w, py = sp.pivot.y * sp.h;
+    return { data, w, h, ppu: sp.ppu, x0:(x0 - px) / sp.ppu, x1: (x0 + w - px) / sp.ppu, y1: (sp.h - yTop - py) / sp.ppu, y0: (sp.h - yTop - h - py) / sp.ppu };
+  }
+
+  // Vẽ các lớp + hộp ra PNG
+  async function renderParts(parts, outFile) {
+    const sharp = require('sharp');
+    const imgs = [];
+    for (const L of parts.layers) {
+      const im = await spriteImage(L.sprite);
+      if (!im) continue;
+      const corners = [[im.x0, im.y0], [im.x1, im.y0], [im.x1, im.y1], [im.x0, im.y1]].map(([x, y]) => apply(L.m, { x, y }));
+      imgs.push({ im, m: L.m, corners });
     }
-    const minX = Math.floor(Math.min(ix0, ...boxes.map((b) => b.x0)) - PAD), maxX = Math.ceil(Math.max(ix1, ...boxes.map((b) => b.x1)) + PAD);
-    const minY = Math.floor(Math.min(iy0, ...boxes.map((b) => b.y0)) - PAD), maxY = Math.ceil(Math.max(iy1, ...boxes.map((b) => b.y1)) + PAD);
+    if (!imgs.length) return false;
+    const pts = [...imgs.flatMap((i) => i.corners), ...parts.boxes.flatMap((b) => b.pts)].map((q) => ({ x: q.x * UNIT, y: q.y * UNIT }));
+    const minX = Math.floor(Math.min(...pts.map((q) => q.x)) - PAD), maxX = Math.ceil(Math.max(...pts.map((q) => q.x)) + PAD);
+    const minY = Math.floor(Math.min(...pts.map((q) => q.y)) - PAD), maxY = Math.ceil(Math.max(...pts.map((q) => q.y)) + PAD);
     const W = maxX - minX, H = maxY - minY;
-    const base = await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-      .composite([{ input: trim ? trim.data : crop, left: Math.round(ix0 - minX), top: Math.round(maxY - iy1) }])
-      .png().toBuffer();
+    if (W > 4000 || H > 4000) return false;
+    const comps = [];
+    for (const { im, m } of imgs) {
+      // scale + lật theo ma trận, xoay nếu có (ảnh pixel: nearest)
+      const sx = Math.hypot(m[0], m[1]) * (m[0] * m[3] - m[1] * m[2] < 0 ? -1 : 1), sy = Math.hypot(m[2], m[3]);
+      const ang = (Math.atan2(m[1], m[0]) * 180) / Math.PI;
+      const k = UNIT / im.ppu; // pixel sprite -> pixel ảnh
+      const tw = Math.max(1, Math.round(im.w * Math.abs(sx) * k)), th = Math.max(1, Math.round(im.h * sy * k));
+      let img = sharp(im.data).resize(tw, th, { kernel: 'nearest', fit: 'fill' });
+      if (sx < 0) img = sharp(await img.png().toBuffer()).flop();
+      let buf = await img.png().toBuffer();
+      if (Math.abs(ang) > 0.5 && Math.abs(Math.abs(ang) - 180) > 0.5) buf = await sharp(buf).rotate(-ang, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+      else if (Math.abs(Math.abs(ang) - 180) <= 0.5) buf = await sharp(buf).rotate(180).png().toBuffer();
+      const meta = await sharp(buf).metadata();
+      const c = apply(m, { x: (im.x0 + im.x1) / 2, y: (im.y0 + im.y1) / 2 });
+      const left = Math.round(c.x * UNIT - minX - meta.width / 2), top = Math.round(maxY - c.y * UNIT - meta.height / 2);
+      if (left < 0 || top < 0 || left + meta.width > W || top + meta.height > H) {
+        // ảnh xoay có thể lẹm 1px ra ngoài khung -> cắt bớt
+        const l = Math.max(0, -left), tp = Math.max(0, -top);
+        const w2 = Math.min(meta.width - l, W - Math.max(0, left)), h2 = Math.min(meta.height - tp, H - Math.max(0, top));
+        if (w2 <= 0 || h2 <= 0) continue;
+        buf = await sharp(buf).extract({ left: l, top: tp, width: w2, height: h2 }).png().toBuffer();
+      }
+      comps.push({ input: buf, left: Math.max(0, left), top: Math.max(0, top) });
+    }
+    const base = await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(comps).png().toBuffer();
     const big = await sharp(base).resize(W * SCALE, H * SCALE, { kernel: 'nearest' }).png().toBuffer();
-    const rect = (b, fill, stroke) => {
-      const x = (b.x0 - minX) * SCALE, y = (maxY - b.y1) * SCALE, w = (b.x1 - b.x0) * SCALE, h = (b.y1 - b.y0) * SCALE;
-      return `<rect x="${(x + 1).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${Math.max(1, w - 2).toFixed(1)}" height="${Math.max(1, h - 2).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
-    };
+    const poly = (b, fill, stroke) => `<polygon points="${b.pts.map((q) => `${((q.x * UNIT - minX) * SCALE).toFixed(1)},${((maxY - q.y * UNIT) * SCALE).toFixed(1)}`).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="miter"/>`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * SCALE}" height="${H * SCALE}">`
-      + boxes.filter((b) => b.kind === 'hurt').map((b) => rect(b, 'rgba(74,222,128,0.28)', '#4ade80')).join('')
-      + boxes.filter((b) => b.kind === 'hit').map((b) => rect(b, 'rgba(239,68,68,0.32)', '#ef4444')).join('')
+      + parts.boxes.filter((b) => b.kind === 'hurt').map((b) => poly(b, 'rgba(74,222,128,0.28)', '#4ade80')).join('')
+      + parts.boxes.filter((b) => b.kind === 'hit').map((b) => poly(b, 'rgba(239,68,68,0.32)', '#ef4444')).join('')
       + '</svg>';
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     await sharp(big).composite([{ input: Buffer.from(svg) }]).png({ palette: true, compressionLevel: 9 }).toFile(outFile);
     return true;
   }
 
-  return { geometry, pickFrames, renderFrame };
+  // Ảnh đòn đánh: nhân vật tại frame f
+  const renderFrame = (prefabFile, clipFile, f, outFile) => renderParts(charScene(prefabFile, clipFile, f), outFile);
+
+  /**
+   * Ảnh đạn: nhân vật ở frame ném (phía sau) + các đạn sinh ra ở frame đó.
+   * shots: [{ spawnerPath, prefab, clip, frame }] (frame = frame hitbox đầu tiên trong clip của đạn)
+   */
+  async function renderProjectile(prefabFile, clipFile, f, shots, outFile) {
+    const ch = charScene(prefabFile, clipFile, f);
+    const parts = { layers: [...ch.layers], boxes: [...ch.boxes] };
+    // đặt vật tại Spawner của vật cha; vật không có hitbox mà có chain -> vẽ vật + vật nó sinh ra
+    // trả về { layers, boxes } của vật (và các vật nó sinh ra), null nếu không có hitbox nào
+    const place = (s, parent, depth) => {
+      if (depth > 3) return null;
+      let base = spawnBase(parent.prefab, parent.clip, parent.frame, s.spawnerPath, parent.base);
+      if (!base) return null;
+      const t = tree(s.prefab), v = t.nodes[t.root].speed, above = t.nodes[t.root].spawnAbove;
+      // SpawnAboveProjectile: gốc nhân vật đứng = mặt đất + 1 -> mặt đất + 1.09 + spawnsY = gốc đối thủ + 0.09 + spawnsY.
+      // Vật rơi từ trên cao (spawnsY lớn, vd Muki Pound của Aki) -> vẽ lúc rơi tới ngang đối thủ
+      if (above) base = trs({ x: TARGET_DISTANCE + above.x, y: above.ground ? 0.09 + above.y : above.y > 2 ? 0 : above.y }, 0, { x: 1, y: 1 });
+      // đạn bay thẳng (LinearProjectile): dời theo vận tốc tới frame vẽ (speed tính theo giây, 60 fps)
+      const at = (fr) => {
+        const b = v && fr > 0 ? mul(trs({ x: (v.x * fr) / 60, y: (v.y * fr) / 60 }, 0, { x: 1, y: 1 }), base) : base;
+        return { fr, b, sc: scene(t, s.clip, fr, { base: b }) };
+      };
+      // frame hitbox đầu mà vật chưa có sprite (vd Muki frame 0) -> lấy frame gần nhất có cả sprite lẫn hitbox
+      let cur = at(s.frame);
+      for (let fr = s.frame + 1; !cur.sc.layers.length && fr <= s.frame + 10; fr++) {
+        const c = at(fr);
+        if (c.sc.layers.length && c.sc.boxes.some((x) => x.kind === 'hit')) cur = c;
+      }
+      const pr = cur.sc;
+      const out = { layers: [...pr.layers], boxes: pr.boxes.filter((b) => b.kind === 'hit') };
+      for (const c of s.chain || []) {
+        const sub = place(c, { prefab: s.prefab, clip: s.clip, frame: cur.fr, base: cur.b }, depth + 1);
+        if (sub) { out.layers.push(...sub.layers); out.boxes.push(...sub.boxes); }
+      }
+      return out.boxes.length ? out : null;
+    };
+    let any = false;
+    for (const s of shots) {
+      const got = place(s, { prefab: prefabFile, clip: clipFile, frame: f, base: IDENTITY }, 0);
+      if (got) { parts.layers.push(...got.layers); parts.boxes.push(...got.boxes); any = true; }
+    }
+    if (!any) return false;
+    return renderParts(parts, outFile);
+  }
+
+  return { pickFrames, renderFrame, renderProjectile, renderParts, scene, tree, sprite, spawnBase, charScene };
 }
 
 module.exports = { createRenderer, MAX_IMAGES };

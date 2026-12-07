@@ -93,7 +93,9 @@ export class StorageService {
       }
     }
 
-    // 2. Nếu là file cục bộ (/uploads/...)
+    // 2. Nếu là file cục bộ (/uploads/...). Ảnh tĩnh của frontend (vd /hitboxes/game/... vẽ từ dữ liệu game)
+    //    không phải file upload -> không xóa.
+    if (/^\//.test(fileUrlOrPath) && !fileUrlOrPath.startsWith('/uploads/')) return;
     const filename = fileUrlOrPath.replace(/^\/uploads\//, '');
     const filepath = path.join(process.cwd(), 'uploads', filename);
     fs.unlink(filepath, (err) => {

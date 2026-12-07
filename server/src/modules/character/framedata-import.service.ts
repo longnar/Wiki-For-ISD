@@ -9,7 +9,7 @@ import { CharacterMove } from '../../entities/character-move.entity';
  * Cùng quy tắc với script CLI database/import_game_framedata.js:
  * - khớp nhân vật theo tên (nguyên từ), khớp đòn theo tên hoặc input - xem matchMoves();
  * - số liệu game được ưu tiên, trường game không tính được (null) thì giữ giá trị cũ;
- * - giữ ảnh hitbox, giữ mô tả cũ, gộp thuộc tính;
+ * - ảnh hitbox vẽ từ game đứng đầu, giữ ảnh admin upload (xem pickHitbox), giữ mô tả cũ, gộp thuộc tính;
  * - đòn không có trong game chỉ liệt kê, replace=true mới xóa (trừ đòn có ảnh hitbox).
  */
 
@@ -76,6 +76,37 @@ function pickDescription(oldDesc: unknown, mv: any): string | null {
   const old = squash(oldDesc);
   if (!old || !VI_CHAR.test(old) || (en && old.includes(en))) return str(mv?.description, 65000);
   return String(oldDesc);
+}
+
+// Ảnh hitbox: ảnh vẽ từ dữ liệu game (public/hitboxes/game/...) đứng đầu; giữ ảnh admin tự upload (/uploads,
+// Cloudinary...) phía sau; bỏ ảnh mẫu /hitboxes/hitbox-*.svg, ảnh game cũ và link ảnh Mizuumi (không còn tải được).
+// Chú thích "Frame ..." do script sinh thì cập nhật, chú thích người viết thì giữ.
+const GAME_HITBOX_URL = /^\/hitboxes\/game\/[\w\-/]+\.png$/;
+const DROP_HITBOX_URL = /^\/hitboxes\/|wiki\.gbl\.gg|mizuumi\.wiki/;
+const GAME_CAPTION = /^Frame \d/;
+const parseUrls = (list: unknown, single: unknown): string[] => {
+  if (Array.isArray(list)) return list.map(String);
+  if (typeof list === 'string' && list.trim().startsWith('[')) {
+    try {
+      const parsed = JSON.parse(list);
+      if (Array.isArray(parsed)) return parsed.map(String);
+    } catch {
+      // bỏ qua
+    }
+  }
+  return single ? [String(single)] : [];
+};
+function pickHitbox(old: { hitbox_url?: unknown; hitbox_urls?: unknown; hitbox_caption?: unknown } | null, mv: any) {
+  const game = (Array.isArray(mv?.hitbox_urls) ? mv.hitbox_urls : []).map(String).filter((u: string) => GAME_HITBOX_URL.test(u)).slice(0, 8);
+  const kept = old ? parseUrls(old.hitbox_urls, old.hitbox_url).filter((u) => u && !DROP_HITBOX_URL.test(u)) : [];
+  const list = [...new Set([...game, ...kept])].filter((u) => u.length <= 255);
+  const oldCaption = old?.hitbox_caption ? String(old.hitbox_caption) : null;
+  const caption = oldCaption && !GAME_CAPTION.test(oldCaption) ? oldCaption : (game.length ? str(mv?.hitbox_caption, 255) : null);
+  return {
+    hitbox_url: list[0] || null,
+    hitbox_urls: list.length ? JSON.stringify(list) : null,
+    hitbox_caption: caption,
+  };
 }
 
 export interface FrameDataImportOptions {
@@ -166,6 +197,7 @@ export class FrameDataImportService {
             row.CHAR_MOVE = charMove;
             row.description = pickDescription(old.description, mv);
             row.properties = mergeProperties(old.properties, mv.properties);
+            Object.assign(row, pickHitbox(old, mv));
             const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String((old as any)[f] ?? ''));
             if (!changed.length) { result.unchanged++; continue; }
             result.updated++;
@@ -183,6 +215,7 @@ export class FrameDataImportService {
               CHAR_MOVE: charMove,
               properties: str(mv.properties, 65000),
               description: str(mv.description, 65000),
+              ...pickHitbox(null, mv),
             });
             result.changes.push({
               type: 'insert',
@@ -194,7 +227,8 @@ export class FrameDataImportService {
         }
 
         for (const m of existing.filter((e) => !matched.has(e.id))) {
-          const hasImage = Boolean(m.hitbox_url || m.hitbox_urls);
+          // chỉ tính ảnh admin upload (ảnh mẫu / link Mizuumi hỏng không đáng giữ đòn lại)
+          const hasImage = parseUrls(m.hitbox_urls, m.hitbox_url).some((u) => u && !DROP_HITBOX_URL.test(u));
           const willDelete = replace && !hasImage;
           result.stale++;
           result.changes.push({

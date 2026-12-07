@@ -4,8 +4,8 @@
  * - Khớp nhân vật theo tên (vd "Pekora" ~ "Usada Pekora"). Khớp đòn theo tên ("Pekora Impact! (236L)")
  *   hoặc trường input ("236L") - xem matchMoves(); bỏ dấu chấm/khoảng trắng, không phân biệt hoa thường.
  *   Đòn khớp theo input sẽ được đổi tên sang tên trong game.
- * - Đòn đã có: cập nhật số liệu frame, đổi ký hiệu về chuẩn chung; GIỮ ảnh hitbox,
- *   giữ mô tả cũ nếu đã có; thuộc tính người nhập được giữ, thuộc tính từ game được gộp vào.
+ * - Đòn đã có: cập nhật số liệu frame, đổi ký hiệu về chuẩn chung; ảnh hitbox vẽ từ game đứng đầu, giữ ảnh
+ *   admin upload (xem pickHitbox); giữ mô tả cũ nếu đã có; thuộc tính người nhập được giữ, thuộc tính game gộp vào.
  *   Số liệu game luôn được ưu tiên (Mizuumi có thể đã cũ); chỉ trường nào game không tính
  *   được (null, vd adv đòn trên không, adv on block của đạn) thì giữ nguyên giá trị cũ.
  * - Đòn chưa có: thêm mới.
@@ -84,6 +84,28 @@ function pickDescription(oldDesc, mv) {
   return oldDesc;
 }
 
+// Ảnh hitbox: ảnh vẽ từ dữ liệu game (public/hitboxes/game/...) đứng đầu; giữ ảnh admin tự upload (/uploads,
+// Cloudinary...) phía sau; bỏ ảnh mẫu /hitboxes/hitbox-*.svg, ảnh game cũ và link ảnh Mizuumi (không còn tải được).
+// Chú thích "Frame ..." do script sinh thì cập nhật, chú thích người viết thì giữ.
+const GAME_HITBOX_URL = /^\/hitboxes\/game\/[\w\-/]+\.png$/;
+const DROP_HITBOX_URL = /^\/hitboxes\/|wiki\.gbl\.gg|mizuumi\.wiki/;
+const GAME_CAPTION = /^Frame \d/;
+function parseUrls(list, single) {
+  if (Array.isArray(list)) return list.map(String);
+  if (typeof list === 'string' && list.trim().startsWith('[')) {
+    try { const parsed = JSON.parse(list); if (Array.isArray(parsed)) return parsed.map(String); } catch { /* bỏ qua */ }
+  }
+  return single ? [String(single)] : [];
+}
+function pickHitbox(old, mv) {
+  const game = (Array.isArray(mv.hitbox_urls) ? mv.hitbox_urls : []).map(String).filter((u) => GAME_HITBOX_URL.test(u)).slice(0, 8);
+  const kept = old ? parseUrls(old.hitbox_urls, old.hitbox_url).filter((u) => u && !DROP_HITBOX_URL.test(u)) : [];
+  const list = [...new Set([...game, ...kept])].filter((u) => u.length <= 255);
+  const oldCaption = old && old.hitbox_caption ? String(old.hitbox_caption) : null;
+  const caption = oldCaption && !GAME_CAPTION.test(oldCaption) ? oldCaption : (game.length ? (mv.hitbox_caption || null) : null);
+  return { hitbox_url: list[0] || null, hitbox_urls: list.length ? JSON.stringify(list) : null, hitbox_caption: caption };
+}
+
 async function main() {
   const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   const host = process.env.DB_HOST || '127.0.0.1';
@@ -133,6 +155,7 @@ async function main() {
           row.CHAR_MOVE = mv.CHAR_MOVE;
           row.description = pickDescription(old.description, mv);
           row.properties = mergeProperties(old.properties, mv.properties);
+          Object.assign(row, pickHitbox(old, mv));
           const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));
           if (!changed.length) { stat.unchanged++; continue; }
           stat.updated++;
@@ -140,7 +163,7 @@ async function main() {
           if (APPLY) await conn.query('UPDATE character_moves SET ? WHERE id = ?', [row, old.id]);
         } else {
           stat.inserted++;
-          Object.assign(row, { character_id: dbChar.id, CHAR_NAME: key, CHAR_MOVE: mv.CHAR_MOVE, properties: mv.properties, description: mv.description });
+          Object.assign(row, { character_id: dbChar.id, CHAR_NAME: key, CHAR_MOVE: mv.CHAR_MOVE, properties: mv.properties, description: mv.description, ...pickHitbox(null, mv) });
           console.log(`  + ${key} ${mv.CHAR_MOVE}: ${mv.START_UP ?? '-'}/${mv.ACTIVE ?? '-'}/${mv.RECOVERY ?? '-'} dmg ${mv.DAMAGE ?? '-'}`);
           if (APPLY) await conn.query('INSERT INTO character_moves SET ?', [row]);
         }
@@ -148,7 +171,8 @@ async function main() {
 
       const stale = existing.filter((m) => !matched.has(m.id));
       for (const m of stale) {
-        const hasImage = Boolean(m.hitbox_url || m.hitbox_urls);
+        // chỉ tính ảnh admin upload (ảnh mẫu / link Mizuumi hỏng không đáng giữ đòn lại)
+        const hasImage = parseUrls(m.hitbox_urls, m.hitbox_url).some((u) => u && !DROP_HITBOX_URL.test(u));
         const willDelete = REPLACE && !hasImage;
         console.log(`  ${willDelete ? '-' : '?'} ${key} ${m.CHAR_MOVE}: không có trong dữ liệu game${hasImage ? ' (có ảnh hitbox, giữ lại)' : willDelete ? ' -> xóa' : ''}`);
         if (willDelete) {

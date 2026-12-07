@@ -19,7 +19,7 @@
  *   vd: node database/tools/extract_game_framedata.js E:/unity/isdd/assets database/data/game_framedata.json
  */
 const fs = require('fs'), path = require('path');
-const { createRenderer } = require('./hitbox_render');
+const { createRenderer, MAX_IMAGES } = require('./hitbox_render');
 const ROOT = process.argv[2];
 const OUT = process.argv[3] || path.join(__dirname, '..', 'data', 'game_framedata.json');
 const GAME_VERSION = process.env.GAME_VERSION || '6.0.2';
@@ -200,7 +200,7 @@ function analyse(clip, defaults, frames, opts = {}) {
         const items = clip.spawnItems[p];
         let item = opts.spawnerDefaults?.[p.split('/').pop()] || null;
         if (items && items.length) { item = items[0][1]; for (const [t, g] of items) if (t * 60 <= f + 0.01) item = g; }
-        if (item) spawned.push({ frame: f, guid: item });
+        if (item) spawned.push({ frame: f, guid: item, path: p });
       }
       prev = on;
     }
@@ -273,6 +273,35 @@ function projectileHits(guid, depth = 0, seen = new Set()) {
   if (depth === 0) projCache[guid] = hits;
   return hits;
 }
+// Để vẽ ảnh đạn: prefab + clip + frame hitbox đầu tiên của đạn (cùng cách chọn clip như projectileHits).
+// Vật không tự có hitbox mà sinh ra vật khác (Aki gọi người -> tia, mìn của Sora -> vụ nổ): vẽ vật ở frame
+// Spawner của nó bắn, kèm vật được sinh ra (chain), tối đa 3 tầng.
+// seen: các prefab trên nhánh hiện tại (basePrefab của vật được sinh trỏ ngược về chính nó/vật gốc -> tránh lặp)
+function projectileShot(guid, depth = 0, seen = new Set()) {
+  if (!prefabIndex[guid] || depth > 3 || seen.has(guid)) return null;
+  seen = new Set([...seen, guid]);
+  const pf = parsePrefab(prefabIndex[guid]);
+  const clips = pf.controller && ctrlIndex[pf.controller] ? parseController(ctrlIndex[pf.controller]).map(s => s.clip).filter(Boolean) : [];
+  let chained = null;
+  for (const c of [...new Set(clips)]) {
+    const clip = parseClip(path.join(CLIPS, c));
+    const a = analyse(clip, pf.hitboxes, clip.frames || 1, { alwaysActiveDefaults: true, spawnerDefaults: pf.spawnerItems });
+    if (a.hits.length) return { prefab: prefabIndex[guid], clip: path.join(CLIPS, c), frame: a.hits[0].start };
+    if (!chained) for (const s of a.spawned) {
+      if (!projectileHits(s.guid).length) continue;
+      const sub = projectileShot(s.guid, depth + 1, seen);
+      if (sub) { chained = { prefab: prefabIndex[guid], clip: path.join(CLIPS, c), frame: s.frame, chain: [{ ...sub, spawnerPath: s.path }] }; break; }
+    }
+  }
+  if (chained) return chained;
+  // không có clip/Spawner: vật sinh ra khi nổ (itemCreatedOnDestroy) -> đặt tại chỗ vật gốc
+  for (const r of pf.refs) {
+    if (!projectileHits(r).length) continue;
+    const sub = projectileShot(r, depth + 1, seen);
+    if (sub) return { prefab: prefabIndex[guid], clip: clips[0] ? path.join(CLIPS, clips[0]) : null, frame: 0, chain: [{ ...sub, spawnerPath: null }] };
+  }
+  return { prefab: prefabIndex[guid], clip: null, frame: 0 };
+}
 // Nhãn On Hit theo thuộc tính hitbox (giống quy ước Mizuumi)
 function hitLabel(h) {
   if (!h) return null;
@@ -294,7 +323,7 @@ const MOVESET_BY_GUID = {};
 // ảnh hitbox: thư mục public của frontend, URL tương ứng
 const HITBOX_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'game');
 const HITBOX_URL = '/hitboxes/game';
-const HB = createRenderer(A33);
+const HB = createRenderer(exportsDirs);
 const SE_KOYORI_STANCE = '4f7e01f417e7c7847a24472b5fbc9a60'; // MonoBehaviour/SEKoyoriStance.asset
 for (const fn of fs.readdirSync(path.join(A33, 'MonoBehaviour'))) if (/Moveset.*\.asset$/.test(fn)) {
   const g = (fs.readFileSync(path.join(A33, 'MonoBehaviour', fn + '.meta'), 'utf8').match(/guid: (\w+)/) || [])[1];
@@ -396,7 +425,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   const states = parseController(`${CTRL}/AC_${ch}.controller`);
   const charPrefab = parsePrefab(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`);
   const defaults = charPrefab.hitboxes;
-  const hbGeom = HB.geometry(`${A33}/Resources/character_prefabs/CH_${ch}.prefab`, HURTBOX_GUID, HITBOX_GUID);
+  const charPrefabFile = `${A33}/Resources/character_prefabs/CH_${ch}.prefab`;
   const moveset = parseMoveset(`${A33}/MonoBehaviour/${ch}Moveset.asset`);
   // Self-Gatling: gộp moveLists theo thứ tự trong prefab (MoveList.AppendMoveList: bộ sau ghi đè theo animationName)
   const selfCancel = {};
@@ -476,9 +505,11 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     const proj = [];
     // prefab mang tên nhân vật khác (vd Spawner của Ina còn sót "Pekora mortar") -> dữ liệu rác, bỏ qua
     const foreign = new RegExp('(^|[^a-z])(' + Object.keys(CHARS).filter(c => c !== ch).join('|') + ')', 'i');
+    const shotSpawns = []; // lần sinh đạn có gây hit -> vẽ ảnh đạn
     for (const s of a.spawned) for (const h of projectileHits(s.guid)) {
       if (foreign.test(h.src)) continue;
       proj.push({ ...h, start: h.start == null ? null : s.frame + h.start, end: h.end == null ? null : s.frame + h.end });
+      if (!shotSpawns.includes(s)) shotSpawns.push(s);
     }
     // DEBUG_MOVE=<regex trên "Nhân vật/state"> -> in chi tiết hit để kiểm tra
     if (process.env.DEBUG_MOVE && new RegExp(process.env.DEBUG_MOVE, 'i').test(`${ch}/${st.name}`)) {
@@ -543,8 +574,16 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     if (!variant && !/^j\./.test(notation) && !(ms && ms.air) && scLimit > 1) props.push(`Self-Gatling: ${scLimit}`);
     if (variant && !/^[1-9][LMHS]$/.test(variant)) props.unshift('Biến thể / follow-up');
     // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
-    // frame để vẽ ảnh hitbox (chỉ hitbox trên người nhân vật; đạn bay theo khoảng cách nên không vẽ)
-    const hbFrames = a.hits.length ? HB.pickFrames(path.join(CLIPS, st.clip), hbGeom, a.hits) : [];
+    // ảnh hitbox: frame của hitbox trên người nhân vật (chọn như Mizuumi) + ảnh đạn (nhân vật ở frame ném,
+    // đạn ở điểm sinh), mỗi frame sinh đạn 1 ảnh; tổng tối đa MAX_IMAGES ảnh, luôn có ít nhất 1 ảnh đạn nếu có đạn
+    const clipFile = path.join(CLIPS, st.clip);
+    const hbImages = (a.hits.length ? HB.pickFrames(charPrefabFile, clipFile, a.hits) : []).map((f) => ({ frame: f }));
+    const spawnFrames = [...new Set(shotSpawns.map((x) => x.frame))].sort((x, y) => x - y);
+    for (const sf of spawnFrames.slice(0, Math.max(1, MAX_IMAGES - hbImages.length))) {
+      const shots = shotSpawns.filter((x) => x.frame === sf).map((x) => ({ ...projectileShot(x.guid), spawnerPath: x.path })).filter((x) => x.prefab);
+      if (shots.length) hbImages.push({ frame: sf, shots });
+      if (process.env.DEBUG_SHOT && new RegExp(process.env.DEBUG_SHOT).test(`${ch}/${st.name}`)) console.log(ch, st.name, sf, JSON.stringify(shots, null, 1));
+    }
     const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
     // mô tả như command list trong game: key "<Nhân vật>_<animation>_Description" trong general.dat trước
     // (trường description của Moveset hay trỏ nhầm key, vd Coco QCB_H mang mô tả của Command Grab)
@@ -577,7 +616,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       // description_en để trình nhập nhận ra mô tả tiếng Anh cũ trong DB và thay bằng bản tiếng Việt
       description: desc ? (DESC_VI[desc] || (missingVi.add(desc), desc)) : null,
       ...(desc ? { description_en: desc } : {}),
-      ...(hbFrames.length ? { _hb: { clip: path.join(CLIPS, st.clip), frames: hbFrames, freeze, geom: hbGeom } } : {}) });
+      ...(hbImages.length ? { _hb: { prefab: charPrefabFile, clip: clipFile, images: hbImages, freeze } } : {}) });
   }
   // trùng ký hiệu: giống hệt frame data -> bỏ bản sau; khác -> thêm tên state cho phân biệt
   const seen = {};
@@ -613,10 +652,12 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     while (usedSlug.has(slug)) slug += '-b';
     usedSlug.add(slug);
     const dir = ch.toLowerCase();
-    m._hb.files = m._hb.frames.map((f, i) => `${dir}/${slug}${m._hb.frames.length > 1 ? '_' + (i + 1) : ''}.png`);
-    m.hitbox_urls = m._hb.files.map((f) => `${HITBOX_URL}/${f}`);
-    // số frame tính như startup (frame 1 = frame đầu, trừ super freeze)
-    m.hitbox_caption = 'Frame ' + m._hb.frames.map((f) => Math.max(1, f + 1 - m._hb.freeze)).join(', ');
+    const n = m._hb.images.length;
+    // số frame tính như startup (frame 1 = frame đầu, trừ super freeze); ảnh đạn ghi frame ném đạn
+    m._hb.images.forEach((im, i) => {
+      im.file = `${dir}/${slug}${n > 1 ? '_' + (i + 1) : ''}.png`;
+      im.label = Math.max(1, im.frame + 1 - m._hb.freeze) + (im.shots ? ' (Projectile)' : '');
+    });
   }
   result[ch] = { wikiId, moves };
 }
@@ -639,7 +680,7 @@ for (const r of Object.values(result)) {
 // gom việc vẽ ảnh hitbox (async) rồi bỏ dữ liệu nội bộ khỏi JSON
 const hbJobs = [];
 for (const r of Object.values(result)) for (const m of r.moves) if (m._hb) {
-  m._hb.frames.forEach((f, i) => hbJobs.push({ clip: m._hb.clip, geom: m._hb.geom, frame: f, file: m._hb.files[i], move: m }));
+  for (const im of m._hb.images) hbJobs.push({ prefab: m._hb.prefab, clip: m._hb.clip, ...im, move: m });
   delete m._hb;
 }
 (async () => {
@@ -649,19 +690,21 @@ for (const r of Object.values(result)) for (const m of r.moves) if (m._hb) {
   if (!process.env.NO_HITBOX_IMAGES) {
     fs.rmSync(HITBOX_DIR, { recursive: true, force: true });
     for (const j of hbJobs) {
-      const ok = await HB.renderFrame(j.clip, j.geom, j.frame, path.join(HITBOX_DIR, j.file)).catch((e) => e);
+      const out = path.join(HITBOX_DIR, j.file);
+      const ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, j.frame, j.shots, out) : HB.renderFrame(j.prefab, j.clip, j.frame, out)).catch((e) => e);
       if (ok !== true) {
         failed.add(j.file);
-        console.warn(`  ! Không vẽ được ảnh hitbox ${j.file}: ${ok === false ? 'thiếu sprite' : ok.message}`);
+        console.warn(`  ! Không vẽ được ảnh hitbox ${j.file}: ${ok === false ? 'thiếu sprite/hitbox' : ok.message}`);
       }
     }
     console.log(`Đã vẽ ${hbJobs.length - failed.size}/${hbJobs.length} ảnh hitbox vào ${HITBOX_DIR}`);
   } else for (const j of hbJobs) if (!fs.existsSync(path.join(HITBOX_DIR, j.file))) failed.add(j.file);
-  // bỏ URL của ảnh không có file
-  for (const j of hbJobs) {
-    if (!failed.has(j.file) || !j.move.hitbox_urls) continue;
-    j.move.hitbox_urls = j.move.hitbox_urls.filter((u) => u !== `${HITBOX_URL}/${j.file}`);
-    if (!j.move.hitbox_urls.length) { delete j.move.hitbox_urls; delete j.move.hitbox_caption; }
+  // URL + chú thích frame chỉ gồm các ảnh có file
+  const okJobs = new Map();
+  for (const j of hbJobs) if (!failed.has(j.file)) (okJobs.get(j.move) || okJobs.set(j.move, []).get(j.move)).push(j);
+  for (const [m, js] of okJobs) {
+    m.hitbox_urls = js.map((j) => `${HITBOX_URL}/${j.file}`);
+    m.hitbox_caption = 'Frame ' + js.map((j) => j.label).join(', ');
   }
   const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');

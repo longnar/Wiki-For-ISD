@@ -1,7 +1,7 @@
 {
   "source": "Idol Showdown 6.0.2 (AnimationClip/AnimatorController/Moveset)",
   "version": "6.0.2",
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "characters": {
     "Fubuki": {
       "wikiId": 1,
@@ -498,7 +498,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile bay về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
-          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
+          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236l-sukonbu.png"
+          ],
+          "hitbox_caption": "Frame 17 (Projectile)"
         },
         {
           "CHAR_MOVE": "Oruyanke (Slow) (236L)",
@@ -518,7 +522,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile bay về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
-          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
+          "description_en": "A forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236l.png"
+          ],
+          "hitbox_caption": "Frame 17 (Projectile)"
         },
         {
           "CHAR_MOVE": "Oruyanke (Fast) – SSR (236M)",
@@ -539,7 +547,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile bay nhanh về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
-          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
+          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236m-sukonbu.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Oruyanke (Fast) (236M)",
@@ -559,7 +571,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile bay nhanh về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
-          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move."
+          "description_en": "A swift, forward moving projectile. The SSR Sukonbu variation is an enhanced version of this move.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236m.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Aerial Blizzard – SSR (j.214L)",
@@ -691,7 +707,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile bắp ngô xuyên qua các projectile 1 hit.",
-          "description_en": "A husky corn projectile that plows through one-hit projectiles."
+          "description_en": "A husky corn projectile that plows through one-hit projectiles.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236h.png"
+          ],
+          "hitbox_caption": "Frame 13 (Projectile)"
         },
         {
           "CHAR_MOVE": "Kurokami! (236S)",
@@ -708,7 +728,11 @@
           "INVULNERABILITY": "1~8 Full",
           "properties": "Projectile, Invulnerability",
           "description": "Projectile chém cực nhanh khi Fubuki hóa Kurokami. Khi trúng, Kurokami tung một loạt follow-up hủy diệt lên đối thủ.",
-          "description_en": "A blisteringly fast slash projectile in Fubuki's Kurokami form. On hit, Kurokami unleashes a devastating follow-up assault on her opponent."
+          "description_en": "A blisteringly fast slash projectile in Fubuki's Kurokami form. On hit, Kurokami unleashes a devastating follow-up assault on her opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/236s.png"
+          ],
+          "hitbox_caption": "Frame 7 (Projectile)"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -1148,7 +1172,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile \"bắn tay\" bay về phía trước để kiểm soát mặt đất.",
-          "description_en": "A forward-moving \"finger-gun\" projectile that controls ground space."
+          "description_en": "A forward-moving \"finger-gun\" projectile that controls ground space.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/236l.png"
+          ],
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "Yubi! (Fast) (236M)",
@@ -1165,7 +1193,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile \"bắn tay\" nhanh, bay về phía trước để kiểm soát mặt đất.",
-          "description_en": "A fast, forward-moving \"finger-gun\" projectile that controls ground space."
+          "description_en": "A fast, forward-moving \"finger-gun\" projectile that controls ground space.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/236m.png"
+          ],
+          "hitbox_caption": "Frame 16 (Projectile)"
         },
         {
           "CHAR_MOVE": "DOOG From Above (j.214L)",
@@ -1254,7 +1286,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile \"bắn tay\" cực nhanh, đè được các projectile 1 hit.",
-          "description_en": "A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles."
+          "description_en": "A blisteringly fast \"finger-gun\" projectile that can overpower one-hit projectiles.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/236h.png"
+          ],
+          "hitbox_caption": "Frame 13 (Projectile)"
         },
         {
           "CHAR_MOVE": "Put your claws up! (214S)",
@@ -1694,7 +1730,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Triệu hồi A-chan đẩy đối thủ ra xa Sora và phản lại projectile bay tới.",
-          "description_en": "A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles."
+          "description_en": "A-chan is summoned to distance the opponent from Sora and reflect incoming projectiles.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/22m.png"
+          ],
+          "hitbox_caption": "Frame 6 (Projectile)"
         },
         {
           "CHAR_MOVE": "Re:Play (Stationary) (214L)",
@@ -1715,7 +1755,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Mìn âm nhạc Sora đặt ở giữa màn hình. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
-          "description_en": "A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it."
+          "description_en": "A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/214l-set-mine.png"
+          ],
+          "hitbox_caption": "Frame 11 (Projectile)"
         },
         {
           "CHAR_MOVE": "Re:Play (Traveling) (214M)",
@@ -1736,7 +1780,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Mìn âm nhạc liên tục di chuyển về phía trước. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
-          "description_en": "A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it."
+          "description_en": "A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/214m-set-mine.png"
+          ],
+          "hitbox_caption": "Frame 11 (Projectile)"
         },
         {
           "CHAR_MOVE": "On Stage! (Low) (236L)",
@@ -1753,7 +1801,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile nốt nhạc bay thấp và chậm.",
-          "description_en": "A slow, low-traveling note projectile."
+          "description_en": "A slow, low-traveling note projectile.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/236l.png"
+          ],
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "On Stage! (High) (236M)",
@@ -1770,7 +1822,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile nốt nhạc bay nhanh và cao.",
-          "description_en": "A fast, high-traveling note projectile."
+          "description_en": "A fast, high-traveling note projectile.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/236m.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "A-nnotations! (22H)",
@@ -1787,7 +1843,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "A-chan tiến lên ép đối thủ bằng màn ghi chép dữ dội.",
-          "description_en": "A-chan travels forward to pressure the opponent with her intense note-taking."
+          "description_en": "A-chan travels forward to pressure the opponent with her intense note-taking.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/22h.png"
+          ],
+          "hitbox_caption": "Frame 1 (Projectile)"
         },
         {
           "CHAR_MOVE": "Rakka-Chan (22S)",
@@ -1826,7 +1886,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Mìn âm nhạc bay nhanh từ cây đàn piano của Sora, nổ khi chạm.",
-          "description_en": "A fast-flying musical mine from Sora's piano that detonates on contact."
+          "description_en": "A fast-flying musical mine from Sora's piano that detonates on contact.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/214h.png"
+          ],
+          "hitbox_caption": "Frame 11 (Projectile)"
         },
         {
           "CHAR_MOVE": "Parallel Time (236H)",
@@ -1843,7 +1907,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile nốt nhạc nặng, nhiều hit, bay chậm.",
-          "description_en": "A heavy, multi-hit note projectile with a slow travel speed."
+          "description_en": "A heavy, multi-hit note projectile with a slow travel speed.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/236h.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Blue Sky Symphony (236S)",
@@ -2481,7 +2549,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile đốm lửa ma, lúc đầu gây ít damage. Khi trúng, đối thủ bị gắn bom hẹn giờ, phát nổ thành đòn nhiều hit cực mạnh, kể cả khi đòn bị block.",
-          "description_en": "An wisp projectile that does little damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack even if it was blocked."
+          "description_en": "An wisp projectile that does little damage initially. After hitting the opponent, it will apply a time bomb effect that detonates into a powerful multi-hitting attack even if it was blocked.",
+          "hitbox_urls": [
+            "/hitboxes/game/ayame/22s.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Shin Oni Flip (214H)",
@@ -2880,9 +2952,10 @@
           "description": null,
           "hitbox_urls": [
             "/hitboxes/game/suisei/jh_1.png",
-            "/hitboxes/game/suisei/jh_2.png"
+            "/hitboxes/game/suisei/jh_2.png",
+            "/hitboxes/game/suisei/jh_3.png"
           ],
-          "hitbox_caption": "Frame 10, 11"
+          "hitbox_caption": "Frame 10, 11, 12"
         },
         {
           "CHAR_MOVE": "Kakero (3M)",
@@ -3097,7 +3170,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile ngôi sao chậm, nhiều hit, Suisei triệu hồi từ trên trời.",
-          "description_en": "A slow, multi-hit star projectile that Suisei summons from the sky."
+          "description_en": "A slow, multi-hit star projectile that Suisei summons from the sky.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/214h.png"
+          ],
+          "hitbox_caption": "Frame 3 (Projectile)"
         },
         {
           "CHAR_MOVE": "Heart Harvest (236H)",
@@ -3592,7 +3669,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Luồng lửa xanh dữ dội thiêu đốt đối thủ.",
-          "description_en": "An intense burst of blue flames that sears the opponent."
+          "description_en": "An intense burst of blue flames that sears the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/214m.png"
+          ],
+          "hitbox_caption": "Frame 7 (Projectile)"
         },
         {
           "CHAR_MOVE": "Sh*tpost Review (214G)",
@@ -3696,7 +3777,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile lửa chạy sát đất, thiêu đốt đối thủ.",
-          "description_en": "A fiery grounded projectile that burns the opponent."
+          "description_en": "A fiery grounded projectile that burns the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/214h.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Essence of Advancing Assault (236H)",
@@ -4093,7 +4178,11 @@
           "description_en": "A series of long-range gunshots from Botan's pistol.",
           "aliases": [
             "4H"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/botan/4h.png"
+          ],
+          "hitbox_caption": "Frame 21 (Projectile)"
         },
         {
           "CHAR_MOVE": "CQC (6M)",
@@ -4209,7 +4298,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Động tác né đưa Botan lùi về sau. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "An evasive maneuver that sends Botan backward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22l-roll-follow-up.png"
+          ],
+          "hitbox_caption": "Frame 17 (Projectile)"
         },
         {
           "CHAR_MOVE": "Lioness Leap (22M~M)",
@@ -4276,7 +4369,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Phát bắn tỉa nằm sấp, là đòn Low.",
-          "description_en": "A low-hitting sniper shot from a prone position."
+          "description_en": "A low-hitting sniper shot from a prone position.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/214l.png"
+          ],
+          "hitbox_caption": "Frame 27 (Projectile)"
         },
         {
           "CHAR_MOVE": "Quickscope (High) (214M)",
@@ -4293,7 +4390,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Phát bắn tỉa góc cao từ tư thế ngồi.",
-          "description_en": "A high-angled sniper shot from crouching position."
+          "description_en": "A high-angled sniper shot from crouching position.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/214m.png"
+          ],
+          "hitbox_caption": "Frame 22 (Projectile)"
         },
         {
           "CHAR_MOVE": "Poi (High) (236L)",
@@ -4310,7 +4411,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Ném lựu đạn theo đường vòng cung, hất tung đối thủ (launch) khi trúng.",
-          "description_en": "An arced grenade toss that launches the opponent on hit."
+          "description_en": "An arced grenade toss that launches the opponent on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/236l.png"
+          ],
+          "hitbox_caption": "Frame 23 (Projectile)"
         },
         {
           "CHAR_MOVE": "Poi (Low) (236M)",
@@ -4327,7 +4432,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Lựu đạn lăn sát đất, hất tung đối thủ (launch) khi trúng.",
-          "description_en": "A low-traveling grenade roll that launches the opponent on hit."
+          "description_en": "A low-traveling grenade roll that launches the opponent on hit.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/236m.png"
+          ],
+          "hitbox_caption": "Frame 25 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bullet Rain (j.214L)",
@@ -4507,9 +4616,12 @@
           "description": "Botan xả hết cả kho vũ khí với tốc độ kinh hoàng.",
           "description_en": "Botan shoots through an entire arsenal of weapons with incredible speed.",
           "hitbox_urls": [
-            "/hitboxes/game/botan/214s.png"
+            "/hitboxes/game/botan/214s_1.png",
+            "/hitboxes/game/botan/214s_2.png",
+            "/hitboxes/game/botan/214s_3.png",
+            "/hitboxes/game/botan/214s_4.png"
           ],
-          "hitbox_caption": "Frame 10"
+          "hitbox_caption": "Frame 10, 25 (Projectile), 31 (Projectile), 34 (Projectile)"
         },
         {
           "CHAR_MOVE": "Get To Da Choppa! (236S)",
@@ -4673,9 +4785,10 @@
           "properties": "Projectile",
           "description": null,
           "hitbox_urls": [
-            "/hitboxes/game/aki/5h.png"
+            "/hitboxes/game/aki/5h_1.png",
+            "/hitboxes/game/aki/5h_2.png"
           ],
-          "hitbox_caption": "Frame 13"
+          "hitbox_caption": "Frame 13, 5 (Projectile)"
         },
         {
           "CHAR_MOVE": "5H – Mukiless",
@@ -4756,9 +4869,10 @@
           "properties": "Projectile, Head Invulnerability",
           "description": null,
           "hitbox_urls": [
-            "/hitboxes/game/aki/2h.png"
+            "/hitboxes/game/aki/2h_1.png",
+            "/hitboxes/game/aki/2h_2.png"
           ],
-          "hitbox_caption": "Frame 17"
+          "hitbox_caption": "Frame 17, 1 (Projectile)"
         },
         {
           "CHAR_MOVE": "2H – Mukiless",
@@ -4888,9 +5002,10 @@
           "hitbox_urls": [
             "/hitboxes/game/aki/3m_1.png",
             "/hitboxes/game/aki/3m_2.png",
-            "/hitboxes/game/aki/3m_3.png"
+            "/hitboxes/game/aki/3m_3.png",
+            "/hitboxes/game/aki/3m_4.png"
           ],
-          "hitbox_caption": "Frame 16, 18, 19"
+          "hitbox_caption": "Frame 16, 17, 18, 19"
         },
         {
           "CHAR_MOVE": "Twin Tail Hook (6M)",
@@ -4995,7 +5110,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Cú đấm bụng chớp nhoáng của MukiRose, đi được một khoảng vừa phải.",
-          "description_en": "A lightning-quick gut punch from MukiRose that travels a moderate distance."
+          "description_en": "A lightning-quick gut punch from MukiRose that travels a moderate distance.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/22l.png"
+          ],
+          "hitbox_caption": "Frame 12 (Projectile)"
         },
         {
           "CHAR_MOVE": "Muki Pound! (22M)",
@@ -5012,7 +5131,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Cú nện của MukiRose, trúng được đối thủ ở xa. Đòn này đỡ được cả khi block đứng lẫn block ngồi (Mid).",
-          "description_en": "A slam attack from MukiRose that can hit the opponent from far away. The opponent can block this attack while standing or crouching."
+          "description_en": "A slam attack from MukiRose that can hit the opponent from far away. The opponent can block this attack while standing or crouching.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/22m.png"
+          ],
+          "hitbox_caption": "Frame 5 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bad boy – Buffed (214L)",
@@ -5032,7 +5155,11 @@
           "description_en": "Fires a projectile that travels slightly diagonally upward.",
           "aliases": [
             "Good Boy – Buffed (214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214l-buffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bad boy (214L)",
@@ -5052,7 +5179,11 @@
           "description_en": "Fires a projectile that travels slightly diagonally upward.",
           "aliases": [
             "Good Boy – Unbuffed (214L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214l-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Naughty Boy – Buffed (214M)",
@@ -5072,7 +5203,11 @@
           "description_en": "Fires a fast projectile that travels diagonally upward.",
           "aliases": [
             "Bad Boy – Buffed (214M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214m-buffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Naughty Boy (214M)",
@@ -5092,7 +5227,11 @@
           "description_en": "Fires a fast projectile that travels diagonally upward.",
           "aliases": [
             "Bad Boy – Unbuffed (214M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214m-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Good Boy – Buffed (236L)",
@@ -5109,7 +5248,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Bắn projectile bay hơi chếch xuống.",
-          "description_en": "Fires a projectile that travels slightly diagonally downward."
+          "description_en": "Fires a projectile that travels slightly diagonally downward.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236l-buffed.png"
+          ],
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "Good Boy (236L)",
@@ -5129,7 +5272,11 @@
           "description_en": "Fires a projectile that travels slightly diagonally downward.",
           "aliases": [
             "Good Boy – Unbuffed (236L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236l-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 18 (Projectile)"
         },
         {
           "CHAR_MOVE": "Nice Boy – Buffed (236M)",
@@ -5149,7 +5296,11 @@
           "description_en": "Fires a fast projectile that travels diagonally downward.",
           "aliases": [
             "Bad Boy – Buffed (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236m-buffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Nice Boy (236M)",
@@ -5169,7 +5320,11 @@
           "description_en": "Fires a fast projectile that travels diagonally downward.",
           "aliases": [
             "Bad Boy – Unbuffed (236M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236m-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Going Down (j.S)",
@@ -5220,7 +5375,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Trận đánh hội đồng của MukiRose hất đối thủ lên. Tốt nhất để nối dài combo lấy thêm damage.",
-          "description_en": "A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage."
+          "description_en": "A beatdown from MukiRose that launches the opponent up. It's best used to extend combos for more damage.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/22h.png"
+          ],
+          "hitbox_caption": "Frame 1 (Projectile)"
         },
         {
           "CHAR_MOVE": "Ara Ara! – Buffed (214H)",
@@ -5240,7 +5399,11 @@
           "description_en": "Fires a delayed multi hit projectile that travels diagonally upward.",
           "aliases": [
             "Hey Baby! – Buffed (214H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214h-buffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Ara Ara! (214H)",
@@ -5260,7 +5423,11 @@
           "description_en": "Fires a delayed multi hit projectile that travels diagonally upward.",
           "aliases": [
             "Hey Baby! – Unbuffed (214H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/214h-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Hey Baby! – Buffed (236H)",
@@ -5277,7 +5444,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Bắn projectile nhiều hit bay thẳng về phía trước.",
-          "description_en": "Fires a multi-hit projectile that travels straight forward."
+          "description_en": "Fires a multi-hit projectile that travels straight forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236h-buffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Hey Baby! (236H)",
@@ -5297,7 +5468,11 @@
           "description_en": "Fires a multi-hit projectile that travels straight forward.",
           "aliases": [
             "Hey Baby! – Unbuffed (236H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/236h-unbuffed.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile)"
         },
         {
           "CHAR_MOVE": "Bottoms Up! (236S)",
@@ -5669,7 +5844,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Đặt bom đỏ, phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
-          "description_en": "Places a red bomb which explodes after a set period time or upon contact with the enemy."
+          "description_en": "Places a red bomb which explodes after a set period time or upon contact with the enemy.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/22l.png"
+          ],
+          "hitbox_caption": "Frame 19 (Projectile)"
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Blue) (22M)",
@@ -5686,7 +5865,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Đặt bom xanh, phát nổ sau một khoảng thời gian, không nổ khi chạm đối thủ.",
-          "description_en": "Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy."
+          "description_en": "Places a blue bomb which explodes after a set period of time, but not upon contact with the enemy.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/22m.png"
+          ],
+          "hitbox_caption": "Frame 19 (Projectile)"
         },
         {
           "CHAR_MOVE": "Great War Rocket! (Back) (214L)",
@@ -5703,7 +5886,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Vụ nổ đẩy Pekora bay ngược ra sau.",
-          "description_en": "An explosive that sends Pekora flying backward."
+          "description_en": "An explosive that sends Pekora flying backward.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/214l.png"
+          ],
+          "hitbox_caption": "Frame 19 (Projectile)"
         },
         {
           "CHAR_MOVE": "Great War Rocket! (Leap) (214M)",
@@ -5720,7 +5907,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Vụ nổ đẩy Pekora bay lên không.",
-          "description_en": "An explosive that sends Pekora flying into the air."
+          "description_en": "An explosive that sends Pekora flying into the air.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/214m.png"
+          ],
+          "hitbox_caption": "Frame 19 (Projectile)"
         },
         {
           "CHAR_MOVE": "Pekora Impact! (236L)",
@@ -5782,7 +5973,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Đặt bom đỏ khi đang rơi từ trên không. Phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
-          "description_en": "Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy."
+          "description_en": "Places a red bomb while descending from the air. It explodes after a set period of time or upon contact with the enemy.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/js.png"
+          ],
+          "hitbox_caption": "Frame 25 (Projectile)"
         },
         {
           "CHAR_MOVE": "Genius Soccer Volley (22H)",
@@ -5801,9 +5996,11 @@
           "description": "Đòn bom hai mũi: phóng bom đỏ nổ khi chạm thẳng về phía trước và bom xanh hẹn giờ theo đường vòng cung lên trên.",
           "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc.",
           "hitbox_urls": [
-            "/hitboxes/game/pekora/22h.png"
+            "/hitboxes/game/pekora/22h_1.png",
+            "/hitboxes/game/pekora/22h_2.png",
+            "/hitboxes/game/pekora/22h_3.png"
           ],
-          "hitbox_caption": "Frame 17"
+          "hitbox_caption": "Frame 17, 17 (Projectile), 19 (Projectile)"
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -5820,7 +6017,14 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Tràng cười sảng khoái triệu hồi 4 projectile mũi tên phát nổ liên tiếp.",
-          "description_en": "A hearty laugh that summons four exploding arrow projectiles in sequence."
+          "description_en": "A hearty laugh that summons four exploding arrow projectiles in sequence.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/22s_1.png",
+            "/hitboxes/game/pekora/22s_2.png",
+            "/hitboxes/game/pekora/22s_3.png",
+            "/hitboxes/game/pekora/22s_4.png"
+          ],
+          "hitbox_caption": "Frame 15 (Projectile), 30 (Projectile), 46 (Projectile), 60 (Projectile)"
         },
         {
           "CHAR_MOVE": "Great War Mortar! (214H)",
@@ -5837,7 +6041,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Súng cối đặt cố định, định kỳ bắn đạn nổ tự dẫn theo đường vòng cung.",
-          "description_en": "A stationary mortar that periodically fires homing explosives in an arc."
+          "description_en": "A stationary mortar that periodically fires homing explosives in an arc.",
+          "hitbox_urls": [
+            "/hitboxes/game/pekora/214h.png"
+          ],
+          "hitbox_caption": "Frame 30 (Projectile)"
         },
         {
           "CHAR_MOVE": "Flash Punch - Eightfold Barrage (236H)",
@@ -6340,7 +6548,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile hư không bay về phía trước để kiểm soát mặt đất.",
-          "description_en": "A forward moving void projectile that controls ground space."
+          "description_en": "A forward moving void projectile that controls ground space.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/4-6l.png"
+          ],
+          "hitbox_caption": "Frame 17 (Projectile)"
         },
         {
           "CHAR_MOVE": "AO-ter God Blast (Fast) ([4]6M)",
@@ -6357,7 +6569,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile hư không nhanh, bay về phía trước để kiểm soát mặt đất.",
-          "description_en": "A swift, forward moving void projectile that controls ground space."
+          "description_en": "A swift, forward moving void projectile that controls ground space.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/4-6m.png"
+          ],
+          "hitbox_caption": "Frame 13 (Projectile)"
         },
         {
           "CHAR_MOVE": "The Art of Wah (Light) (214L)",
@@ -6463,7 +6679,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Projectile hư không nhanh, nhiều hit, đè được các projectile 1 hit.",
-          "description_en": "A swift, multi-hit void projectile that overpowers single-hit projectiles."
+          "description_en": "A swift, multi-hit void projectile that overpowers single-hit projectiles.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/4-6h.png"
+          ],
+          "hitbox_caption": "Frame 13 (Projectile)"
         },
         {
           "CHAR_MOVE": "Two much to Tako-bout (22S)",
@@ -6524,7 +6744,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Các Ancient Ones nhốt đối thủ vào chiều không gian hư vô, gây sát thương tinh thần khủng khiếp.",
-          "description_en": "The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage."
+          "description_en": "The Ancient Ones trap the opponent in a void-like dimension, dealing immense emotional damage.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/236s.png"
+          ],
+          "hitbox_caption": "Frame 1 (Projectile)"
         },
         {
           "CHAR_MOVE": "Throw (5G/4G)",
@@ -6881,7 +7105,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Tiếng hét loa phát sóng xung kích chạy dọc mặt đất chói tai.",
-          "description_en": "A megaphone shout that emits a deafening ground shockwave."
+          "description_en": "A megaphone shout that emits a deafening ground shockwave.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/236l.png"
+          ],
+          "hitbox_caption": "Frame 20 (Projectile)"
         },
         {
           "CHAR_MOVE": "RadiOllie! (Ring) (236M)",
@@ -6898,7 +7126,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Tiếng hét loa phát sóng xung kích vàng, trúng sau một nhịp ngắn.",
-          "description_en": "A megaphone shout that emits a yellow shockwave which hits after a short delay."
+          "description_en": "A megaphone shout that emits a yellow shockwave which hits after a short delay.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/236m.png"
+          ],
+          "hitbox_caption": "Frame 20 (Projectile)"
         },
         {
           "CHAR_MOVE": "Superchat Hug (236G)",
@@ -7042,7 +7274,11 @@
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Tiếng hét loa lớn phát sóng xung kích tím, đánh 3 hit.",
-          "description_en": "A loud megaphone shout that emits a purple shockwave which hits three times."
+          "description_en": "A loud megaphone shout that emits a purple shockwave which hits three times.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/236h.png"
+          ],
+          "hitbox_caption": "Frame 5 (Projectile)"
         },
         {
           "CHAR_MOVE": "CHECKMATE!! (j.214H)",
