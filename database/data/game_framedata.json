@@ -1112,6 +1112,23 @@
           "hitbox_caption": "Frame 6, 11, 16"
         },
         {
+          "CHAR_MOVE": "Doggy Dash (22S)",
+          "input": "22S",
+          "name": "Doggy Dash",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A low-traveling command dash that moves Korone forward.",
+          "description_en": "A low-traveling command dash that moves Korone forward."
+        },
+        {
           "CHAR_MOVE": "DOOG (Short) (214L)",
           "input": "214L",
           "name": "DOOG (Short)",
@@ -1252,7 +1269,7 @@
           "input": "214H",
           "name": "DOOG ETERNAL",
           "move_type": "star_special",
-          "DAMAGE": "60(5x8, 20)",
+          "DAMAGE": "100(5x16, 20)",
           "START_UP": 4,
           "ACTIVE": 28,
           "RECOVERY": 28,
@@ -1757,9 +1774,9 @@
           "description": "Mìn âm nhạc Sora đặt ở giữa màn hình. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
           "description_en": "A musical mine that Sora sets at midscreen. Perform it again while the mine is out to manually detonate it.",
           "hitbox_urls": [
-            "/hitboxes/game/sora/214l-set-mine.png"
+            "/hitboxes/game/sora/214l-set-mine_2.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile)"
+          "hitbox_caption": "Frame 11 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Re:Play (Traveling) (214M)",
@@ -1782,9 +1799,9 @@
           "description": "Mìn âm nhạc liên tục di chuyển về phía trước. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
           "description_en": "A musical mine that moves forward continuously. Perform it again while the mine is out to manually detonate it.",
           "hitbox_urls": [
-            "/hitboxes/game/sora/214m-set-mine.png"
+            "/hitboxes/game/sora/214m-set-mine_2.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile)"
+          "hitbox_caption": "Frame 11 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "On Stage! (Low) (236L)",
@@ -1827,6 +1844,43 @@
             "/hitboxes/game/sora/236m.png"
           ],
           "hitbox_caption": "Frame 15 (Projectile)"
+        },
+        {
+          "CHAR_MOVE": "Sky:Play (j.214L)",
+          "input": "j.214L",
+          "name": "Sky:Play",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall.",
+          "description_en": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall."
+        },
+        {
+          "CHAR_MOVE": "Sky:Play (Traveling) (j.214M)",
+          "input": "j.214M",
+          "name": "Sky:Play (Traveling)",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Sora can detonate a traveling musical mine. If this mine is not present, performing the move will cause Sora to fall.",
+          "description_en": "Sora can detonate a traveling musical mine. If this mine is not present, performing the move will cause Sora to fall.",
+          "aliases": [
+            "j.214M"
+          ]
         },
         {
           "CHAR_MOVE": "A-nnotations! (22H)",
@@ -1888,9 +1942,10 @@
           "description": "Mìn âm nhạc bay nhanh từ cây đàn piano của Sora, nổ khi chạm.",
           "description_en": "A fast-flying musical mine from Sora's piano that detonates on contact.",
           "hitbox_urls": [
-            "/hitboxes/game/sora/214h.png"
+            "/hitboxes/game/sora/214h_1.png",
+            "/hitboxes/game/sora/214h_2.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile)"
+          "hitbox_caption": "Frame 11 (Projectile, đang bay), 11 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Parallel Time (236H)",
@@ -3053,7 +3108,7 @@
           "name": "Stellar Medley (Close)",
           "move_type": "special",
           "DAMAGE": "23x3",
-          "START_UP": 48,
+          "START_UP": 49,
           "ACTIVE": null,
           "RECOVERY": 27,
           "ADV_ON_BLOCK": null,
@@ -3066,7 +3121,7 @@
           "hitbox_urls": [
             "/hitboxes/game/suisei/214l-lv2.png"
           ],
-          "hitbox_caption": "Frame 48 (Projectile)"
+          "hitbox_caption": "Frame 49 (Projectile)"
         },
         {
           "CHAR_MOVE": "Stellar Medley (Close) – Lv3 (214L)",
@@ -3074,7 +3129,7 @@
           "name": "Stellar Medley (Close)",
           "move_type": "special",
           "DAMAGE": "22x5",
-          "START_UP": 77,
+          "START_UP": 78,
           "ACTIVE": null,
           "RECOVERY": 13,
           "ADV_ON_BLOCK": null,
@@ -3087,7 +3142,7 @@
           "hitbox_urls": [
             "/hitboxes/game/suisei/214l-lv3.png"
           ],
-          "hitbox_caption": "Frame 77 (Projectile)"
+          "hitbox_caption": "Frame 78 (Projectile)"
         },
         {
           "CHAR_MOVE": "Stellar Medley (Close) (214L)",
@@ -3116,7 +3171,7 @@
           "name": "Stellar Medley (Far)",
           "move_type": "special",
           "DAMAGE": "23x3",
-          "START_UP": 48,
+          "START_UP": 49,
           "ACTIVE": null,
           "RECOVERY": 27,
           "ADV_ON_BLOCK": null,
@@ -3129,7 +3184,7 @@
           "hitbox_urls": [
             "/hitboxes/game/suisei/214m-lv2.png"
           ],
-          "hitbox_caption": "Frame 48 (Projectile)"
+          "hitbox_caption": "Frame 49 (Projectile)"
         },
         {
           "CHAR_MOVE": "Stellar Medley (Far) – Lv3 (214M)",
@@ -3137,7 +3192,7 @@
           "name": "Stellar Medley (Far)",
           "move_type": "special",
           "DAMAGE": "23x5",
-          "START_UP": 77,
+          "START_UP": 78,
           "ACTIVE": null,
           "RECOVERY": 13,
           "ADV_ON_BLOCK": null,
@@ -3150,7 +3205,7 @@
           "hitbox_urls": [
             "/hitboxes/game/suisei/214m-lv3.png"
           ],
-          "hitbox_caption": "Frame 77 (Projectile)"
+          "hitbox_caption": "Frame 78 (Projectile)"
         },
         {
           "CHAR_MOVE": "Stellar Medley (Far) (214M)",
@@ -3280,6 +3335,31 @@
             "/hitboxes/game/suisei/22h.png"
           ],
           "hitbox_caption": "Frame 21"
+        },
+        {
+          "CHAR_MOVE": "Selfish of a Rough Stone (22S)",
+          "input": "22S (Comet)",
+          "aliases": [
+            "Comet",
+            "Selfish of a Rough Stone – Comet (22S)"
+          ],
+          "name": "Selfish of a Rough Stone",
+          "move_type": "star_special",
+          "DAMAGE": "250((5, 45)x5)",
+          "START_UP": 284,
+          "ACTIVE": null,
+          "RECOVERY": 42,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": "Launch",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Projectile",
+          "description": "A three-stage aura charge that accelerates Suisei's Super Chat gain. After three pulses, Suisei summons a powerful comet storm. If Suisei interrupts the animation by moving forward or backward, she will retain her current charge level.",
+          "description_en": "A three-stage aura charge that accelerates Suisei's Super Chat gain. After three pulses, Suisei summons a powerful comet storm. If Suisei interrupts the animation by moving forward or backward, she will retain her current charge level.",
+          "hitbox_urls": [
+            "/hitboxes/game/suisei/22s-comet.png"
+          ],
+          "hitbox_caption": "Frame 248 (Projectile)"
         },
         {
           "CHAR_MOVE": "STELLAR into the GALAXY (214H)",
@@ -3736,6 +3816,23 @@
           ]
         },
         {
+          "CHAR_MOVE": "Wide Coco (22S)",
+          "input": "22S",
+          "name": "Wide Coco",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "10~13 Projectile",
+          "properties": "Projectile Invulnerability",
+          "description": "Oi, oi, oi...",
+          "description_en": "Oi, oi, oi..."
+        },
+        {
           "CHAR_MOVE": "Plug-In Type AsaCoco (22G)",
           "input": "22G",
           "name": "Plug-In Type AsaCoco",
@@ -3758,6 +3855,30 @@
             "/hitboxes/game/coco/22g.png"
           ],
           "hitbox_caption": "Frame 11"
+        },
+        {
+          "CHAR_MOVE": "Acrobatic Array (236[L])",
+          "input": "236[L]",
+          "name": "Acrobatic Array",
+          "move_type": "special",
+          "DAMAGE": 160,
+          "START_UP": 45,
+          "ACTIVE": 2,
+          "RECOVERY": 60,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": "Throw",
+          "INVULNERABILITY": "41~46 Grab",
+          "properties": "Command Grab, Grab Invulnerability",
+          "description": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "aliases": [
+            "Acrobatic Array – Charged (236L)"
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236-l.png"
+          ],
+          "hitbox_caption": "Frame 45"
         },
         {
           "CHAR_MOVE": "Verbal Roasting (Orange) (214L)",
@@ -3823,6 +3944,23 @@
           "hitbox_caption": "Frame 5"
         },
         {
+          "CHAR_MOVE": "Acrobatic Array (236L)",
+          "input": "236L",
+          "name": "Acrobatic Array",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab."
+        },
+        {
           "CHAR_MOVE": "Arc-haic Assault (236M)",
           "input": "236M",
           "name": "Arc-haic Assault",
@@ -3863,6 +4001,23 @@
             "/hitboxes/game/coco/236g.png"
           ],
           "hitbox_caption": "Frame 4"
+        },
+        {
+          "CHAR_MOVE": "Dragon Glide (j.S)",
+          "input": "j.S",
+          "name": "Dragon Glide",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A dash that allows Coco to soar a set distance in the air.",
+          "description_en": "A dash that allows Coco to soar a set distance in the air."
         },
         {
           "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
@@ -4431,6 +4586,23 @@
           "hitbox_caption": "Frame 17 (Projectile)"
         },
         {
+          "CHAR_MOVE": "Lioness Leap (22M)",
+          "input": "22M",
+          "name": "Lioness Leap",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+        },
+        {
           "CHAR_MOVE": "Lioness Leap (22M~M)",
           "input": "22M (Flip Strike Follow-up)",
           "aliases": [
@@ -4539,9 +4711,10 @@
           "description": "Ném lựu đạn theo đường vòng cung, hất tung đối thủ (launch) khi trúng.",
           "description_en": "An arced grenade toss that launches the opponent on hit.",
           "hitbox_urls": [
-            "/hitboxes/game/botan/236l.png"
+            "/hitboxes/game/botan/236l_1.png",
+            "/hitboxes/game/botan/236l_2.png"
           ],
-          "hitbox_caption": "Frame 23 (Projectile)"
+          "hitbox_caption": "Frame 23 (Projectile, đang bay), 23 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Poi (Low) (236M)",
@@ -4560,16 +4733,17 @@
           "description": "Lựu đạn lăn sát đất, hất tung đối thủ (launch) khi trúng.",
           "description_en": "A low-traveling grenade roll that launches the opponent on hit.",
           "hitbox_urls": [
-            "/hitboxes/game/botan/236m.png"
+            "/hitboxes/game/botan/236m_1.png",
+            "/hitboxes/game/botan/236m_2.png"
           ],
-          "hitbox_caption": "Frame 25 (Projectile)"
+          "hitbox_caption": "Frame 25 (Projectile, đang bay), 25 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Bullet Rain (j.214L)",
           "input": "j.214L",
           "name": "Bullet Rain",
           "move_type": "special",
-          "DAMAGE": 16,
+          "DAMAGE": "16x6",
           "START_UP": 13,
           "ACTIVE": 30,
           "RECOVERY": 14,
@@ -4605,6 +4779,23 @@
             "/hitboxes/game/botan/j236l.png"
           ],
           "hitbox_caption": "Frame 16"
+        },
+        {
+          "CHAR_MOVE": "Lightning Leap (22H)",
+          "input": "22H",
+          "name": "Lightning Leap",
+          "move_type": "star_special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~M)",
@@ -5264,6 +5455,23 @@
           "hitbox_caption": "Frame 5 (Projectile)"
         },
         {
+          "CHAR_MOVE": "Hypnotic Hips (22S)",
+          "input": "22S",
+          "name": "Hypnotic Hips",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A sultry belly dance that powers up Aki's light beam projectiles next three times.",
+          "description_en": "A sultry belly dance that powers up Aki's light beam projectiles next three times."
+        },
+        {
           "CHAR_MOVE": "Bad boy – Buffed (214L)",
           "input": "214L (buffed)",
           "name": "Good Boy",
@@ -5283,9 +5491,9 @@
             "Good Boy – Buffed (214L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214l-buffed.png"
+            "/hitboxes/game/aki/214l-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Bad boy (214L)",
@@ -5307,9 +5515,9 @@
             "Good Boy – Unbuffed (214L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214l-unbuffed.png"
+            "/hitboxes/game/aki/214l-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Naughty Boy – Buffed (214M)",
@@ -5331,9 +5539,9 @@
             "Bad Boy – Buffed (214M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214m-buffed.png"
+            "/hitboxes/game/aki/214m-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Naughty Boy (214M)",
@@ -5355,9 +5563,9 @@
             "Bad Boy – Unbuffed (214M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214m-unbuffed.png"
+            "/hitboxes/game/aki/214m-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Good Boy – Buffed (236L)",
@@ -5376,9 +5584,9 @@
           "description": "Bắn projectile bay hơi chếch xuống.",
           "description_en": "Fires a projectile that travels slightly diagonally downward.",
           "hitbox_urls": [
-            "/hitboxes/game/aki/236l-buffed.png"
+            "/hitboxes/game/aki/236l-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 18 (Projectile)"
+          "hitbox_caption": "Frame 18 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Good Boy (236L)",
@@ -5400,9 +5608,9 @@
             "Good Boy – Unbuffed (236L)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236l-unbuffed.png"
+            "/hitboxes/game/aki/236l-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 18 (Projectile)"
+          "hitbox_caption": "Frame 18 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Nice Boy – Buffed (236M)",
@@ -5424,9 +5632,9 @@
             "Bad Boy – Buffed (236M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236m-buffed.png"
+            "/hitboxes/game/aki/236m-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Nice Boy (236M)",
@@ -5448,9 +5656,9 @@
             "Bad Boy – Unbuffed (236M)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236m-unbuffed.png"
+            "/hitboxes/game/aki/236m-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Going Down (j.S)",
@@ -5527,9 +5735,9 @@
             "Hey Baby! – Buffed (214H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214h-buffed.png"
+            "/hitboxes/game/aki/214h-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Ara Ara! (214H)",
@@ -5551,9 +5759,9 @@
             "Hey Baby! – Unbuffed (214H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/214h-unbuffed.png"
+            "/hitboxes/game/aki/214h-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Hey Baby! – Buffed (236H)",
@@ -5572,9 +5780,9 @@
           "description": "Bắn projectile nhiều hit bay thẳng về phía trước.",
           "description_en": "Fires a multi-hit projectile that travels straight forward.",
           "hitbox_urls": [
-            "/hitboxes/game/aki/236h-buffed.png"
+            "/hitboxes/game/aki/236h-buffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Hey Baby! (236H)",
@@ -5596,9 +5804,9 @@
             "Hey Baby! – Unbuffed (236H)"
           ],
           "hitbox_urls": [
-            "/hitboxes/game/aki/236h-unbuffed.png"
+            "/hitboxes/game/aki/236h-unbuffed_2.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile)"
+          "hitbox_caption": "Frame 15 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "Bottoms Up! (236S)",
@@ -6123,10 +6331,11 @@
           "description_en": "A two-pronged bomb attack. Sends a red contact-based explosive straight ahead as well as a blue timed explosive in an upward arc.",
           "hitbox_urls": [
             "/hitboxes/game/pekora/22h_1.png",
-            "/hitboxes/game/pekora/22h_2.png",
-            "/hitboxes/game/pekora/22h_3.png"
+            "/hitboxes/game/pekora/22h_3.png",
+            "/hitboxes/game/pekora/22h_4.png",
+            "/hitboxes/game/pekora/22h_5.png"
           ],
-          "hitbox_caption": "Frame 17, 17 (Projectile), 19 (Projectile)"
+          "hitbox_caption": "Frame 17, 17 (Projectile, khi nổ/trúng), 19 (Projectile, đang bay), 19 (Projectile, khi nổ/trúng)"
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -7162,6 +7371,50 @@
           "hitbox_caption": "Frame 12"
         },
         {
+          "CHAR_MOVE": "Corpse Hopping! (Forward) (22[L])",
+          "input": "22[L]",
+          "name": "Corpse Hopping! (Forward)",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": 2,
+          "ACTIVE": null,
+          "RECOVERY": 73,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": "Projectile",
+          "description": "Cú nhảy tới nhanh, có thể Cross-up đối thủ. Giữ nút tấn công để nhảy xa hơn, cho phép Ollie hành động trên không.",
+          "description_en": "A quick hop forward that can cross up the opponent. Holding down the attack button will extend the jump, allowing Ollie to act in the air.",
+          "aliases": [
+            "Corpse Hopping! (Forward) – Charged (22L)"
+          ]
+        },
+        {
+          "CHAR_MOVE": "Braaains! (Charged) (214[M])",
+          "input": "214[M]",
+          "name": "Braaains! (Charged)",
+          "move_type": "special",
+          "DAMAGE": 80,
+          "START_UP": 33,
+          "ACTIVE": 11,
+          "RECOVERY": 22,
+          "ADV_ON_BLOCK": -13,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Armor (3 hit)",
+          "description": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "description_en": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "aliases": [
+            "Braaains! (Charged) – Charged (214M)"
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/214-m.png"
+          ],
+          "hitbox_caption": "Frame 33"
+        },
+        {
           "CHAR_MOVE": "Corpse Hopping! (Forward) (22L)",
           "input": "22L",
           "name": "Corpse Hopping! (Forward)",
@@ -7215,6 +7468,27 @@
             "/hitboxes/game/ollie/214l.png"
           ],
           "hitbox_caption": "Frame 10"
+        },
+        {
+          "CHAR_MOVE": "Braaains! (Charged) (214M)",
+          "input": "214M",
+          "name": "Braaains! (Charged)",
+          "move_type": "special",
+          "DAMAGE": 70,
+          "START_UP": 15,
+          "ACTIVE": 11,
+          "RECOVERY": 22,
+          "ADV_ON_BLOCK": -15,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Armor (3 hit)",
+          "description": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "description_en": "An armored charge forward. Holding down the attack button to extend the armor time.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/214m.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "RadiOllie! (Shockwave) (236L)",
@@ -7282,6 +7556,23 @@
           "hitbox_caption": "Frame 7"
         },
         {
+          "CHAR_MOVE": "Falling for You! (j.2S)",
+          "input": "j.2S",
+          "name": "Falling for You!",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": 0,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground.",
+          "description_en": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground."
+        },
+        {
           "CHAR_MOVE": "Check Please! (Knight) (j.214L)",
           "input": "j.214L",
           "name": "Check Please! (Knight)",
@@ -7325,6 +7616,26 @@
           "hitbox_caption": "Frame 10"
         },
         {
+          "CHAR_MOVE": "GRAVE DANGER!! (22[H])",
+          "input": "22[H]",
+          "name": "GRAVE DANGER!!",
+          "move_type": "star_special",
+          "DAMAGE": null,
+          "START_UP": 24,
+          "ACTIVE": null,
+          "RECOVERY": 29,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": "Projectile",
+          "description": "Dịch chuyển đào đất. Giữ nút để Ollie Cross-up đối thủ.",
+          "description_en": "A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent.",
+          "aliases": [
+            "GRAVE DANGER!! – Charged (22H)"
+          ]
+        },
+        {
           "CHAR_MOVE": "GRAVE DANGER!! (22H)",
           "input": "22H",
           "name": "GRAVE DANGER!!",
@@ -7346,7 +7657,7 @@
           "input": "22S",
           "name": "CHARGE RIFLE!!",
           "move_type": "star_special",
-          "DAMAGE": "126(6, 120)",
+          "DAMAGE": "174(6x9, 120)",
           "START_UP": 15,
           "ACTIVE": 48,
           "RECOVERY": 18,
@@ -7895,6 +8206,27 @@
           "hitbox_caption": "Frame 17"
         },
         {
+          "CHAR_MOVE": "Gadget Mode: Activate (c.22S)",
+          "input": "22S (Enter Stance)",
+          "aliases": [
+            "EnterStance",
+            "Chemistry Mode: Catalyze – Enter Stance (22S)"
+          ],
+          "name": "Chemistry Mode: Catalyze",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Switches to Chemistry mode.",
+          "description_en": "Switches to Chemistry mode."
+        },
+        {
           "CHAR_MOVE": "Koyo-Jet (Vertical) (c.214L)",
           "input": "214L (Defense)",
           "name": "Koyo-Copter (Vertical)",
@@ -7994,6 +8326,27 @@
           "hitbox_caption": "Frame 11"
         },
         {
+          "CHAR_MOVE": "Chemistry Mode: Catalyze (g.22S)",
+          "input": "22S (Leave Stance)",
+          "aliases": [
+            "LeaveStance",
+            "Chemistry Mode: Catalyze – Leave Stance (22S)"
+          ],
+          "name": "Chemistry Mode: Catalyze",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "Switches to Chemistry mode.",
+          "description_en": "Switches to Chemistry mode."
+        },
+        {
           "CHAR_MOVE": "Koyo-Copter (Vertical) (g.214L)",
           "input": "214L (Offense)",
           "name": "Koyo-Copter (Vertical)",
@@ -8089,6 +8442,48 @@
             "/hitboxes/game/koyori/236m-offense.png"
           ],
           "hitbox_caption": "Frame 19"
+        },
+        {
+          "CHAR_MOVE": "One Giant Leap for Koyo-kind (j.c.214L)",
+          "input": "j.214L (Glide) (Defense)",
+          "aliases": [
+            "Glide",
+            "One Giant Leap for Koyo-kind – Glide, Defense (j.214L)"
+          ],
+          "name": "One Giant Leap for Koyo-kind",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": 3,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A jetpack burst that acts like a midair jump",
+          "description_en": "A jetpack burst that acts like a midair jump"
+        },
+        {
+          "CHAR_MOVE": "One Giant Leap for Koyo-kind (j.g.214L)",
+          "input": "j.214L (Glide) (Offense)",
+          "aliases": [
+            "Glide",
+            "One Giant Leap for Koyo-kind – Glide, Offense (j.214L)"
+          ],
+          "name": "One Giant Leap for Koyo-kind",
+          "move_type": "special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": 3,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A jetpack burst that acts like a midair jump",
+          "description_en": "A jetpack burst that acts like a midair jump"
         },
         {
           "CHAR_MOVE": "Super Koyo Blast-Off! (c.214H)",
@@ -8502,6 +8897,54 @@
           "hitbox_caption": "Frame 16"
         },
         {
+          "CHAR_MOVE": "Tōmatō Slice (Horizontal) (214[L])",
+          "input": "214[L]",
+          "name": "Tōmatō Slice (Horizontal)",
+          "move_type": "special",
+          "DAMAGE": "50x3",
+          "START_UP": 47,
+          "ACTIVE": 6,
+          "RECOVERY": 35,
+          "ADV_ON_BLOCK": 1,
+          "ADV_ON_HIT": "+9",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "aliases": [
+            "Tōmatō Slice (Horizontal) – Charged (214L)"
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/214-l.png"
+          ],
+          "hitbox_caption": "Frame 47"
+        },
+        {
+          "CHAR_MOVE": "Tōmatō Slice (Vertical) (214[M])",
+          "input": "214[M]",
+          "name": "Tōmatō Slice (Vertical)",
+          "move_type": "special",
+          "DAMAGE": "58x3",
+          "START_UP": 47,
+          "ACTIVE": 4,
+          "RECOVERY": 17,
+          "ADV_ON_BLOCK": 1,
+          "ADV_ON_HIT": "SKD",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": "Air Unblockable",
+          "description": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "aliases": [
+            "Tōmatō Slice (Vertical) – Charged (214M)"
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/214-m.png"
+          ],
+          "hitbox_caption": "Frame 47"
+        },
+        {
           "CHAR_MOVE": "Get Beeped! (Fast) (22L)",
           "input": "22L",
           "name": "Get Beeped! (Fast)",
@@ -8545,11 +8988,11 @@
         },
         {
           "CHAR_MOVE": "Tōmatō Slice (Horizontal) (214L)",
-          "input": "236L (release)",
-          "name": "Kira Kira Rush",
+          "input": "214L",
+          "name": "Tōmatō Slice (Horizontal)",
           "move_type": "special",
-          "DAMAGE": 33,
-          "START_UP": 7,
+          "DAMAGE": "33x3",
+          "START_UP": 18,
           "ACTIVE": 4,
           "RECOVERY": 32,
           "ADV_ON_BLOCK": -14,
@@ -8557,23 +9000,20 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A short tackle that armors through projectiles and pops up opponents on hit.",
-          "aliases": [
-            "Kira Kira Rush – Release (236L)"
-          ],
+          "description": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A long multi-hit slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
-            "/hitboxes/game/bijou/236l-release.png"
+            "/hitboxes/game/bijou/214l.png"
           ],
-          "hitbox_caption": "Frame 7"
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Tōmatō Slice (Vertical) (214M)",
-          "input": "236M (release)",
-          "name": "Kira Kira Rush (Shield)",
+          "input": "214M",
+          "name": "Tōmatō Slice (Vertical)",
           "move_type": "special",
-          "DAMAGE": 26,
-          "START_UP": 7,
+          "DAMAGE": "26x3",
+          "START_UP": 14,
           "ACTIVE": 4,
           "RECOVERY": 21,
           "ADV_ON_BLOCK": -3,
@@ -8581,15 +9021,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Cú húc ngắn, chậm, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A slow, short tackle that armors through strikes and pops up opponents on hit.",
-          "aliases": [
-            "Kira Kira Rush (Shield) – Release (236M)"
-          ],
+          "description": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A long anti-air slash that can absorb hits for a brief period while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
-            "/hitboxes/game/bijou/236m-release.png"
+            "/hitboxes/game/bijou/214m.png"
           ],
-          "hitbox_caption": "Frame 7"
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Kira Kira Rush (236L)",
@@ -8656,6 +9093,30 @@
           "hitbox_caption": "Frame 22, 91"
         },
         {
+          "CHAR_MOVE": "I am the Stone that is Approaching (214[H])",
+          "input": "214[H]",
+          "name": "I am the Stone that is Approaching",
+          "move_type": "star_special",
+          "DAMAGE": "67x3",
+          "START_UP": 47,
+          "ACTIVE": 5,
+          "RECOVERY": 16,
+          "ADV_ON_BLOCK": 19,
+          "ADV_ON_HIT": "+154",
+          "guard": "Mid",
+          "INVULNERABILITY": "None",
+          "properties": null,
+          "description": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
+          "aliases": [
+            "I am the Stone that is Approaching – Charged (214H)"
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/bijou/214-h.png"
+          ],
+          "hitbox_caption": "Frame 47"
+        },
+        {
           "CHAR_MOVE": "Bububabu Bash! (22H)",
           "input": "22H",
           "name": "Bububabu Bash!",
@@ -8677,6 +9138,23 @@
             "/hitboxes/game/bijou/22h_3.png"
           ],
           "hitbox_caption": "Frame 17, 28, 37"
+        },
+        {
+          "CHAR_MOVE": "Biboo Tax (22S)",
+          "input": "22S",
+          "name": "Biboo Tax",
+          "move_type": "star_special",
+          "DAMAGE": null,
+          "START_UP": null,
+          "ACTIVE": null,
+          "RECOVERY": null,
+          "ADV_ON_BLOCK": null,
+          "ADV_ON_HIT": null,
+          "guard": null,
+          "INVULNERABILITY": "None",
+          "properties": "Armor",
+          "description": "Bijou tung điệu nhảy brainrot có Armor, mỗi lần đỡ được đòn sẽ hút superchat meter của đối thủ. Giữ nút để kéo dài điệu nhảy, thả nút sau khi đã đỡ đòn để phản công.",
+          "description_en": "Bijou busts out an Armored brainrot dance that drains the opponent’s superchats upon absorbing hits. Extend the dance duration by holding the input and unleash a counterattack by letting go of the input after absorbing damage."
         },
         {
           "CHAR_MOVE": "Biboo Tax (22S)",
@@ -8704,11 +9182,11 @@
         },
         {
           "CHAR_MOVE": "I am the Stone that is Approaching (214H)",
-          "input": "236H (release)",
-          "name": "Jlistening Kira Kira Rush",
+          "input": "214H",
+          "name": "I am the Stone that is Approaching",
           "move_type": "star_special",
-          "DAMAGE": 42,
-          "START_UP": 7,
+          "DAMAGE": "42x3",
+          "START_UP": 18,
           "ACTIVE": 4,
           "RECOVERY": 17,
           "ADV_ON_BLOCK": -7,
@@ -8716,15 +9194,12 @@
           "guard": "Mid",
           "INVULNERABILITY": "None",
           "properties": null,
-          "description": "Cú húc tầm xa, nhanh, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
-          "description_en": "A fast, long-ranged tackle that armors through strikes and pops opponents up on hit.",
-          "aliases": [
-            "Jlistening Kira Kira Rush – Release (236H)"
-          ],
+          "description": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
+          "description_en": "A multi-hit slash that wallbounces at the corner and absorbs hits while the input is held. This slash becomes greatly empowered when fully charged.",
           "hitbox_urls": [
-            "/hitboxes/game/bijou/236h-release.png"
+            "/hitboxes/game/bijou/214h.png"
           ],
-          "hitbox_caption": "Frame 7"
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Jlistening Kira Kira Rush (236H)",

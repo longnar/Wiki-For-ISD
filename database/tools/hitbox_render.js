@@ -478,6 +478,13 @@ function createRenderer(assetsDirs) {
       };
       // frame hitbox đầu mà vật chưa có sprite (vd Muki frame 0) -> lấy frame gần nhất có cả sprite lẫn hitbox
       let cur = at(s.frame);
+      // ảnh đạn đang bay (ownOnly): frame đầu tiên đạn có hitbox của chính nó (kể cả hitbox 0 damage kích nổ)
+      if (s.ownOnly && !cur.sc.boxes.some((x) => x.kind === 'hit')) {
+        for (let fr = s.frame + 1; fr <= s.frame + 60; fr++) {
+          const c = at(fr);
+          if (c.sc.layers.length && c.sc.boxes.some((x) => x.kind === 'hit')) { cur = c; break; }
+        }
+      }
       for (let fr = s.frame + 1; !cur.sc.layers.length && fr <= s.frame + 10; fr++) {
         const c = at(fr);
         if (c.sc.layers.length && c.sc.boxes.some((x) => x.kind === 'hit')) cur = c;
@@ -513,6 +520,7 @@ function createRenderer(assetsDirs) {
       }
     }
     if (!any) return false;
+    if (opts.dryRun) return true; // chỉ kiểm tra có hitbox để vẽ
     return renderParts(opts.keepPlace ? parts : { ...parts, movable, avoid: body }, outFile);
   }
 
