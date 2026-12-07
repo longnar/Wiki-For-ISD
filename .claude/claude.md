@@ -133,6 +133,10 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Đạn nhiều hit: số hit = min(`maxNumberOfHits`, `durability`) (BaseProjectile.cs trừ 1 durability mỗi lần trúng),
   damage từng hit theo list `damage`/`hitStunFrames` của đạn (UpdateProjectileHitboxProps); ngoại lệ ở `PROJ_HITS`.
   Hitbox đánh nhiều lần (Hitbox.cs): số hit = min(`maxNumberOfHits`, (end−start)/`framesUntilMultiHitRefreshes` + 1).
+  Hitbox nhiều hit đổi `damage`/`maxNumberOfHits` giữa lúc active → tách đoạn (Botan 236S cutscene 5x5, 8x11).
+  Super: cộng damage đoạn cinematic theo `transitionOnHitConfirmName` rồi `transitionOnMoveCompletionName` (chỉ vào
+  state cinematic: confirm/cutscene/`*_ult_N`/`*ultimate_follow*`), kết quả khi trúng lấy theo hit cuối của cinematic.
+  Chiêu không đánh: `RECOVERY` = tổng frame clip (Coco j.S 37), trừ state nối tiếp sang state giữ nút (Coco 22S).
   Node `SpawnPoint` cũng tính là spawner; spawner trung gian (prefab sinh prefab, vd Suisei 22S) được lần theo.
 - Chiêu giữ nút (đọc từ AnimatorController, không đoán):
   - `CHARGE_MOVES` (Suisei 214L/M → `214L (Lv2/Lv3)`; Bijou 214L/M/H, Ollie 214M → `214[L]`): các mức lấy từ transition
@@ -181,7 +185,7 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   giữ ảnh/caption người dùng tự upload, thay ảnh `/hitboxes/` và ảnh Mizuumi cũ. `StorageService.deleteFile` không
   xóa URL tĩnh ngoài `/uploads/`. `NO_HITBOX_IMAGES=1` để chạy extractor không vẽ ảnh; `DEBUG_SHOT=<regex>` in đạn.
   Debug khác: `DEBUG_STATES=<regex nhân vật>` (state → clip → dòng), `DEBUG_MISSING=1` (state có hitbox mà không thành
-  dòng), `DEBUG_MOVE=<regex nhân vật/state>`, `HB_LOG=1` (log renderer).
+  dòng), `DEBUG_MOVE=<regex nhân vật/state>`, `DEBUG_CHAIN=1` (hit đoạn cinematic), `DEBUG_LINKS=<regex nhân vật/state>`, `HB_LOG=1` (log renderer).
 
 - TypeORM `synchronize: false` → schema do file SQL quản lý. Thêm cột = thêm file
   `database/migrations/db_migration_<số>_<tên>.sql` **và** cập nhật entity tương ứng.

@@ -130,9 +130,9 @@
     "22H (Followup)": "+22H",
     "j.236L": "={j.236L} (j.S)",
     "236S": "@",
-    "236S (followUp)": "+236S",
+    "236S (followUp)": null,
     "214S": "@",
-    "236S (followUp vert)": "+214S",
+    "236S (followUp vert)": null,
     "22S (Comet)": "={22S} (22S)"
   },
   "Coco": {
@@ -164,7 +164,9 @@
     "236L": "@",
     "236[L]": "={236L} (236[L])",
     "j.S": "@",
-    "22S": "@"
+    "22S": "@",
+    "22S (Special 0)": null,
+    "22S (Special 1)": null
   },
   "Botan": {
     "5M (Follow-up)": "=5M~M",

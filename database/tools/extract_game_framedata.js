@@ -193,9 +193,16 @@ function analyse(clip, defaults, frames, opts = {}) {
     const act = []; for (let f = 0; f < frames; f++) if (at(attrs.m_IsActive, f) >= 0.5) act.push(f);
     if (!act.length) continue;
     const def = defaults[p.split('/').pop()] || {};
-    for (const [a, b] of ranges(act)) {
-      const v = k => attrs[k] ? at(attrs[k], a) : def[k];
-      hits.push(makeHit(a, b, v, !!(attrs.hitStunFrames && attrs.blockStunFrames)));
+    for (const [a0, b] of ranges(act)) {
+      // hitbox nhiều hit bật liên tục nhưng đổi damage / số hit giữa chừng (Botan 236S cutscene: 5 -> 8 ở frame 81)
+      // -> tách đoạn; hitbox 1 hit (Korone 236S 33 -> 30) đã trúng rồi thì không trúng lại, không tách
+      const mh = f => (attrs.maxNumberOfHits ? at(attrs.maxNumberOfHits, f) : def.maxNumberOfHits) > 1;
+      const cuts = [a0];
+      for (let f = a0 + 1; f <= b; f++) if (mh(f - 1) && ['damage', 'maxNumberOfHits'].some(k => attrs[k] && at(attrs[k], f) !== at(attrs[k], f - 1))) cuts.push(f);
+      cuts.forEach((a, i) => {
+        const v = k => attrs[k] ? at(attrs[k], a) : def[k];
+        hits.push(makeHit(a, i + 1 < cuts.length ? cuts[i + 1] - 1 : b, v, !!(attrs.hitStunFrames && attrs.blockStunFrames)));
+      });
     }
   }
   // đạn: hitbox bật sẵn trong prefab, clip không bật/tắt -> coi như active từ frame đầu
@@ -566,6 +573,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
   };
   // chiêu tụ lực -> mỗi cấp 1 state ảo (chain = các đoạn clip, chargeLabel = nhãn biến thể)
   const stateByName = Object.fromEntries(states.map(s => [s.name, s]));
+  if (process.env.DEBUG_LINKS) for (const s of states) if (new RegExp(process.env.DEBUG_LINKS).test(ch + "/" + s.name)) console.error("LINK", ch, s.name, s.clip, JSON.stringify(s.links.filter(l => /state|transition|name/i.test(l.field) && !/^(autoExit|transitionToAction|preview)/.test(l.field))));
   const chargeDst = new Set(); // state thả của chiêu giữ nút (đã gộp vào state ảo, không tách dòng riêng)
   const moveStates = states.flatMap(st => {
     const cfg = CHARGE_MOVES[ch] && CHARGE_MOVES[ch][st.name];
@@ -695,7 +703,10 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     if (!air) for (const [x, y] of inv.Grab || []) if (!(inv.Full || []).some(([p, q]) => p <= x && y <= q)) invParts.push(`${x + 1}~${y + 1} Grab`);
     const activeParts = a.hits.map(h => h.end - h.start + 1); const active = activeParts.length ? activeParts.reduce((x, y) => x + y, 0) : null;
     const endF = last ? last.end : (a.spawn ?? null);
-    let recovery = endF !== null ? clip.frames - endF - 1 : null;
+    // chiêu không đánh (lướt, đổi stance...): ghi tổng số frame như Mizuumi (Coco j.S: 37)
+    // (state nối tiếp sang state khác khi hết clip, vd Coco 22S vào thế bò khi giữ nút -> tổng frame không xác định)
+    const continues = st.links.some(l => l.field === 'transitionOnMoveCompletionName' && l.to && l.to !== '0');
+    let recovery = endF !== null ? clip.frames - endF - 1 : (hitless && !continues ? clip.frames : null);
     if (air && st.autoCancelOnLand) recovery = st.landingLag;
     const stun = h => { const lv = LV[h.level]; return lv ? { hs: lv[0], bs: lv[1] } : { hs: h.hs, bs: h.bs }; };
     let onBlock = null, onHit = null;
@@ -713,13 +724,29 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // knockdown / bounce / launch thay cho số
     if (!/Throw|Grab/.test(notation)) onHit = hitLabel(lastAny) || onHit;
     const dmg = [...a.hits, ...proj].flatMap(h => Array(h.count || 1).fill(h.damage)).filter(x => x != null && x > 0);
-    // giữ nút chuyển sang đòn vật (Coco 236[L] -> QCB_G_grab): cộng damage các state nối khi trúng (transitionOnHitConfirm)
-    for (let cur = st.confirmOf && stateByName[st.confirmOf], i = 0; cur && i < 3; i++) {
-      const nx = cur.links.find(l => l.field === 'transitionOnHitConfirmName' && stateByName[l.to] && stateByName[l.to].clip);
+    // damage của state nối khi trúng (transitionOnHitConfirm), cả hitbox lẫn đạn sinh ra trong clip đó:
+    // - giữ nút chuyển sang đòn vật (Coco 236[L] -> QCB_G_grab)
+    // - Super: đoạn cinematic sau khi trúng (Fubuki Ultimate -> fubuki_ultimate_confirm), tiếp theo
+    //   transitionOnMoveCompletion (Botan -> Botan_ult_cutscene, Suisei followUp -> nổ). Chỉ đi vào state cinematic
+    //   (confirm/cutscene/coco_ult_1/*ultimate_followUp*, các state này không thành dòng riêng — mizuumi_names đặt null)
+    const cineState = n => SKIP_STATE.test(n) || /_ult_\d+$|ultimate_follow/i.test(n);
+    const seen = new Set([st.name]);
+    for (let cur = st.confirmOf ? stateByName[st.confirmOf] : (ult ? st : null), i = 0; cur && i < 4; i++) {
+      const nx = cur.links.find(l => (l.field === 'transitionOnHitConfirmName' || (i > 0 && l.field === 'transitionOnMoveCompletionName'))
+        && stateByName[l.to] && stateByName[l.to].clip && !seen.has(l.to) && (st.confirmOf || cineState(l.to)));
       cur = nx && stateByName[nx.to];
       if (!cur) break;
+      seen.add(cur.name);
       const cc = parseClip(path.join(CLIPS, cur.clip));
-      dmg.push(...analyse(cc, defaults, cc.frames, { spawnerDefaults: charPrefab.spawnerItems }).hits.flatMap(h => Array(h.count || 1).fill(h.damage)).filter(x => x > 0));
+      const ca = analyse(cc, defaults, cc.frames, { spawnerDefaults: charPrefab.spawnerItems });
+      const cd = ca.hits.map(h => ({ t: h.start, d: Array(h.count || 1).fill(h.damage) }));
+      for (const s of ca.spawned) for (const h of projectileHits(s.guid)) if (!foreign.test(h.src)) cd.push({ t: s.frame + (h.start ?? 0), d: Array(h.count || 1).fill(h.damage) });
+      if (process.env.DEBUG_CHAIN) console.error('CHAIN', ch, st.name, '->', cur.name, JSON.stringify(ca.hits.map(h => [h.start, h.end, h.damage, h.count, h.maxHits, h.refresh])));
+      dmg.push(...cd.sort((x, y) => x.t - y.t).flatMap(x => x.d).filter(x => x > 0));
+      // kết quả khi trúng theo hit cuối của đoạn cinematic (SKD, HKD, Launch...) như khi gộp follow-up bằng "+"
+      const lastCine = ca.hits.filter(h => h.damage > 0).pop();
+      const lb = lastCine && !/Throw|Grab/.test(notation) && hitLabel(lastCine);
+      if (lb) onHit = lb;
     }
     // Thuộc tính = thuật ngữ đã có trong Glossary (Projectile, Armor, Unblockable, OTG, Command Grab...),
     // không giải thích lại; số frame/damage/animation đã nằm ở các cột, mục (EX, Super) đã có tiêu đề mục.
