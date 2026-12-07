@@ -130,6 +130,10 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 
 - `character_moves.DAMAGE` là VARCHAR(100) từ migration 010: ghi damage kiểu Mizuumi (`140(40, 100)`, `20x3`).
   `ADV_ON_HIT` là VARCHAR (migration 008) để chứa `SKD`, `HKD`, `Launch`, `OTG`...
+  Đạn nhiều hit: số hit = min(`maxNumberOfHits`, `durability`) (BaseProjectile.cs trừ 1 durability mỗi lần trúng),
+  damage từng hit theo list `damage`/`hitStunFrames` của đạn (UpdateProjectileHitboxProps); ngoại lệ ở `PROJ_HITS`.
+- Chiêu tụ lực (`CHARGE_MOVES` trong extractor, hiện Suisei 214L/M): mỗi cấp 1 dòng `214L`, `214L (Lv2)`, `214L (Lv3)`;
+  frame = state khởi đầu + đoạn giữ nút tới mốc lên cấp + state thả của cấp đó.
 - Tên chiêu: **chuẩn theo command list trong game** (general.dat key `<Nhân vật>_<animation>_Name`, ưu tiên hơn
   displayName của Moveset). Mizuumi chỉ dùng cho phần game không đặt tên (ký hiệu follow-up `236L~L`, stance Koyori
   `c.`/`g.`, nhãn SSR); Mizuumi hay gộp nhiều nút thành 1 tên → không theo Mizuumi ở đó. Bảng quy tắc:
@@ -153,7 +157,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Chọn frame như Mizuumi: frame active đầu + mỗi khi hitbox đổi hình (tối đa 4 ảnh); hurtbox xanh, hitbox đỏ.
   Ảnh đạn = nhân vật ở frame ném + đạn ở frame hitbox đầu của nó (đặt theo Spawner; `targetPointLocked` /
   `SpawnAboveProjectile` → đặt ở vị trí đối thủ giả định cách 2.2; LinearProjectile dời theo `speed`/60 mỗi frame;
-  vật sinh khi nổ `itemCreatedOnDestroy` → đặt tại vật gốc). Texture có thể nằm ở bản export khác → renderer đọc
+  vật sinh khi nổ `itemCreatedOnDestroy` → đặt tại vật gốc; CustomArcProjectile đi theo spline `controlPoints`).
+  Đạn bay cao hơn đầu nhân vật → lùi tối đa 90 frame tới khi hạ xuống ngang người; đạn che >50% người → dời sang phải
+  (trừ đòn thường: giữ tầm với). `LEAD_IN` (Bijou 236S) thêm tư thế chuẩn bị đặt bên trái ảnh, caption `Frame 1→14`. Texture có thể nằm ở bản export khác → renderer đọc
   Sprite/Texture2D của mọi bản export. Bỏ sprite editor (`*Drawer`, `*Preview*`) và `Shadow`.
   JSON có `hitbox_urls` + `hitbox_caption` (`Frame 9, 11 (Projectile)`); importer (CLI + web) ghi vào `hitbox_url(s)`,
   giữ ảnh/caption người dùng tự upload, thay ảnh `/hitboxes/` và ảnh Mizuumi cũ. `StorageService.deleteFile` không

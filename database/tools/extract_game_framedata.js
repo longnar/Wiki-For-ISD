@@ -160,7 +160,7 @@ function makeHit(a, b, v, manualStun) {
   return { start: a, end: b, damage: v('damage'), level: v('attackLevel'), guard: v('blockRequirement'), hs: v('hitStunFrames'), bs: v('blockStunFrames'),
     kd: v('isKnockdownMove'), hkd: v('isHardKnockdown'), kbY: v('hitKnockback.y'),
     gb: v('groundbounceFrames') > 0 && v('groundbounceConditions') !== 2, wb: v('wallbounceFrames') > 0 && v('wallbounceConditions') !== 2, manualStun,
-    otgOnly: v('isOTGOnly') >= 0.5 };
+    otgOnly: v('isOTGOnly') >= 0.5, maxHits: v('maxNumberOfHits') };
 }
 function analyse(clip, defaults, frames, opts = {}) {
   const hits = [];
@@ -249,6 +249,9 @@ const prefabIndex = {}, ctrlIndex = {};
   }
 })();
 const projCache = {};
+// Số hit thực tế của đạn khi không đúng min(maxNumberOfHits, durability): Coco 214H trúng 1 lần rồi
+// transitionOnHitConfirm sang QCBEX_Followup bắn viên thứ 2 (Mizuumi: 60,60), không phải 60x4
+const PROJ_HITS = { CocoFireH: 1 };
 // Trả về các hit của 1 prefab đạn (kể cả vật nó sinh ra khi nổ), start tính từ lúc đạn xuất hiện
 function projectileHits(guid, depth = 0, seen = new Set()) {
   if (!prefabIndex[guid] || seen.has(guid) || depth > 3) return [];
@@ -265,6 +268,24 @@ function projectileHits(guid, depth = 0, seen = new Set()) {
   }
   if (!hits.length && !clips.length) hits = analyse({ frames: 1, curves: {}, spawnItems: {} }, pf.hitboxes, 1, { alwaysActiveDefaults: true }).hits;
   hits = hits.filter(h => h.damage > 0 || h.kd).map(h => ({ ...h, src: name }));
+  // đạn nhiều hit: BaseProjectile.cs trừ 1 durability mỗi lần trúng (hết nếu destroyOnHitPlayer)
+  // -> số hit = min(maxNumberOfHits, durability), vd sao tụ lực của Suisei 23x3, 22x5.
+  // Damage từng hit: UpdateProjectileHitboxProps (mỗi frame, trừ frame sinh ra) đặt damage = damage[số hit đã trúng]
+  // nếu số đó < số phần tử hitStunFrames (list int32 little-endian dạng hex), vd Korone 236H 46 rồi 60.
+  const ptxt = fs.readFileSync(prefabIndex[guid], 'utf8');
+  const pdoc = ptxt.split('\n--- ').find(d => /\n  durability: /.test(d)) || '';
+  const dura = /\n  destroyOnHitPlayer: 1/.test(pdoc) ? 1 : parseInt((pdoc.match(/\n  durability: (\d+)/) || [])[1] || '1', 10);
+  const int32s = k => { const hx = (pdoc.match(new RegExp(`\\n  ${k}: ([0-9a-f]*)\\n`)) || [])[1] || '';
+    return Array.from({ length: hx.length >> 3 }, (_, i) => Buffer.from(hx.slice(i * 8, i * 8 + 8), 'hex').readInt32LE(0)); };
+  const hsList = int32s('hitStunFrames'), dmgList = int32s('damage');
+  hits = hits.flatMap(h => {
+    let cur = h.damage; // giá trị đã đặt được giữ nguyên khi hết list
+    const n = PROJ_HITS[name] ?? Math.max(1, Math.min(h.maxHits || 1, dura));
+    return Array.from({ length: n }, (_, k) => {
+      if (k < hsList.length && k < dmgList.length) cur = dmgList[k];
+      return { ...h, damage: cur };
+    });
+  });
   // vật sinh ra khi đạn nổ/biến mất (không biết chính xác thời điểm -> chỉ lấy damage/thuộc tính)
   // chỉ tính khi đạn gốc không tự gây damage (rocket 0 dmg -> vụ nổ 120), tránh cộng trùng (TNT 100 + vụ nổ 100)
   if (!hits.some(h => h.damage > 0)) {
@@ -332,6 +353,18 @@ for (const fn of fs.readdirSync(path.join(A33, 'MonoBehaviour'))) if (/Moveset.*
 const CHARS = { Fubuki:1, Korone:2, Sora:3, Ayame:4, Suisei:5, Coco:6, Botan:7, Aki:8, Pekora:9, Ina:10, Ollie:11, Koyori:12, Bijou:13 };
 // state không phải đòn riêng (cutscene, giữ nút, hồi phục, di chuyển...)
 const SKIP_STATE = /shortcut|cutscene|confirm|_recovery|recovery$|landing|_hold|hold$|glide|pushblock|alphacounter|fall|crouch_(reverse|inverse)|^grab \d|_land|_corner|^comet_spawn|^charge_level/i;
+// Chiêu tụ lực: state khởi đầu -> state giữ nút -> state thả theo cấp (Animator chuyển theo thời gian giữ nút nên
+// không lần ra từ liên kết behaviour). Mốc giữ của từng cấp = frame state giữ sinh hiệu ứng lên cấp (Spawner),
+// vd Suisei "drawing": 35, 64 -> cấp 1 thả ngay, cấp 2 giữ 35f, cấp 3 giữ 64f. Mỗi cấp 1 dòng: 214L, 214L (Lv2)...
+const CHARGE_MOVES = {
+  Suisei: {
+    QCB_L: { hold: 'Charge', levels: ['Charge_level_1', 'Charge_level_2', 'Charge_Level_3'] },
+    QCB_M: { hold: 'Charge 0', levels: ['Charge_level_1 0', 'Charge_level_2 0', 'Charge_Level_3 0'] },
+  },
+};
+// Ảnh hitbox có thêm tư thế chuẩn bị (frame trong clip của đòn) đặt bên trái, cho đòn lao người khó hình dung
+// (Bijou 236S: frame 40 = tư thế cuối trước khi lao, ngay sau super freeze)
+const LEAD_IN = { Bijou: { '236S': 40 } };
 function notationOf(ms) {
   // input chính là S không hướng (Ollie) -> dùng input thay thế có hướng
   let btn = ms.btn, mot = ms.mot;
@@ -461,8 +494,43 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     s = s.replace(/\s+/g, ' ').trim();
     return s ? cap(s) : 'Follow-up';
   };
+  // Ghép nhiều clip nối tiếp (chiêu tụ lực): phân tích từng đoạn rồi dời frame theo vị trí đoạn.
+  // segs: [{ clip, frames, noSpawn }] -> { clip: { frames }, a, parts: [{ clipFile, off, n }] }
+  const chainAnalyse = (segs) => {
+    const a = { hits: [], spawn: null, spawned: [], invul: { Full: [], Strike: [], Head: [], Projectile: [], Grab: [], Counter: [] } };
+    const parts = [];
+    let off = 0;
+    for (const sg of segs) {
+      const c = parseClip(path.join(CLIPS, sg.clip));
+      const n = sg.frames ?? c.frames;
+      if (n <= 0) continue;
+      const x = analyse(c, defaults, n, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes });
+      a.hits.push(...x.hits.map(h => ({ ...h, start: h.start + off, end: h.end + off })));
+      if (!sg.noSpawn) {
+        if (x.spawn !== null && a.spawn === null) a.spawn = x.spawn + off;
+        a.spawned.push(...x.spawned.map(s => ({ ...s, frame: s.frame + off })));
+      }
+      for (const k of Object.keys(a.invul)) a.invul[k].push(...x.invul[k].map(f => f + off));
+      parts.push({ clipFile: path.join(CLIPS, sg.clip), off, n });
+      off += n;
+    }
+    return { clip: { frames: off }, a, parts };
+  };
+  // chiêu tụ lực -> mỗi cấp 1 state ảo (chain = các đoạn clip, chargeLabel = nhãn biến thể)
+  const stateByName = Object.fromEntries(states.map(s => [s.name, s]));
+  const moveStates = states.flatMap(st => {
+    const cfg = CHARGE_MOVES[ch] && CHARGE_MOVES[ch][st.name];
+    if (!cfg) return [st];
+    const hold = stateByName[cfg.hold];
+    const hc = hold && hold.clip && parseClip(path.join(CLIPS, hold.clip));
+    const marks = hc ? [0, ...analyse(hc, defaults, hc.frames, { spawnerDefaults: charPrefab.spawnerItems }).spawned.map(s => s.frame)] : [0];
+    return cfg.levels.map((lv, i) => stateByName[lv] && stateByName[lv].clip && {
+      ...st, chargeLabel: i ? `Lv${i + 1}` : null,
+      chain: [{ clip: st.clip }, ...(hold && i ? [{ clip: hold.clip, frames: marks[i] ?? marks[marks.length - 1], noSpawn: true }] : []), { clip: stateByName[lv].clip }],
+    }).filter(Boolean);
+  });
   const moves = [];
-  for (const st of states) {
+  for (const st of moveStates) {
     if (!st.clip || !st.hasAction || SKIP_STATE.test(st.name)) continue;
     const stance = (st.name.match(/_(offense|defense)$/i) || [])[1];
     // "Air_Swirl 0" là bản sao của "Air_Swirl" trong Animator -> coi như "Air_Swirl"; "Fubuki_X" -> "X"
@@ -498,8 +566,15 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     }
     const stanceLabel = stance ? stance[0].toUpperCase() + stance.slice(1).toLowerCase() : null;
     if (stance) notation += ' (' + stanceLabel + ')';
-    const clip = parseClip(path.join(CLIPS, st.clip));
-    const a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes });
+    // cấp tụ lực (Lv2, Lv3) = biến thể của chiêu
+    if (st.chargeLabel) { notation += ` (${st.chargeLabel})`; variant = st.chargeLabel; }
+    let clip, a, clipParts;
+    if (st.chain) ({ clip, a, parts: clipParts } = chainAnalyse(st.chain));
+    else {
+      clip = parseClip(path.join(CLIPS, st.clip));
+      a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes });
+      clipParts = [{ clipFile: path.join(CLIPS, st.clip), off: 0, n: clip.frames }];
+    }
     if (!a.hits.length && a.spawn === null && !(st.name === 'Grab' || st.name === 'Throw')) continue;
     // hit của đạn: start/end tính theo frame của đòn (frame sinh đạn + frame hitbox của đạn); vật sinh ra khi nổ không có mốc thời gian
     const proj = [];
@@ -576,12 +651,18 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // vài tên trong game có dấu nháy bao ngoài ('Essence of Insertion: Tail-Slam') -> bỏ
     // ảnh hitbox: frame của hitbox trên người nhân vật (chọn như Mizuumi) + ảnh đạn (nhân vật ở frame ném,
     // đạn ở điểm sinh), mỗi frame sinh đạn 1 ảnh; tổng tối đa MAX_IMAGES ảnh, luôn có ít nhất 1 ảnh đạn nếu có đạn
-    const clipFile = path.join(CLIPS, st.clip);
-    const hbImages = (a.hits.length ? HB.pickFrames(charPrefabFile, clipFile, a.hits) : []).map((f) => ({ frame: f }));
+    // frame của đòn (frame) -> clip của đoạn chứa nó + frame trong clip đó (local), cho chiêu ghép nhiều clip
+    const clipFile = clipParts[0].clipFile;
+    const partOf = (f) => clipParts.find((p) => f >= p.off && f < p.off + p.n) || clipParts[clipParts.length - 1];
+    const hbImages = clipParts.flatMap((p) => {
+      const hs = a.hits.filter((h) => h.start >= p.off && h.start < p.off + p.n).map((h) => ({ ...h, start: h.start - p.off, end: Math.min(h.end, p.off + p.n - 1) - p.off }));
+      return (hs.length ? HB.pickFrames(charPrefabFile, p.clipFile, hs) : []).map((f) => ({ frame: f + p.off, clip: p.clipFile, local: f }));
+    }).slice(0, MAX_IMAGES);
     const spawnFrames = [...new Set(shotSpawns.map((x) => x.frame))].sort((x, y) => x - y);
     for (const sf of spawnFrames.slice(0, Math.max(1, MAX_IMAGES - hbImages.length))) {
       const shots = shotSpawns.filter((x) => x.frame === sf).map((x) => ({ ...projectileShot(x.guid), spawnerPath: x.path })).filter((x) => x.prefab);
-      if (shots.length) hbImages.push({ frame: sf, shots });
+      const p = partOf(sf);
+      if (shots.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots });
       if (process.env.DEBUG_SHOT && new RegExp(process.env.DEBUG_SHOT).test(`${ch}/${st.name}`)) console.log(ch, st.name, sf, JSON.stringify(shots, null, 1));
     }
     const name = ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
@@ -654,9 +735,13 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     const dir = ch.toLowerCase();
     const n = m._hb.images.length;
     // số frame tính như startup (frame 1 = frame đầu, trừ super freeze); ảnh đạn ghi frame ném đạn
+    // ảnh có tư thế chuẩn bị (LEAD_IN) ghi "1→14" (frame tư thế chuẩn bị → frame trúng)
+    const lead = LEAD_IN[ch] && LEAD_IN[ch][m.input];
+    const fr = (f) => Math.max(1, f + 1 - m._hb.freeze);
     m._hb.images.forEach((im, i) => {
       im.file = `${dir}/${slug}${n > 1 ? '_' + (i + 1) : ''}.png`;
-      im.label = Math.max(1, im.frame + 1 - m._hb.freeze) + (im.shots ? ' (Projectile)' : '');
+      if (lead != null && i === 0 && !im.shots && lead < im.frame) im.leadIn = lead;
+      im.label = (im.leadIn != null ? `${fr(im.leadIn)}→` : '') + fr(im.frame) + (im.shots ? ' (Projectile)' : '');
     });
   }
   result[ch] = { wikiId, moves };
@@ -691,7 +776,9 @@ for (const r of Object.values(result)) for (const m of r.moves) if (m._hb) {
     fs.rmSync(HITBOX_DIR, { recursive: true, force: true });
     for (const j of hbJobs) {
       const out = path.join(HITBOX_DIR, j.file);
-      const ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, j.frame, j.shots, out) : HB.renderFrame(j.prefab, j.clip, j.frame, out)).catch((e) => e);
+      // j.local = frame trong clip j.clip (chiêu ghép nhiều clip); j.frame = frame tính trên cả đòn
+      const f = j.local ?? j.frame;
+      const ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, f, j.shots, out, { keepPlace: /normal/.test(j.move.move_type) }) : HB.renderFrame(j.prefab, j.clip, f, out, { leadIn: j.leadIn })).catch((e) => e);
       if (ok !== true) {
         failed.add(j.file);
         console.warn(`  ! Không vẽ được ảnh hitbox ${j.file}: ${ok === false ? 'thiếu sprite/hitbox' : ok.message}`);

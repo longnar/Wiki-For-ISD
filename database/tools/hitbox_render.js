@@ -10,6 +10,9 @@
  * - Đạn: nhân vật ở frame ném đạn (phía sau) + đạn tại điểm Spawner (SpawnPoint.cs: vị trí + góc xoay của
  *   Spawner; targetPointLocked = sinh ở chỗ đối thủ -> đặt cách nhân vật TARGET_DISTANCE) ở frame hitbox
  *   đầu tiên của đạn, kèm hitbox của đạn.
+ *   Đạn bay theo spline (CustomArcProjectile, vd sao 214H của Suisei) được mô phỏng theo frame; đạn ở quá cao
+ *   so với nhân vật thì vẽ ở frame muộn hơn (lúc đã hạ xuống); đạn che gần hết người nhân vật thì dời sang phải.
+ * - leadIn: thêm tư thế chuẩn bị (vd Bijou 236S trước khi lao) đặt bên trái, cách ra một khoảng.
  * - Nền trong suốt, phóng to x2 (giữ nét pixel).
  */
 const fs = require('fs');
@@ -27,6 +30,10 @@ const SPAWN_GUID = '05ba9b1b77c733d79d98236fc3b3841f';
 const LINEAR_GUID = '7b5d3b373c8d17f1e3609b6dae267a21';
 // SpawnAboveProjectile.cs: vật mọc ở vị trí đối thủ (x + spawnsX), y = mặt đất + 1.09 + spawnsY nếu alwaysSpawnAtGroundLevel
 const SPAWN_ABOVE_GUID = 'c8eb433d6e47a1f06c9a1e31fdf67f71';
+// CustomArcProjectile.cs: đi theo spline Catmull-Rom qua controlPoints (anh em của nó trong prefab), projectileSpeed / giây
+const ARC_GUID = '3c67915621dc29dc2a82143261eb395f';
+const LEAD_GAP = 0.25; // khoảng cách (đơn vị world) giữa tư thế chuẩn bị và ảnh chính
+const ARC_LOOKAHEAD = 90; // số frame tối đa vẽ muộn hơn khi đạn ở quá cao
 
 // ---------- toán 2D: ma trận affine [a, b, c, d, e, f]: x' = a x + c y + e, y' = b x + d y + f ----------
 const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
@@ -122,7 +129,10 @@ function createRenderer(assetsDirs) {
           n.spawn = { locked: field(d.body, 'targetPointLocked') === '1', offset: vec(field(d.body, 'targetPointOffsetFromOtherPlayer')) || { x: 0, y: 0 },
             inheritRot: field(d.body, 'inheritTransformRotation') !== '0' };
         } else if (d.body.includes(LINEAR_GUID)) n.speed = vec(field(d.body, 'speed'));
-        else if (d.body.includes(SPAWN_ABOVE_GUID)) {
+        else if (d.body.includes(ARC_GUID)) {
+          const cp = d.body.match(/\n  controlPoints:\n((?:  - \{fileID: -?\d+\}\n)*)/);
+          n.arc = { points: cp ? [...cp[1].matchAll(/fileID: (-?\d+)/g)].map((m) => m[1]) : [], speed: parseFloat(field(d.body, 'projectileSpeed') || 0.05) };
+        } else if (d.body.includes(SPAWN_ABOVE_GUID)) {
           n.spawnAbove = { x: parseFloat(field(d.body, 'spawnsX') || 0), y: parseFloat(field(d.body, 'spawnsY') || 0), ground: field(d.body, 'alwaysSpawnAtGroundLevel') === '1' };
         }
       }
@@ -181,6 +191,28 @@ function createRenderer(assetsDirs) {
       euler: vectorCurves(section('m_EulerCurves')), floats, sprites });
   }
 
+  // Vị trí của đạn spline sau f frame (CustomArcProjectile.UpdateMe/InitSpline): đoạn i dài d[i], tốc độ chuẩn hoá
+  // theo độ dài trung bình; danh sách điểm được chèn thêm bản sao điểm đầu và điểm cuối; tới nút thoát thì đứng yên
+  function arcPos(t, n, f) {
+    const P = n.arc.points.map((id) => t.nodes[id] && t.nodes[id].pos).filter(Boolean);
+    if (P.length < 3) return n.pos;
+    const d = [];
+    for (let i = 0; i < P.length - 2; i++) d.push(Math.hypot(P[i + 1].x - P[i].x, P[i + 1].y - P[i].y));
+    const avg = d.reduce((x, y) => x + y, 0) / d.length;
+    const L = [P[0], ...P];
+    L.splice(L.length - 1, 0, L[L.length - 1]);
+    const exit = L.length - 3;
+    const cr = (a, b, c, e, u) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - e) * u * u + (-a + 3 * b - 3 * c + e) * u * u * u);
+    let head = 0, u = 0, pos = n.pos;
+    for (let k = 0; k < f; k++) {
+      u += (head < d.length && d[head] ? avg / d[head] : 1) * n.arc.speed / 60;
+      if (u > 1) { u -= 1; head++; if (head === exit) break; }
+      const [p0, p1, p2, p3] = [L[head], L[head + 1], L[head + 2], L[head + 3]];
+      pos = { x: cr(p0.x, p1.x, p2.x, p3.x, u), y: cr(p0.y, p1.y, p2.y, p3.y, u) };
+    }
+    return pos;
+  }
+
   // Curve kiểu Unity (Hermite, slope vô hạn = giữ giá trị) tại frame f (60 fps)
   const evalKeys = (keys, f, comp) => {
     const t = f / 60, val = (k) => (comp ? k.v[comp] : k.v), sl = (k, w) => (comp ? k[w][comp] : k[w]);
@@ -215,7 +247,7 @@ function createRenderer(assetsDirs) {
       const fl = (p != null && clip.floats[p]) || {};
       const active = !hidden && (fl.m_IsActive ? stepKeys(fl.m_IsActive, f) >= 0.5 : n.active);
       const pk = p != null && clip.pos[p], sk = p != null && clip.scale[p], ek = p != null && clip.euler[p];
-      const pos = pk ? { x: evalKeys(pk, f, 'x'), y: evalKeys(pk, f, 'y') } : n.pos || { x: 0, y: 0 };
+      const pos = pk ? { x: evalKeys(pk, f, 'x'), y: evalKeys(pk, f, 'y') } : n.arc ? arcPos(t, n, f) : n.pos || { x: 0, y: 0 };
       const sc = sk ? { x: evalKeys(sk, f, 'x'), y: evalKeys(sk, f, 'y') } : n.scale || { x: 1, y: 1 };
       const rot = ek ? evalKeys(ek, f, 'z') : n.rot || 0;
       const m = id === t.root ? mul(parentM, trs({ x: 0, y: 0 }, 0, sc)) : mul(parentM, trs(pos, rot, sc));
@@ -331,9 +363,43 @@ function createRenderer(assetsDirs) {
       const im = await spriteImage(L.sprite);
       if (!im) continue;
       const corners = [[im.x0, im.y0], [im.x1, im.y0], [im.x1, im.y1], [im.x0, im.y1]].map(([x, y]) => apply(L.m, { x, y }));
-      imgs.push({ im, m: L.m, corners });
+      imgs.push({ im, m: L.m, corners, L });
     }
     if (!imgs.length) return false;
+    const box = (ps) => ({ x0: Math.min(...ps.map((q) => q.x)), x1: Math.max(...ps.map((q) => q.x)), y0: Math.min(...ps.map((q) => q.y)), y1: Math.max(...ps.map((q) => q.y)) });
+    const shiftX = (dx, its, bs) => {
+      for (const i of its) { i.m = mul(trs({ x: dx, y: 0 }, 0, { x: 1, y: 1 }), i.m); i.corners = i.corners.map((q) => ({ x: q.x + dx, y: q.y })); }
+      for (const b of bs) b.pts = b.pts.map((q) => ({ x: q.x + dx, y: q.y }));
+    };
+    // đạn che gần hết người nhân vật (hurtbox; đang bất tử thì khung sprite nhân vật) -> dời đạn sang phải để vẫn
+    // thấy nhân vật (vd Kurokami 236S của Fubuki)
+    const rootImg = imgs.find((i) => i.L.root && !(parts.movable && parts.movable.has(i.L)));
+    const C = parts.avoid || (rootImg ? box(rootImg.corners) : null);
+    if (parts.movable && C) {
+      const its = imgs.filter((i) => parts.movable.has(i.L)), bs = parts.boxes.filter((b) => parts.movable.has(b));
+      if (its.length || bs.length) {
+        const P = box([...its.flatMap((i) => i.corners), ...bs.flatMap((b) => b.pts)]);
+        const ix = Math.max(0, Math.min(P.x1, C.x1) - Math.max(P.x0, C.x0)), iy = Math.max(0, Math.min(P.y1, C.y1) - Math.max(P.y0, C.y0));
+        const dx = C.x0 + 0.6 * (C.x1 - C.x0) - P.x0;
+        if (ix * iy > 0.5 * (C.x1 - C.x0) * (C.y1 - C.y0) && dx > 0) {
+          shiftX(dx, its, bs);
+          if (process.env.HB_LOG) console.log(`  · dời đạn sang phải ${dx.toFixed(2)}: ${path.basename(path.dirname(outFile))}/${path.basename(outFile)}`);
+        }
+      }
+    }
+    // tư thế chuẩn bị (leadIn): đặt bên trái ảnh chính, cách LEAD_GAP, vẽ phía sau
+    if (parts.lead && parts.lead.length) {
+      const lead = [];
+      for (const L of parts.lead) {
+        const im = await spriteImage(L.sprite);
+        if (im) lead.push({ im, m: L.m, L, corners: [[im.x0, im.y0], [im.x1, im.y0], [im.x1, im.y1], [im.x0, im.y1]].map(([x, y]) => apply(L.m, { x, y })) });
+      }
+      if (lead.length) {
+        const main = box([...imgs.flatMap((i) => i.corners), ...parts.boxes.flatMap((b) => b.pts)]);
+        shiftX(main.x0 - LEAD_GAP - box(lead.flatMap((i) => i.corners)).x1, lead, []);
+        imgs.unshift(...lead);
+      }
+    }
     const pts = [...imgs.flatMap((i) => i.corners), ...parts.boxes.flatMap((b) => b.pts)].map((q) => ({ x: q.x * UNIT, y: q.y * UNIT }));
     const minX = Math.floor(Math.min(...pts.map((q) => q.x)) - PAD), maxX = Math.ceil(Math.max(...pts.map((q) => q.x)) + PAD);
     const minY = Math.floor(Math.min(...pts.map((q) => q.y)) - PAD), maxY = Math.ceil(Math.max(...pts.map((q) => q.y)) + PAD);
@@ -376,15 +442,25 @@ function createRenderer(assetsDirs) {
   }
 
   // Ảnh đòn đánh: nhân vật tại frame f
-  const renderFrame = (prefabFile, clipFile, f, outFile) => renderParts(charScene(prefabFile, clipFile, f), outFile);
+  // opts.leadIn: frame tư thế chuẩn bị (chỉ sprite nhân vật, không hộp) đặt bên trái
+  const renderFrame = (prefabFile, clipFile, f, outFile, opts = {}) => {
+    const parts = charScene(prefabFile, clipFile, f);
+    if (opts.leadIn != null) parts.lead = charScene(prefabFile, clipFile, opts.leadIn).layers.filter((L) => L.root);
+    return renderParts(parts, outFile);
+  };
 
   /**
    * Ảnh đạn: nhân vật ở frame ném (phía sau) + các đạn sinh ra ở frame đó.
    * shots: [{ spawnerPath, prefab, clip, frame }] (frame = frame hitbox đầu tiên trong clip của đạn)
    */
-  async function renderProjectile(prefabFile, clipFile, f, shots, outFile) {
+  // opts.keepPlace: giữ đúng vị trí đạn so với nhân vật (đòn thường: tầm với quan trọng hơn) -> không dời sang phải
+  async function renderProjectile(prefabFile, clipFile, f, shots, outFile, opts = {}) {
     const ch = charScene(prefabFile, clipFile, f);
     const parts = { layers: [...ch.layers], boxes: [...ch.boxes] };
+    // thân nhân vật = hợp các hurtbox (để biết đạn có ở quá cao / che người không)
+    const hurt = ch.boxes.filter((b) => b.kind === 'hurt').flatMap((b) => b.pts);
+    const body = hurt.length ? { x0: Math.min(...hurt.map((q) => q.x)), x1: Math.max(...hurt.map((q) => q.x)), y0: Math.min(...hurt.map((q) => q.y)), y1: Math.max(...hurt.map((q) => q.y)) } : null;
+    const hitBottom = (sc) => { const ys = sc.boxes.filter((b) => b.kind === 'hit').flatMap((b) => b.pts.map((q) => q.y)); return ys.length ? Math.min(...ys) : null; };
     // đặt vật tại Spawner của vật cha; vật không có hitbox mà có chain -> vẽ vật + vật nó sinh ra
     // trả về { layers, boxes } của vật (và các vật nó sinh ra), null nếu không có hitbox nào
     const place = (s, parent, depth) => {
@@ -406,6 +482,19 @@ function createRenderer(assetsDirs) {
         const c = at(fr);
         if (c.sc.layers.length && c.sc.boxes.some((x) => x.kind === 'hit')) cur = c;
       }
+      // đạn sinh ở trên cao rồi hạ xuống (vd sao 214H của Suisei): hitbox còn cao hơn đầu nhân vật -> vẽ ở frame
+      // muộn hơn, lúc đạn đã xuống ngang người (hoặc thấp nhất trong ARC_LOOKAHEAD frame)
+      const b0 = body && depth === 0 ? hitBottom(cur.sc) : null;
+      if (b0 != null && b0 > body.y1 + 0.5) {
+        let best = cur, bestB = b0;
+        for (let fr = cur.fr + 1; fr <= cur.fr + ARC_LOOKAHEAD; fr++) {
+          const c = at(fr), cb = hitBottom(c.sc);
+          if (cb == null || !c.sc.layers.length) continue;
+          if (cb < bestB - 1e-3) { best = c; bestB = cb; }
+          if (cb <= body.y1) break;
+        }
+        cur = best;
+      }
       const pr = cur.sc;
       const out = { layers: [...pr.layers], boxes: pr.boxes.filter((b) => b.kind === 'hit') };
       for (const c of s.chain || []) {
@@ -415,12 +504,16 @@ function createRenderer(assetsDirs) {
       return out.boxes.length ? out : null;
     };
     let any = false;
+    const movable = new Set();
     for (const s of shots) {
       const got = place(s, { prefab: prefabFile, clip: clipFile, frame: f, base: IDENTITY }, 0);
-      if (got) { parts.layers.push(...got.layers); parts.boxes.push(...got.boxes); any = true; }
+      if (got) {
+        parts.layers.push(...got.layers); parts.boxes.push(...got.boxes); any = true;
+        for (const x of [...got.layers, ...got.boxes]) movable.add(x);
+      }
     }
     if (!any) return false;
-    return renderParts(parts, outFile);
+    return renderParts(opts.keepPlace ? parts : { ...parts, movable, avoid: body }, outFile);
   }
 
   return { pickFrames, renderFrame, renderProjectile, renderParts, scene, tree, sprite, spawnBase, charScene };
