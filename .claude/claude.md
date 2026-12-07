@@ -228,12 +228,18 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - Màn chọn nhân vật xếp theo `CharacterSelect.unity` của game (`src/utils/characterButtons.js`: tọa độ game → %
   trong khung, ô Random `?` trên cùng); khung xem trước bên trái (promo art + sprite pixel `asset/pixel/` + logo,
   `src/utils/characterSelectAssets.js`) ẩn khi màn hình ≤1280px.
+  Danh sách/nút trước-sau dùng thứ tự game `CHARACTER_ROSTER_ORDER` (Sora → Bijou); màn chi tiết có nút ‹ › (phím ← →) + logo.
 - **Collab** (`src/components/collab/CollabScreen.jsx`, giữa Character và Glossary ở trang chủ/menu/footer): lưới 16
   collab + 2 chiêu STAR Call-In / Off-Collab. Gọi `GET /api/collabs` (chưa có backend → dùng
   `src/data/collabFallbackData.js` = `database/data/game_collabdata.json`). Tag trùng tên Glossary thành link.
   Dữ liệu sinh bởi `database/tools/extract_game_collabdata.js` (general.dat `<Collab>_STAR Call-In_*` /
   `_Off Collab_*`; "Ouro Kronii_*" là bản cũ bị tráo → dùng "Kronii_*"), icon pixel 32×32 của game →
   `public/collabs/<slug>.png` (hiển thị `image-rendering: pixelated`), bản dịch `database/data/collab_descriptions_vi.json`.
+  Ảnh hitbox collab: extractor collab gọi `extract_game_framedata.js` với `COLLAB_HITBOX_OUT=<json>` (dùng chung
+  analyse/projectileShot/renderer) → `public/hitboxes/collab/<slug>/call-in|off-collab[_n].png`: mỗi state (bỏ `*_loopable`)
+  lấy frame hitbox `Hitbox*` (bỏ `HitboxEmpty`) + mỗi loại đạn gây damage 1 ảnh; ảnh gần giống nhau bị bỏ; không có
+  hitbox → 1 ảnh tư thế vẽ mọi sprite (`hitbox_pose: true`). Renderer collab bật `respectAlpha` (sprite `m_Color.a` = 0
+  không vẽ, vd MikoEffect sót trong prefab Marine) và bỏ sprite `*_white.png` (chớp trắng). Ảnh bấm để phóng to trên trang.
   Kế hoạch các bước tiếp (DB, API, admin): `docs/PLAN_COLLAB_VA_GLOSSARY.md`.
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.

@@ -11,6 +11,8 @@
  * Dùng: node database/tools/extract_game_collabdata.js <assets_dir> [out.json]
  *   vd: node database/tools/extract_game_collabdata.js E:/unity/isdd/assets
  * DUMP_MISSING_VI=<file> để xuất các câu chưa có bản dịch.
+ * Ảnh hitbox: gọi extract_game_framedata.js ở chế độ COLLAB_HITBOX_OUT (dùng chung logic hitbox/đạn của nhân vật)
+ * → public/hitboxes/collab/<slug>/call-in|off-collab[_n].png. NO_HITBOX_IMAGES=1: giữ ảnh đã có, không vẽ lại.
  */
 const fs = require('fs');
 const path = require('path');
@@ -83,6 +85,19 @@ function parseCondition(raw) {
   return { note: s };
 }
 
+// ảnh hitbox của từng chiêu: { <slug>: { star_call_in: { hitbox_urls, hitbox_caption, hitbox_pose }, off_collab: {...} } }
+const HB_TMP = path.join(require('os').tmpdir(), `collab_hitboxes_${process.pid}.json`);
+let HITBOXES = {};
+try {
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'extract_game_framedata.js'), ROOT], {
+    stdio: 'inherit', env: { ...process.env, COLLAB_HITBOX_OUT: HB_TMP },
+  });
+  HITBOXES = JSON.parse(fs.readFileSync(HB_TMP, 'utf8'));
+  fs.rmSync(HB_TMP, { force: true });
+} catch (e) {
+  console.warn('! Không vẽ được ảnh hitbox collab:', e.message);
+}
+
 const collabs = [];
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 COLLABS.forEach((c, i) => {
@@ -111,6 +126,8 @@ COLLABS.forEach((c, i) => {
       notes_en: notesEn,
       description: vi(descriptionEn) || descriptionEn,
       description_en: descriptionEn,
+      // hitbox_pose: chiêu không có hitbox/đạn gây damage -> ảnh chỉ là tư thế
+      ...(HITBOXES[slug]?.[kind] || { hitbox_urls: [], hitbox_caption: null, hitbox_pose: false }),
     };
   }).filter(Boolean);
 

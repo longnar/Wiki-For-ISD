@@ -78,7 +78,8 @@ function indexGuids(dir, ext) {
 }
 
 // assetsDirs: các thư mục Assets của bản export (texture có thể nằm ở bản export khác prefab/clip)
-function createRenderer(assetsDirs) {
+// ropts.skipSprite(sprite): bỏ không vẽ sprite (vd ảnh collab bỏ lớp chớp trắng toàn màn hình)
+function createRenderer(assetsDirs, ropts = {}) {
   const dirs = (Array.isArray(assetsDirs) ? assetsDirs : [assetsDirs]).filter((d) => d && fs.existsSync(d));
   const sub = (name, ext) => Object.assign({}, ...dirs.filter((d) => fs.existsSync(path.join(d, name))).map((d) => indexGuids(path.join(d, name), ext)));
   const spriteFiles = sub('Sprite', '.asset');
@@ -122,7 +123,8 @@ function createRenderer(assetsDirs) {
       if (!n) continue;
       if (d.cls === '212') {
         const g = (field(d.body, 'm_Sprite') || '').match(/guid: (\w+)/);
-        n.sprite = { guid: g && g[1], flipX: field(d.body, 'm_FlipX') === '1', enabled: field(d.body, 'm_Enabled') !== '0' };
+        const ca = (field(d.body, 'm_Color') || '').match(/a: ([-\d.eE]+)/);
+        n.sprite = { guid: g && g[1], flipX: field(d.body, 'm_FlipX') === '1', enabled: field(d.body, 'm_Enabled') !== '0', alpha: ca ? parseFloat(ca[1]) : 1 };
       } else if (d.cls === '61') {
         n.box = { offset: vec(field(d.body, 'm_Offset')) || { x: 0, y: 0 }, size: vec(field(d.body, 'm_Size')) || { x: 1, y: 1 } };
       } else if (d.cls === '95') n.animator = true;
@@ -307,7 +309,9 @@ function createRenderer(assetsDirs) {
         if (keys) for (const [kt, kg] of keys) if (kt * 60 <= f + 0.01) g = kg;
         const sp = sprite(g);
         const flip = fl.m_FlipX ? stepKeys(fl.m_FlipX, f) >= 0.5 : n.sprite.flipX;
-        if (sp) layers.push({ name: p != null ? p : n.name, root: id === t.root, sprite: sp, m: flip ? mul(m, [-1, 0, 0, 1, 0, 0]) : m });
+        // ropts.respectAlpha: sprite trong suốt (m_Color.a ~ 0, kể cả do clip đặt) không hiện trong game -> không vẽ
+        const alpha = ropts.respectAlpha ? (fl['m_Color.a'] ? evalKeys(fl['m_Color.a'], f) : n.sprite.alpha) : 1;
+        if (sp && alpha > 0.05 && !(ropts.skipSprite && ropts.skipSprite(sp))) layers.push({ name: p != null ? p : n.name, root: id === t.root, sprite: sp, m: flip ? mul(m, [-1, 0, 0, 1, 0, 0]) : m });
       }
       if (n.box && (n.kind === 'hit' || (n.kind === 'hurt' && opts.hurt)) && (!opts.hitFilter || n.kind !== 'hit' || opts.hitFilter(n.name))) {
         const strike = n.kind !== 'hurt' || ['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].some((k) => (fl[k] ? stepKeys(fl[k], f) >= 0.5 : n.flags[k]));
@@ -492,7 +496,8 @@ function createRenderer(assetsDirs) {
   // Ảnh đòn đánh: nhân vật tại frame f
   // opts.leadIn: frame tư thế chuẩn bị (chỉ sprite nhân vật, không hộp) đặt bên trái
   const renderFrame = (prefabFile, clipFile, f, outFile, opts = {}) => {
-    const parts = charScene(prefabFile, clipFile, f);
+    // allLayers: vẽ mọi sprite đang bật (ảnh tư thế collab mà sprite chính nằm ở object con, vd bàn bài tarot của Mio)
+    const parts = opts.allLayers ? scene(tree(prefabFile), clipFile, f, { hurt: true, hitFilter: () => false }) : charScene(prefabFile, clipFile, f);
     if (opts.leadIn != null) parts.lead = charScene(prefabFile, clipFile, opts.leadIn).layers.filter((L) => L.root);
     return renderParts(parts, outFile);
   };

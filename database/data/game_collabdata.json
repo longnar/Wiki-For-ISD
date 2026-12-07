@@ -20,7 +20,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Roboco bắn một tia laser ngang xuyên qua và phá các projectile.",
-          "description_en": "Roboco fires a horizontal laser beam that eats through projectiles."
+          "description_en": "Roboco fires a horizontal laser beam that eats through projectiles.",
+          "hitbox_urls": [
+            "/hitboxes/collab/roboco/call-in.png"
+          ],
+          "hitbox_caption": "Frame 48 (Projectile)",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -33,7 +38,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Roboco phóng loạt tên lửa giấu sẵn, rơi xuống đúng vị trí đối thủ đứng lúc kích hoạt.",
-          "description_en": "Roboco's barrage of hidden missiles, which rain down onto the position where the opponent was standing at the time of activation."
+          "description_en": "Roboco's barrage of hidden missiles, which rain down onto the position where the opponent was standing at the time of activation.",
+          "hitbox_urls": [
+            "/hitboxes/collab/roboco/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 41 (Projectile)",
+          "hitbox_pose": false
         }
       ]
     },
@@ -55,7 +65,15 @@
           "notes": [],
           "notes_en": [],
           "description": "Miko lỡ tay đánh rơi xô dung nham, để lại một cột lửa tồn tại khá lâu.",
-          "description_en": "Miko accidentally drops her lava bucket, leaving a long-lasting flame pillar."
+          "description_en": "Miko accidentally drops her lava bucket, leaving a long-lasting flame pillar.",
+          "hitbox_urls": [
+            "/hitboxes/collab/miko/call-in_1.png",
+            "/hitboxes/collab/miko/call-in_2.png",
+            "/hitboxes/collab/miko/call-in_3.png",
+            "/hitboxes/collab/miko/call-in_4.png"
+          ],
+          "hitbox_caption": "Frame 19, 29, 43, 53",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -68,7 +86,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Miko nhảy múa quanh sân đấu. Khi đối thủ ở trong tầm, cô sẽ hỗ trợ đồng đội bằng cách loạng choạng lao thẳng vào đối thủ theo chu kỳ cố định.",
-          "description_en": "Miko waltzes around the stage. She will cover her partner when in range of the opponent by stumbling straight into them at a set interval."
+          "description_en": "Miko waltzes around the stage. She will cover her partner when in range of the opponent by stumbling straight into them at a set interval.",
+          "hitbox_urls": [
+            "/hitboxes/collab/miko/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 19",
+          "hitbox_pose": false
         }
       ]
     },
@@ -91,7 +114,15 @@
           "notes": [],
           "notes_en": [],
           "description": "Mio lấy đà tung cú đấm hướng lên, trúng sẽ làm đối thủ nảy tường (Wallbounce).",
-          "description_en": "Mio winds up a rising punch attack that wallbounces the opponent on hit."
+          "description_en": "Mio winds up a rising punch attack that wallbounces the opponent on hit.",
+          "hitbox_urls": [
+            "/hitboxes/collab/mio/call-in_1.png",
+            "/hitboxes/collab/mio/call-in_2.png",
+            "/hitboxes/collab/mio/call-in_3.png",
+            "/hitboxes/collab/mio/call-in_4.png"
+          ],
+          "hitbox_caption": "Frame 31, 41, 52, 62",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -112,7 +143,12 @@
             "Random Effect 4: Increases the damage that opponents take when guarding."
           ],
           "description": "Mio bói bài tarot, gây lên đối thủ một chuỗi hiệu ứng trạng thái ngẫu nhiên.",
-          "description_en": "Mio performs a tarot divination that inflicts a random sequence of status effects on the opponent."
+          "description_en": "Mio performs a tarot divination that inflicts a random sequence of status effects on the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/collab/mio/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 380 (tư thế)",
+          "hitbox_pose": true
         }
       ]
     },
@@ -134,7 +170,15 @@
           "notes": [],
           "notes_en": [],
           "description": "Con tàu của Marine oanh tạc màn hình bằng một loạt vụ nổ nối tiếp.",
-          "description_en": "Marine's ship blasts the screen with a trail of explosions."
+          "description_en": "Marine's ship blasts the screen with a trail of explosions.",
+          "hitbox_urls": [
+            "/hitboxes/collab/marine/call-in_1.png",
+            "/hitboxes/collab/marine/call-in_2.png",
+            "/hitboxes/collab/marine/call-in_3.png",
+            "/hitboxes/collab/marine/call-in_4.png"
+          ],
+          "hitbox_caption": "Frame 24, 27 (Projectile), 42 (Projectile), 57 (Projectile)",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -145,7 +189,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Marine lao vào ôm đối thủ ở gần (không thể đỡ). Khi bám được vào người, cô làm giảm khả năng di chuyển của đối thủ.",
-          "description_en": "Marine performs an unblockable lunge on nearby opponents. While latched on, she reduces the opponent's mobility."
+          "description_en": "Marine performs an unblockable lunge on nearby opponents. While latched on, she reduces the opponent's mobility.",
+          "hitbox_urls": [
+            "/hitboxes/collab/marine/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 10",
+          "hitbox_pose": false
         }
       ]
     },
@@ -168,7 +217,13 @@
           "notes": [],
           "notes_en": [],
           "description": "Kanata lướt tới thực hiện một đòn command grab bóp nát xương.",
-          "description_en": "Kanata dashes in for a bone-crushing command grab."
+          "description_en": "Kanata dashes in for a bone-crushing command grab.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kanata/call-in_1.png",
+            "/hitboxes/collab/kanata/call-in_2.png"
+          ],
+          "hitbox_caption": "Frame grab 41, Followup 61",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -183,7 +238,12 @@
             "The waves do no damage."
           ],
           "description": "Kanata nhảy điệu múa dân gian sôi động, gọi ra những con sóng liên tục đẩy đối thủ về góc màn hình.",
-          "description_en": "Kanata performs an energetic folk dance that summons a set of waves that continuously pushes the opponent to the corner."
+          "description_en": "Kanata performs an energetic folk dance that summons a set of waves that continuously pushes the opponent to the corner.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kanata/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 6",
+          "hitbox_pose": false
         }
       ]
     },
@@ -203,7 +263,13 @@
           "notes": [],
           "notes_en": [],
           "description": "Risu húc đối thủ bằng chiếc xe tải. Đòn này cán trúng được cả đối thủ đang nằm đất (OTG).",
-          "description_en": "Risu slams the opponent with her semi-truck. This attack can run over opponents while they are knocked down."
+          "description_en": "Risu slams the opponent with her semi-truck. This attack can run over opponents while they are knocked down.",
+          "hitbox_urls": [
+            "/hitboxes/collab/risu/call-in_1.png",
+            "/hitboxes/collab/risu/call-in_2.png"
+          ],
+          "hitbox_caption": "Frame 1, 30",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -220,7 +286,12 @@
             "Nuts are launched when performing normal attacks."
           ],
           "description": "Risu gọi ra từng đợt hạt trên đầu đồng đội. Nhấn bất kỳ nút đánh thường nào để bắn số hạt đã nạp; quỹ đạo của hạt phụ thuộc vào nút được nhấn.",
-          "description_en": "Risu summons batches of nuts over her partner's head. Press any normal attack button to launch the loaded nuts. The trajectory of the nuts depends on the button pressed."
+          "description_en": "Risu summons batches of nuts over her partner's head. Press any normal attack button to launch the loaded nuts. The trajectory of the nuts depends on the button pressed.",
+          "hitbox_urls": [
+            "/hitboxes/collab/risu/off-collab.png"
+          ],
+          "hitbox_caption": "Frame Wait 1",
+          "hitbox_pose": false
         }
       ]
     },
@@ -242,7 +313,13 @@
           "notes": [],
           "notes_en": [],
           "description": "Kiara bùng lửa lao thẳng về phía trước.",
-          "description_en": "Kiara rushes forward in an explosive flaming charge."
+          "description_en": "Kiara rushes forward in an explosive flaming charge.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kiara/call-in_1.png",
+            "/hitboxes/collab/kiara/call-in_2.png"
+          ],
+          "hitbox_caption": "Frame 12, 68",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -253,7 +330,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Kiara đi theo đồng đội, dùng khiên phản lại các projectile bay tới.",
-          "description_en": "Kiara follows her partner to reflect incoming projectiles with her shield."
+          "description_en": "Kiara follows her partner to reflect incoming projectiles with her shield.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kiara/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 10",
+          "hitbox_pose": false
         }
       ]
     },
@@ -277,7 +359,14 @@
             "Hits opponents that are in the knockdown state."
           ],
           "description": "Smol Ame đáp mạnh xuống vị trí hiện tại của đối thủ. Đòn này trúng được cả đối thủ đang nằm đất nên chắc chắn gây sát thương.",
-          "description_en": "Smol Ame slams down onto the opponent's current position. This attack can hit opponents while they are knocked down for guaranteed damage."
+          "description_en": "Smol Ame slams down onto the opponent's current position. This attack can hit opponents while they are knocked down for guaranteed damage.",
+          "hitbox_urls": [
+            "/hitboxes/collab/ame/call-in_1.png",
+            "/hitboxes/collab/ame/call-in_2.png",
+            "/hitboxes/collab/ame/call-in_3.png"
+          ],
+          "hitbox_caption": "Frame callin 16 (Projectile), groundpound 22, groundpound 25",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -288,7 +377,13 @@
           "notes": [],
           "notes_en": [],
           "description": "Ame tạo một xung thời gian lan tỏa, trúng sẽ làm chậm thời gian của đối thủ.",
-          "description_en": "Ame creates a radial time pulse that inflicts time slow on the opponent if it hits."
+          "description_en": "Ame creates a radial time pulse that inflicts time slow on the opponent if it hits.",
+          "hitbox_urls": [
+            "/hitboxes/collab/ame/off-collab_1.png",
+            "/hitboxes/collab/ame/off-collab_2.png"
+          ],
+          "hitbox_caption": "Frame callin_startup 16, offcollab 2",
+          "hitbox_pose": false
         }
       ]
     },
@@ -310,7 +405,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Iroha tung nhát chém iai cực mạnh với tầm đánh cả màn hình.",
-          "description_en": "Iroha performs a powerful iai slash that reaches full-screen."
+          "description_en": "Iroha performs a powerful iai slash that reaches full-screen.",
+          "hitbox_urls": [
+            "/hitboxes/collab/iroha/call-in.png"
+          ],
+          "hitbox_caption": "Frame throw 22",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -328,7 +428,12 @@
             "Whiffs on grounded opponents."
           ],
           "description": "Iroha giao chiến trên không với một toán ninja, đánh trúng bất kỳ đối thủ nào lọt vào giữa trận giao tranh.",
-          "description_en": "Iroha engages in aerial combat against a wave of ninja assailants, hitting any opponents who happen to be in the cross-fire."
+          "description_en": "Iroha engages in aerial combat against a wave of ninja assailants, hitting any opponents who happen to be in the cross-fire.",
+          "hitbox_urls": [
+            "/hitboxes/collab/iroha/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 13 (tư thế)",
+          "hitbox_pose": true
         }
       ]
     },
@@ -350,7 +455,14 @@
           "notes": [],
           "notes_en": [],
           "description": "Moona chém rìu sát mặt đất với tầm rất xa. Khi trúng, cô nhốt đối thủ vào một chuỗi chém trên không kéo dài.",
-          "description_en": "Moona performs a far reaching axe slash on the ground. On hit, she traps the opponent in a lengthy onslaught of aerial slashes."
+          "description_en": "Moona performs a far reaching axe slash on the ground. On hit, she traps the opponent in a lengthy onslaught of aerial slashes.",
+          "hitbox_urls": [
+            "/hitboxes/collab/moona/call-in_1.png",
+            "/hitboxes/collab/moona/call-in_2.png",
+            "/hitboxes/collab/moona/call-in_3.png"
+          ],
+          "hitbox_caption": "Frame callin_followup 1, callin_followup 96, callin_followup 135",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -363,7 +475,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Moona triệu hồi sức mạnh mặt trăng, tạo lực hấp dẫn mạnh kéo đối thủ lại gần.",
-          "description_en": "Moona invokes her divine lunar presence, producing a powerful gravitational force that pulls opponents in."
+          "description_en": "Moona invokes her divine lunar presence, producing a powerful gravitational force that pulls opponents in.",
+          "hitbox_urls": [
+            "/hitboxes/collab/moona/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 1",
+          "hitbox_pose": false
         }
       ]
     },
@@ -385,7 +502,12 @@
           "notes": [],
           "notes_en": [],
           "description": "AZKi đoán trúng vị trí đối thủ với sai số 0 mét và cắm ghim bản đồ lên người họ. Đối thủ bị ghim sẽ bị choáng và không thể bị chạm tới trong chốc lát.",
-          "description_en": "AZKi pulls off a zero-meter guess on the opponent's location and drops a map pin on them. Pinned opponents are briefly rendered stunned and intangible."
+          "description_en": "AZKi pulls off a zero-meter guess on the opponent's location and drops a map pin on them. Pinned opponents are briefly rendered stunned and intangible.",
+          "hitbox_urls": [
+            "/hitboxes/collab/azki/call-in.png"
+          ],
+          "hitbox_caption": "Frame 61 (tư thế)",
+          "hitbox_pose": true
         },
         {
           "kind": "off_collab",
@@ -398,7 +520,14 @@
           "notes": [],
           "notes_en": [],
           "description": "Một AZKi bị lỗi chớp nháy qua nhiều hình dạng. Đối thủ chạm phải sẽ tạm thời không dùng được STAR Special và Super STAR Attack.",
-          "description_en": "A corrupted version of AZKi glitches through her various forms. If the opponent makes contact, they will temporarily be unable to perform STAR specials or Super STAR Specials."
+          "description_en": "A corrupted version of AZKi glitches through her various forms. If the opponent makes contact, they will temporarily be unable to perform STAR specials or Super STAR Specials.",
+          "hitbox_urls": [
+            "/hitboxes/collab/azki/off-collab_1.png",
+            "/hitboxes/collab/azki/off-collab_2.png",
+            "/hitboxes/collab/azki/off-collab_3.png"
+          ],
+          "hitbox_caption": "Frame 63, 89, 108",
+          "hitbox_pose": false
         }
       ]
     },
@@ -418,7 +547,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Kaela lấy đà giáng cú búa cực mạnh hất văng đối thủ. Gần góc màn hình, đòn này làm đối thủ đập dính vào tường (wallsplat).",
-          "description_en": "Kaela winds up a devastating hammer strike that sends the opponent flying. Near the corner, this move will wallsplat."
+          "description_en": "Kaela winds up a devastating hammer strike that sends the opponent flying. Near the corner, this move will wallsplat.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kaela/call-in.png"
+          ],
+          "hitbox_caption": "Frame 31",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -429,7 +563,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Kaela lần lượt trao cho đồng đội 3 buff bị động theo thời gian, theo thứ tự:\n- Khiên: không còn nhận chip damage\n- Kiếm: +20% sức tấn công\n- Giáp: +30% phòng thủ",
-          "description_en": "Kaela grants 3 passive buffs to her collab partner over time. She will grant the following buffs in order:\n-Shield: Removes Chip Damage\n-Sword: +20% Attack\n-Armor: +30% Defense"
+          "description_en": "Kaela grants 3 passive buffs to her collab partner over time. She will grant the following buffs in order:\n-Shield: Removes Chip Damage\n-Sword: +20% Attack\n-Armor: +30% Defense",
+          "hitbox_urls": [
+            "/hitboxes/collab/kaela/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 137 (tư thế)",
+          "hitbox_pose": true
         }
       ]
     },
@@ -451,7 +590,15 @@
           "notes": [],
           "notes_en": [],
           "description": "Subaru đập cây xúc xích khổng lồ xuống đất, trúng mọi thứ đang ở dưới đất.",
-          "description_en": "Subaru slams a big sausage onto the ground, hitting everything on the ground."
+          "description_en": "Subaru slams a big sausage onto the ground, hitting everything on the ground.",
+          "hitbox_urls": [
+            "/hitboxes/collab/subaru/call-in_1.png",
+            "/hitboxes/collab/subaru/call-in_2.png",
+            "/hitboxes/collab/subaru/call-in_3.png",
+            "/hitboxes/collab/subaru/call-in_4.png"
+          ],
+          "hitbox_caption": "Frame 17, 23, 28, 66",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -464,7 +611,13 @@
           "notes": [],
           "notes_en": [],
           "description": "Có idol đang lẩn trốn... Cảnh sát Oozora bắt đầu truy đuổi khắp nơi, tông trúng mọi thứ trên đường.",
-          "description_en": "An idol is on the loose... the Oozora Police starts chasing them around, hitting everything in the way."
+          "description_en": "An idol is on the loose... the Oozora Police starts chasing them around, hitting everything in the way.",
+          "hitbox_urls": [
+            "/hitboxes/collab/subaru/off-collab_1.png",
+            "/hitboxes/collab/subaru/off-collab_2.png"
+          ],
+          "hitbox_caption": "Frame 2, 2 (Projectile)",
+          "hitbox_pose": false
         }
       ]
     },
@@ -486,7 +639,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Fauna gọi 3 mầm cây mọc lên từ mặt đất, đối thủ giẫm phải sẽ bị kéo lại gần.",
-          "description_en": "Fauna summons 3 saplings from the ground that pull the opponent closer upon stepping on them."
+          "description_en": "Fauna summons 3 saplings from the ground that pull the opponent closer upon stepping on them.",
+          "hitbox_urls": [
+            "/hitboxes/collab/fauna/call-in.png"
+          ],
+          "hitbox_caption": "Frame 31 (Projectile)",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -499,7 +657,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Fauna phát ra một xung đẩy đối thủ ra xa và biến một nửa sát thương đồng đội đã nhận thành máu có thể hồi lại.",
-          "description_en": "Fauna releases a pulse that pushes the enemy away and turns half the partner's damage taken into recoverable health."
+          "description_en": "Fauna releases a pulse that pushes the enemy away and turns half the partner's damage taken into recoverable health.",
+          "hitbox_urls": [
+            "/hitboxes/collab/fauna/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 133 (tư thế)",
+          "hitbox_pose": true
         }
       ]
     },
@@ -521,7 +684,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Kronii gọi một lưỡi kiếm sau lưng đối thủ, chém đối thủ từ phía sau.",
-          "description_en": "Kronii summons a blade behind the opponent, which strikes the opponent from behind."
+          "description_en": "Kronii summons a blade behind the opponent, which strikes the opponent from behind.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kronii/call-in.png"
+          ],
+          "hitbox_caption": "Frame 36 (Projectile)",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -532,7 +700,12 @@
           "notes": [],
           "notes_en": [],
           "description": "Kronii đứng trên sân trong chốc lát. Nếu đối thủ đánh trúng Kronii, cô sẽ dừng thời gian, để đối thủ không thể phòng thủ.",
-          "description_en": "Kronii stands on screen briefly. If an opponent strikes Kronii, she will stop time, leaving the opponent vulnerable."
+          "description_en": "Kronii stands on screen briefly. If an opponent strikes Kronii, she will stop time, leaving the opponent vulnerable.",
+          "hitbox_urls": [
+            "/hitboxes/collab/kronii/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 99 (tư thế)",
+          "hitbox_pose": true
         }
       ]
     },
@@ -552,7 +725,14 @@
           "notes": [],
           "notes_en": [],
           "description": "R-Trus xuất hiện và tung một loạt đòn tấn công mạnh.",
-          "description_en": "R-Trus comes in and performs a series of powerful attacks."
+          "description_en": "R-Trus comes in and performs a series of powerful attacks.",
+          "hitbox_urls": [
+            "/hitboxes/collab/flayon/call-in_1.png",
+            "/hitboxes/collab/flayon/call-in_2.png",
+            "/hitboxes/collab/flayon/call-in_3.png"
+          ],
+          "hitbox_caption": "Frame 29, 98, 161",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -563,7 +743,12 @@
           "notes": [],
           "notes_en": [],
           "description": "R-TRUS đặt một tấm khiên chặn được các đòn tấn công. Nếu đối thủ đánh vào khiên, khiên sẽ nổ và hất cả hai người chơi văng ra xa nhau.",
-          "description_en": "R-TRUS places a shield that can block incoming attacks. If an opponent hits the shield, it will explode and send both players away from each other."
+          "description_en": "R-TRUS places a shield that can block incoming attacks. If an opponent hits the shield, it will explode and send both players away from each other.",
+          "hitbox_urls": [
+            "/hitboxes/collab/flayon/off-collab.png"
+          ],
+          "hitbox_caption": "Frame 31 (Projectile)",
+          "hitbox_pose": false
         }
       ]
     }

@@ -551,6 +551,120 @@ function applyMizuumi(ch, moves, gameNames) {
   for (const m of moves) { delete m._dmg; if (m.aliases && !m.aliases.length) delete m.aliases; }
   for (const k of Object.keys(cfg)) if (!used.has(k) && !moves.some(m => m.input === k)) console.warn(`  ! ${ch}: mizuumi_names.json có "${k}" nhưng game không có đòn này`);
 }
+
+// ===== Ảnh hitbox cho chiêu Collab (COLLAB_HITBOX_OUT=<file.json>, gọi từ extract_game_collabdata.js) =====
+// Prefab Resources/collab_prefabs/CO_<Tên>_callin|offcollab có cấu trúc như nhân vật (Animator + Hitbox + Spawner):
+// mỗi state (bỏ bản *_loopable dùng cho chế độ tập) -> frame hitbox trên người collab (chọn như Mizuumi) + mỗi loại
+// đạn 1 ảnh ở frame sinh đầu tiên; tối đa MAX_IMAGES ảnh. Chiêu không có hitbox/đạn gây damage (buff, khiên, sóng đẩy)
+// -> 1 ảnh tư thế (chỉ hurtbox) ở giữa động tác. Ghi public/hitboxes/collab/<slug>/<kind>[_n].png.
+const COLLAB_HB_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'collab');
+const COLLAB_HB_URL = '/hitboxes/collab';
+const COLLAB_KIND = { callin: 'star_call_in', offcollab: 'off_collab' };
+// renderer riêng cho collab: bỏ lớp chớp trắng phủ màn hình (vd suisei_ult_white trong Time Slow của Ame)
+const HBC = createRenderer(exportsDirs, { respectAlpha: true, skipSprite: (sp) => /_white.png$/i.test(sp.texture) });
+// 2 ảnh gần như giống hệt (sóng Kanata lặp lại, xe tải Risu chạy ngang) -> chỉ giữ ảnh đầu
+async function nearlySame(a, b) {
+  const sharp = require('sharp');
+  const px = (file) => sharp(file).flatten({ background: '#000' }).resize(24, 24, { fit: 'fill' }).greyscale().raw().toBuffer();
+  const [x, y] = await Promise.all([px(a), px(b)]);
+  let d = 0; for (let i = 0; i < x.length; i++) d += Math.abs(x[i] - y[i]);
+  return d / x.length < 10;
+}
+async function renderCollabHitboxes(outJson) {
+  const dir = exportsDirs.map(d => path.join(d, 'Resources', 'collab_prefabs')).find(d => fs.existsSync(d));
+  if (!dir) throw new Error('Không thấy Resources/collab_prefabs');
+  // controller của collab có thể nằm ở bản export khác với thư mục CTRL
+  const ctrlAll = {};
+  for (const d of exportsDirs) {
+    const cd = path.join(d, 'AnimatorController');
+    if (fs.existsSync(cd)) for (const f of fs.readdirSync(cd)) if (f.endsWith('.controller.meta')) {
+      const g = (fs.readFileSync(path.join(cd, f), 'utf8').match(/guid: (\w+)/) || [])[1]; if (g) ctrlAll[g] = path.join(cd, f.slice(0, -5));
+    }
+  }
+  const bodyHit = (p) => /^Hitbox\d*$/i.test(p.split('/').pop()); // bỏ HitboxEmpty (hitbox giả 0 damage)
+  const dealsDamage = (guid) => projectileHits(guid).some(h => h.damage > 0 || h.kd);
+  const result = {};
+  if (!process.env.NO_HITBOX_IMAGES) fs.rmSync(COLLAB_HB_DIR, { recursive: true, force: true });
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.prefab')).sort()) {
+    const mm = f.match(/^CO_(\w+?)_(callin|offcollab)\.prefab$/i);
+    if (!mm) continue;
+    const slug = mm[1].toLowerCase(), kind = COLLAB_KIND[mm[2].toLowerCase()];
+    const prefab = path.join(dir, f);
+    const pf = parsePrefab(prefab);
+    const ctrl = ctrlAll[pf.controller];
+    if (!ctrl) { console.warn(`  ! ${f}: không thấy AnimatorController`); continue; }
+    const seenClip = new Set();
+    const states = parseController(ctrl).filter(s => s.clip && !/loopable/i.test(s.name) && !seenClip.has(s.clip) && seenClip.add(s.clip));
+    const images = [];
+    const seenShot = new Set();
+    for (const st of states) {
+      const clipFile = path.join(CLIPS, st.clip);
+      const clip = parseClip(clipFile);
+      // hitbox bật sẵn trong prefab mà clip không bật/tắt (Iroha/Kiara Off-Collab) -> active cả clip
+      const a = analyse(clip, pf.hitboxes, clip.frames || 1, { spawnerDefaults: pf.spawnerItems, alwaysActiveDefaults: true });
+      const hits = a.hits.filter(h => h.path == null || bodyHit(h.path));
+      for (const fr of hits.length ? HBC.pickFrames(prefab, clipFile, hits) : []) images.push({ state: st.name, clip: clipFile, frame: fr });
+      // mỗi loại đạn gây damage: 1 ảnh ở lần sinh đầu tiên (sóng/tên lửa sinh lặp lại cùng loại -> 1 ảnh)
+      for (const s of a.spawned) {
+        if (seenShot.has(s.guid) || !dealsDamage(s.guid)) continue;
+        seenShot.add(s.guid);
+        const shot = projectileShot(s.guid);
+        if (shot && shot.prefab) images.push({ state: st.name, clip: clipFile, frame: s.frame, shots: [{ ...shot, spawnerPath: s.path }] });
+      }
+    }
+    images.sort((x, y) => states.findIndex(s => s.name === x.state) - states.findIndex(s => s.name === y.state) || x.frame - y.frame);
+    let picked = images;
+    if (picked.length > MAX_IMAGES) {
+      // giữ ít nhất 1 ảnh đạn nếu có, phần còn lại rải đều
+      const shots = picked.filter(x => x.shots), body = picked.filter(x => !x.shots);
+      const keepShots = shots.slice(0, Math.min(shots.length, Math.max(1, MAX_IMAGES - body.length)));
+      const room = MAX_IMAGES - keepShots.length;
+      const bodyPick = body.length <= room ? body : Array.from({ length: room }, (_, i) => body[Math.round((i * (body.length - 1)) / Math.max(1, room - 1))]);
+      picked = [...new Set([...bodyPick, ...keepShots])].sort((x, y) => images.indexOf(x) - images.indexOf(y));
+    }
+    const multiState = new Set(picked.map(x => x.state)).size > 1;
+    const out = [];
+    const fileOf = (i, n) => `${slug}/${kind === 'star_call_in' ? 'call-in' : 'off-collab'}${n > 1 ? '_' + (i + 1) : ''}.png`;
+    const jobs = picked.length ? picked : [];
+    for (let i = 0; i < jobs.length; i++) {
+      const j = jobs[i], file = fileOf(i, jobs.length);
+      const ok = process.env.NO_HITBOX_IMAGES ? fs.existsSync(path.join(COLLAB_HB_DIR, file))
+        : await (j.shots ? HBC.renderProjectile(prefab, j.clip, j.frame, j.shots, path.join(COLLAB_HB_DIR, file), {}) : HBC.renderFrame(prefab, j.clip, j.frame, path.join(COLLAB_HB_DIR, file), {})).catch(e => e);
+      const stateLabel = j.state.replace(/^(AC|CO|C)_/i, '').replace(new RegExp('^' + slug + '_', 'i'), '');
+      if (ok === true && !process.env.NO_HITBOX_IMAGES && out.length && await nearlySame(path.join(COLLAB_HB_DIR, out[out.length - 1].file), path.join(COLLAB_HB_DIR, file))) {
+        fs.rmSync(path.join(COLLAB_HB_DIR, file)); continue;
+      }
+      if (ok === true) out.push({ file, label: `${multiState ? stateLabel + ' ' : ''}${j.frame + 1}${j.shots ? ' (Projectile)' : ''}` });
+      else console.warn(`  ! ${f}: không vẽ được ${file}${ok && ok.message ? ': ' + ok.message : ''}`);
+    }
+    // bỏ ảnh trùng/hỏng làm lệch số thứ tự -> đặt lại tên file liền số
+    if (!process.env.NO_HITBOX_IMAGES) out.forEach((o, i) => {
+      const nf = fileOf(i, out.length);
+      if (nf !== o.file) { fs.renameSync(path.join(COLLAB_HB_DIR, o.file), path.join(COLLAB_HB_DIR, nf)); o.file = nf; }
+    });
+    // không có hitbox/đạn (hoặc vẽ không được) -> ảnh tư thế ở clip dài nhất, thử vài vị trí tới khi có sprite
+    if (!out.length) {
+      const main = states.map(st => ({ st, clipFile: path.join(CLIPS, st.clip), n: parseClip(path.join(CLIPS, st.clip)).frames || 1 })).sort((x, y) => y.n - x.n)[0];
+      const file = fileOf(0, 1);
+      for (const r of main ? [0.4, 0.5, 0.3, 0.6, 0.2, 0.7, 0.1] : []) {
+        const fr = Math.round((main.n - 1) * r);
+        const ok = process.env.NO_HITBOX_IMAGES ? fs.existsSync(path.join(COLLAB_HB_DIR, file)) : await HBC.renderFrame(prefab, main.clipFile, fr, path.join(COLLAB_HB_DIR, file), { allLayers: true }).catch(e => e);
+        if (ok === true) { out.push({ file, label: `${fr + 1} (tư thế)`, pose: true }); break; }
+      }
+      if (!out.length) console.warn(`  ! ${f}: không có ảnh nào`);
+    }
+    (result[slug] = result[slug] || {})[kind] = out.length
+      ? { hitbox_urls: out.map(o => `${COLLAB_HB_URL}/${o.file}`), hitbox_caption: 'Frame ' + out.map(o => o.label).join(', '), hitbox_pose: out.some(o => o.pose) }
+      : { hitbox_urls: [], hitbox_caption: null, hitbox_pose: false };
+    console.log(`${f.padEnd(28)} ${out.length} ảnh  ${result[slug][kind].hitbox_caption || ''}`);
+  }
+  fs.writeFileSync(outJson, JSON.stringify(result, null, 2) + '\n');
+}
+if (process.env.COLLAB_HITBOX_OUT) {
+  renderCollabHitboxes(process.env.COLLAB_HITBOX_OUT).catch((e) => { console.error('Lỗi:', e); process.exit(1); });
+  return; // chỉ vẽ collab, không chạy phần nhân vật
+}
+
 const result = {};
 for (const [ch, wikiId] of Object.entries(CHARS)) {
   const states = parseController(`${CTRL}/AC_${ch}.controller`);

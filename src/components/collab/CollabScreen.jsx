@@ -29,6 +29,12 @@ function glossaryKeys(term) {
   return keys;
 }
 
+// "Frame 24, 27 (Projectile), 61 (tư thế)" -> nhãn riêng cho từng ảnh (dấu phẩy trong ngoặc không tách)
+function captionParts(caption, n) {
+  const parts = String(caption || '').replace(/^Frame\s*/i, '').split(/,\s*(?![^()]*\))/).filter(Boolean);
+  return Array.from({ length: n }, (_, i) => (parts[i] ? `Frame ${parts[i]}` : ''));
+}
+
 function sortMoves(moves = []) {
   const order = { star_call_in: 0, off_collab: 1 };
   return [...moves].sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
@@ -38,6 +44,14 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
   const [collabs, setCollabs] = useState(COLLAB_FALLBACK);
   const [activeSlug, setActiveSlug] = useState(COLLAB_FALLBACK[0]?.slug);
   const [showEnglish, setShowEnglish] = useState(false);
+  const [zoom, setZoom] = useState(null); // { url, title, caption }
+
+  useEffect(() => {
+    if (!zoom) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setZoom(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoom]);
 
   // Lấy từ API nếu backend đã có dữ liệu collab, không thì giữ dữ liệu trích từ game
   useEffect(() => {
@@ -115,6 +129,8 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
               {sortMoves(active.moves).map((m) => {
                 const kind = KIND_INFO[m.kind] || { label: m.kind, hint: '' };
                 const notes = showEnglish && m.notes_en?.length ? m.notes_en : m.notes || [];
+                const images = Array.isArray(m.hitbox_urls) && m.hitbox_urls.length ? m.hitbox_urls : m.hitbox_url ? [m.hitbox_url] : [];
+                const caps = captionParts(m.hitbox_caption, images.length);
                 return (
                   <section className={`collab-move ${m.kind}`} key={m.id ?? m.kind}>
                     <div className="collab-move-top">
@@ -152,6 +168,28 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                         ))}
                       </ul>
                     )}
+                    {images.length > 0 && (
+                      <div className="collab-hitbox">
+                        <p className="collab-hitbox-title">
+                          {m.hitbox_pose ? 'Hình ảnh (chiêu không có hitbox gây sát thương)' : 'Hitbox'}
+                          {!m.hitbox_pose && <span className="collab-hitbox-legend"><i className="hit" /> hitbox <i className="hurt" /> hurtbox</span>}
+                        </p>
+                        <div className={`collab-hitbox-grid n${Math.min(images.length, 4)}`}>
+                          {images.map((url, i) => (
+                            <button
+                              type="button"
+                              key={url}
+                              className="collab-hitbox-item"
+                              onClick={() => setZoom({ url, title: m.name, caption: caps[i] })}
+                              title="Bấm để phóng to"
+                            >
+                              <img src={url} alt={`${m.name} ${caps[i]}`} loading="lazy" />
+                              {caps[i] && <span>{caps[i]}</span>}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </section>
                 );
               })}
@@ -159,6 +197,18 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
           </article>
         )}
       </div>
+
+      {zoom && (
+        <div className="collab-zoom" role="dialog" aria-modal="true" aria-label={zoom.title} onClick={() => setZoom(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="collab-zoom-close" onClick={() => setZoom(null)} aria-label="Đóng">×</button>
+            <img src={zoom.url} alt={zoom.title} />
+            <figcaption>
+              <b>{zoom.title}</b> {zoom.caption}
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </main>
   );
 }
