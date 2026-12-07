@@ -561,7 +561,7 @@ const COLLAB_HB_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'co
 const COLLAB_HB_URL = '/hitboxes/collab';
 const COLLAB_KIND = { callin: 'star_call_in', offcollab: 'off_collab' };
 // renderer riêng cho collab: bỏ lớp chớp trắng phủ màn hình (vd suisei_ult_white trong Time Slow của Ame)
-const HBC = createRenderer(exportsDirs, { respectAlpha: true, skipSprite: (sp) => /_white.png$/i.test(sp.texture) });
+const HBC = createRenderer(exportsDirs, { respectAlpha: true, skipSprite: (sp) => /_white\.png$/i.test(sp.texture) });
 // 2 ảnh gần như giống hệt (sóng Kanata lặp lại, xe tải Risu chạy ngang) -> chỉ giữ ảnh đầu
 async function nearlySame(a, b) {
   const sharp = require('sharp');
@@ -569,6 +569,97 @@ async function nearlySame(a, b) {
   const [x, y] = await Promise.all([px(a), px(b)]);
   let d = 0; for (let i = 0; i < x.length; i++) d += Math.abs(x[i] - y[i]);
   return d / x.length < 10;
+}
+// Chiêu collab mà cách tự động vẽ sai (đạn do script sinh, vật phủ kín sân, collab ghép từ nhiều sprite...):
+// cấu hình riêng theo '<slug>/<callin|offcollab>':
+//   allLayers: vẽ mọi sprite đang bật + hitbox (R-TRUS: tay/chân là sprite con không chạm hitbox)
+//   replace: bỏ ảnh tự động; before / after: thêm ảnh trước / sau ảnh tự động; shotNote: ghi chú cho ảnh đạn tự động
+// Mỗi ảnh = { label, crop: {x0,x1,y0,y1} (world), pieces: [...] }; mỗi piece là 1 prefab vẽ tại 1 frame:
+//   { prefab (mặc định prefab collab), clip (mặc định clip đầu của controller), frame, at: [x, y],
+//     spawnAt: [frame, spawnerPath] (đặt tại Spawner của prefab collab ở frame đó, kể cả targetPointLocked),
+//     partner: true (đồng đội giả = PreviewCharacter của prefab, sprite đứng yên Fubuki mà dev dùng trong editor),
+//     hits: false (không vẽ hitbox) }
+const COLLAB_FIX = {
+  'flayon/callin': { allLayers: true },
+  // khiên đặt xuống (FlayonCollabHomingShield, Spawner frame 30) trước ảnh vụ nổ khi bị đánh trúng
+  'flayon/offcollab': { allLayers: true, shotNote: 'khi nổ', before: [{ label: '31 (Projectile, khiên)', pieces: [
+    { clip: 'CO_Flayon_offcollab.anim', frame: 30 },
+    { prefab: 'FlayonCollabHomingShield.prefab', clip: 'CO_flayon_homingshield.anim', frame: 12, spawnAt: [30, 'Spawner'] },
+  ] }] },
+  // biển + sóng cố tình phủ kín sân -> chỉ lấy đoạn gần Kanata + 1 con sóng (CO_Kanata_wave, speed 7)
+  'kanata/offcollab': { replace: true, images: [{ label: '6 (sóng: Projectile)', crop: { x0: -1.6, x1: 3.6, y0: -1.9 }, pieces: [
+    { clip: 'CO_Kanata_offcollab.anim', frame: 5, hits: false },
+    { prefab: 'CO_Kanata_wave.prefab', frame: 10, at: [2.2, 0] },
+  ] }] },
+  // lực hút phủ cả sân (2 hitbox rộng 20) -> lấy đoạn gần Moona; frame 5-12 là chớp trắng (Burst) che hết -> frame 21
+  'moona/offcollab': { replace: true, images: [{ label: '21', crop: { x0: -3.2, x1: 3.2, y0: -1.6, y1: 2.2 }, pieces: [
+    { clip: 'CO_moona_offcollab.anim', frame: 20 },
+  ] }] },
+  // 3 hạt dẻ (CO_Risu_nutfollow, do RisuProjectile sinh) lơ lửng trên đầu đồng đội; bấm đòn thường -> hạt dẻ lao ra
+  'risu/offcollab': { replace: true, images: [
+    { label: '1 (3 hạt dẻ trên đầu đồng đội)', pieces: [
+      { clip: 'CO_Risu_Offcollab.anim', frame: 30, hits: false },
+      { partner: true },
+      { prefab: 'CO_Risu_nutfollow.prefab', clip: 'CO_Risu_nut_loop.anim', frame: 5, at: [-0.5, 0.25] },
+    ] },
+    { label: '14 (hạt dẻ tấn công: Projectile)', pieces: [
+      { partner: true },
+      { prefab: 'CO_Risu_nutfollow.prefab', clip: 'CO_Risu_Nut_attack.anim', frame: 13, at: [-0.5, 0.25] },
+    ] },
+  ] },
+  // ninja (CO_Iroha_Ninja, IrohaOffCollabProjectile sinh mỗi 18 frame) nhảy vào rồi bị Iroha chém (CO_Iroha_Ninja_slash)
+  'iroha/offcollab': { replace: true, images: [
+    { label: 'ninja 2 (Iroha lao vào ninja)', pieces: [{ prefab: 'CO_Iroha_Ninja_slash.prefab', clip: 'CO_Iroha_ninja.anim', frame: 1 }] },
+    { label: 'ninja 4 (chém: Projectile)', pieces: [{ prefab: 'CO_Iroha_Ninja_slash.prefab', clip: 'CO_Iroha_ninja.anim', frame: 3 }] },
+  ] },
+  // ghim bản đồ (CO_Azki_pin) rơi xuống chỗ đối thủ (Spawner targetPointLocked, frame 22)
+  'azki/callin': { replace: true, images: [{ label: '23 (Projectile)', pieces: [
+    { clip: 'CO_Azki_callin.anim', frame: 22, hits: false },
+    { prefab: 'CO_Azki_pin.prefab', clip: 'CO_Azki_pin.anim', frame: 3, spawnAt: [22, 'Spawner'] },
+  ] }] },
+  'azki/offcollab': { before: [{ label: '3 (khởi động)', pieces: [{ clip: 'CO_Azki_offcollab.anim', frame: 2, hits: false }] }] },
+  // 3 mầm cây ở 3 khoảng cách cố định (Spawner frame 30 / 50 / 70) -> 1 ảnh lúc cả 3 đã mọc
+  'fauna/callin': { replace: true, images: [{ label: '31 + 51 + 71 (Projectile)', pieces: [
+    { clip: 'AC_Fauna_callin.anim', frame: 90, hits: false },
+    { prefab: 'CO_Fauna_saplingMine.prefab', clip: 'AC_Fauna_sap_place.anim', frame: 19, spawnAt: [30, 'Spawner'] },
+    { prefab: 'CO_Fauna_saplingMine.prefab', clip: 'AC_Fauna_sap_place.anim', frame: 19, spawnAt: [50, 'Spawner'] },
+    { prefab: 'CO_Fauna_saplingMine.prefab', clip: 'AC_Fauna_sap_place.anim', frame: 19, spawnAt: [70, 'Spawner'] },
+  ] }] },
+};
+const PREVIEW_PARTNER_SPRITE = '569b7d3d1d7d97f4ab11b43d6cb0fe52'; // fubuki_idle_0: PreviewCharacter của prefab collab
+const findClip = (name) => exportsDirs.map(d => path.join(d, 'AnimationClip', name)).find(f => fs.existsSync(f));
+const findPrefabByName = (name) => Object.values(prefabIndex).find(p => path.basename(p) === name);
+// Vẽ 1 ảnh ghép từ nhiều prefab (COLLAB_FIX)
+async function renderCollabComposite(collabPrefab, collabCtrl, img, outFile) {
+  const layers = [], boxes = [];
+  const t0 = HBC.tree(collabPrefab);
+  for (const pc of img.pieces) {
+    if (pc.partner) {
+      const n = Object.values(t0.nodes).find(x => x.name === 'PreviewCharacter');
+      const sp = HBC.sprite((n && n.sprite && n.sprite.guid) || PREVIEW_PARTNER_SPRITE);
+      const p = (n && n.pos) || { x: -0.5, y: 0.25 };
+      if (sp) layers.push({ name: 'partner', root: false, sprite: sp, m: [1, 0, 0, 1, p.x + (pc.at ? pc.at[0] : 0), p.y + (pc.at ? pc.at[1] : 0)] });
+      continue;
+    }
+    const prefab = pc.prefab ? findPrefabByName(pc.prefab) || path.join(path.dirname(collabPrefab), pc.prefab) : collabPrefab;
+    if (!fs.existsSync(prefab)) throw new Error('không thấy prefab ' + pc.prefab);
+    let clip = pc.clip ? findClip(pc.clip) : null;
+    if (!clip) {
+      const pf = parsePrefab(prefab), ctrl = pf.controller && (ctrlIndex[pf.controller] || collabCtrl[pf.controller]);
+      const st = ctrl && parseController(ctrl).find(s => s.clip);
+      clip = st ? findClip(st.clip) || path.join(CLIPS, st.clip) : null;
+    }
+    let base = [1, 0, 0, 1, pc.at ? pc.at[0] : 0, pc.at ? pc.at[1] : 0];
+    if (pc.spawnAt) {
+      const ownClip = findClip(img.pieces.find(x => !x.prefab && !x.partner).clip);
+      base = HBC.spawnBase(collabPrefab, ownClip, pc.spawnAt[0], pc.spawnAt[1]);
+      if (!base) throw new Error('không tính được vị trí Spawner ' + pc.spawnAt[1]);
+    }
+    const sc = HBC.scene(HBC.tree(prefab), clip, pc.frame || 0, { base, hitFilter: pc.hits === false ? () => false : (nm) => /^Hitbox\d*( \(\d+\))?$/i.test(nm) }); // Hitbox, Hitbox2, Hitbox (1)
+    layers.push(...sc.layers.map(L => ({ ...L, root: false })));
+    boxes.push(...sc.boxes.filter(b => b.kind === 'hit'));
+  }
+  return HBC.renderParts({ layers, boxes, crop: img.crop }, outFile);
 }
 async function renderCollabHitboxes(outJson) {
   const dir = exportsDirs.map(d => path.join(d, 'Resources', 'collab_prefabs')).find(d => fs.existsSync(d));
@@ -584,11 +675,18 @@ async function renderCollabHitboxes(outJson) {
   const bodyHit = (p) => /^Hitbox\d*$/i.test(p.split('/').pop()); // bỏ HitboxEmpty (hitbox giả 0 damage)
   const dealsDamage = (guid) => projectileHits(guid).some(h => h.damage > 0 || h.kd);
   const result = {};
-  if (!process.env.NO_HITBOX_IMAGES) fs.rmSync(COLLAB_HB_DIR, { recursive: true, force: true });
+  // COLLAB_ONLY=<regex tên prefab>: chỉ vẽ lại vài chiêu (thử nghiệm; JSON ra chỉ có các chiêu đó)
+  const only = process.env.COLLAB_ONLY ? new RegExp(process.env.COLLAB_ONLY, 'i') : null;
+  if (!process.env.NO_HITBOX_IMAGES && !only) fs.rmSync(COLLAB_HB_DIR, { recursive: true, force: true });
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.prefab')).sort()) {
     const mm = f.match(/^CO_(\w+?)_(callin|offcollab)\.prefab$/i);
-    if (!mm) continue;
+    if (!mm || (only && !only.test(f))) continue;
     const slug = mm[1].toLowerCase(), kind = COLLAB_KIND[mm[2].toLowerCase()];
+    const fix = COLLAB_FIX[`${slug}/${mm[2].toLowerCase()}`] || {};
+    if (only && !process.env.NO_HITBOX_IMAGES) {
+      const sd = path.join(COLLAB_HB_DIR, slug), pre = kind === 'star_call_in' ? 'call-in' : 'off-collab';
+      if (fs.existsSync(sd)) for (const x of fs.readdirSync(sd)) if (x.startsWith(pre)) fs.rmSync(path.join(sd, x));
+    }
     const prefab = path.join(dir, f);
     const pf = parsePrefab(prefab);
     const ctrl = ctrlAll[pf.controller];
@@ -597,7 +695,7 @@ async function renderCollabHitboxes(outJson) {
     const states = parseController(ctrl).filter(s => s.clip && !/loopable/i.test(s.name) && !seenClip.has(s.clip) && seenClip.add(s.clip));
     const images = [];
     const seenShot = new Set();
-    for (const st of states) {
+    for (const st of fix.replace ? [] : states) {
       const clipFile = path.join(CLIPS, st.clip);
       const clip = parseClip(clipFile);
       // hitbox bật sẵn trong prefab mà clip không bật/tắt (Iroha/Kiara Off-Collab) -> active cả clip
@@ -625,16 +723,19 @@ async function renderCollabHitboxes(outJson) {
     const multiState = new Set(picked.map(x => x.state)).size > 1;
     const out = [];
     const fileOf = (i, n) => `${slug}/${kind === 'star_call_in' ? 'call-in' : 'off-collab'}${n > 1 ? '_' + (i + 1) : ''}.png`;
-    const jobs = picked.length ? picked : [];
+    const jobs = [...(fix.before || []), ...(fix.images || []), ...picked, ...(fix.after || [])].map(j => (j.pieces ? { composite: j } : j));
+    const bodyOpts = fix.allLayers ? { allLayers: true, hits: true } : {};
     for (let i = 0; i < jobs.length; i++) {
       const j = jobs[i], file = fileOf(i, jobs.length);
       const ok = process.env.NO_HITBOX_IMAGES ? fs.existsSync(path.join(COLLAB_HB_DIR, file))
-        : await (j.shots ? HBC.renderProjectile(prefab, j.clip, j.frame, j.shots, path.join(COLLAB_HB_DIR, file), {}) : HBC.renderFrame(prefab, j.clip, j.frame, path.join(COLLAB_HB_DIR, file), {})).catch(e => e);
-      const stateLabel = j.state.replace(/^(AC|CO|C)_/i, '').replace(new RegExp('^' + slug + '_', 'i'), '');
-      if (ok === true && !process.env.NO_HITBOX_IMAGES && out.length && await nearlySame(path.join(COLLAB_HB_DIR, out[out.length - 1].file), path.join(COLLAB_HB_DIR, file))) {
+        : await (j.composite ? renderCollabComposite(prefab, ctrlAll, j.composite, path.join(COLLAB_HB_DIR, file))
+          : j.shots ? HBC.renderProjectile(prefab, j.clip, j.frame, j.shots, path.join(COLLAB_HB_DIR, file), bodyOpts)
+          : HBC.renderFrame(prefab, j.clip, j.frame, path.join(COLLAB_HB_DIR, file), bodyOpts)).catch(e => e);
+      if (ok === true && !j.composite && !process.env.NO_HITBOX_IMAGES && out.length && await nearlySame(path.join(COLLAB_HB_DIR, out[out.length - 1].file), path.join(COLLAB_HB_DIR, file))) {
         fs.rmSync(path.join(COLLAB_HB_DIR, file)); continue;
       }
-      if (ok === true) out.push({ file, label: `${multiState ? stateLabel + ' ' : ''}${j.frame + 1}${j.shots ? ' (Projectile)' : ''}` });
+      const stateLabel = j.state ? j.state.replace(/^(AC|CO|C)_/i, '').replace(new RegExp('^' + slug + '_', 'i'), '') : '';
+      if (ok === true) out.push({ file, label: j.composite ? j.composite.label : `${multiState ? stateLabel + ' ' : ''}${j.frame + 1}${j.shots ? ` (Projectile${fix.shotNote ? ', ' + fix.shotNote : ''})` : ''}` });
       else console.warn(`  ! ${f}: không vẽ được ${file}${ok && ok.message ? ': ' + ok.message : ''}`);
     }
     // bỏ ảnh trùng/hỏng làm lệch số thứ tự -> đặt lại tên file liền số

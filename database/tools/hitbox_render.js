@@ -453,8 +453,16 @@ function createRenderer(assetsDirs, ropts = {}) {
       }
     }
     const pts = [...imgs.flatMap((i) => i.corners), ...parts.boxes.flatMap((b) => b.pts)].map((q) => ({ x: q.x * UNIT, y: q.y * UNIT }));
-    const minX = Math.floor(Math.min(...pts.map((q) => q.x)) - PAD), maxX = Math.ceil(Math.max(...pts.map((q) => q.x)) + PAD);
-    const minY = Math.floor(Math.min(...pts.map((q) => q.y)) - PAD), maxY = Math.ceil(Math.max(...pts.map((q) => q.y)) + PAD);
+    let minX = Math.floor(Math.min(...pts.map((q) => q.x)) - PAD), maxX = Math.ceil(Math.max(...pts.map((q) => q.x)) + PAD);
+    let minY = Math.floor(Math.min(...pts.map((q) => q.y)) - PAD), maxY = Math.ceil(Math.max(...pts.map((q) => q.y)) + PAD);
+    // parts.crop {x0,x1,y0,y1} (đơn vị world): chỉ lấy 1 vùng (vd sóng Kanata cố tình phủ kín sân -> lấy đoạn gần collab)
+    if (parts.crop) {
+      const c = parts.crop;
+      if (c.x0 != null) minX = Math.max(minX, Math.floor(c.x0 * UNIT));
+      if (c.x1 != null) maxX = Math.min(maxX, Math.ceil(c.x1 * UNIT));
+      if (c.y0 != null) minY = Math.max(minY, Math.floor(c.y0 * UNIT));
+      if (c.y1 != null) maxY = Math.min(maxY, Math.ceil(c.y1 * UNIT));
+    }
     const W = maxX - minX, H = maxY - minY;
     if (W > 4000 || H > 4000) return false;
     const comps = [];
@@ -497,8 +505,10 @@ function createRenderer(assetsDirs, ropts = {}) {
   // opts.leadIn: frame tư thế chuẩn bị (chỉ sprite nhân vật, không hộp) đặt bên trái
   const renderFrame = (prefabFile, clipFile, f, outFile, opts = {}) => {
     // allLayers: vẽ mọi sprite đang bật (ảnh tư thế collab mà sprite chính nằm ở object con, vd bàn bài tarot của Mio)
-    const parts = opts.allLayers ? scene(tree(prefabFile), clipFile, f, { hurt: true, hitFilter: () => false }) : charScene(prefabFile, clipFile, f);
+    // opts.hits: kèm hitbox (collab ghép từ nhiều sprite, vd R-TRUS: charScene sẽ bỏ mất tay/chân không chạm hitbox)
+    const parts = opts.allLayers ? scene(tree(prefabFile), clipFile, f, { hurt: true, hitFilter: opts.hits ? charHit : () => false }) : charScene(prefabFile, clipFile, f);
     if (opts.leadIn != null) parts.lead = charScene(prefabFile, clipFile, opts.leadIn).layers.filter((L) => L.root);
+    if (opts.crop) parts.crop = opts.crop;
     return renderParts(parts, outFile);
   };
 
@@ -508,8 +518,8 @@ function createRenderer(assetsDirs, ropts = {}) {
    */
   // opts.keepPlace: giữ đúng vị trí đạn so với nhân vật (đòn thường: tầm với quan trọng hơn) -> không dời sang phải
   async function renderProjectile(prefabFile, clipFile, f, shots, outFile, opts = {}) {
-    const ch = charScene(prefabFile, clipFile, f);
-    const parts = { layers: [...ch.layers], boxes: [...ch.boxes] };
+    const ch = opts.allLayers ? scene(tree(prefabFile), clipFile, f, { hurt: true, hitFilter: charHit }) : charScene(prefabFile, clipFile, f);
+    const parts = { layers: [...ch.layers], boxes: [...ch.boxes], crop: opts.crop };
     // thân nhân vật = hợp các hurtbox (để biết đạn có ở quá cao / che người không)
     const hurt = ch.boxes.filter((b) => b.kind === 'hurt').flatMap((b) => b.pts);
     const body = hurt.length ? { x0: Math.min(...hurt.map((q) => q.x)), x1: Math.max(...hurt.map((q) => q.x)), y0: Math.min(...hurt.map((q) => q.y)), y1: Math.max(...hurt.map((q) => q.y)) } : null;

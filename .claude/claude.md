@@ -240,6 +240,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   lấy frame hitbox `Hitbox*` (bỏ `HitboxEmpty`) + mỗi loại đạn gây damage 1 ảnh; ảnh gần giống nhau bị bỏ; không có
   hitbox → 1 ảnh tư thế vẽ mọi sprite (`hitbox_pose: true`). Renderer collab bật `respectAlpha` (sprite `m_Color.a` = 0
   không vẽ, vd MikoEffect sót trong prefab Marine) và bỏ sprite `*_white.png` (chớp trắng). Ảnh bấm để phóng to trên trang.
+  Chiêu tự động vẽ sai → `COLLAB_FIX` trong extractor (`allLayers` cho R-TRUS ghép nhiều sprite; `replace`/`before`/`after`
+  ảnh ghép từ nhiều prefab: `pieces` + `spawnAt` [frame, Spawner] + `crop` vùng world + `partner` = PreviewCharacter
+  (Fubuki đứng yên, đồng đội giả của dev)). Vd đạn do script sinh: ninja Iroha (`IrohaOffCollabProjectile` →
+  CO_Iroha_Ninja_slash), hạt dẻ Risu (CO_Risu_nutfollow); sóng Kanata / lực hút Moona phủ cả sân → cắt gần collab.
+  `COLLAB_ONLY=<regex prefab>` vẽ lại vài chiêu khi thử (chạy thẳng extract_game_framedata.js với `COLLAB_HITBOX_OUT`).
   Kế hoạch các bước tiếp (DB, API, admin): `docs/PLAN_COLLAB_VA_GLOSSARY.md`.
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.

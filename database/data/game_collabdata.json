@@ -242,7 +242,7 @@
           "hitbox_urls": [
             "/hitboxes/collab/kanata/off-collab.png"
           ],
-          "hitbox_caption": "Frame 6",
+          "hitbox_caption": "Frame 6 (sóng: Projectile)",
           "hitbox_pose": false
         }
       ]
@@ -288,9 +288,10 @@
           "description": "Risu gọi ra từng đợt hạt trên đầu đồng đội. Nhấn bất kỳ nút đánh thường nào để bắn số hạt đã nạp; quỹ đạo của hạt phụ thuộc vào nút được nhấn.",
           "description_en": "Risu summons batches of nuts over her partner's head. Press any normal attack button to launch the loaded nuts. The trajectory of the nuts depends on the button pressed.",
           "hitbox_urls": [
-            "/hitboxes/collab/risu/off-collab.png"
+            "/hitboxes/collab/risu/off-collab_1.png",
+            "/hitboxes/collab/risu/off-collab_2.png"
           ],
-          "hitbox_caption": "Frame Wait 1",
+          "hitbox_caption": "Frame 1 (3 hạt dẻ trên đầu đồng đội), 14 (hạt dẻ tấn công: Projectile)",
           "hitbox_pose": false
         }
       ]
@@ -430,10 +431,11 @@
           "description": "Iroha giao chiến trên không với một toán ninja, đánh trúng bất kỳ đối thủ nào lọt vào giữa trận giao tranh.",
           "description_en": "Iroha engages in aerial combat against a wave of ninja assailants, hitting any opponents who happen to be in the cross-fire.",
           "hitbox_urls": [
-            "/hitboxes/collab/iroha/off-collab.png"
+            "/hitboxes/collab/iroha/off-collab_1.png",
+            "/hitboxes/collab/iroha/off-collab_2.png"
           ],
-          "hitbox_caption": "Frame 13 (tư thế)",
-          "hitbox_pose": true
+          "hitbox_caption": "Frame ninja 2 (Iroha lao vào ninja), ninja 4 (chém: Projectile)",
+          "hitbox_pose": false
         }
       ]
     },
@@ -479,7 +481,7 @@
           "hitbox_urls": [
             "/hitboxes/collab/moona/off-collab.png"
           ],
-          "hitbox_caption": "Frame 1",
+          "hitbox_caption": "Frame 21",
           "hitbox_pose": false
         }
       ]
@@ -506,8 +508,8 @@
           "hitbox_urls": [
             "/hitboxes/collab/azki/call-in.png"
           ],
-          "hitbox_caption": "Frame 61 (tư thế)",
-          "hitbox_pose": true
+          "hitbox_caption": "Frame 23 (Projectile)",
+          "hitbox_pose": false
         },
         {
           "kind": "off_collab",
@@ -524,9 +526,10 @@
           "hitbox_urls": [
             "/hitboxes/collab/azki/off-collab_1.png",
             "/hitboxes/collab/azki/off-collab_2.png",
-            "/hitboxes/collab/azki/off-collab_3.png"
+            "/hitboxes/collab/azki/off-collab_3.png",
+            "/hitboxes/collab/azki/off-collab_4.png"
           ],
-          "hitbox_caption": "Frame 63, 89, 108",
+          "hitbox_caption": "Frame 3 (khởi động), 63, 89, 108",
           "hitbox_pose": false
         }
       ]
@@ -643,7 +646,7 @@
           "hitbox_urls": [
             "/hitboxes/collab/fauna/call-in.png"
           ],
-          "hitbox_caption": "Frame 31 (Projectile)",
+          "hitbox_caption": "Frame 31 + 51 + 71 (Projectile)",
           "hitbox_pose": false
         },
         {
@@ -745,9 +748,10 @@
           "description": "R-TRUS đặt một tấm khiên chặn được các đòn tấn công. Nếu đối thủ đánh vào khiên, khiên sẽ nổ và hất cả hai người chơi văng ra xa nhau.",
           "description_en": "R-TRUS places a shield that can block incoming attacks. If an opponent hits the shield, it will explode and send both players away from each other.",
           "hitbox_urls": [
-            "/hitboxes/collab/flayon/off-collab.png"
+            "/hitboxes/collab/flayon/off-collab_1.png",
+            "/hitboxes/collab/flayon/off-collab_2.png"
           ],
-          "hitbox_caption": "Frame 31 (Projectile)",
+          "hitbox_caption": "Frame 31 (Projectile, khiên), 31 (Projectile, khi nổ)",
           "hitbox_pose": false
         }
       ]
