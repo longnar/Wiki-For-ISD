@@ -218,13 +218,23 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 ## Frontend — cách tổ chức
 
 - **Không dùng react-router** (dù có cài): điều hướng bằng state `activePage` trong `App.jsx`
-  (`home`, `news`, `contacts`, `glossary`, `glossary-basic`, `glossary-advanced`, `selection`, `selection-add`).
+  (`home`, `news`, `contacts`, `collab`, `glossary`, `glossary-basic`, `glossary-advanced`, `selection`, `selection-add`).
 - Auth: token JWT lưu `localStorage['idol-showdown-token']`. `apiRequest` tự gắn `Authorization`;
   gặp 401/403 → xóa token và phát event `auth-expired` → App mở lại modal login.
 - **Offline fallback**: Glossary/News/Character detail dùng dữ liệu trong `src/data/` khi API lỗi hoặc rỗng;
   thao tác CRUD thất bại sẽ cập nhật state cục bộ.
 - Ảnh nhân vật map theo tên qua `src/utils/characterAssets.js` (13 nhân vật: Aki, Ayame, Biboo, Botan, Coco,
   Fubuki, Ina, Korone, Koyori, Ollie, Pekora, Sora, Suisei).
+- Màn chọn nhân vật xếp theo `CharacterSelect.unity` của game (`src/utils/characterButtons.js`: tọa độ game → %
+  trong khung, ô Random `?` trên cùng); khung xem trước bên trái (promo art + sprite pixel `asset/pixel/` + logo,
+  `src/utils/characterSelectAssets.js`) ẩn khi màn hình ≤1280px.
+- **Collab** (`src/components/collab/CollabScreen.jsx`, giữa Character và Glossary ở trang chủ/menu/footer): lưới 16
+  collab + 2 chiêu STAR Call-In / Off-Collab. Gọi `GET /api/collabs` (chưa có backend → dùng
+  `src/data/collabFallbackData.js` = `database/data/game_collabdata.json`). Tag trùng tên Glossary thành link.
+  Dữ liệu sinh bởi `database/tools/extract_game_collabdata.js` (general.dat `<Collab>_STAR Call-In_*` /
+  `_Off Collab_*`; "Ouro Kronii_*" là bản cũ bị tráo → dùng "Kronii_*"), icon pixel 32×32 của game →
+  `public/collabs/<slug>.png` (hiển thị `image-rendering: pixelated`), bản dịch `database/data/collab_descriptions_vi.json`.
+  Kế hoạch các bước tiếp (DB, API, admin): `docs/PLAN_COLLAB_VA_GLOSSARY.md`.
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.
 

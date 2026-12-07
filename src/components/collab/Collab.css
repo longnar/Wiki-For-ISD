@@ -1,0 +1,340 @@
+/* =========================================================
+   TRANG COLLAB: lưới 16 collab (icon pixel của game) + bảng chi tiết 2 chiêu
+   ========================================================= */
+
+.collab-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: url("../../assets/Next-Fes-SkyTemplate.png") center / cover no-repeat fixed;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 84px 20px 24px;
+  box-sizing: border-box;
+}
+
+.collab-container {
+  width: min(1400px, 95vw);
+  min-height: min(760px, calc(100vh - 108px));
+  background: rgba(0, 0, 0, 0.54);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ---------- Cột trái: lưới chọn collab ---------- */
+.collab-roster-panel {
+  flex: 0 0 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.collab-roster-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.collab-back-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collab-back-btn:hover {
+  background: rgba(56, 189, 248, 0.35);
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.collab-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 30px;
+  color: #a3e635;
+  text-shadow: 0 3px 0 #365314;
+  letter-spacing: 1px;
+}
+
+.collab-intro {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.collab-roster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.collab-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.85));
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.collab-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.collab-tile-fallback {
+  font-family: var(--font-title);
+  font-size: 32px;
+}
+
+.collab-tile-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 4px;
+  background: rgba(0, 0, 0, 0.65);
+  font-family: var(--font-title);
+  font-size: 15px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collab-tile:hover {
+  transform: translateY(-2px);
+  border-color: #a3e635;
+}
+
+.collab-tile.active {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px #facc15, 0 0 18px rgba(250, 204, 21, 0.55);
+}
+
+/* ---------- Cột phải: chi tiết ---------- */
+.collab-detail {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: collab-fade-in 0.25s ease-out;
+}
+
+.collab-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.collab-detail-portrait {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(160deg, rgba(163, 230, 53, 0.3), rgba(15, 23, 42, 0.85));
+}
+
+.collab-detail-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 32px;
+}
+
+.collab-detail-sub {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 18px;
+}
+
+.collab-lang-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.collab-moves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.collab-move {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 4px solid #facc15;
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collab-move.off_collab {
+  border-top-color: #f472b6;
+}
+
+.collab-move-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.collab-move-kind {
+  font-family: var(--font-title);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  cursor: help;
+}
+
+.collab-meter {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.collab-meter.star {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+}
+
+.collab-meter.superchat {
+  background: rgba(244, 114, 182, 0.18);
+  color: #f9a8d4;
+  border: 1px solid rgba(244, 114, 182, 0.55);
+}
+
+.collab-move-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+.collab-move-desc {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  white-space: pre-line;
+}
+
+.collab-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.collab-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-size: 17px;
+  font-family: inherit;
+}
+
+.collab-tag.linked {
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+.collab-tag.linked:hover {
+  background: rgba(56, 189, 248, 0.35);
+  color: #fff;
+}
+
+.collab-notes {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+@keyframes collab-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+  .collab-container {
+    flex-direction: column;
+  }
+
+  .collab-roster-panel {
+    flex: none;
+  }
+
+  .collab-roster {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .collab-screen {
+    padding: 76px 10px 16px;
+  }
+
+  .collab-container {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .collab-roster {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .collab-moves {
+    grid-template-columns: 1fr;
+  }
+
+  .collab-detail-portrait {
+    width: 88px;
+    height: 88px;
+  }
+
+  .collab-detail-name {
+    font-size: 24px;
+  }
+}

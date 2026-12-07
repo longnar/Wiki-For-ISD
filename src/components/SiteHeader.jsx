@@ -4,6 +4,7 @@ import gameLogo from '../assets/branding/IdolShowdownNF_logo.png'
 export default function SiteHeader({
   onNavigateHome,
   onNavigateSelection,
+  onNavigateCollab,
   onNavigateNews,
   onNavigateContacts,
   onOpenReport,
@@ -36,6 +37,11 @@ export default function SiteHeader({
         {onNavigateSelection && (
           <button type="button" className="nav-link" onClick={onNavigateSelection}>
             Frame Data
+          </button>
+        )}
+        {onNavigateCollab && (
+          <button type="button" className="nav-link" onClick={onNavigateCollab}>
+            Collab
           </button>
         )}
         <a

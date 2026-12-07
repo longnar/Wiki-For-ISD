@@ -14,6 +14,7 @@ import GlossaryBasicScreen from './components/glossary/GlossaryBasicScreen'
 import GlossaryAdvancedScreen from './components/glossary/GlossaryAdvancedScreen'
 import CharacterSelectGrid from './components/character/CharacterSelectGrid'
 import NewsScreen from './components/news/NewsScreen'
+import CollabScreen from './components/collab/CollabScreen'
 import ReportModal from './components/report/ReportModal'
 import AdminReportsModal from './components/report/AdminReportsModal'
 import Footer from './components/Footer'
@@ -453,6 +454,8 @@ function App() {
         return selectedCharacter?.name
           ? `Nhân vật / Frame Data: ${selectedCharacter.name}`
           : 'Màn hình chọn nhân vật'
+      case 'collab':
+        return 'Danh sách Collab'
       case 'glossary':
         return 'Glossary (Chọn cấp độ)'
       case 'glossary-basic':
@@ -475,6 +478,7 @@ function App() {
     <SiteHeader
       onNavigateHome={() => setActivePage('home')}
       onNavigateSelection={() => setActivePage('selection')}
+      onNavigateCollab={() => setActivePage('collab')}
       onNavigateNews={() => setActivePage('news')}
       onNavigateContacts={() => setActivePage('contacts')}
       onOpenReport={() => setIsReportOpen(true)}
@@ -581,6 +585,9 @@ function App() {
         <section className="directory" aria-label="Khám phá nội dung">
           <button type="button" className="directory-card" onClick={() => setActivePage('selection')}>
             Character
+          </button>
+          <button type="button" className="directory-card" onClick={() => setActivePage('collab')}>
+            Collab
           </button>
           <button type="button" className="directory-card" onClick={() => setActivePage('glossary')}>
             Glossary
@@ -712,6 +719,20 @@ function App() {
     </>
   )
 
+  const renderCollab = () => (
+    <>
+      {renderSharedHeader()}
+      <CollabScreen
+        glossaries={searchGlossaries}
+        onOpenGlossary={(item) => {
+          setSelectedGlossaryId(item.id)
+          setActivePage(item.level === 'advanced' ? 'glossary-advanced' : 'glossary-basic')
+        }}
+        onBackHome={() => setActivePage('home')}
+      />
+    </>
+  )
+
   const renderNews = () => (
     <NewsScreen
       isAuthenticated={isAuthenticated}
@@ -821,6 +842,8 @@ function App() {
         return isAuthenticated ? renderSelectionAdd() : renderSelection()
       case 'selection':
         return renderSelection()
+      case 'collab':
+        return renderCollab()
       case 'news':
         return renderNews()
       default:

@@ -34,6 +34,11 @@ export default function Footer({ onNavigate, onOpenReport }) {
               </button>
             </li>
             <li>
+              <button type="button" onClick={() => onNavigate?.('collab')}>
+                Danh sách Collab
+              </button>
+            </li>
+            <li>
               <button type="button" onClick={() => onNavigate?.('glossary-basic')}>
                 Thuật ngữ Cơ bản
               </button>
