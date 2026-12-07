@@ -618,6 +618,17 @@ const COLLAB_FIX = {
     { prefab: 'CO_Azki_pin.prefab', clip: 'CO_Azki_pin.anim', frame: 3, spawnAt: [22, 'Spawner'] },
   ] }] },
   'azki/offcollab': { before: [{ label: '3 (khởi động)', pieces: [{ clip: 'CO_Azki_offcollab.anim', frame: 2, hits: false }] }] },
+  // xung thời gian: hitbox 8x5 bật từ frame 2, vòng bánh răng (Gears) chỉ hiện từ ~frame 8 -> lấy frame 17 (hitbox bật lại)
+  'ame/offcollab': { replace: true, images: [
+    { label: 'callin_startup 16', pieces: [{ clip: 'CO_ame_callin_startup.anim', frame: 15 }] },
+    { label: 'offcollab 17', pieces: [{ clip: 'CO_ame_offcollab.anim', frame: 16 }] },
+  ] },
+  // xung đẩy 2 bên (Hitbox + Hitbox (1), frame 25-55) quanh Fauna và đồng đội (CO_Fauna_Effect chỉ là hitbox
+  // kích hoạt 0 damage, không sprite -> không vẽ)
+  'fauna/offcollab': { replace: true, images: [{ label: '25', pieces: [
+    { partner: true },
+    { clip: 'AC_Fauna_offcollab.anim', frame: 24 },
+  ] }] },
   // 3 mầm cây ở 3 khoảng cách cố định (Spawner frame 30 / 50 / 70) -> 1 ảnh lúc cả 3 đã mọc
   'fauna/callin': { replace: true, images: [{ label: '31 + 51 + 71 (Projectile)', pieces: [
     { clip: 'AC_Fauna_callin.anim', frame: 90, hits: false },

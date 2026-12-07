@@ -383,7 +383,7 @@
             "/hitboxes/collab/ame/off-collab_1.png",
             "/hitboxes/collab/ame/off-collab_2.png"
           ],
-          "hitbox_caption": "Frame callin_startup 16, offcollab 2",
+          "hitbox_caption": "Frame callin_startup 16, offcollab 17",
           "hitbox_pose": false
         }
       ]
@@ -664,8 +664,8 @@
           "hitbox_urls": [
             "/hitboxes/collab/fauna/off-collab.png"
           ],
-          "hitbox_caption": "Frame 133 (tư thế)",
-          "hitbox_pose": true
+          "hitbox_caption": "Frame 25",
+          "hitbox_pose": false
         }
       ]
     },
