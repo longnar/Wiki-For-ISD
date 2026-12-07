@@ -419,6 +419,8 @@ const MOVESET_BY_GUID = {};
 const HITBOX_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'game');
 const HITBOX_URL = '/hitboxes/game';
 const HB = createRenderer(exportsDirs);
+// đạn dừng lại trong vòng REST_MAX frame sau khi sinh thì ảnh vẽ ở chỗ dừng (đạn spline bay rất lâu như SoraProjectile3 thì không)
+const REST_MAX = 150;
 const SE_KOYORI_STANCE = '4f7e01f417e7c7847a24472b5fbc9a60'; // MonoBehaviour/SEKoyoriStance.asset
 for (const fn of fs.readdirSync(path.join(A33, 'MonoBehaviour'))) if (/Moveset.*\.asset$/.test(fn)) {
   const g = (fs.readFileSync(path.join(A33, 'MonoBehaviour', fn + '.meta'), 'utf8').match(/guid: (\w+)/) || [])[1];
@@ -823,15 +825,30 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       return (hs.length ? HB.pickFrames(charPrefabFile, p.clipFile, hs) : []).map((f) => ({ frame: f + p.off, clip: p.clipFile, local: f }));
     }).slice(0, MAX_IMAGES);
     const spawnFrames = [...new Set(shotSpawns.map((x) => x.frame))].sort((x, y) => x - y);
+    const shotsAt = (sf) => shotSpawns.filter((x) => x.frame === sf).map((x) => ({ ...projectileShot(x.guid), spawnerPath: x.path })).filter((x) => x.prefab);
+    // đạn bay tới 1 chỗ rồi đứng yên (Mine.cs chậm dần, spline tới nút cuối; tối đa REST_MAX frame) -> vẽ ở chỗ dừng
+    const rests = (x) => { const r = HB.restFrame(x.prefab); return r != null && r <= REST_MAX; };
+    // nhiều đạn đứng yên sinh ở các frame khác nhau (4 mũi tên xếp hàng của Pekora 22S) -> gộp thành 1 ảnh,
+    // nhân vật ở frame sinh đạn cuối, mỗi đạn đặt theo Spawner ở frame sinh của nó
+    const allShots = spawnFrames.map((sf) => ({ sf, p: partOf(sf), shots: shotsAt(sf) }));
+    if (spawnFrames.length > 1 && allShots.every((g) => g.shots.length && g.shots.every((x) => rests(x) && !x.chain) && g.p === allShots[0].p)) {
+      const last = allShots[allShots.length - 1];
+      hbImages.push({ frame: last.sf, frames: [...spawnFrames], clip: last.p.clipFile, local: last.sf - last.p.off, rest: true,
+        shots: allShots.flatMap((g) => g.shots.map((x) => ({ ...x, rest: true, spawnLocal: g.sf - g.p.off }))), shotLabel: ' (Projectile, vị trí dừng)' });
+      spawnFrames.length = 0;
+    }
     for (const sf of spawnFrames.slice(0, Math.max(1, MAX_IMAGES - hbImages.length))) {
-      const shots = shotSpawns.filter((x) => x.frame === sf).map((x) => ({ ...projectileShot(x.guid), spawnerPath: x.path })).filter((x) => x.prefab);
+      const shots = shotsAt(sf).map((x) => (rests(x) ? { ...x, rest: true } : x));
       const p = partOf(sf);
       // đạn đổi hitbox khi trúng / sau 1 lúc (lựu đạn Botan nổ, mìn Sora kích nổ): thêm ảnh đạn lúc đang bay
       // (hitbox của chính nó, không vẽ vật sinh ra) trước ảnh vụ nổ; renderer bỏ ảnh nếu đạn không có hitbox
       const ownBox = (x) => Object.values(HB.tree(x.prefab).nodes).some((n) => n.kind === 'hit'); // đạn tự có hitbox
       const phased = shots.filter((x) => x.chain && ownBox(x));
-      if (phased.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots: phased.map((x) => ({ ...x, chain: undefined, ownOnly: true })), shotLabel: ' (Projectile, đang bay)', phaseA: true });
-      if (shots.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots, ...(phased.length ? { shotLabel: ' (Projectile, khi nổ/trúng)', phaseB: true } : {}) });
+      // ảnh "đang bay" vẽ ở chỗ sinh; ảnh vụ nổ / đạn đứng yên vẽ ở chỗ dừng (giữ đúng vị trí, không dời sang phải)
+      if (phased.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots: phased.map((x) => ({ ...x, chain: undefined, ownOnly: true, rest: false })), shotLabel: ' (Projectile, đang bay)', phaseA: true });
+      const rest = shots.some((x) => x.rest);
+      if (shots.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots, ...(rest ? { rest, shotLabel: ' (Projectile, vị trí dừng)' } : {}),
+        ...(phased.length ? { shotLabel: rest ? ' (Projectile, khi nổ/trúng ở vị trí dừng)' : ' (Projectile, khi nổ/trúng)', phaseB: true } : {}) });
       if (process.env.DEBUG_SHOT && new RegExp(process.env.DEBUG_SHOT).test(`${ch}/${st.name}`)) console.log(ch, st.name, sf, JSON.stringify(shots, null, 1));
     }
     // chiêu không gây damage (lướt, nhảy, đổi stance, buff...): vẫn có 1 ảnh tư thế (hurtbox) ở giữa động tác —
@@ -939,7 +956,7 @@ function nameImages(m) {
   images.forEach((im, i) => {
     im.file = `${dir}/${slug}${n > 1 ? '_' + (i + 1) : ''}.png`;
     if (lead != null && i === 0 && !im.shots && lead < im.frame) im.leadIn = lead;
-    im.label = (im.leadIn != null ? `${fr(im.leadIn)}→` : '') + fr(im.frame) + (im.shots ? im.shotLabel || ' (Projectile)' : '');
+    im.label = (im.leadIn != null ? `${fr(im.leadIn)}→` : '') + (im.frames ? im.frames.map(fr).join(', ') : fr(im.frame)) + (im.shots ? im.shotLabel || ' (Projectile)' : '');
   });
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];
@@ -969,7 +986,8 @@ for (const r of Object.values(result)) {
       if (!im.phaseA) continue;
       if (await HB.renderProjectile(m._hb.prefab, im.clip, im.local ?? im.frame, im.shots, null, { dryRun: true }).catch(() => false)) continue;
       ims.splice(i--, 1);
-      const b = ims[i + 1]; if (b && b.phaseB) delete b.shotLabel;
+      const b = ims[i + 1];
+      if (b && b.phaseB) { if (b.rest) b.shotLabel = ' (Projectile, vị trí dừng)'; else delete b.shotLabel; }
     }
     nameImages(m);
   }
@@ -987,7 +1005,7 @@ for (const r of Object.values(result)) {
       const out = path.join(HITBOX_DIR, j.file);
       // j.local = frame trong clip j.clip (chiêu ghép nhiều clip); j.frame = frame tính trên cả đòn
       const f = j.local ?? j.frame;
-      let ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, f, j.shots, out, { keepPlace: /normal/.test(j.move.move_type) }) : HB.renderFrame(j.prefab, j.clip, f, out, { leadIn: j.leadIn })).catch((e) => e);
+      let ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, f, j.shots, out, { keepPlace: j.rest || /normal/.test(j.move.move_type) }) : HB.renderFrame(j.prefab, j.clip, f, out, { leadIn: j.leadIn })).catch((e) => e);
       // ảnh tư thế: frame đầu không vẽ được -> thử frame/đoạn khác, sửa lại chú thích theo frame vẽ được
       for (const a of (ok !== true && j.alt) || []) {
         ok = await HB.renderFrame(j.prefab, a.clip, a.local, out, {}).catch((e) => e);

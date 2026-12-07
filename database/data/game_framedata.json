@@ -1991,7 +1991,7 @@
           "hitbox_urls": [
             "/hitboxes/game/sora/214l-set-mine.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile)"
+          "hitbox_caption": "Frame 11 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "Re:Play (Traveling) (214M)",
@@ -2016,7 +2016,7 @@
           "hitbox_urls": [
             "/hitboxes/game/sora/214m-set-mine.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile)"
+          "hitbox_caption": "Frame 11 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "On Stage! (Low) (236L)",
@@ -2180,7 +2180,7 @@
             "/hitboxes/game/sora/214h_1.png",
             "/hitboxes/game/sora/214h_2.png"
           ],
-          "hitbox_caption": "Frame 11 (Projectile, đang bay), 11 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 11 (Projectile, đang bay), 11 (Projectile, khi nổ/trúng ở vị trí dừng)"
         },
         {
           "CHAR_MOVE": "Parallel Time (236H)",
@@ -6667,12 +6667,9 @@
           "description": "Tràng cười sảng khoái triệu hồi 4 projectile mũi tên phát nổ liên tiếp.",
           "description_en": "A hearty laugh that summons four exploding arrow projectiles in sequence.",
           "hitbox_urls": [
-            "/hitboxes/game/pekora/22s_1.png",
-            "/hitboxes/game/pekora/22s_2.png",
-            "/hitboxes/game/pekora/22s_3.png",
-            "/hitboxes/game/pekora/22s_4.png"
+            "/hitboxes/game/pekora/22s.png"
           ],
-          "hitbox_caption": "Frame 15 (Projectile), 30 (Projectile), 46 (Projectile), 60 (Projectile)"
+          "hitbox_caption": "Frame 15, 30, 46, 60 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "Great War Mortar! (214H)",
@@ -7888,7 +7885,7 @@
           "hitbox_urls": [
             "/hitboxes/game/ollie/236m.png"
           ],
-          "hitbox_caption": "Frame 20 (Projectile)"
+          "hitbox_caption": "Frame 20 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "Superchat Hug (236G)",
@@ -8101,7 +8098,7 @@
           "hitbox_urls": [
             "/hitboxes/game/ollie/236h.png"
           ],
-          "hitbox_caption": "Frame 5 (Projectile)"
+          "hitbox_caption": "Frame 5 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "CHECKMATE!! (j.214H)",

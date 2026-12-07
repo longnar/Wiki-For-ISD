@@ -185,6 +185,10 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Ảnh đạn = nhân vật ở frame ném + đạn ở frame hitbox đầu của nó (đặt theo Spawner; `targetPointLocked` /
   `SpawnAboveProjectile` → đặt ở vị trí đối thủ giả định cách 2.2; LinearProjectile dời theo `speed`/60 mỗi frame;
   vật sinh khi nổ `itemCreatedOnDestroy` → đặt tại vật gốc; CustomArcProjectile đi theo spline `controlPoints`).
+  Đạn bay tới 1 chỗ rồi đứng yên (`restFrame`, ≤ `REST_MAX` 150 frame): `Mine.cs` (speed × `deceleration` mỗi frame,
+  tới khi < 0.002/frame hoặc hết giờ: mìn Sora 214L/M/H, Ollie 236M/H) và spline tới nút cuối trước khi hết giờ ≥10
+  frame (mũi tên Pekora 22S) → vẽ đạn + vật nó sinh ở chỗ dừng, không dời sang phải, caption `(Projectile, vị trí dừng)`.
+  Nhiều đạn đứng yên sinh ở các frame khác nhau → gộp 1 ảnh (Pekora 22S: 4 mũi tên, `Frame 15, 30, 46, 60`).
   Đạn bay cao hơn đầu nhân vật → lùi tối đa 90 frame tới khi hạ xuống ngang người; đạn che >50% người → dời sang phải
   (trừ đòn thường: giữ tầm với). Đạn tự có hitbox rồi sinh vật khác khi trúng/hết giờ (lựu đạn Botan 236L/M, mìn Sora
   214H, Pekora 22H) → 2 ảnh: `(Projectile, đang bay)` (chỉ hitbox của đạn) + `(Projectile, khi nổ/trúng)`; renderer chạy

@@ -32,6 +32,10 @@ const LINEAR_GUID = '7b5d3b373c8d17f1e3609b6dae267a21';
 const SPAWN_ABOVE_GUID = 'c8eb433d6e47a1f06c9a1e31fdf67f71';
 // CustomArcProjectile.cs: đi theo spline Catmull-Rom qua controlPoints (anh em của nó trong prefab), projectileSpeed / giây
 const ARC_GUID = '3c67915621dc29dc2a82143261eb395f';
+// Mine.cs: mỗi frame speed *= deceleration rồi đặt vận tốc (đơn vị/giây) -> chậm dần và dừng (mìn Sora 214L/M,
+// Ollie 214M/H, vật phóng ra của Pekora 214X)
+const MINE_GUID = 'a6812e52370b3df525b92677fc46241e';
+const REST_EPS = 0.002; // đơn vị world / frame: coi như đứng yên
 const LEAD_GAP = 0.25; // khoảng cách (đơn vị world) giữa tư thế chuẩn bị và ảnh chính
 const ARC_LOOKAHEAD = 90; // số frame tối đa vẽ muộn hơn khi đạn ở quá cao
 
@@ -121,6 +125,8 @@ function createRenderer(assetsDirs) {
         n.box = { offset: vec(field(d.body, 'm_Offset')) || { x: 0, y: 0 }, size: vec(field(d.body, 'm_Size')) || { x: 1, y: 1 } };
       } else if (d.cls === '95') n.animator = true;
       else if (d.cls === '114') {
+        const life = field(d.body, 'projectileLifetimeFrames');
+        if (life != null) n.life = parseFloat(life);
         if (d.body.includes(HURT_GUID)) {
           n.kind = 'hurt';
           n.flags = Object.fromEntries(['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].map((k) => [k, parseFloat(field(d.body, k) || 1) >= 0.5]));
@@ -129,6 +135,7 @@ function createRenderer(assetsDirs) {
           n.spawn = { locked: field(d.body, 'targetPointLocked') === '1', offset: vec(field(d.body, 'targetPointOffsetFromOtherPlayer')) || { x: 0, y: 0 },
             inheritRot: field(d.body, 'inheritTransformRotation') !== '0' };
         } else if (d.body.includes(LINEAR_GUID)) n.speed = vec(field(d.body, 'speed'));
+        else if (d.body.includes(MINE_GUID)) n.mine = { speed: vec(field(d.body, 'speed')) || { x: 0, y: 0 }, decel: parseFloat(field(d.body, 'deceleration') || 1) };
         else if (d.body.includes(ARC_GUID)) {
           const cp = d.body.match(/\n  controlPoints:\n((?:  - \{fileID: -?\d+\}\n)*)/);
           n.arc = { points: cp ? [...cp[1].matchAll(/fileID: (-?\d+)/g)].map((m) => m[1]) : [], speed: parseFloat(field(d.body, 'projectileSpeed') || 0.05) };
@@ -211,6 +218,42 @@ function createRenderer(assetsDirs) {
       pos = { x: cr(p0.x, p1.x, p2.x, p3.x, u), y: cr(p0.y, p1.y, p2.y, p3.y, u) };
     }
     return pos;
+  }
+
+  // Quãng đường (đơn vị world) của đạn Mine sau f frame: frame k đi speed * decel^k / 60
+  const mineShift = (mine, f) => {
+    const d = mine.decel, k = d === 1 ? f : (d * (1 - d ** f)) / (1 - d);
+    return { x: (mine.speed.x * k) / 60, y: (mine.speed.y * k) / 60 };
+  };
+
+  /**
+   * Đạn bay tới 1 chỗ rồi đứng yên tới lúc hết giờ: số frame (tính từ lúc sinh) tới khi dừng, không thì null.
+   * - Mine: tốc độ giảm dưới REST_EPS / frame (hoặc hết projectileLifetimeFrames, vd Sora 214M vẫn trôi chậm).
+   * - CustomArcProjectile: tới nút thoát của spline (state finished) trước khi hết giờ ít nhất 10 frame
+   *   (mũi tên Pekora 22S); đạn hết giờ khi còn đang bay thì không tính.
+   */
+  function restFrame(prefabFile) {
+    const t = tree(prefabFile);
+    const r = t.nodes[t.root], life = Object.values(t.nodes).map((n) => n.life).find((x) => x != null) ?? Infinity;
+    if (r.mine) {
+      const v = Math.hypot(r.mine.speed.x, r.mine.speed.y) / 60;
+      if (!v || r.mine.decel >= 1) return null;
+      const k = Math.ceil(Math.log(REST_EPS / v) / Math.log(r.mine.decel));
+      return Math.max(0, Math.min(k, life - 1));
+    }
+    const a = Object.values(t.nodes).find((n) => n.arc);
+    if (!a) return null;
+    const P = a.arc.points.map((id) => t.nodes[id] && t.nodes[id].pos).filter(Boolean);
+    if (P.length < 3) return null;
+    const d = [];
+    for (let i = 0; i < P.length - 2; i++) d.push(Math.hypot(P[i + 1].x - P[i].x, P[i + 1].y - P[i].y));
+    const avg = d.reduce((x, y) => x + y, 0) / d.length, exit = P.length + 2 - 3;
+    let head = 0, u = 0;
+    for (let k = 1; k <= Math.min(life, 600); k++) {
+      u += (head < d.length && d[head] ? avg / d[head] : 1) * a.arc.speed / 60;
+      if (u > 1) { u -= 1; head++; if (head === exit) return k + 10 <= life ? k : null; }
+    }
+    return null;
   }
 
   // Curve kiểu Unity (Hermite, slope vô hạn = giữ giá trị) tại frame f (60 fps)
@@ -469,15 +512,28 @@ function createRenderer(assetsDirs) {
       if (depth > 3) return null;
       let base = spawnBase(parent.prefab, parent.clip, parent.frame, s.spawnerPath, parent.base);
       if (!base) return null;
-      const t = tree(s.prefab), v = t.nodes[t.root].speed, above = t.nodes[t.root].spawnAbove;
+      const t = tree(s.prefab), v = t.nodes[t.root].speed, above = t.nodes[t.root].spawnAbove, mine = t.nodes[t.root].mine;
       // SpawnAboveProjectile: gốc nhân vật đứng = mặt đất + 1 -> mặt đất + 1.09 + spawnsY = gốc đối thủ + 0.09 + spawnsY.
       // Vật rơi từ trên cao (spawnsY lớn, vd Muki Pound của Aki) -> vẽ lúc rơi tới ngang đối thủ
       if (above) base = trs({ x: TARGET_DISTANCE + above.x, y: above.ground ? 0.09 + above.y : above.y > 2 ? 0 : above.y }, 0, { x: 1, y: 1 });
       // đạn bay thẳng (LinearProjectile): dời theo vận tốc tới frame vẽ (speed tính theo giây, 60 fps)
+      // đạn Mine: chậm dần theo deceleration
       const at = (fr) => {
-        const b = v && fr > 0 ? mul(trs({ x: (v.x * fr) / 60, y: (v.y * fr) / 60 }, 0, { x: 1, y: 1 }), base) : base;
+        const dv = v ? { x: (v.x * fr) / 60, y: (v.y * fr) / 60 } : mine ? mineShift(mine, fr) : null;
+        const b = dv && fr > 0 ? mul(trs(dv, 0, { x: 1, y: 1 }), base) : base;
         return { fr, b, sc: scene(t, s.clip, fr, { base: b }) };
       };
+      // đạn bay tới 1 chỗ rồi đứng yên (s.rest: mìn Sora 214L/M, mũi tên Pekora 22S) -> vẽ ở chỗ dừng
+      const rf = s.rest && depth === 0 ? restFrame(s.prefab) : null;
+      if (rf != null) {
+        const cur = at(s.frame + rf);
+        const out = { layers: [...cur.sc.layers], boxes: cur.sc.boxes.filter((b) => b.kind === 'hit') };
+        for (const c of s.chain || []) {
+          const sub = place(c, { prefab: s.prefab, clip: s.clip, frame: cur.fr, base: cur.b }, depth + 1);
+          if (sub) { out.layers.push(...sub.layers); out.boxes.push(...sub.boxes); }
+        }
+        if (out.boxes.length) return out;
+      }
       // frame hitbox đầu mà vật chưa có sprite (vd Muki frame 0) -> lấy frame gần nhất có cả sprite lẫn hitbox
       let cur = at(s.frame);
       // ảnh đạn đang bay (ownOnly): frame đầu tiên đạn có hitbox của chính nó (kể cả hitbox 0 damage kích nổ)
@@ -515,7 +571,8 @@ function createRenderer(assetsDirs) {
     let any = false;
     const movable = new Set();
     for (const s of shots) {
-      const got = place(s, { prefab: prefabFile, clip: clipFile, frame: f, base: IDENTITY }, 0);
+      // s.spawnLocal: frame sinh riêng của đạn (ảnh gộp nhiều đạn sinh ở các frame khác nhau, vd 4 mũi tên Pekora 22S)
+      const got = place(s, { prefab: prefabFile, clip: clipFile, frame: s.spawnLocal ?? f, base: IDENTITY }, 0);
       if (got) {
         parts.layers.push(...got.layers); parts.boxes.push(...got.boxes); any = true;
         for (const x of [...got.layers, ...got.boxes]) movable.add(x);
@@ -526,7 +583,7 @@ function createRenderer(assetsDirs) {
     return renderParts(opts.keepPlace ? parts : { ...parts, movable, avoid: body }, outFile);
   }
 
-  return { pickFrames, renderFrame, renderProjectile, renderParts, scene, tree, sprite, spawnBase, charScene };
+  return { pickFrames, renderFrame, renderProjectile, renderParts, scene, tree, sprite, spawnBase, charScene, restFrame };
 }
 
 module.exports = { createRenderer, MAX_IMAGES };
