@@ -1,0 +1,613 @@
+{
+  "source": "Idol Showdown game files (general.dat, Texture2D)",
+  "game_version": "6.0.2",
+  "collabs": [
+    {
+      "name": "Roboco",
+      "slug": "roboco",
+      "full_name": "Roboco-san",
+      "sort_order": 1,
+      "image_url": "/collabs/roboco.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Hi-Spec Beam",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Roboco bắn một tia laser ngang xuyên qua và phá các projectile.",
+          "description_en": "Roboco fires a horizontal laser beam that eats through projectiles."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Hi-Spec Missiles",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Roboco phóng loạt tên lửa giấu sẵn, rơi xuống đúng vị trí đối thủ đứng lúc kích hoạt.",
+          "description_en": "Roboco's barrage of hidden missiles, which rain down onto the position where the opponent was standing at the time of activation."
+        }
+      ]
+    },
+    {
+      "name": "Miko",
+      "slug": "miko",
+      "full_name": "Sakura Miko",
+      "sort_order": 2,
+      "image_url": "/collabs/miko.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Lava Disaster",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Miko lỡ tay đánh rơi xô dung nham, để lại một cột lửa tồn tại khá lâu.",
+          "description_en": "Miko accidentally drops her lava bucket, leaving a long-lasting flame pillar."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Demon King Miko",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Miko nhảy múa quanh sân đấu. Khi đối thủ ở trong tầm, cô sẽ hỗ trợ đồng đội bằng cách loạng choạng lao thẳng vào đối thủ theo chu kỳ cố định.",
+          "description_en": "Miko waltzes around the stage. She will cover her partner when in range of the opponent by stumbling straight into them at a set interval."
+        }
+      ]
+    },
+    {
+      "name": "Mio",
+      "slug": "mio",
+      "full_name": "Ookami Mio",
+      "sort_order": 3,
+      "image_url": "/collabs/mio.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Full Power Flaming Punch",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Anti-Air",
+            "Wallbounce"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Mio lấy đà tung cú đấm hướng lên, trúng sẽ làm đối thủ nảy tường (Wallbounce).",
+          "description_en": "Mio winds up a rising punch attack that wallbounces the opponent on hit."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Omen",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [
+            "Hiệu ứng ngẫu nhiên 1: gây trạng thái trúng độc cho đối thủ.",
+            "Hiệu ứng ngẫu nhiên 2: giảm thanh STAR của đối thủ.",
+            "Hiệu ứng ngẫu nhiên 3: giảm sức tấn công của đối thủ.",
+            "Hiệu ứng ngẫu nhiên 4: tăng sát thương đối thủ phải nhận khi đỡ đòn."
+          ],
+          "notes_en": [
+            "Random Effect 1: Inflicts poison status effect on the opponent.",
+            "Random Effect 2: Decreases the opponent's STAR meter.",
+            "Random Effect 3: Decreases the opponent's attack power.",
+            "Random Effect 4: Increases the damage that opponents take when guarding."
+          ],
+          "description": "Mio bói bài tarot, gây lên đối thủ một chuỗi hiệu ứng trạng thái ngẫu nhiên.",
+          "description_en": "Mio performs a tarot divination that inflicts a random sequence of status effects on the opponent."
+        }
+      ]
+    },
+    {
+      "name": "Marine",
+      "slug": "marine",
+      "full_name": "Houshou Marine",
+      "sort_order": 4,
+      "image_url": "/collabs/marine.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "The Aquamarine",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Con tàu của Marine oanh tạc màn hình bằng một loạt vụ nổ nối tiếp.",
+          "description_en": "Marine's ship blasts the screen with a trail of explosions."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Hugging Pirate",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Marine lao vào ôm đối thủ ở gần (không thể đỡ). Khi bám được vào người, cô làm giảm khả năng di chuyển của đối thủ.",
+          "description_en": "Marine performs an unblockable lunge on nearby opponents. While latched on, she reduces the opponent's mobility."
+        }
+      ]
+    },
+    {
+      "name": "Kanata",
+      "slug": "kanata",
+      "full_name": "Amane Kanata",
+      "sort_order": 5,
+      "image_url": "/collabs/kanata.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "50kg Grip",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Command Grab",
+            "Knockdown"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kanata lướt tới thực hiện một đòn command grab bóp nát xương.",
+          "description_en": "Kanata dashes in for a bone-crushing command grab."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Soran Bushi",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [],
+          "notes": [
+            "Những con sóng không gây sát thương."
+          ],
+          "notes_en": [
+            "The waves do no damage."
+          ],
+          "description": "Kanata nhảy điệu múa dân gian sôi động, gọi ra những con sóng liên tục đẩy đối thủ về góc màn hình.",
+          "description_en": "Kanata performs an energetic folk dance that summons a set of waves that continuously pushes the opponent to the corner."
+        }
+      ]
+    },
+    {
+      "name": "Risu",
+      "slug": "risu",
+      "full_name": "Ayunda Risu",
+      "sort_order": 6,
+      "image_url": "/collabs/risu.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Isekai Truck",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Risu húc đối thủ bằng chiếc xe tải. Đòn này cán trúng được cả đối thủ đang nằm đất (OTG).",
+          "description_en": "Risu slams the opponent with her semi-truck. This attack can run over opponents while they are knocked down."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Non-stop Nuts",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [
+            "Hạt được bắn ra khi dùng đòn đánh thường."
+          ],
+          "notes_en": [
+            "Nuts are launched when performing normal attacks."
+          ],
+          "description": "Risu gọi ra từng đợt hạt trên đầu đồng đội. Nhấn bất kỳ nút đánh thường nào để bắn số hạt đã nạp; quỹ đạo của hạt phụ thuộc vào nút được nhấn.",
+          "description_en": "Risu summons batches of nuts over her partner's head. Press any normal attack button to launch the loaded nuts. The trajectory of the nuts depends on the button pressed."
+        }
+      ]
+    },
+    {
+      "name": "Kiara",
+      "slug": "kiara",
+      "full_name": "Takanashi Kiara",
+      "sort_order": 7,
+      "image_url": "/collabs/kiara.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "SPARKS",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kiara bùng lửa lao thẳng về phía trước.",
+          "description_en": "Kiara rushes forward in an explosive flaming charge."
+        },
+        {
+          "kind": "off_collab",
+          "name": "HINOTORI",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kiara đi theo đồng đội, dùng khiên phản lại các projectile bay tới.",
+          "description_en": "Kiara follows her partner to reflect incoming projectiles with her shield."
+        }
+      ]
+    },
+    {
+      "name": "Ame",
+      "slug": "ame",
+      "full_name": "Watson Amelia",
+      "sort_order": 8,
+      "image_url": "/collabs/ame.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Ground Pound",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [
+            "Đánh trúng được đối thủ đang ở trạng thái knockdown (OTG)."
+          ],
+          "notes_en": [
+            "Hits opponents that are in the knockdown state."
+          ],
+          "description": "Smol Ame đáp mạnh xuống vị trí hiện tại của đối thủ. Đòn này trúng được cả đối thủ đang nằm đất nên chắc chắn gây sát thương.",
+          "description_en": "Smol Ame slams down onto the opponent's current position. This attack can hit opponents while they are knocked down for guaranteed damage."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Time Slow",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Ame tạo một xung thời gian lan tỏa, trúng sẽ làm chậm thời gian của đối thủ.",
+          "description_en": "Ame creates a radial time pulse that inflicts time slow on the opponent if it hits."
+        }
+      ]
+    },
+    {
+      "name": "Iroha",
+      "slug": "iroha",
+      "full_name": "Kazama Iroha",
+      "sort_order": 9,
+      "image_url": "/collabs/iroha.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Eggplant Slice",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Anti-Air"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Iroha tung nhát chém iai cực mạnh với tầm đánh cả màn hình.",
+          "description_en": "Iroha performs a powerful iai slash that reaches full-screen."
+        },
+        {
+          "kind": "off_collab",
+          "name": "NinNinjanai",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [
+            "Anti-Air",
+            "Multi-Hit"
+          ],
+          "notes": [
+            "Đánh hụt đối thủ đang đứng dưới đất."
+          ],
+          "notes_en": [
+            "Whiffs on grounded opponents."
+          ],
+          "description": "Iroha giao chiến trên không với một toán ninja, đánh trúng bất kỳ đối thủ nào lọt vào giữa trận giao tranh.",
+          "description_en": "Iroha engages in aerial combat against a wave of ninja assailants, hitting any opponents who happen to be in the cross-fire."
+        }
+      ]
+    },
+    {
+      "name": "Moona",
+      "slug": "moona",
+      "full_name": "Moona Hoshinova",
+      "sort_order": 10,
+      "image_url": "/collabs/moona.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Supernova",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Moona chém rìu sát mặt đất với tầm rất xa. Khi trúng, cô nhốt đối thủ vào một chuỗi chém trên không kéo dài.",
+          "description_en": "Moona performs a far reaching axe slash on the ground. On hit, she traps the opponent in a lengthy onslaught of aerial slashes."
+        },
+        {
+          "kind": "off_collab",
+          "name": "High Tide",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Moona triệu hồi sức mạnh mặt trăng, tạo lực hấp dẫn mạnh kéo đối thủ lại gần.",
+          "description_en": "Moona invokes her divine lunar presence, producing a powerful gravitational force that pulls opponents in."
+        }
+      ]
+    },
+    {
+      "name": "AZKi",
+      "slug": "azki",
+      "full_name": "AZKi",
+      "sort_order": 11,
+      "image_url": "/collabs/azki.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Zero-Guessr",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "AZKi đoán trúng vị trí đối thủ với sai số 0 mét và cắm ghim bản đồ lên người họ. Đối thủ bị ghim sẽ bị choáng và không thể bị chạm tới trong chốc lát.",
+          "description_en": "AZKi pulls off a zero-meter guess on the opponent's location and drops a map pin on them. Pinned opponents are briefly rendered stunned and intangible."
+        },
+        {
+          "kind": "off_collab",
+          "name": "ERROR",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Một AZKi bị lỗi chớp nháy qua nhiều hình dạng. Đối thủ chạm phải sẽ tạm thời không dùng được STAR Special và Super STAR Attack.",
+          "description_en": "A corrupted version of AZKi glitches through her various forms. If the opponent makes contact, they will temporarily be unable to perform STAR specials or Super STAR Specials."
+        }
+      ]
+    },
+    {
+      "name": "Kaela",
+      "slug": "kaela",
+      "full_name": "Kaela Kovalskia",
+      "sort_order": 12,
+      "image_url": "/collabs/kaela.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Get Some Help!",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kaela lấy đà giáng cú búa cực mạnh hất văng đối thủ. Gần góc màn hình, đòn này làm đối thủ đập dính vào tường (wallsplat).",
+          "description_en": "Kaela winds up a devastating hammer strike that sends the opponent flying. Near the corner, this move will wallsplat."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Lvl.69 Smithing Grindset",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kaela lần lượt trao cho đồng đội 3 buff bị động theo thời gian, theo thứ tự:\n- Khiên: không còn nhận chip damage\n- Kiếm: +20% sức tấn công\n- Giáp: +30% phòng thủ",
+          "description_en": "Kaela grants 3 passive buffs to her collab partner over time. She will grant the following buffs in order:\n-Shield: Removes Chip Damage\n-Sword: +20% Attack\n-Armor: +30% Defense"
+        }
+      ]
+    },
+    {
+      "name": "Subaru",
+      "slug": "subaru",
+      "full_name": "Oozora Subaru",
+      "sort_order": 13,
+      "image_url": "/collabs/subaru.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Legendary Sausage",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Subaru đập cây xúc xích khổng lồ xuống đất, trúng mọi thứ đang ở dưới đất.",
+          "description_en": "Subaru slams a big sausage onto the ground, hitting everything on the ground."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Oozora Police",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Có idol đang lẩn trốn... Cảnh sát Oozora bắt đầu truy đuổi khắp nơi, tông trúng mọi thứ trên đường.",
+          "description_en": "An idol is on the loose... the Oozora Police starts chasing them around, hitting everything in the way."
+        }
+      ]
+    },
+    {
+      "name": "Fauna",
+      "slug": "fauna",
+      "full_name": "Ceres Fauna",
+      "sort_order": 14,
+      "image_url": "/collabs/fauna.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Return to Nature",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Fauna gọi 3 mầm cây mọc lên từ mặt đất, đối thủ giẫm phải sẽ bị kéo lại gần.",
+          "description_en": "Fauna summons 3 saplings from the ground that pull the opponent closer upon stepping on them."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Nature's Charm",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Fauna phát ra một xung đẩy đối thủ ra xa và biến một nửa sát thương đồng đội đã nhận thành máu có thể hồi lại.",
+          "description_en": "Fauna releases a pulse that pushes the enemy away and turns half the partner's damage taken into recoverable health."
+        }
+      ]
+    },
+    {
+      "name": "Kronii",
+      "slug": "kronii",
+      "full_name": "Ouro Kronii",
+      "sort_order": 15,
+      "image_url": "/collabs/kronii.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "Hour Hand",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [
+            "Multi-Hit"
+          ],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kronii gọi một lưỡi kiếm sau lưng đối thủ, chém đối thủ từ phía sau.",
+          "description_en": "Kronii summons a blade behind the opponent, which strikes the opponent from behind."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Time Counter",
+          "meter_type": "superchat",
+          "meter_cost": 3,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "Kronii đứng trên sân trong chốc lát. Nếu đối thủ đánh trúng Kronii, cô sẽ dừng thời gian, để đối thủ không thể phòng thủ.",
+          "description_en": "Kronii stands on screen briefly. If an opponent strikes Kronii, she will stop time, leaving the opponent vulnerable."
+        }
+      ]
+    },
+    {
+      "name": "Flayon",
+      "slug": "flayon",
+      "full_name": "Machina X Flayon",
+      "sort_order": 16,
+      "image_url": "/collabs/flayon.png",
+      "moves": [
+        {
+          "kind": "star_call_in",
+          "name": "R-Trus Rampage",
+          "meter_type": "star",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "R-Trus xuất hiện và tung một loạt đòn tấn công mạnh.",
+          "description_en": "R-Trus comes in and performs a series of powerful attacks."
+        },
+        {
+          "kind": "off_collab",
+          "name": "Shield",
+          "meter_type": "superchat",
+          "meter_cost": 2,
+          "tags": [],
+          "notes": [],
+          "notes_en": [],
+          "description": "R-TRUS đặt một tấm khiên chặn được các đòn tấn công. Nếu đối thủ đánh vào khiên, khiên sẽ nổ và hất cả hai người chơi văng ra xa nhau.",
+          "description_en": "R-TRUS places a shield that can block incoming attacks. If an opponent hits the shield, it will explode and send both players away from each other."
+        }
+      ]
+    }
+  ],
+  "generated_descriptions": [
+    "Roboco bắn một tia laser ngang xuyên qua và phá các projectile.",
+    "Roboco phóng loạt tên lửa giấu sẵn, rơi xuống đúng vị trí đối thủ đứng lúc kích hoạt.",
+    "Miko lỡ tay đánh rơi xô dung nham, để lại một cột lửa tồn tại khá lâu.",
+    "Miko nhảy múa quanh sân đấu. Khi đối thủ ở trong tầm, cô sẽ hỗ trợ đồng đội bằng cách loạng choạng lao thẳng vào đối thủ theo chu kỳ cố định.",
+    "Mio lấy đà tung cú đấm hướng lên, trúng sẽ làm đối thủ nảy tường (Wallbounce).",
+    "Hiệu ứng ngẫu nhiên 1: gây trạng thái trúng độc cho đối thủ.",
+    "Hiệu ứng ngẫu nhiên 2: giảm thanh STAR của đối thủ.",
+    "Hiệu ứng ngẫu nhiên 3: giảm sức tấn công của đối thủ.",
+    "Hiệu ứng ngẫu nhiên 4: tăng sát thương đối thủ phải nhận khi đỡ đòn.",
+    "Mio bói bài tarot, gây lên đối thủ một chuỗi hiệu ứng trạng thái ngẫu nhiên.",
+    "Con tàu của Marine oanh tạc màn hình bằng một loạt vụ nổ nối tiếp.",
+    "Marine lao vào ôm đối thủ ở gần (không thể đỡ). Khi bám được vào người, cô làm giảm khả năng di chuyển của đối thủ.",
+    "Kanata lướt tới thực hiện một đòn command grab bóp nát xương.",
+    "Những con sóng không gây sát thương.",
+    "Kanata nhảy điệu múa dân gian sôi động, gọi ra những con sóng liên tục đẩy đối thủ về góc màn hình.",
+    "Risu húc đối thủ bằng chiếc xe tải. Đòn này cán trúng được cả đối thủ đang nằm đất (OTG).",
+    "Hạt được bắn ra khi dùng đòn đánh thường.",
+    "Risu gọi ra từng đợt hạt trên đầu đồng đội. Nhấn bất kỳ nút đánh thường nào để bắn số hạt đã nạp; quỹ đạo của hạt phụ thuộc vào nút được nhấn.",
+    "Kiara bùng lửa lao thẳng về phía trước.",
+    "Kiara đi theo đồng đội, dùng khiên phản lại các projectile bay tới.",
+    "Đánh trúng được đối thủ đang ở trạng thái knockdown (OTG).",
+    "Smol Ame đáp mạnh xuống vị trí hiện tại của đối thủ. Đòn này trúng được cả đối thủ đang nằm đất nên chắc chắn gây sát thương.",
+    "Ame tạo một xung thời gian lan tỏa, trúng sẽ làm chậm thời gian của đối thủ.",
+    "Iroha tung nhát chém iai cực mạnh với tầm đánh cả màn hình.",
+    "Đánh hụt đối thủ đang đứng dưới đất.",
+    "Iroha giao chiến trên không với một toán ninja, đánh trúng bất kỳ đối thủ nào lọt vào giữa trận giao tranh.",
+    "Moona chém rìu sát mặt đất với tầm rất xa. Khi trúng, cô nhốt đối thủ vào một chuỗi chém trên không kéo dài.",
+    "Moona triệu hồi sức mạnh mặt trăng, tạo lực hấp dẫn mạnh kéo đối thủ lại gần.",
+    "AZKi đoán trúng vị trí đối thủ với sai số 0 mét và cắm ghim bản đồ lên người họ. Đối thủ bị ghim sẽ bị choáng và không thể bị chạm tới trong chốc lát.",
+    "Một AZKi bị lỗi chớp nháy qua nhiều hình dạng. Đối thủ chạm phải sẽ tạm thời không dùng được STAR Special và Super STAR Attack.",
+    "Kaela lấy đà giáng cú búa cực mạnh hất văng đối thủ. Gần góc màn hình, đòn này làm đối thủ đập dính vào tường (wallsplat).",
+    "Kaela lần lượt trao cho đồng đội 3 buff bị động theo thời gian, theo thứ tự:\n- Khiên: không còn nhận chip damage\n- Kiếm: +20% sức tấn công\n- Giáp: +30% phòng thủ",
+    "Subaru đập cây xúc xích khổng lồ xuống đất, trúng mọi thứ đang ở dưới đất.",
+    "Có idol đang lẩn trốn... Cảnh sát Oozora bắt đầu truy đuổi khắp nơi, tông trúng mọi thứ trên đường.",
+    "Fauna gọi 3 mầm cây mọc lên từ mặt đất, đối thủ giẫm phải sẽ bị kéo lại gần.",
+    "Fauna phát ra một xung đẩy đối thủ ra xa và biến một nửa sát thương đồng đội đã nhận thành máu có thể hồi lại.",
+    "Kronii gọi một lưỡi kiếm sau lưng đối thủ, chém đối thủ từ phía sau.",
+    "Kronii đứng trên sân trong chốc lát. Nếu đối thủ đánh trúng Kronii, cô sẽ dừng thời gian, để đối thủ không thể phòng thủ.",
+    "R-Trus xuất hiện và tung một loạt đòn tấn công mạnh.",
+    "R-TRUS đặt một tấm khiên chặn được các đòn tấn công. Nếu đối thủ đánh vào khiên, khiên sẽ nổ và hất cả hai người chơi văng ra xa nhau."
+  ]
+}
