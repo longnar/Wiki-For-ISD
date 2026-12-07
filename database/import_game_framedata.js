@@ -74,13 +74,14 @@ function mergeProperties(oldProps, gameProps) {
 }
 
 // Mô tả: giữ mô tả tiếng Việt người viết; mô tả tiếng Anh cũ (từ game, chứa description_en, hoặc không có
-// chữ tiếng Việt nào như "Air Heavy") -> thay bằng bản tiếng Việt trong file (không có thì bỏ trống)
+// chữ tiếng Việt nào như "Air Heavy") hoặc bản dịch do script sinh (generated_descriptions, có thể của chiêu khác khi
+// dòng cũ được khớp lại) -> thay bằng bản tiếng Việt trong file (không có thì bỏ trống)
 const squash = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const VI_CHAR = /[À-ỹ]/;
-function pickDescription(oldDesc, mv) {
+function pickDescription(oldDesc, mv, generated) {
   const en = squash(mv.description_en);
   const old = squash(oldDesc);
-  if (!old || !VI_CHAR.test(old) || (en && old.includes(en))) return mv.description || null;
+  if (!old || !VI_CHAR.test(old) || (en && old.includes(en)) || generated.has(old)) return mv.description || null;
   return oldDesc;
 }
 
@@ -108,6 +109,7 @@ function pickHitbox(old, mv) {
 
 async function main() {
   const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  const generated = new Set((data.generated_descriptions || []).map(squash));
   const host = process.env.DB_HOST || '127.0.0.1';
   console.log(`${APPLY ? 'GHI THẬT' : 'CHẠY THỬ (không ghi)'} -> ${host}:${process.env.DB_PORT || 3306}/${process.env.DB_NAME || 'idol_showdown_wiki'}`);
   console.log(`Nguồn: ${data.source}, tạo ngày ${data.generatedAt}\n`);
@@ -153,7 +155,7 @@ async function main() {
             if (row[f] == null || (f === 'INVULNERABILITY' && row[f] === 'None')) row[f] = old[f] ?? row[f];
           }
           row.CHAR_MOVE = mv.CHAR_MOVE;
-          row.description = pickDescription(old.description, mv);
+          row.description = pickDescription(old.description, mv, generated);
           row.properties = mergeProperties(old.properties, mv.properties);
           Object.assign(row, pickHitbox(old, mv));
           const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));

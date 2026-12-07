@@ -763,6 +763,15 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       if (shots.length) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots, ...(phased.length ? { shotLabel: ' (Projectile, khi nổ/trúng)', phaseB: true } : {}) });
       if (process.env.DEBUG_SHOT && new RegExp(process.env.DEBUG_SHOT).test(`${ch}/${st.name}`)) console.log(ch, st.name, sf, JSON.stringify(shots, null, 1));
     }
+    // chiêu không gây damage (lướt, nhảy, đổi stance, buff...): vẫn có 1 ảnh tư thế (hurtbox) ở giữa động tác —
+    // đoạn chính là clip cuối của chuỗi (chiêu giữ nút: đoạn thả), lấy frame ~40% độ dài đoạn đó
+    if (!hbImages.length && !a.hits.length && !shotSpawns.length) {
+      const p = clipParts[clipParts.length - 1];
+      const local = Math.min(p.n - 1, Math.max(0, Math.round((p.n - 1) * 0.4)));
+      // frame dự phòng khi frame chọn không có sprite (Coco 22S: thân hình đổi sang object khác) -> thử các đoạn còn lại
+      const alt = clipParts.flatMap((q) => [0.5, 0.6, 0.7, 0.8, 0.3, 0.2, 0].map((r) => ({ clip: q.clipFile, local: Math.round((q.n - 1) * r), frame: Math.round((q.n - 1) * r) + q.off })));
+      hbImages.push({ frame: local + p.off, clip: p.clipFile, local, pose: true, alt });
+    }
     const locKey = STATE_LOC[ch]?.[st.name];
     const name = locKey && LOC[`${ch}_${locKey}_Name`] ? LOC[`${ch}_${locKey}_Name`].replace(/<[^>]+>/g, '').trim()
       : ms && !/_Name$/.test(ms.displayName) ? ms.displayName.replace(/^['"](.*)['"]$/, '$1') : null;
@@ -789,7 +798,12 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       START_UP: startup, ACTIVE: active, RECOVERY: recovery,
       ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
       // trường null có chủ đích (đòn OTG không bị đỡ) -> trình nhập ghi null thay vì giữ số cũ
-      ...(otgOnly ? { knownNull: ['ADV_ON_BLOCK'] } : {}),
+      // chiêu không đánh (lướt, đổi stance...): game không có startup/active/adv -> ghi null, không giữ số cũ
+      // (số cũ có thể của dòng khác từng khớp tên, vd Coco 22S từng mang frame data state DD_S thừa)
+      ...((otgOnly || (!a.hits.length && !shotSpawns.length)) ? { knownNull: [
+        ...(otgOnly ? ['ADV_ON_BLOCK'] : []),
+        ...(!a.hits.length && !shotSpawns.length ? Object.entries({ START_UP: startup, ACTIVE: active, RECOVERY: recovery, ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit }).filter(([, v]) => v == null).map(([k]) => k) : []),
+      ] } : {}),
       guard: guardHit ? (GUARD[guardHit.guard] || 'Mid') : null,
       INVULNERABILITY: invParts.join(', ') || 'None',
       properties: props.join(', ') || null,
@@ -902,7 +916,12 @@ for (const r of Object.values(result)) {
       const out = path.join(HITBOX_DIR, j.file);
       // j.local = frame trong clip j.clip (chiêu ghép nhiều clip); j.frame = frame tính trên cả đòn
       const f = j.local ?? j.frame;
-      const ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, f, j.shots, out, { keepPlace: /normal/.test(j.move.move_type) }) : HB.renderFrame(j.prefab, j.clip, f, out, { leadIn: j.leadIn })).catch((e) => e);
+      let ok = await (j.shots ? HB.renderProjectile(j.prefab, j.clip, f, j.shots, out, { keepPlace: /normal/.test(j.move.move_type) }) : HB.renderFrame(j.prefab, j.clip, f, out, { leadIn: j.leadIn })).catch((e) => e);
+      // ảnh tư thế: frame đầu không vẽ được -> thử frame/đoạn khác, sửa lại chú thích theo frame vẽ được
+      for (const a of (ok !== true && j.alt) || []) {
+        ok = await HB.renderFrame(j.prefab, a.clip, a.local, out, {}).catch((e) => e);
+        if (ok === true) { j.label = String(Math.max(1, a.frame + 1 - (j.freeze || 0))); break; }
+      }
       if (ok !== true) {
         failed.add(j.file);
         console.warn(`  ! Không vẽ được ảnh hitbox ${j.file}: ${ok === false ? 'thiếu sprite/hitbox' : ok.message}`);
@@ -917,7 +936,9 @@ for (const r of Object.values(result)) {
     m.hitbox_urls = js.map((j) => `${HITBOX_URL}/${j.file}`);
     m.hitbox_caption = 'Frame ' + js.map((j) => j.label).join(', ');
   }
-  const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: result };
+  const out = { source: 'Idol Showdown ' + GAME_VERSION + ' (AnimationClip/AnimatorController/Moveset)', version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10),
+    // mô tả tiếng Việt do script dịch (move_descriptions_vi.json): importer nhận ra và thay được, không coi là người viết
+    generated_descriptions: [...new Set(Object.values(DESC_VI))], characters: result };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
   for (const [ch, r] of Object.entries(result)) console.log(ch.padEnd(8), r.moves.length, 'đòn');
   console.log('Đã ghi', OUT);

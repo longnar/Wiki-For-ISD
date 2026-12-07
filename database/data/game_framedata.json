@@ -2,6 +2,193 @@
   "source": "Idol Showdown 6.0.2 (AnimationClip/AnimatorController/Moveset)",
   "version": "6.0.2",
   "generatedAt": "2026-12-07",
+  "generated_descriptions": [
+    "Projectile \"bắn tay\" bay về phía trước để kiểm soát mặt đất.",
+    "Projectile \"bắn tay\" cực nhanh, đè được các projectile 1 hit.",
+    "Loạt đòn cưa máy chết người vừa đánh vừa tiến lên, xé nát đối thủ rồi hất lên.",
+    "Cú đấm móc 8-bit có Invincible, đưa Korone lên không.",
+    "Cú đấm móc anti-air 8-bit nhanh, đưa Korone lên không.",
+    "Cú đấm móc anti-air 8-bit dài hơn và nhiều hit, đưa Korone lên không.",
+    "Đòn cưa máy nhiều hit tầm xa hơn, vừa đánh vừa tiến lên, gây Knockdown.",
+    "Projectile \"bắn tay\" nhanh, bay về phía trước để kiểm soát mặt đất.",
+    "Cú bổ nhào bằng cưa máy từ trên không.",
+    "Loạt cào móng đấm móc bay lên, hất đối thủ lên tận trên cao.",
+    "Projectile nốt nhạc nặng, nhiều hit, bay chậm.",
+    "Mìn âm nhạc Sora đặt ở giữa màn hình. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
+    "Cú nện đất tiến tới, lực mạnh đến mức gây Knockdown.",
+    "A-chan tiến lên ép đối thủ bằng màn ghi chép dữ dội.",
+    "A-chan xuất hiện đẩy Sora bay lên.",
+    "Phát nổ ngôi sao tầm trung, triệu hồi 13 Hiệp sĩ Bàn Tròn trợ giúp Sora.",
+    "Triệu hồi A-chan đẩy đối thủ ra xa Sora và phản lại projectile bay tới.",
+    "Projectile nốt nhạc bay nhanh và cao.",
+    "Tạo dáng nhanh để đập các đòn tiếp cận trên không. Đòn phủ vùng ngay trên đầu Sora.",
+    "Lăn tới trong hình dạng lon soda, là đòn Overhead.",
+    "Mìn âm nhạc liên tục di chuyển về phía trước. Dùng lại đòn khi mìn còn trên sân để kích nổ.",
+    "Mìn âm nhạc bay nhanh từ cây đàn piano của Sora, nổ khi chạm.",
+    "Tia kiếm tầm xa hất đối thủ văng ra sau.",
+    "Cú lộn nhào đá nhanh, Ayame bật tới một đoạn ngắn.",
+    "Cú lộn nhào nhanh, Ayame bật tới xa hết một màn hình.",
+    "Nhát chém lớn hất đối thủ bay lên.",
+    "Trận ẩu đả lao tới giữa các bản sao Ayame, nghiền nát bất kỳ ai bị kẹt giữa.",
+    "Loạt nhát chém anti-air bay lên, hất tung đối thủ (launch). Ayame ở trên không sau đòn.",
+    "Cú lộn nhào nhanh, Ayame bật tới khoảng nửa màn hình.",
+    "Cú vồ nhanh xuống dưới, giúp Ayame tiếp cận từ trên không.",
+    "Nhát kiếm chậm hơn nhưng tầm xa hơn, đưa Ayame tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+    "Đòn túm trên không lao tới, làm đối thủ đang trên không nảy đất (groundbounce). Trượt nếu đối thủ đứng dưới đất.",
+    "Cú trượt chân tiến tới, là đòn Low.",
+    "Command Grab cực mạnh, nhốt đối thủ vào khối xếp hình.",
+    "Đòn túm trên không bay thẳng lên, gây Hard Knockdown cho đối thủ trên không. Trượt nếu đối thủ đứng dưới đất.",
+    "Đòn túm mặt đất nhanh, giúp Suisei lách qua projectile và gây Hard Knockdown.",
+    "Nhát rìu nhảy bổ, là đòn Overhead.",
+    "Projectile ngôi sao chậm, nhiều hit, Suisei triệu hồi từ trên trời.",
+    "Nhát rìu trên không, là đòn Overhead và làm đối thủ trên không nảy đất (groundbounce).",
+    "Cú đá tiến tới.",
+    "Nhát rìu nhanh vừa chém vừa tiến lên.",
+    "Command Grab nhảy cao; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
+    "Phát bắn tỉa nằm sấp, là đòn Low.",
+    "Phát bắn tỉa bay cao, có thể trúng đối thủ ở bất kỳ đâu trên màn hình.",
+    "Ném lựu đạn theo đường vòng cung, hất tung đối thủ (launch) khi trúng.",
+    "Đòn tiến tới có Armor, Botan lao lên bằng xe đẩy siêu thị.",
+    "Động tác né đưa Botan lùi về sau. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+    "Cú nhảy vọt lên đánh đối thủ trên không. Khi trúng, Botan nã súng vào đối thủ từ trực thăng.",
+    "Lựu đạn lăn sát đất, hất tung đối thủ (launch) khi trúng.",
+    "Phát bắn tỉa góc cao từ tư thế ngồi.",
+    "Đòn rút lui, Botan xả súng để tự đẩy mình ra xa đối thủ.",
+    "Loạt đạn tầm xa từ khẩu súng lục của Botan.",
+    "Nhát dao tầm xa, Botan nghiêng người tới chém.",
+    "Loạt đạn trên không, khiến Botan dừng đà di chuyển ngang.",
+    "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+    "Đòn túm trên không quật đối thủ xuống đất.",
+    "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
+    "Botan xả hết cả kho vũ khí với tốc độ kinh hoàng.",
+    "Đòn trên không kéo đối thủ xuống bằng khiên chống bạo động.",
+    "Cú đấm bụng chớp nhoáng của MukiRose, đi được một khoảng vừa phải.",
+    "Trận đánh hội đồng của MukiRose hất đối thủ lên. Tốt nhất để nối dài combo lấy thêm damage.",
+    "Nâng cốc tầm ngắn khiến Aki say ngủ. Khi trúng, đối thủ bị cả đoàn Rosetai dội vào, kết thúc bằng đòn chí mạng của MukiRose.",
+    "Cú nện của MukiRose, trúng được đối thủ ở xa. Đòn này đỡ được cả khi block đứng lẫn block ngồi (Mid).",
+    "Dịch chuyển trên không đưa Aki thẳng xuống dưới. Thêm một công cụ hỗ trợ di chuyển trên không.",
+    "Cú quất tóc hai bím tầm xa, trúng đối thủ ở một khoảng cách nhất định khá xa Aki.",
+    "Cú divekick xoay tròn, Aki xoắn ốc lao xuống.",
+    "Cú quất tóc hai bím như boomerang, kéo đối thủ lại gần khi trúng.",
+    "Loạt đấm liên tục vừa đánh vừa tiến lên, kết thúc bằng cú đấm vung lao tới.",
+    "Loạt vụ nổ cực mạnh xuất hiện ở cả hai bên Pekora.",
+    "Tràng cười sảng khoái triệu hồi 4 projectile mũi tên phát nổ liên tiếp.",
+    "Cú đấm vung lao tới làm đối thủ nảy (bounce).",
+    "Vụ nổ đẩy Pekora bay ngược ra sau.",
+    "Vụ nổ đẩy Pekora bay lên không.",
+    "Súng cối đặt cố định, định kỳ bắn đạn nổ tự dẫn theo đường vòng cung.",
+    "Đặt bom đỏ, phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
+    "Đặt bom xanh, phát nổ sau một khoảng thời gian, không nổ khi chạm đối thủ.",
+    "Đòn bom hai mũi: phóng bom đỏ nổ khi chạm thẳng về phía trước và bom xanh hẹn giờ theo đường vòng cung lên trên.",
+    "Cú sút cực mạnh có thể đá văng các quả bom đi xa.",
+    "Phát bắn hỏng giúp Pekora tự tung hứng mình trên không.",
+    "Đặt bom đỏ khi đang rơi từ trên không. Phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
+    "Projectile hư không nhanh, nhiều hit, đè được các projectile 1 hit.",
+    "Cú lao hào quang damage rất cao, gây Knockdown.",
+    "Các Ancient Ones nhốt đối thủ vào chiều không gian hư vô, gây sát thương tinh thần khủng khiếp.",
+    "Projectile hư không nhanh, bay về phía trước để kiểm soát mặt đất.",
+    "Cú quét xúc tu dài chếch góc 45 độ.",
+    "Projectile hư không bay về phía trước để kiểm soát mặt đất.",
+    "Loạt nhát cọ vẽ vừa đánh vừa tiến lên.",
+    "Cú bổ xà beng là đòn Overhead, phá đối thủ đang ngồi block.",
+    "Cú lao nhiều hit có Armor, đưa Ollie tiến lên.",
+    "Dịch chuyển đào đất. Giữ nút để Ollie Cross-up đối thủ.",
+    "Cú vung túi xách tầm ngắn, biến đối thủ thành thú bông đem bán khi trúng.",
+    "Cú nhảy lùi nhanh.",
+    "Tiếng hét loa phát sóng xung kích chạy dọc mặt đất chói tai.",
+    "Rút khẩu súng trường từ dưới váy Ollie. Cần thời gian nạp nhưng bắn ra một phát cực mạnh đập đối thủ vào tường.",
+    "Triệu hồi quân cờ đưa Ollie tiến tới rồi bay lên.",
+    "Triệu hồi quân cờ đưa Ollie tiến thẳng về phía trước.",
+    "Lao nhanh tới trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ hất văng đối thủ.",
+    "Phóng lên không bằng jetpack rồi dậm thẳng xuống đất.",
+    "Lao nhanh tới trên robot hút bụi.",
+    "Khẩu pháo cực mạnh bắn tia mayonnaise khổng lồ vào đối thủ.",
+    "Lao tới chậm hơn trên robot hút bụi. Khi trúng, Koyori dúi cho đối thủ một Robo Joshu-kun phát nổ.",
+    "Đòn nặng vừa đánh vừa lùi.",
+    "Loạt vung búa nhanh và mạnh, giúp Bijou giữ thế tấn công khi bị block.",
+    "Cú vung búa bổ xuống, Safe khi bị block.",
+    "Cú lướt hết màn hình nhanh, có Armor, băm đối thủ thành 67 mảnh.",
+    "Cú vung búa bổ xuống, giúp Bijou giữ thế tấn công khi bị block.",
+    "Cú húc ngắn có Armor chống projectile, hất nhẹ đối thủ lên khi trúng.",
+    "Cú húc ngắn, chậm, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+    "Cú húc tầm xa, nhanh, có Armor đè qua đòn đánh, hất nhẹ đối thủ lên khi trúng.",
+    "Bijou tung điệu nhảy brainrot có Armor, mỗi lần đỡ được đòn sẽ hút superchat meter của đối thủ. Giữ nút để kéo dài điệu nhảy, thả nút sau khi đã đỡ đòn để phản công.",
+    "Cú nện từ trên không, Bijou khựng lại giữa không trung rồi lao thẳng xuống.",
+    "Projectile bắp ngô xuyên qua các projectile 1 hit.",
+    "Cú xoay đuôi bay lên, đưa Fubuki lên không.",
+    "Cú lộn nhào đá ở dạng Yukkuri, có Invincible, đưa Fubuki lên không.",
+    "Cú lộn anti-air nhanh ở dạng Yukkuri, đưa Fubuki lên không.",
+    "Projectile chém cực nhanh khi Fubuki hóa Kurokami. Khi trúng, Kurokami tung một loạt follow-up hủy diệt lên đối thủ.",
+    "Cú lộn anti-air damage cao ở dạng Yukkuri, đưa Fubuki lên không.",
+    "Cú lao xoay tròn gây Knockdown.",
+    "Projectile bay nhanh về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+    "Cú thúc cùi chỏ mạnh, đè qua đòn đánh của đối thủ.",
+    "Đòn nhiều hit, Fubuki vung tay loạn xạ trên không. Đánh trúng cả hai bên Fubuki.",
+    "Projectile bay về phía trước. Bản SSR Sukonbu là phiên bản cường hóa của đòn này.",
+    "Cú lao xoay tròn tầm xa, gây Knockdown.",
+    "Cú lao xoay tròn trên không, đưa Fubuki di chuyển ngang và gây Knockdown.",
+    "Buff đảm bảo SSR Luck cho 2 special attack tiếp theo của Fubuki.",
+    "Đòn cưa máy nhiều hit vừa đánh vừa tiến lên.",
+    "Cú lao nhanh dẫn vào loạt đòn X-Potato gây damage lớn.",
+    "Projectile nốt nhạc bay thấp và chậm.",
+    "Nhát kiếm nhanh vừa chém vừa tiến lên. Bấm nút tấn công liên tiếp để ra các đòn follow-up. Tùy nút bấm, follow-up cuối có thể đánh 2 hit, Low hoặc Overhead.",
+    "Projectile đốm lửa ma, lúc đầu gây ít damage. Khi trúng, đối thủ bị gắn bom hẹn giờ, phát nổ thành đòn nhiều hit cực mạnh, kể cả khi đòn bị block.",
+    "Loạt nhát chém bay lên, gây Knockdown.",
+    "Nhát kiếm nhanh vừa chém vừa tiến lên với nhiều follow-up. Bấm nút tấn công liên tiếp để ra các đòn follow-up.",
+    "Nhát rìu xoay tròn, đổi bên với đối thủ (Side Switch). Có Armor lúc startup.",
+    "Command Grab lao tới nhanh; khi trúng sẽ gọi sao chổi đâm xuống đối thủ.",
+    "Màn nhào lộn lách qua projectile (Projectile Invincible), dẫn vào cú túm meme đổi bên.",
+    "Luồng lửa thiêu đốt đối thủ.",
+    "Projectile lửa chạy sát đất, thiêu đốt đối thủ.",
+    "Cú quật đuôi anti-air, trúng được cả đối thủ đang bị Knockdown.",
+    "Đòn túm anti-air góc dựng đứng.",
+    "Command Grab hủy diệt, Coco hóa rồng thật và thổi bay đối thủ.",
+    "Đòn túm anti-air góc ngang.",
+    "Luồng lửa xanh dữ dội thiêu đốt đối thủ.",
+    "Cưỡi khủng long velociraptor đuổi theo đối thủ, chuyển thành cú túm meme đổi bên.",
+    "Command Grab đổi bên, Coco biến đối thủ thành meme.",
+    "Command Grab cực mạnh, Coco hóa rồng quật đối thủ xuống đất.",
+    "Đòn AsaCoco dữ dội, chỉ trúng đối thủ đang bị Knockdown (OTG).",
+    "Cú nện mông từ trên không, khiến Coco dừng đà di chuyển ngang.",
+    "Chuỗi vụ nổ S.S.R.B dùng để anti-air.",
+    "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn.",
+    "Dịch chuyển đưa Aki lùi về sau một đoạn dài.",
+    "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn. Có Invincible lúc đầu.",
+    "Bắn projectile bay hơi chếch lên.",
+    "Bắn projectile nhanh bay chéo lên.",
+    "Bắn projectile nhiều hit, ra chậm, bay chéo lên.",
+    "Bắn projectile nhiều hit bay thẳng về phía trước.",
+    "Bắn projectile bay hơi chếch xuống.",
+    "Bắn projectile nhanh bay chéo xuống.",
+    "Loạt đấm dồn dập, có thể đưa Pekora tiến lên hoặc lùi lại một chút.",
+    "Ina triệu hồi 2 takodachi hảo ngọt để cổ vũ mình. Bắn các loại AO blast qua takodachi để biến chúng thành các đòn tầm xa khác nhau.",
+    "Bung ô tầm ngắn đánh 2 hit, chặn được projectile.",
+    "Ina triệu hồi một takodachi hảo ngọt để cổ vũ mình. Bắn các loại AO blast qua takodachi để biến nó thành các đòn tầm xa khác nhau.",
+    "Tiếng hét loa lớn phát sóng xung kích tím, đánh 3 hit.",
+    "Tiếng hét loa phát sóng xung kích vàng, trúng sau một nhịp ngắn.",
+    "Cú lao nhanh về phía trước.",
+    "Triệu hồi quân cờ đưa Ollie lao chéo xuống dưới. Làm đối thủ nảy đất (groundbounce).",
+    "Cú nhảy tới nhanh, có thể Cross-up đối thủ. Giữ nút tấn công để nhảy xa hơn, cho phép Ollie hành động trên không.",
+    "Cú húc đầu nhanh bằng jetpack.",
+    "Cú lướt sát đất đưa Korone tiến về phía trước.",
+    "Sora kích nổ một quả mìn âm nhạc bất kỳ. Nếu có hai quả, mìn đứng yên được ưu tiên. Nếu không có mìn nào, dùng chiêu này sẽ khiến Sora rơi xuống.",
+    "Sora kích nổ quả mìn âm nhạc đang di chuyển. Nếu không có quả mìn này, dùng chiêu sẽ khiến Sora rơi xuống.",
+    "Tụ hào quang 3 cấp giúp Suisei tăng Super Chat nhanh hơn. Sau 3 nhịp, Suisei gọi xuống một trận mưa sao chổi cực mạnh. Nếu Suisei ngắt động tác bằng cách tiến hoặc lùi, cấp tụ hiện tại vẫn được giữ.",
+    "Projectile ngôi sao tầm rất ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
+    "Projectile ngôi sao tầm khá ngắn, tụ lực được tới 3 cấp. Mỗi cấp tăng thêm số hit của projectile.",
+    "Cú nhào lộn tiến về phía trước. Giữ nút để thực hiện cú tóm \"meme\" đổi bên.",
+    "Cú lướt giúp Coco bay một quãng cố định trên không.",
+    "Oi, oi, oi...",
+    "Điệu múa bụng quyến rũ cường hóa projectile tia sáng của Aki cho 3 lần dùng kế tiếp.",
+    "Cú lao tới có giáp (Armor). Giữ nút tấn công để kéo dài thời gian giáp.",
+    "Rơi nhanh, triệt quán tính và đưa Ollie xuống đất ngay.",
+    "Phụt jetpack, hoạt động như một cú nhảy trên không.",
+    "Chuyển sang Gadget mode.",
+    "Chuyển sang Chemistry mode.",
+    "Nhát chém dài nhiều hit, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
+    "Nhát chém chống không dài, chịu được đòn trong thời gian ngắn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều.",
+    "Nhát chém nhiều hit, gây wallbounce ở góc màn và chịu được đòn khi đang giữ nút. Tụ đầy lực thì nhát chém mạnh lên rất nhiều."
+  ],
   "characters": {
     "Fubuki": {
       "wikiId": 1,
@@ -662,11 +849,20 @@
           "RECOVERY": 11,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Buff đảm bảo SSR Luck cho 2 special attack tiếp theo của Fubuki.",
-          "description_en": "A juicy buff that grants guaranteed SSR Luck for Fubuki's next two special attacks."
+          "description_en": "A juicy buff that grants guaranteed SSR Luck for Fubuki's next two special attacks.",
+          "hitbox_urls": [
+            "/hitboxes/game/fubuki/22s.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Rising Blizzard (214H)",
@@ -1122,11 +1318,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lướt sát đất đưa Korone tiến về phía trước.",
-          "description_en": "A low-traveling command dash that moves Korone forward."
+          "description_en": "A low-traveling command dash that moves Korone forward.",
+          "hitbox_urls": [
+            "/hitboxes/game/korone/22s.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "DOOG (Short) (214L)",
@@ -1726,11 +1933,20 @@
           "RECOVERY": 29,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "A-chan xuất hiện đẩy Sora bay lên.",
-          "description_en": "A-chan appears to boost Sora upward."
+          "description_en": "A-chan appears to boost Sora upward.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/22l.png"
+          ],
+          "hitbox_caption": "Frame 13"
         },
         {
           "CHAR_MOVE": "A-egis Reflector! (22M)",
@@ -1856,11 +2072,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Sora kích nổ một quả mìn âm nhạc bất kỳ. Nếu có hai quả, mìn đứng yên được ưu tiên. Nếu không có mìn nào, dùng chiêu này sẽ khiến Sora rơi xuống.",
-          "description_en": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall."
+          "description_en": "Sora can detonate any musical mine. If two musical mines are present, the stationary mine is prioritized. If no mine is present, performing the move will cause Sora to fall.",
+          "hitbox_urls": [
+            "/hitboxes/game/sora/j214l.png"
+          ],
+          "hitbox_caption": "Frame 25"
         },
         {
           "CHAR_MOVE": "Sky:Play (Traveling) (j.214M)",
@@ -1873,6 +2100,13 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
@@ -1880,7 +2114,11 @@
           "description_en": "Sora can detonate a traveling musical mine. If this mine is not present, performing the move will cause Sora to fall.",
           "aliases": [
             "j.214M"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/sora/j214m.png"
+          ],
+          "hitbox_caption": "Frame 25"
         },
         {
           "CHAR_MOVE": "A-nnotations! (22H)",
@@ -3798,25 +4036,6 @@
         },
         {
           "CHAR_MOVE": "Wide Coco (22S)",
-          "input": "DD S",
-          "name": null,
-          "move_type": "special",
-          "DAMAGE": null,
-          "START_UP": 15,
-          "ACTIVE": null,
-          "RECOVERY": 11,
-          "ADV_ON_BLOCK": null,
-          "ADV_ON_HIT": null,
-          "guard": null,
-          "INVULNERABILITY": "None",
-          "properties": "Projectile",
-          "description": null,
-          "aliases": [
-            "DD S"
-          ]
-        },
-        {
-          "CHAR_MOVE": "Wide Coco (22S)",
           "input": "22S",
           "name": "Wide Coco",
           "move_type": "special",
@@ -3826,11 +4045,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "10~13 Projectile",
           "properties": "Projectile Invulnerability",
           "description": "Oi, oi, oi...",
-          "description_en": "Oi, oi, oi..."
+          "description_en": "Oi, oi, oi...",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/22s.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "Plug-In Type AsaCoco (22G)",
@@ -3954,11 +4184,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nhào lộn tiến về phía trước. Giữ nút để thực hiện cú tóm \"meme\" đổi bên.",
-          "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab."
+          "description_en": "An advancing cartwheel maneuver that moves Coco forward. Hold the button down to perform a side-switching meme grab.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/236l.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Arc-haic Assault (236M)",
@@ -4013,11 +4254,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú lướt giúp Coco bay một quãng cố định trên không.",
-          "description_en": "A dash that allows Coco to soar a set distance in the air."
+          "description_en": "A dash that allows Coco to soar a set distance in the air.",
+          "hitbox_urls": [
+            "/hitboxes/game/coco/js.png"
+          ],
+          "hitbox_caption": "Frame 15"
         },
         {
           "CHAR_MOVE": "Essence of Insertion: Tail-Slam (22H)",
@@ -4596,11 +4848,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nhảy vọt cao về phía trước. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "A high-flying leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22m.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Lioness Leap (22M~M)",
@@ -4791,11 +5054,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Cú nhảy vọt tới cực nhanh. Khi đang lăn, Botan có 3 đòn follow-up khác nhau, mỗi nút tấn công một đòn.",
-          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed."
+          "description_en": "An incredibly fast leap forward. While rolling, Botan has access to three different follow-up moves corresponding to each different attack button when pressed.",
+          "hitbox_urls": [
+            "/hitboxes/game/botan/22h.png"
+          ],
+          "hitbox_caption": "Frame 17"
         },
         {
           "CHAR_MOVE": "Lightning Leap (22H~M)",
@@ -5383,6 +5657,11 @@
           "RECOVERY": 7,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "14~15 Full",
           "properties": "Projectile, Invulnerability",
@@ -5390,7 +5669,11 @@
           "description_en": "A teleport that sends Aki a short distance backward.",
           "aliases": [
             "Elven Flash ([2]8L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2-8l.png"
+          ],
+          "hitbox_caption": "Frame 12"
         },
         {
           "CHAR_MOVE": "Elven Flash (Far) ([2]8M)",
@@ -5403,6 +5686,11 @@
           "RECOVERY": 12,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "15~16 Full",
           "properties": "Projectile, Invulnerability",
@@ -5410,7 +5698,11 @@
           "description_en": "A teleport that sends Aki a long distance backwards.",
           "aliases": [
             "Elven Flash (Vertical) ([2]8M)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2-8m.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Muki Fist! (22L)",
@@ -5465,11 +5757,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Điệu múa bụng quyến rũ cường hóa projectile tia sáng của Aki cho 3 lần dùng kế tiếp.",
-          "description_en": "A sultry belly dance that powers up Aki's light beam projectiles next three times."
+          "description_en": "A sultry belly dance that powers up Aki's light beam projectiles next three times.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/22s.png"
+          ],
+          "hitbox_caption": "Frame 20"
         },
         {
           "CHAR_MOVE": "Bad boy – Buffed (214L)",
@@ -5671,11 +5974,20 @@
           "RECOVERY": 15,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Dịch chuyển trên không đưa Aki thẳng xuống dưới. Thêm một công cụ hỗ trợ di chuyển trên không.",
-          "description_en": "An aerial teleport that sends Aki directly down. It's another tool she can use to supplement her air movement."
+          "description_en": "An aerial teleport that sends Aki directly down. It's another tool she can use to supplement her air movement.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/js.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "Elven Hyper Flash ([2]8H)",
@@ -5688,11 +6000,20 @@
           "RECOVERY": 21,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "1~25 Full",
           "properties": "Projectile, Invulnerability",
           "description": "Dịch chuyển đưa Aki lùi về sau một đoạn ngắn. Có Invincible lúc đầu.",
-          "description_en": "A teleport that sends Aki a short distance backwards. Aki is invulnerable on the start."
+          "description_en": "A teleport that sends Aki a short distance backwards. Aki is invulnerable on the start.",
+          "hitbox_urls": [
+            "/hitboxes/game/aki/2-8h.png"
+          ],
+          "hitbox_caption": "Frame 18"
         },
         {
           "CHAR_MOVE": "Muki Knock-Up! (22H)",
@@ -6969,11 +7290,20 @@
           "RECOVERY": 20,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Ina triệu hồi một takodachi hảo ngọt để cổ vũ mình. Bắn các loại AO blast qua takodachi để biến nó thành các đòn tầm xa khác nhau.",
-          "description_en": "Ina summons a sweet-toothed takodachi to cheer her on. Cross the takodachi with different AO blasts to transform it into different long range attacks."
+          "description_en": "Ina summons a sweet-toothed takodachi to cheer her on. Cross the takodachi with different AO blasts to transform it into different long range attacks.",
+          "hitbox_urls": [
+            "/hitboxes/game/ina/214s.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Endless Suffer-Ring ([2]8H)",
@@ -7031,6 +7361,11 @@
           "RECOVERY": 20,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
@@ -7038,7 +7373,11 @@
           "description_en": "Ina summons two sweet-toothed takodachi to cheer her on. Cross the takodachi with different AO blasts to transform it into different long range attacks.",
           "aliases": [
             "Let's Tako-bout it (22S)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ina/22s.png"
+          ],
+          "hitbox_caption": "Frame 11"
         },
         {
           "CHAR_MOVE": "Wah never changes! (214H)",
@@ -7381,6 +7720,11 @@
           "RECOVERY": 73,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
@@ -7388,7 +7732,11 @@
           "description_en": "A quick hop forward that can cross up the opponent. Holding down the attack button will extend the jump, allowing Ollie to act in the air.",
           "aliases": [
             "Corpse Hopping! (Forward) – Charged (22L)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22-l.png"
+          ],
+          "hitbox_caption": "Frame 55"
         },
         {
           "CHAR_MOVE": "Braaains! (Charged) (214[M])",
@@ -7425,11 +7773,20 @@
           "RECOVERY": 22,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Cú nhảy tới nhanh, có thể Cross-up đối thủ. Giữ nút tấn công để nhảy xa hơn, cho phép Ollie hành động trên không.",
-          "description_en": "A quick hop forward that can cross up the opponent. Holding down the attack button will extend the jump, allowing Ollie to act in the air."
+          "description_en": "A quick hop forward that can cross up the opponent. Holding down the attack button will extend the jump, allowing Ollie to act in the air.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22l.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Corpse Hopping! (Backward) (22M)",
@@ -7442,11 +7799,20 @@
           "RECOVERY": 22,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Cú nhảy lùi nhanh.",
-          "description_en": "A quick hop backward."
+          "description_en": "A quick hop backward.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22m.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Braaains! (Quick) (214L)",
@@ -7566,11 +7932,21 @@
           "RECOVERY": 0,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Rơi nhanh, triệt quán tính và đưa Ollie xuống đất ngay.",
-          "description_en": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground."
+          "description_en": "A fast fall that stops Ollie’s momentum and brings her quickly to the ground.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/j2s.png"
+          ],
+          "hitbox_caption": "Frame 10"
         },
         {
           "CHAR_MOVE": "Check Please! (Knight) (j.214L)",
@@ -7626,6 +8002,11 @@
           "RECOVERY": 29,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
@@ -7633,7 +8014,11 @@
           "description_en": "A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent.",
           "aliases": [
             "GRAVE DANGER!! – Charged (22H)"
-          ]
+          ],
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22-h.png"
+          ],
+          "hitbox_caption": "Frame 46"
         },
         {
           "CHAR_MOVE": "GRAVE DANGER!! (22H)",
@@ -7646,11 +8031,20 @@
           "RECOVERY": 9,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": "Projectile",
           "description": "Dịch chuyển đào đất. Giữ nút để Ollie Cross-up đối thủ.",
-          "description_en": "A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent."
+          "description_en": "A ground-digging teleport maneuver. Holding the button lets Ollie cross up the opponent.",
+          "hitbox_urls": [
+            "/hitboxes/game/ollie/22h.png"
+          ],
+          "hitbox_caption": "Frame 14"
         },
         {
           "CHAR_MOVE": "CHARGE RIFLE!! (22S)",
@@ -8220,11 +8614,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Chuyển sang Gadget mode.",
-          "description_en": "Switches to Gadget mode."
+          "description_en": "Switches to Gadget mode.",
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/22s-enter-stance.png"
+          ],
+          "hitbox_caption": "Frame 8"
         },
         {
           "CHAR_MOVE": "Koyo-Jet (Vertical) (c.214L)",
@@ -8340,11 +8745,22 @@
           "RECOVERY": null,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "RECOVERY",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Chuyển sang Chemistry mode.",
-          "description_en": "Switches to Chemistry mode."
+          "description_en": "Switches to Chemistry mode.",
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/22s-leave-stance.png"
+          ],
+          "hitbox_caption": "Frame 9"
         },
         {
           "CHAR_MOVE": "Koyo-Copter (Vertical) (g.214L)",
@@ -8458,11 +8874,21 @@
           "RECOVERY": 3,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Phụt jetpack, hoạt động như một cú nhảy trên không.",
-          "description_en": "A jetpack burst that acts like a midair jump"
+          "description_en": "A jetpack burst that acts like a midair jump",
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/j214l-glide-defense.png"
+          ],
+          "hitbox_caption": "Frame 93"
         },
         {
           "CHAR_MOVE": "One Giant Leap for Koyo-kind (j.g.214L)",
@@ -8479,11 +8905,21 @@
           "RECOVERY": 3,
           "ADV_ON_BLOCK": null,
           "ADV_ON_HIT": null,
+          "knownNull": [
+            "START_UP",
+            "ACTIVE",
+            "ADV_ON_BLOCK",
+            "ADV_ON_HIT"
+          ],
           "guard": null,
           "INVULNERABILITY": "None",
           "properties": null,
           "description": "Phụt jetpack, hoạt động như một cú nhảy trên không.",
-          "description_en": "A jetpack burst that acts like a midair jump"
+          "description_en": "A jetpack burst that acts like a midair jump",
+          "hitbox_urls": [
+            "/hitboxes/game/koyori/j214l-glide-offense.png"
+          ],
+          "hitbox_caption": "Frame 95"
         },
         {
           "CHAR_MOVE": "Super Koyo Blast-Off! (c.214H)",

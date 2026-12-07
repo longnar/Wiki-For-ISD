@@ -62,10 +62,10 @@ const int = (v) => {
 };
 const squash = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const VI_CHAR = /[À-ỹ]/;
-function pickDescription(oldDesc, mv) {
+function pickDescription(oldDesc, mv, generated) {
     const en = squash(mv?.description_en);
     const old = squash(oldDesc);
-    if (!old || !VI_CHAR.test(old) || (en && old.includes(en)))
+    if (!old || !VI_CHAR.test(old) || (en && old.includes(en)) || generated.has(old))
         return str(mv?.description, 65000);
     return String(oldDesc);
 }
@@ -110,6 +110,7 @@ let FrameDataImportService = class FrameDataImportService {
             throw new common_1.BadRequestException('File JSON không đúng định dạng: cần có trường "characters" { Tên: { moves: [...] } }.');
         }
         const version = str(payload.version, 100);
+        const generated = new Set((Array.isArray(payload.generated_descriptions) ? payload.generated_descriptions : []).map(squash));
         const run = async (manager) => {
             const charRepo = manager.getRepository(character_entity_1.Character);
             const moveRepo = manager.getRepository(character_move_entity_1.CharacterMove);
@@ -158,7 +159,7 @@ let FrameDataImportService = class FrameDataImportService {
                                 row[f] = old[f] ?? row[f];
                         }
                         row.CHAR_MOVE = charMove;
-                        row.description = pickDescription(old.description, mv);
+                        row.description = pickDescription(old.description, mv, generated);
                         row.properties = mergeProperties(old.properties, mv.properties);
                         Object.assign(row, pickHitbox(old, mv));
                         const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String(old[f] ?? ''));

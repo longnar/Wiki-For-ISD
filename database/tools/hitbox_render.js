@@ -327,7 +327,9 @@ function createRenderer(assetsDirs) {
       return trs({ x: TARGET_DISTANCE + o.x, y: o.y }, 0, { x: 1, y: 1 });
     }
     if (!m) return null;
-    const rot = !node || node.spawn.inheritRot ? (Math.atan2(m[1], m[0]) * 180) / Math.PI : 0;
+    // clip có thể ghi đè inheritTransformRotation (Suisei 22S: SpawnPoint xoay 270° nhưng sao chổi không xoay theo)
+    const inherit = fl.inheritTransformRotation ? stepKeys(fl.inheritTransformRotation, f) >= 0.5 : !node || node.spawn.inheritRot;
+    const rot = inherit ? (Math.atan2(m[1], m[0]) * 180) / Math.PI : 0;
     return trs({ x: m[4], y: m[5] }, rot, { x: 1, y: 1 });
   }
 

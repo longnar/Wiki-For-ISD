@@ -161,7 +161,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   animationName; Koyori g.2L dùng `overrideSelfCancelLimit` khi có SEKoyoriStance; đòn trên không không self-gatling).
 - `description`: game chỉ có en/jp → bản dịch tiếng Việt ở `database/data/move_descriptions_vi.json` (khóa = câu tiếng
   Anh của key `<Nhân vật>_<animation>_Description` trong general.dat). Extractor báo câu nào chưa dịch
-  (`DUMP_MISSING_VI=<file>` để xuất danh sách). Importer giữ mô tả tiếng Việt người viết, thay mô tả tiếng Anh cũ.
+  (`DUMP_MISSING_VI=<file>` để xuất danh sách). Importer giữ mô tả tiếng Việt người viết, thay mô tả tiếng Anh cũ và
+  bản dịch do script sinh (JSON mang `generated_descriptions` = mọi bản dịch trong file; dòng cũ khớp lại sang chiêu
+  khác thì mô tả cũ được thay). Chiêu không đánh: trường frame data game để trống nằm trong `knownNull` (ghi null).
 - **Ảnh hitbox** vẽ từ dữ liệu game bởi `database/tools/hitbox_render.js` (gọi từ extractor, cần `sharp`):
   `public/hitboxes/game/<nhân vật>/<input>[_n].png`, URL `/hitboxes/game/...` (ảnh tĩnh của frontend, không phải upload).
   Chọn frame như Mizuumi: frame active đầu + mỗi khi hitbox đổi hình (tối đa 4 ảnh); hurtbox xanh, hitbox đỏ.
@@ -171,7 +173,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Đạn bay cao hơn đầu nhân vật → lùi tối đa 90 frame tới khi hạ xuống ngang người; đạn che >50% người → dời sang phải
   (trừ đòn thường: giữ tầm với). Đạn tự có hitbox rồi sinh vật khác khi trúng/hết giờ (lựu đạn Botan 236L/M, mìn Sora
   214H, Pekora 22H) → 2 ảnh: `(Projectile, đang bay)` (chỉ hitbox của đạn) + `(Projectile, khi nổ/trúng)`; renderer chạy
-  thử (`dryRun`) và bỏ ảnh "đang bay" nếu đạn không có hitbox thật (vd triệu hồi của Aki). `LEAD_IN` (Bijou 236S) thêm tư thế chuẩn bị đặt bên trái ảnh, caption `Frame 1→14`. Texture có thể nằm ở bản export khác → renderer đọc
+  thử (`dryRun`) và bỏ ảnh "đang bay" nếu đạn không có hitbox thật (vd triệu hồi của Aki). Clip của spawner có thể ghi
+  đè `inheritTransformRotation` (Suisei 22S: SpawnPoint xoay 270° nhưng sao chổi không xoay). Chiêu không hitbox/đạn
+  (lướt, nhảy, đổi stance, buff) có 1 ảnh tư thế (chỉ hurtbox) ở ~50% đoạn cuối, frame không có sprite thì thử frame khác. `LEAD_IN` (Bijou 236S) thêm tư thế chuẩn bị đặt bên trái ảnh, caption `Frame 1→14`. Texture có thể nằm ở bản export khác → renderer đọc
   Sprite/Texture2D của mọi bản export. Bỏ sprite editor (`*Drawer`, `*Preview*`) và `Shadow`.
   JSON có `hitbox_urls` + `hitbox_caption` (`Frame 9, 11 (Projectile)`); importer (CLI + web) ghi vào `hitbox_url(s)`,
   giữ ảnh/caption người dùng tự upload, thay ảnh `/hitboxes/` và ảnh Mizuumi cũ. `StorageService.deleteFile` không

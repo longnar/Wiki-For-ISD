@@ -68,13 +68,14 @@ const int = (v: unknown): number | null => {
 };
 
 // Mô tả: giữ mô tả tiếng Việt người viết; mô tả tiếng Anh cũ (từ game, chứa description_en, hoặc không có
-// chữ tiếng Việt nào như "Air Heavy") -> thay bằng bản tiếng Việt trong file (không có thì bỏ trống)
+// chữ tiếng Việt nào như "Air Heavy") hoặc bản dịch do script sinh (generated_descriptions, có thể của chiêu khác khi
+// dòng cũ được khớp lại) -> thay bằng bản tiếng Việt trong file (không có thì bỏ trống)
 const squash = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const VI_CHAR = /[À-ỹ]/;
-function pickDescription(oldDesc: unknown, mv: any): string | null {
+function pickDescription(oldDesc: unknown, mv: any, generated: Set<string>): string | null {
   const en = squash(mv?.description_en);
   const old = squash(oldDesc);
-  if (!old || !VI_CHAR.test(old) || (en && old.includes(en))) return str(mv?.description, 65000);
+  if (!old || !VI_CHAR.test(old) || (en && old.includes(en)) || generated.has(old)) return str(mv?.description, 65000);
   return String(oldDesc);
 }
 
@@ -145,6 +146,9 @@ export class FrameDataImportService {
       throw new BadRequestException('File JSON không đúng định dạng: cần có trường "characters" { Tên: { moves: [...] } }.');
     }
     const version = str(payload.version, 100);
+    const generated = new Set<string>(
+      (Array.isArray(payload.generated_descriptions) ? payload.generated_descriptions : []).map(squash),
+    );
 
     const run = async (manager: EntityManager) => {
       const charRepo = manager.getRepository(Character);
@@ -195,7 +199,7 @@ export class FrameDataImportService {
               if (row[f] == null || (f === 'INVULNERABILITY' && row[f] === 'None')) row[f] = (old as any)[f] ?? row[f];
             }
             row.CHAR_MOVE = charMove;
-            row.description = pickDescription(old.description, mv);
+            row.description = pickDescription(old.description, mv, generated);
             row.properties = mergeProperties(old.properties, mv.properties);
             Object.assign(row, pickHitbox(old, mv));
             const changed = Object.keys(row).filter((f) => String(row[f] ?? '') !== String((old as any)[f] ?? ''));
