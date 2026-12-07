@@ -4,7 +4,8 @@ import brandIcon from '../../assets/branding/IdolShowdownIcon.png';
 import selectionFrame from '../../assets/decorative/selection-frame.svg';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import { getCharacterArt, getCharacterTpArt, preloadCharacterAssets } from '../../utils/characterAssets';
-import { CHARACTER_SELECT_BUTTONS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
+import { CHARACTER_SELECT_BUTTONS, CHARACTER_SELECT_SLOTS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
+import { CHARACTER_LOGOS, CHARACTER_PIXELS } from '../../utils/characterSelectAssets';
 import CharacterDetailView from './CharacterDetailView';
 import FrameDataJsonImportModal from './FrameDataJsonImportModal';
 
@@ -202,11 +203,22 @@ export default function CharacterSelectGrid({
     };
   };
 
-  const currentChar = activeChar || selectedCharacter || resolveCharacter(CHARACTER_SELECT_BUTTONS[8]); // Default Fubuki
+  const currentChar = activeChar || selectedCharacter || resolveCharacter(CHARACTER_SELECT_BUTTONS.find((b) => b.key === 'fubuki'));
   const currentArt = currentChar ? (getCharacterTpArt(currentChar.name) || getCharacterArt(currentChar.name)) : null;
 
+  // Khung xem trước bên trái (giống màn chọn trong game): nhân vật đang rê chuột, hoặc nhân vật rê chuột gần nhất
+  // Như con trỏ trong game: luôn có 1 nhân vật đang xem trước (mặc định nhân vật vừa chọn, không có thì Fubuki)
+  const [previewKey, setPreviewKey] = useState(() => (
+    CHARACTER_SELECT_BUTTONS.find((b) => b.name === selectedCharacter?.name)?.key || 'fubuki'
+  ));
+  const previewBtn = CHARACTER_SELECT_BUTTONS.find((b) => b.key === previewKey) || null;
+
   const handleSlotClick = (btnConfig) => {
-    const char = resolveCharacter(btnConfig);
+    // Ô Random: chọn ngẫu nhiên 1 trong 13 nhân vật như trong game
+    const target = btnConfig.isRandom
+      ? CHARACTER_SELECT_BUTTONS[Math.floor(Math.random() * CHARACTER_SELECT_BUTTONS.length)]
+      : btnConfig;
+    const char = resolveCharacter(target);
     setActiveChar(char);
     if (onSelectCharacter) onSelectCharacter(char);
     setViewMode('showcase');
@@ -214,6 +226,7 @@ export default function CharacterSelectGrid({
 
   const handleSlotMouseEnter = (btnConfig) => {
     setHoveredButtonKey(btnConfig.key);
+    if (!btnConfig.isRandom) setPreviewKey(btnConfig.key);
   };
 
   const handleSlotMouseLeave = () => {
@@ -299,6 +312,20 @@ export default function CharacterSelectGrid({
            FIGMA NODE 782:887: SELECTION SCREEN
            ========================================================= */
         <div className="figma-selection-stage">
+          {/* Khung xem trước như màn chọn trong game: promo art + sprite pixel + logo tên (ẩn trên màn hẹp) */}
+          {previewBtn && (
+            <aside key={previewBtn.key} className="css-preview" aria-hidden="true">
+              {getCharacterTpArt(previewBtn.name) && (
+                <img className="css-preview-art" src={getCharacterTpArt(previewBtn.name)} alt="" />
+              )}
+              {CHARACTER_PIXELS[previewBtn.key] && (
+                <img className="css-preview-pixel" src={CHARACTER_PIXELS[previewBtn.key]} alt="" />
+              )}
+              {CHARACTER_LOGOS[previewBtn.key] && (
+                <img className="css-preview-logo" src={CHARACTER_LOGOS[previewBtn.key]} alt="" />
+              )}
+            </aside>
+          )}
           {/* Vùng chứa thiết kế chuẩn Figma (814.18px x 960.18px) */}
           <div className="figma-selection-box">
             {/* Hình thoi nền mờ khổng lồ trung tâm (Node 782:890: 814.18 x 814.18px xoay 45 độ, r: 25px) */}
@@ -317,7 +344,7 @@ export default function CharacterSelectGrid({
 
             {/* Cụm 13 nút bấm nhân vật (Node 782:892: Group 'Hovering Button' 528 x 597px) */}
             <div className="figma-button-cluster" aria-label="Lưới chọn nhân vật">
-              {CHARACTER_SELECT_BUTTONS.map((btn) => {
+              {CHARACTER_SELECT_SLOTS.map((btn) => {
                 const isHovered = hoveredButtonKey === btn.key;
                 // Tính toạ độ phần trăm chính xác theo kích thước cụm 528.06 x 597.05px
                 const leftPercent = (btn.x / FIGMA_BUTTON_CLUSTER.width) * 100;
@@ -340,8 +367,8 @@ export default function CharacterSelectGrid({
                     onMouseLeave={handleSlotMouseLeave}
                     onFocus={() => handleSlotMouseEnter(btn)}
                     onBlur={handleSlotMouseLeave}
-                    aria-label={`Chọn nhân vật ${btn.name}`}
-                    title={btn.name}
+                    aria-label={btn.isRandom ? 'Chọn ngẫu nhiên 1 nhân vật' : `Chọn nhân vật ${btn.name}`}
+                    title={btn.isRandom ? 'Ngẫu nhiên' : btn.name}
                   >
                     {/* Ảnh nút: Trạng thái Default & Hover với viền stroke 5px sắc nét từ asset */}
                     <img

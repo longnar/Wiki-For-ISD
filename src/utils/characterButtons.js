@@ -28,143 +28,63 @@ import ayameGray from '../assets/buttons/ayame_hover.png';
 import botanColor from '../assets/buttons/botan_default.png';
 import botanGray from '../assets/buttons/botan_hover.png';
 
-// Tọa độ pixel chuẩn xác từ Figma node 782:887 (Group "Hovering Button" 528 x 597px)
+import randomTile from '../assets/buttons/random.png';
+
+// Kích thước vùng chứa cụm nút (giữ đúng khung Figma 528 x 597px để không đổi CSS)
 export const FIGMA_BUTTON_CLUSTER = {
   width: 528.06,
   height: 597.05,
-  buttonWidth: 164.05,
-  buttonHeight: 164.05,
+  buttonWidth: 148,
+  buttonHeight: 148,
 };
 
-export const CHARACTER_SELECT_BUTTONS = [
-  {
-    key: 'coco',
-    name: 'Kiryu Coco',
-    shortName: 'Coco',
-    x: 185.01,
-    y: 0,
-    defaultImg: cocoGray,  // Ban đầu là ảnh xám
-    hoverImg: cocoColor,   // Di chuột vào lên màu rực rỡ
-    color: '#f97316'
-  },
-  {
-    key: 'ina',
-    name: "Ninomae Ina'nis",
-    shortName: 'Ina',
-    x: 282.01,
-    y: 82,
-    defaultImg: inaGray,
-    hoverImg: inaColor,
-    color: '#8b5cf6'
-  },
-  {
-    key: 'korone',
-    name: 'Inugami Korone',
-    shortName: 'Korone',
-    x: 92.01,
-    y: 84,
-    defaultImg: koroneGray,
-    hoverImg: koroneColor,
-    color: '#eab308'
-  },
-  {
-    key: 'sora',
-    name: 'Tokino Sora',
-    shortName: 'Sora',
-    x: 0,
-    y: 166,
-    defaultImg: soraGray,
-    hoverImg: soraColor,
-    color: '#3b82f6'
-  },
-  {
-    key: 'suisei',
-    name: 'Hoshimachi Suisei',
-    shortName: 'Suisei',
-    x: 185,
-    y: 168,
-    defaultImg: suiseiGray,
-    hoverImg: suiseiColor,
-    color: '#06b6d4'
-  },
-  {
-    key: 'pekora',
-    name: 'Usada Pekora',
-    shortName: 'Pekora',
-    x: 364.01,
-    y: 185,
-    defaultImg: pekoraGray,
-    hoverImg: pekoraColor,
-    color: '#67e8f9'
-  },
-  {
-    key: 'ollie',
-    name: 'Kureiji Ollie',
-    shortName: 'Ollie',
-    x: 92,
-    y: 252,
-    defaultImg: ollieGray,
-    hoverImg: ollieColor,
-    color: '#ef4444'
-  },
-  {
-    key: 'biboo',
-    name: 'Koseki Bijou',
-    shortName: 'Biboo',
-    x: 267,
-    y: 267,
-    defaultImg: bibooGray,
-    hoverImg: bibooColor,
-    color: '#c084fc'
-  },
-  {
-    key: 'fubuki',
-    name: 'Shirakami Fubuki',
-    shortName: 'Fubuki',
-    x: 0,
-    y: 336,
-    defaultImg: fubukiGray,
-    hoverImg: fubukiColor,
-    color: '#38bdf8'
-  },
-  {
-    key: 'koyori',
-    name: 'Hakui Koyori',
-    shortName: 'Koyori',
-    x: 174,
-    y: 349,
-    defaultImg: koyoriGray,
-    hoverImg: koyoriColor,
-    color: '#f472b6'
-  },
-  {
-    key: 'aki',
-    name: 'Aki Rosenthal',
-    shortName: 'Aki',
-    x: 364,
-    y: 353,
-    defaultImg: akiGray,
-    hoverImg: akiColor,
-    color: '#a3e635'
-  },
-  {
-    key: 'ayame',
-    name: 'Nakiri Ayame',
-    shortName: 'Ayame',
-    x: 267,
-    y: 431,
-    defaultImg: ayameGray,
-    hoverImg: ayameColor,
-    color: '#f43f5e'
-  },
-  {
-    key: 'botan',
-    name: 'Shishiro Botan',
-    shortName: 'Botan',
-    x: 92,
-    y: 433,
-    defaultImg: botanGray,
-    hoverImg: botanColor,
-    color: '#94a3b8'
-  }
+// Bố cục giống màn chọn nhân vật trong game (scene CharacterSelect, CharacterDiamond/CharacterButtons):
+// anchoredPosition (gx, gy) của từng nút, hàng 1-2-3-2-3-2-1 từ trên xuống, ô Random ở đỉnh.
+// Toạ độ game (đơn vị UI) được co theo GAME_SCALE để vừa khung 597px chiều cao rồi căn giữa theo chiều ngang.
+const GAME_LAYOUT = [
+  { key: 'random', gx: 0, gy: 189.7 },
+  { key: 'fubuki', gx: -77.5, gy: 112.2 },
+  { key: 'korone', gx: 77.5, gy: 112.2 },
+  { key: 'suisei', gx: -155, gy: 34.7 },
+  { key: 'koyori', gx: 0, gy: 34.7 },
+  { key: 'sora', gx: 155, gy: 34.7 },
+  { key: 'ollie', gx: -77.5, gy: -42.8 },
+  { key: 'ina', gx: 77.5, gy: -42.8 },
+  { key: 'aki', gx: -155, gy: -120.3 },
+  { key: 'pekora', gx: 0, gy: -120.3 },
+  { key: 'ayame', gx: 155, gy: -120.3 },
+  { key: 'coco', gx: -77.5, gy: -197.8 },
+  { key: 'botan', gx: 77.5, gy: -197.8 },
+  { key: 'biboo', gx: 0, gy: -273.9 },
 ];
+const GY_TOP = 189.7, GY_BOTTOM = -273.9, GX_MIN = -155, GX_MAX = 155;
+const GAME_SCALE = (FIGMA_BUTTON_CLUSTER.height - FIGMA_BUTTON_CLUSTER.buttonWidth) / (GY_TOP - GY_BOTTOM);
+const OFFSET_X = (FIGMA_BUTTON_CLUSTER.width - ((GX_MAX - GX_MIN) * GAME_SCALE + FIGMA_BUTTON_CLUSTER.buttonWidth)) / 2;
+
+const CHARACTER_INFO = {
+  fubuki: { name: 'Shirakami Fubuki', shortName: 'Fubuki', defaultImg: fubukiGray, hoverImg: fubukiColor, color: '#38bdf8' },
+  korone: { name: 'Inugami Korone', shortName: 'Korone', defaultImg: koroneGray, hoverImg: koroneColor, color: '#eab308' },
+  suisei: { name: 'Hoshimachi Suisei', shortName: 'Suisei', defaultImg: suiseiGray, hoverImg: suiseiColor, color: '#06b6d4' },
+  koyori: { name: 'Hakui Koyori', shortName: 'Koyori', defaultImg: koyoriGray, hoverImg: koyoriColor, color: '#f472b6' },
+  sora: { name: 'Tokino Sora', shortName: 'Sora', defaultImg: soraGray, hoverImg: soraColor, color: '#3b82f6' },
+  ollie: { name: 'Kureiji Ollie', shortName: 'Ollie', defaultImg: ollieGray, hoverImg: ollieColor, color: '#ef4444' },
+  ina: { name: "Ninomae Ina'nis", shortName: 'Ina', defaultImg: inaGray, hoverImg: inaColor, color: '#8b5cf6' },
+  aki: { name: 'Aki Rosenthal', shortName: 'Aki', defaultImg: akiGray, hoverImg: akiColor, color: '#a3e635' },
+  pekora: { name: 'Usada Pekora', shortName: 'Pekora', defaultImg: pekoraGray, hoverImg: pekoraColor, color: '#67e8f9' },
+  ayame: { name: 'Nakiri Ayame', shortName: 'Ayame', defaultImg: ayameGray, hoverImg: ayameColor, color: '#f43f5e' },
+  coco: { name: 'Kiryu Coco', shortName: 'Coco', defaultImg: cocoGray, hoverImg: cocoColor, color: '#f97316' },
+  botan: { name: 'Shishiro Botan', shortName: 'Botan', defaultImg: botanGray, hoverImg: botanColor, color: '#94a3b8' },
+  biboo: { name: 'Koseki Bijou', shortName: 'Biboo', defaultImg: bibooGray, hoverImg: bibooColor, color: '#c084fc' },
+  random: { name: 'Ngẫu nhiên', shortName: 'Random', defaultImg: randomTile, hoverImg: randomTile, color: '#ffffff', isRandom: true },
+};
+
+// Ô trên lưới hình thoi (có cả ô Random), x/y = góc trên trái theo pixel của khung FIGMA_BUTTON_CLUSTER
+export const CHARACTER_SELECT_SLOTS = GAME_LAYOUT.map(({ key, gx, gy }) => ({
+  key,
+  ...CHARACTER_INFO[key],
+  x: OFFSET_X + (gx - GX_MIN) * GAME_SCALE,
+  y: (GY_TOP - gy) * GAME_SCALE,
+}));
+
+// 13 nhân vật theo thứ tự trên màn chọn của game (từ trên xuống, trái sang phải)
+export const CHARACTER_SELECT_BUTTONS = CHARACTER_SELECT_SLOTS.filter((b) => !b.isRandom);

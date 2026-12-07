@@ -1418,3 +1418,62 @@
     font-size: 16px;
   }
 }
+
+/* =========================================================
+   Khung xem trước nhân vật bên trái màn chọn (giống màn chọn trong game:
+   promo art phía sau, sprite pixel phía trước, logo tên ở dưới). Chỉ hiện khi đủ chỗ hai bên lưới.
+   ========================================================= */
+.css-preview {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(50% - min(814px, 92vw, calc((100vh - 60px) * 814 / 960)) / 2);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  animation: css-preview-in 0.25s ease-out;
+}
+
+.css-preview-art {
+  position: absolute;
+  inset: 4% -10% 18% -10%;
+  width: 120%;
+  height: 78%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0.9;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35));
+}
+
+.css-preview-pixel {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  height: 42%;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.css-preview-logo {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  width: 82%;
+  max-height: 16%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes css-preview-in {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 1280px) {
+  .css-preview {
+    display: none;
+  }
+}
