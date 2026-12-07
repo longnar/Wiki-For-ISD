@@ -83,6 +83,13 @@ function parseController(file) {
       if (dst) chargeTo.push({ lo, dst });
     }
     chargeTo.sort((x, y) => x.lo - y.lo);
+    // transition của Animator khi chạm đất (LandedAerialAction): Botan Air_Throw -> AirGrab_Land (cú đập 90 damage)
+    for (const tid of (b.match(/m_Transitions:\n((?:  - \{fileID: -?\d+\}\n)*)/) || ['', ''])[1].matchAll(/fileID: (-?\d+)/g)) {
+      const tb = byId[tid[1]] || '';
+      if (!/m_ConditionEvent: LandedAerialAction\n/.test(tb)) continue;
+      const dst = ((byId[(tb.match(/m_DstState: \{fileID: (-?\d+)/) || [])[1]] || '').match(/\n  m_Name: (.*)/) || [])[1];
+      if (dst) links.push({ field: 'landTransition', to: dst.trim() });
+    }
     // giữ nút để chuyển chiêu (movesToCancel có holdRequired): vd Coco 236L giữ 40f -> 236[L] (QCB_G_grab), Ollie 22[L]
     const holdCancel = [];
     for (const x of beh) if (/\n  holdRequired: 1/.test(x)) for (const m of x.matchAll(/chargeRequirementFrames: (\d+)\n\s+stateName: (.+)/g))
@@ -102,7 +109,8 @@ function parseController(file) {
 }
 // thuộc tính Hitbox cần đọc (tên trong curve của clip = tên field trong prefab)
 const HB_KEYS = ['damage', 'attackLevel', 'blockRequirement', 'hitStunFrames', 'blockStunFrames', 'isKnockdownMove', 'isHardKnockdown',
-  'maxNumberOfHits', 'framesUntilMultiHitRefreshes', 'groundbounceFrames', 'groundbounceConditions', 'wallbounceFrames', 'wallbounceConditions', 'isOTGOnly'];
+  'maxNumberOfHits', 'framesUntilMultiHitRefreshes', 'groundbounceFrames', 'groundbounceConditions', 'wallbounceFrames', 'wallbounceConditions', 'isOTGOnly',
+  'autoCalculateHitstop', 'hitStopFrames', 'syncMaxHitsAcrossHitboxes'];
 const prefabCache = {};
 // Đọc prefab: giá trị mặc định của từng hitbox (theo tên GameObject), prefab mặc định của Spawner, Animator controller
 function parsePrefab(file) {
@@ -184,7 +192,8 @@ function makeHit(a, b, v, manualStun) {
   return { start: a, end: b, damage: v('damage'), level: v('attackLevel'), guard: v('blockRequirement'), hs: v('hitStunFrames'), bs: v('blockStunFrames'),
     kd: v('isKnockdownMove'), hkd: v('isHardKnockdown'), kbY: v('hitKnockback.y'),
     gb: v('groundbounceFrames') > 0 && v('groundbounceConditions') !== 2, wb: v('wallbounceFrames') > 0 && v('wallbounceConditions') !== 2, manualStun,
-    otgOnly: v('isOTGOnly') >= 0.5, maxHits: v('maxNumberOfHits'), refresh: v('framesUntilMultiHitRefreshes') };
+    otgOnly: v('isOTGOnly') >= 0.5, maxHits: v('maxNumberOfHits'), refresh: v('framesUntilMultiHitRefreshes'),
+    hitstopFixed: v('autoCalculateHitstop') === 0 ? v('hitStopFrames') : null, sync: v('syncMaxHitsAcrossHitboxes') >= 0.5 };
 }
 function analyse(clip, defaults, frames, opts = {}) {
   const hits = [];
@@ -201,7 +210,7 @@ function analyse(clip, defaults, frames, opts = {}) {
       for (let f = a0 + 1; f <= b; f++) if (mh(f - 1) && ['damage', 'maxNumberOfHits'].some(k => attrs[k] && at(attrs[k], f) !== at(attrs[k], f - 1))) cuts.push(f);
       cuts.forEach((a, i) => {
         const v = k => attrs[k] ? at(attrs[k], a) : def[k];
-        hits.push(makeHit(a, i + 1 < cuts.length ? cuts[i + 1] - 1 : b, v, !!(attrs.hitStunFrames && attrs.blockStunFrames)));
+        hits.push({ ...makeHit(a, i + 1 < cuts.length ? cuts[i + 1] - 1 : b, v, !!(attrs.hitStunFrames && attrs.blockStunFrames)), path: p });
       });
     }
   }
@@ -216,10 +225,23 @@ function analyse(clip, defaults, frames, opts = {}) {
   }
   // gom các hitbox cùng cửa sổ thời gian thành 1 hit
   hits.sort((x, y) => x.start - y.start || (y.damage || 0) - (x.damage || 0));
-  const merged = []; for (const h of hits) { const l = merged[merged.length - 1]; if (l && h.start <= l.end) { l.end = Math.max(l.end, h.end); } else merged.push({ ...h }); }
+  // hitbox khác bật sau khi hitbox trước đang active, không sync số hit -> trúng riêng (Botan 236H: Hitbox 33, Hitbox2 36,
+  // Hitbox 42 = 40x3); hitbox bật cùng frame (thân + đầu của cùng 1 đòn) coi là 1 hit
+  const merged = []; for (const h of hits) { const l = merged[merged.length - 1]; if (l && h.start <= l.end && (h.start === l.start || l.sync || h.sync || h.path === l.path)) { l.end = Math.max(l.end, h.end); } else merged.push({ ...h }); }
   // hitbox nhiều hit (Hitbox.cs): trúng lại sau mỗi framesUntilMultiHitRefreshes frame (mặc định 1) khi còn active,
-  // tối đa maxNumberOfHits lần -> count = số hit của cửa sổ active (vd Bijou 214L 33x3)
-  for (const h of merged) h.count = h.maxHits > 1 ? Math.min(h.maxHits, Math.floor((h.end - h.start) / Math.max(1, h.refresh ?? 1)) + 1) : 1;
+  // tối đa maxNumberOfHits lần -> count = số hit của cửa sổ active (vd Bijou 214L 33x3).
+  // Refresh đo theo thời gian thực (HitboxCollisionDataForMultihit.cs) còn clip đứng yên trong hitstop -> mỗi hit
+  // chỉ tốn max(1, refresh - hitstop) frame clip. Hitstop = hitStopFrames nếu tắt autoCalculateHitstop, không thì theo
+  // cancelLevel của chiêu (GameplayConstantsStandard: đòn thường L 8 / M 12 / H 15, còn lại 12)
+  // syncMaxHitsAcrossHitboxes: maxNumberOfHits tính chung số hit cả chiêu (FighterAttackConfirm.NumHits),
+  // vd Fubuki 5H: hitbox sau maxHits 2 nhưng hitbox trước đã trúng 1 -> chỉ còn 1 hit (30, 55)
+  let done = 0;
+  for (const h of merged) {
+    const stop = h.hitstopFixed ?? opts.hitstop ?? 12;
+    h.count = h.maxHits > 1 ? Math.min(h.maxHits, Math.floor((h.end - h.start) / Math.max(1, (h.refresh ?? 1) - stop)) + 1) : 1;
+    if (h.sync && h.maxHits > 1) h.count = Math.max(1, Math.min(h.count, h.maxHits - done));
+    done += h.count;
+  }
   // spawner (projectile) và hurtbox (invul)
   let spawn = null; const spawned = [];
   // SpawnPoint.cs: đạn được sinh khi spawnProjectileNow chuyển false -> true (Spawner phải đang bật).
@@ -312,9 +334,12 @@ function projectileHits(guid, depth = 0, seen = new Set()) {
   const int32s = k => { const hx = (pdoc.match(new RegExp(`\\n  ${k}: ([0-9a-f]*)\\n`)) || [])[1] || '';
     return Array.from({ length: hx.length >> 3 }, (_, i) => Buffer.from(hx.slice(i * 8, i * 8 + 8), 'hex').readInt32LE(0)); };
   const hsList = int32s('hitStunFrames'), dmgList = int32s('damage');
+  // tổng hit của mọi cửa sổ hitbox cũng không quá durability (Ollie 236L: 3 hitbox nhưng chạm là biến mất -> 1 hit)
+  let left = PROJ_HITS[name] ?? (pdoc ? dura : Infinity);
   hits = hits.flatMap(h => {
     let cur = h.damage; // giá trị đã đặt được giữ nguyên khi hết list
-    const n = PROJ_HITS[name] ?? Math.max(1, Math.min(h.maxHits || 1, dura));
+    const n = Math.min(left, PROJ_HITS[name] ?? Math.max(1, Math.min(h.maxHits || 1, dura)));
+    left -= n;
     return Array.from({ length: n }, (_, k) => {
       if (k < hsList.length && k < dmgList.length) cur = dmgList[k];
       return { ...h, damage: cur, count: 1 };
@@ -324,6 +349,12 @@ function projectileHits(guid, depth = 0, seen = new Set()) {
   // chỉ tính khi đạn gốc không tự gây damage (rocket 0 dmg -> vụ nổ 120), tránh cộng trùng (TNT 100 + vụ nổ 100)
   if (!hits.some(h => h.damage > 0)) {
     for (const r of pf.refs) for (const h of projectileHits(r, depth + 1, seen)) hits.push({ ...h, start: null, end: null, chained: true });
+  } else {
+    // đạn tự gây damage rồi nổ ra vật có damage khác (Pekora 22S: mũi tên 20 + vụ nổ 25 = (20, 25)x4);
+    // vụ nổ cùng damage với hitbox nổ trong clip của vật gốc thì là một (TNT 100)
+    const onDestroy = (pdoc.match(/\n  itemCreatedOnDestroy: \{fileID: -?\d+, guid: (\w+)/) || [])[1];
+    const own = new Set(hits.map(h => h.damage));
+    if (onDestroy) for (const h of projectileHits(onDestroy, depth + 1, seen)) if (h.damage > 0 && !own.has(h.damage)) hits.push({ ...h, start: null, end: null, chained: true });
   }
   // vật trung gian chỉ có Spawner (Suisei 22S: cometSource sinh 5 sao chổi theo clip): damage của từng vật sinh ra
   if (!hits.some(h => h.damage > 0)) {
@@ -667,7 +698,8 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     if (st.chain) ({ clip, a, parts: clipParts } = chainAnalyse(st.chain));
     else {
       clip = parseClip(path.join(CLIPS, st.clip));
-      a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes });
+      a = analyse(clip, defaults, clip.frames, { spawnerDefaults: charPrefab.spawnerItems, hurtboxes: charPrefab.hurtboxes,
+        hitstop: /^(j\.)?\d?[LMH]$/.test(baseNot || '') ? { L: 8, M: 12, H: 15 }[baseNot.slice(-1)] : 12 });
       clipParts = [{ clipFile: path.join(CLIPS, st.clip), off: 0, n: clip.frames }];
     }
     if (dbgSt) console.error('  ->', notation, 'hits=' + a.hits.length, 'spawn=' + a.spawn);
@@ -706,7 +738,9 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // Grab: chỉ ghi khi dài hơn khoảng Full (Full đã gồm cả không bị vật trong khoảng đó)
     // đòn trên không vốn không bị vật mặt đất bắt -> không ghi Grab
     if (!air) for (const [x, y] of inv.Grab || []) if (!(inv.Full || []).some(([p, q]) => p <= x && y <= q)) invParts.push(`${x + 1}~${y + 1} Grab`);
-    const activeParts = a.hits.map(h => h.end - h.start + 1); const active = activeParts.length ? activeParts.reduce((x, y) => x + y, 0) : null;
+    // số frame có hitbox (hit chồng nhau như Botan 236H chỉ đếm 1 lần)
+    const activeSet = new Set(a.hits.flatMap(h => Array.from({ length: h.end - h.start + 1 }, (_, k) => h.start + k)));
+    const active = activeSet.size ? activeSet.size : null;
     const endF = last ? last.end : (a.spawn ?? null);
     // chiêu không đánh (lướt, đổi stance...): ghi tổng số frame như Mizuumi (Coco j.S: 37)
     // (state nối tiếp sang state khác khi hết clip, vd Coco 22S vào thế bò khi giữ nút -> tổng frame không xác định)
@@ -736,9 +770,14 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     //   (confirm/cutscene/coco_ult_1/*ultimate_followUp*, các state này không thành dòng riêng — mizuumi_names đặt null)
     const cineState = n => SKIP_STATE.test(n) || /_ult_\d+$|ultimate_follow/i.test(n);
     const seen = new Set([st.name]);
-    for (let cur = st.confirmOf ? stateByName[st.confirmOf] : (ult ? st : null), i = 0; cur && i < 4; i++) {
-      const nx = cur.links.find(l => (l.field === 'transitionOnHitConfirmName' || (i > 0 && l.field === 'transitionOnMoveCompletionName'))
-        && stateByName[l.to] && stateByName[l.to].clip && !seen.has(l.to) && (st.confirmOf || cineState(l.to)));
+    // Chiêu thường cũng vậy: hitbox "bắt" rồi chuyển sang state *_confirm gây damage (Koyori g.236M/H, c.214H)
+    for (let cur = st.confirmOf ? stateByName[st.confirmOf] : st, i = 0; cur && i < 4; i++) {
+      // đòn vật 0 damage trên không (Botan j.G: túm -> Air_Throw -> chạm đất AirGrab_Land đập 90) đi theo cả state ném
+      // (vật mặt đất như Coco 22L đã gộp state ném bằng "+" trong mizuumi_names)
+      const grab0 = i === 0 && a.hits.length && a.hits.every(h => !(h.damage > 0)) && GUARD[a.hits[0].guard] === 'Throw';
+      const nx = cur.links.find(l => (l.field === 'transitionOnHitConfirmName' || (i > 0 && /^(transitionOnMoveCompletionName|landTransition)$/.test(l.field)))
+        && stateByName[l.to] && stateByName[l.to].clip && !seen.has(l.to)
+        && (st.confirmOf || cineState(l.to) || (grab0 && stateByName[l.to].links.some(x => x.field === 'landTransition'))));
       cur = nx && stateByName[nx.to];
       if (!cur) break;
       seen.add(cur.name);

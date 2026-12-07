@@ -132,12 +132,21 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   `ADV_ON_HIT` là VARCHAR (migration 008) để chứa `SKD`, `HKD`, `Launch`, `OTG`...
   Đạn nhiều hit: số hit = min(`maxNumberOfHits`, `durability`) (BaseProjectile.cs trừ 1 durability mỗi lần trúng),
   damage từng hit theo list `damage`/`hitStunFrames` của đạn (UpdateProjectileHitboxProps); ngoại lệ ở `PROJ_HITS`.
-  Hitbox đánh nhiều lần (Hitbox.cs): số hit = min(`maxNumberOfHits`, (end−start)/`framesUntilMultiHitRefreshes` + 1).
-  Hitbox nhiều hit đổi `damage`/`maxNumberOfHits` giữa lúc active → tách đoạn. Refresh multi-hit tính theo thời gian
-  thực (gồm hitstop, HitboxCollisionDataForMultihit.cs) nên có đòn không tính đúng số hit từ file → `DAMAGE_FIX`
-  ghi theo Mizuumi (Botan 236S `255(1, 78, 5x16, 8x12)`).
-  Super: cộng damage đoạn cinematic theo `transitionOnHitConfirmName` rồi `transitionOnMoveCompletionName` (chỉ vào
-  state cinematic: confirm/cutscene/`*_ult_N`/`*ultimate_follow*`), kết quả khi trúng lấy theo hit cuối của cinematic.
+  Hitbox đánh nhiều lần (Hitbox.cs): số hit = min(`maxNumberOfHits`, (end−start)/max(1, refresh − hitstop) + 1) —
+  refresh (`framesUntilMultiHitRefreshes`) đo theo thời gian thực còn clip đứng yên trong hitstop. Hitstop =
+  `hitStopFrames` nếu `autoCalculateHitstop: 0`, không thì đòn thường L 8 / M 12 / H 15, còn lại 12 (Korone 214L 10x6).
+  `syncMaxHitsAcrossHitboxes`: `maxNumberOfHits` tính chung cả chiêu (Fubuki 5H 30, 55). Hitbox khác bật sau khi
+  hitbox trước đang active (không sync) = hit riêng (Botan 236H 40x3); bật cùng frame = 1 hit; `ACTIVE` đếm frame hợp.
+  Hitbox nhiều hit đổi `damage`/`maxNumberOfHits` giữa lúc active → tách đoạn. Có đòn vẫn không tính đúng số hit
+  từ file → `DAMAGE_FIX` ghi theo Mizuumi (Botan 236S `255(1, 78, 5x16, 8x12)`).
+  Đạn: tổng hit mọi cửa sổ hitbox ≤ durability (Ollie 236L 70). Vật nổ ra (`itemCreatedOnDestroy`) cộng thêm khi đạn
+  gốc 0 damage, hoặc khi damage khác hitbox của đạn gốc (Pekora 22S `(20, 25)x4`; TNT 100 nổ 100 = 1 hit).
+  Cộng damage state nối khi trúng (`transitionOnHitConfirmName`) rồi `transitionOnMoveCompletionName` / chạm đất
+  (transition Animator `LandedAerialAction`), chỉ vào state cinematic: confirm/cutscene/`*_ult_N`/`*ultimate_follow*`
+  (Koyori g.236M → `*_offense_confirm` 140); đòn vật 0 damage trên không đi cả state ném (Botan j.G → Air_Throw →
+  AirGrab_Land 90). Kết quả khi trúng lấy theo hit cuối của đoạn nối. Koyori c.214H giữa màn 70(60, 10), Mizuumi 180
+  là bản ở góc (`transitionOnCornerName`, không cộng). Đòn mà clip/prefab ghi rõ damage khác Mizuumi (bản patch mới:
+  Ina [2]8H 26, Bijou 22L 80, Koyori j.L 40, Korone 236H list `damage` 46/60...) giữ theo game.
   Chiêu không đánh: `RECOVERY` = tổng frame clip (Coco j.S 37), trừ state nối tiếp sang state giữ nút (Coco 22S).
   Node `SpawnPoint` cũng tính là spawner; spawner trung gian (prefab sinh prefab, vd Suisei 22S) được lần theo.
 - Chiêu giữ nút (đọc từ AnimatorController, không đoán):
