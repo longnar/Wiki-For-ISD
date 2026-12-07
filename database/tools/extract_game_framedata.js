@@ -415,6 +415,8 @@ const STATE_LOC = { Koyori: { EnterStance: 'DD_SE', LeaveStance: 'DD_SC' } };
 // Ảnh hitbox có thêm tư thế chuẩn bị (frame trong clip của đòn) đặt bên trái, cho đòn lao người khó hình dung
 // (Bijou 236S: frame 40 = tư thế cuối trước khi lao, ngay sau super freeze)
 const LEAD_IN = { Bijou: { '236S': 40 } };
+// ảnh tư thế của chiêu không đánh: vị trí frame trong đoạn (mặc định 0.4), đổi riêng từng chiêu (0.5 = giữa)
+const POSE_AT = { Coco: { 'j.S': 0.5 } };
 function notationOf(ms) {
   // input chính là S không hướng (Ollie) -> dùng input thay thế có hướng
   let btn = ms.btn, mot = ms.mot;
@@ -794,7 +796,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
     // đoạn chính là clip cuối của chuỗi (chiêu giữ nút: đoạn thả), lấy frame ~40% độ dài đoạn đó
     if (!hbImages.length && !a.hits.length && !shotSpawns.length) {
       const p = clipParts[clipParts.length - 1];
-      const local = Math.min(p.n - 1, Math.max(0, Math.round((p.n - 1) * 0.4)));
+      const local = Math.min(p.n - 1, Math.max(0, Math.round((p.n - 1) * (POSE_AT[ch]?.[notation] ?? 0.4))));
       // frame dự phòng khi frame chọn không có sprite (Coco 22S: thân hình đổi sang object khác) -> thử các đoạn còn lại
       const alt = clipParts.flatMap((q) => [0.5, 0.6, 0.7, 0.8, 0.3, 0.2, 0].map((r) => ({ clip: q.clipFile, local: Math.round((q.n - 1) * r), frame: Math.round((q.n - 1) * r) + q.off })));
       hbImages.push({ frame: local + p.off, clip: p.clipFile, local, pose: true, alt });
