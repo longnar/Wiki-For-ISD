@@ -133,7 +133,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Đạn nhiều hit: số hit = min(`maxNumberOfHits`, `durability`) (BaseProjectile.cs trừ 1 durability mỗi lần trúng),
   damage từng hit theo list `damage`/`hitStunFrames` của đạn (UpdateProjectileHitboxProps); ngoại lệ ở `PROJ_HITS`.
   Hitbox đánh nhiều lần (Hitbox.cs): số hit = min(`maxNumberOfHits`, (end−start)/`framesUntilMultiHitRefreshes` + 1).
-  Hitbox nhiều hit đổi `damage`/`maxNumberOfHits` giữa lúc active → tách đoạn (Botan 236S cutscene 5x5, 8x11).
+  Hitbox nhiều hit đổi `damage`/`maxNumberOfHits` giữa lúc active → tách đoạn. Refresh multi-hit tính theo thời gian
+  thực (gồm hitstop, HitboxCollisionDataForMultihit.cs) nên có đòn không tính đúng số hit từ file → `DAMAGE_FIX`
+  ghi theo Mizuumi (Botan 236S `255(1, 78, 5x16, 8x12)`).
   Super: cộng damage đoạn cinematic theo `transitionOnHitConfirmName` rồi `transitionOnMoveCompletionName` (chỉ vào
   state cinematic: confirm/cutscene/`*_ult_N`/`*ultimate_follow*`), kết quả khi trúng lấy theo hit cuối của cinematic.
   Chiêu không đánh: `RECOVERY` = tổng frame clip (Coco j.S 37), trừ state nối tiếp sang state giữ nút (Coco 22S).

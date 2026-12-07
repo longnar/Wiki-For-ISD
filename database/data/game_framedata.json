@@ -5212,7 +5212,7 @@
           "input": "236S",
           "name": "Get To Da Choppa!",
           "move_type": "super",
-          "DAMAGE": "192(1, 78, 5x5, 8x11)",
+          "DAMAGE": "255(1, 78, 5x16, 8x12)",
           "START_UP": 18,
           "ACTIVE": 10,
           "RECOVERY": 50,

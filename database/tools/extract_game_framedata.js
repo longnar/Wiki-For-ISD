@@ -417,6 +417,9 @@ const STATE_LOC = { Koyori: { EnterStance: 'DD_SE', LeaveStance: 'DD_SC' } };
 const LEAD_IN = { Bijou: { '236S': 40 } };
 // ảnh tư thế của chiêu không đánh: vị trí frame trong đoạn (mặc định 0.4), đổi riêng từng chiêu (0.5 = giữa)
 const POSE_AT = { Coco: { 'j.S': 0.5 } };
+// damage không tính được chỉ từ file game (số hit phụ thuộc lúc đối thủ nằm trong hitbox, refresh theo thời gian thực
+// gồm cả hitstop): ghi theo Mizuumi. Botan 236S: cutscene 5x16 rồi 8x12 (game đổi damage 5 -> 8 ở frame 81)
+const DAMAGE_FIX = { Botan: { '236S': '255(1, 78, 5x16, 8x12)' } };
 function notationOf(ms) {
   // input chính là S không hướng (Ollie) -> dùng input thay thế có hướng
   let btn = ms.btn, mot = ms.mot;
@@ -823,7 +826,7 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
       // tốn meter) / Super STAR Attacks (moveType 4); đòn chung (Throw, Overhead, Burst, Superchat Reversal) = universal
       move_type: /^(Throw|Grab)$/.test(base) ? 'throw' : UNIVERSAL[base] ? 'universal' : ult ? 'super'
         : (ms && ms.moveType === 3 ? 'star_special' : ms && ms.moveType === 2 ? 'special' : (ms && ms.moveType === 1 ? 'command_normal' : 'normal')),
-      DAMAGE: fmtDamage(dmg), _dmg: dmg,
+      DAMAGE: DAMAGE_FIX[ch]?.[notation] ?? fmtDamage(dmg), _dmg: dmg,
       START_UP: startup, ACTIVE: active, RECOVERY: recovery,
       ADV_ON_BLOCK: onBlock, ADV_ON_HIT: onHit,
       // trường null có chủ đích (đòn OTG không bị đỡ) -> trình nhập ghi null thay vì giữ số cũ
