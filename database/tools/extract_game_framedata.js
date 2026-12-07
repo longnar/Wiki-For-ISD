@@ -450,6 +450,11 @@ const STATE_LOC = { Koyori: { EnterStance: 'DD_SE', LeaveStance: 'DD_SC' } };
 const LEAD_IN = { Bijou: { '236S': 40 } };
 // ảnh tư thế của chiêu không đánh: vị trí frame trong đoạn (mặc định 0.4), đổi riêng từng chiêu (0.5 = giữa)
 const POSE_AT = { Coco: { 'j.S': 0.5 } };
+// ảnh đạn thêm trước ảnh vụ nổ:
+// - flying: N -> 1 ảnh mọi đạn của chiêu đang bay, N frame sau đạn sinh cuối (Pekora 22H: bom xanh + bom đỏ nổ
+//   chồng lên nhau, ảnh vụ nổ không cho thấy có 2 quả)
+// - placed: clip -> ảnh vật vừa đặt xuống, dùng clip chờ nổ của nó (Pekora 22L: bom đỏ, clip có hitbox là lúc nổ)
+const SHOT_EXTRA = { Pekora: { '22H': { flying: 12 }, '22L': { placed: 'pekora_tnt_idle.anim' } } };
 // damage không tính được chỉ từ file game (số hit phụ thuộc lúc đối thủ nằm trong hitbox, refresh theo thời gian thực
 // gồm cả hitstop): ghi theo Mizuumi. Botan 236S: cutscene 5x16 rồi 8x12 (game đổi damage 5 -> 8 ở frame 81)
 const DAMAGE_FIX = { Botan: { '236S': '255(1, 78, 5x16, 8x12)' } };
@@ -837,9 +842,21 @@ for (const [ch, wikiId] of Object.entries(CHARS)) {
         shots: allShots.flatMap((g) => g.shots.map((x) => ({ ...x, rest: true, spawnLocal: g.sf - g.p.off }))), shotLabel: ' (Projectile, vị trí dừng)' });
       spawnFrames.length = 0;
     }
+    const extra = SHOT_EXTRA[ch]?.[notation] || {};
+    if (extra.flying && spawnFrames.length) {
+      const last = allShots[allShots.length - 1], T = Math.min(last.sf - last.p.off + extra.flying, last.p.n - 1);
+      hbImages.push({ frame: last.sf, frames: [...spawnFrames], clip: last.p.clipFile, local: T, rest: true, shotLabel: ' (Projectile, đang bay)',
+        shots: allShots.filter((g) => g.p === last.p).flatMap((g) => g.shots.map((x) => ({ ...x, chain: undefined, spawnLocal: g.sf - g.p.off, after: T - (g.sf - g.p.off) }))) });
+    }
     for (const sf of spawnFrames.slice(0, Math.max(1, MAX_IMAGES - hbImages.length))) {
       const shots = shotsAt(sf).map((x) => (rests(x) ? { ...x, rest: true } : x));
       const p = partOf(sf);
+      if (extra.flying || extra.placed) {
+        if (extra.placed) hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, rest: true, shotLabel: ' (Projectile, đặt xuống)',
+          shots: shots.map((x) => ({ ...x, clip: path.join(CLIPS, extra.placed), frame: 0, after: 0, chain: undefined })) });
+        hbImages.push({ frame: sf, clip: p.clipFile, local: sf - p.off, shots, shotLabel: ' (Projectile, khi nổ)' });
+        continue;
+      }
       // đạn đổi hitbox khi trúng / sau 1 lúc (lựu đạn Botan nổ, mìn Sora kích nổ): thêm ảnh đạn lúc đang bay
       // (hitbox của chính nó, không vẽ vật sinh ra) trước ảnh vụ nổ; renderer bỏ ảnh nếu đạn không có hitbox
       const ownBox = (x) => Object.values(HB.tree(x.prefab).nodes).some((n) => n.kind === 'hit'); // đạn tự có hitbox
@@ -956,7 +973,7 @@ function nameImages(m) {
   images.forEach((im, i) => {
     im.file = `${dir}/${slug}${n > 1 ? '_' + (i + 1) : ''}.png`;
     if (lead != null && i === 0 && !im.shots && lead < im.frame) im.leadIn = lead;
-    im.label = (im.leadIn != null ? `${fr(im.leadIn)}→` : '') + (im.frames ? im.frames.map(fr).join(', ') : fr(im.frame)) + (im.shots ? im.shotLabel || ' (Projectile)' : '');
+    im.label = (im.leadIn != null ? `${fr(im.leadIn)}→` : '') + (im.frames ? im.frames.map(fr).join(' + ') : fr(im.frame)) + (im.shots ? im.shotLabel || ' (Projectile)' : '');
   });
 }
 const ORDER = ['5L', '5M', '5H', '2L', '2M', '2H', '3H', 'j.L', 'j.M', 'j.H'];

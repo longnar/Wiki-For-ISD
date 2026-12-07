@@ -188,7 +188,10 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Đạn bay tới 1 chỗ rồi đứng yên (`restFrame`, ≤ `REST_MAX` 150 frame): `Mine.cs` (speed × `deceleration` mỗi frame,
   tới khi < 0.002/frame hoặc hết giờ: mìn Sora 214L/M/H, Ollie 236M/H) và spline tới nút cuối trước khi hết giờ ≥10
   frame (mũi tên Pekora 22S) → vẽ đạn + vật nó sinh ở chỗ dừng, không dời sang phải, caption `(Projectile, vị trí dừng)`.
-  Nhiều đạn đứng yên sinh ở các frame khác nhau → gộp 1 ảnh (Pekora 22S: 4 mũi tên, `Frame 15, 30, 46, 60`).
+  Nhiều đạn đứng yên sinh ở các frame khác nhau → gộp 1 ảnh (Pekora 22S: 4 mũi tên, `Frame 15 + 30 + 46 + 60`).
+  `SHOT_EXTRA` thêm ảnh trước ảnh vụ nổ: `flying: N` = mọi đạn đang bay N frame sau đạn cuối (Pekora 22H: bom xanh
+  `HomingArc` vy −= `decreaseFactor` mỗi frame + bom đỏ, `17 + 19 (Projectile, đang bay)`); `placed: <clip>` = vật vừa
+  đặt xuống với clip chờ nổ (Pekora 22L: `pekora_tnt_idle`, `(Projectile, đặt xuống)`); ảnh vụ nổ ghi `(Projectile, khi nổ)`.
   Đạn bay cao hơn đầu nhân vật → lùi tối đa 90 frame tới khi hạ xuống ngang người; đạn che >50% người → dời sang phải
   (trừ đòn thường: giữ tầm với). Đạn tự có hitbox rồi sinh vật khác khi trúng/hết giờ (lựu đạn Botan 236L/M, mìn Sora
   214H, Pekora 22H) → 2 ảnh: `(Projectile, đang bay)` (chỉ hitbox của đạn) + `(Projectile, khi nổ/trúng)`; renderer chạy

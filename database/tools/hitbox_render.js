@@ -36,6 +36,8 @@ const ARC_GUID = '3c67915621dc29dc2a82143261eb395f';
 // Ollie 214M/H, vật phóng ra của Pekora 214X)
 const MINE_GUID = 'a6812e52370b3df525b92677fc46241e';
 const REST_EPS = 0.002; // đơn vị world / frame: coi như đứng yên
+// HomingArc.cs (trackOpponent 0): mỗi frame speed.y -= decreaseFactor rồi đặt vận tốc (bom xanh Pekora 22H)
+const HOMING_ARC_GUID = '8d3a204976820b29058500cd6caaf4c0';
 const LEAD_GAP = 0.25; // khoảng cách (đơn vị world) giữa tư thế chuẩn bị và ảnh chính
 const ARC_LOOKAHEAD = 90; // số frame tối đa vẽ muộn hơn khi đạn ở quá cao
 
@@ -135,6 +137,7 @@ function createRenderer(assetsDirs) {
           n.spawn = { locked: field(d.body, 'targetPointLocked') === '1', offset: vec(field(d.body, 'targetPointOffsetFromOtherPlayer')) || { x: 0, y: 0 },
             inheritRot: field(d.body, 'inheritTransformRotation') !== '0' };
         } else if (d.body.includes(LINEAR_GUID)) n.speed = vec(field(d.body, 'speed'));
+        else if (d.body.includes(HOMING_ARC_GUID)) n.homing = { speed: vec(field(d.body, 'speed')) || { x: 0, y: 0 }, dec: parseFloat(field(d.body, 'decreaseFactor') || 0) };
         else if (d.body.includes(MINE_GUID)) n.mine = { speed: vec(field(d.body, 'speed')) || { x: 0, y: 0 }, decel: parseFloat(field(d.body, 'deceleration') || 1) };
         else if (d.body.includes(ARC_GUID)) {
           const cp = d.body.match(/\n  controlPoints:\n((?:  - \{fileID: -?\d+\}\n)*)/);
@@ -512,7 +515,7 @@ function createRenderer(assetsDirs) {
       if (depth > 3) return null;
       let base = spawnBase(parent.prefab, parent.clip, parent.frame, s.spawnerPath, parent.base);
       if (!base) return null;
-      const t = tree(s.prefab), v = t.nodes[t.root].speed, above = t.nodes[t.root].spawnAbove, mine = t.nodes[t.root].mine;
+      const t = tree(s.prefab), v = t.nodes[t.root].speed, above = t.nodes[t.root].spawnAbove, mine = t.nodes[t.root].mine, ha = t.nodes[t.root].homing;
       // SpawnAboveProjectile: gốc nhân vật đứng = mặt đất + 1 -> mặt đất + 1.09 + spawnsY = gốc đối thủ + 0.09 + spawnsY.
       // Vật rơi từ trên cao (spawnsY lớn, vd Muki Pound của Aki) -> vẽ lúc rơi tới ngang đối thủ
       if (above) base = trs({ x: TARGET_DISTANCE + above.x, y: above.ground ? 0.09 + above.y : above.y > 2 ? 0 : above.y }, 0, { x: 1, y: 1 });
@@ -520,9 +523,17 @@ function createRenderer(assetsDirs) {
       // đạn Mine: chậm dần theo deceleration
       const at = (fr) => {
         const dv = v ? { x: (v.x * fr) / 60, y: (v.y * fr) / 60 } : mine ? mineShift(mine, fr) : null;
-        const b = dv && fr > 0 ? mul(trs(dv, 0, { x: 1, y: 1 }), base) : base;
+        // HomingArc: frame k đi (speed.y - k * decreaseFactor) / 60 theo y
+        const hv = ha ? { x: (ha.speed.x * fr) / 60, y: (ha.speed.y * fr - (ha.dec * fr * (fr + 1)) / 2) / 60 } : null;
+        const b = (dv || hv) && fr > 0 ? mul(trs(dv || hv, 0, { x: 1, y: 1 }), base) : base;
         return { fr, b, sc: scene(t, s.clip, fr, { base: b }) };
       };
+      // s.after: vẽ vật đang bay/đang nằm chờ, s.after frame sau khi sinh (chỉ vật này, không vẽ vật nó sinh ra);
+      // vật không có hitbox vẫn vẽ (bom chưa nổ) -> ảnh "đang bay" / "đặt xuống"
+      if (s.after != null && depth === 0) {
+        const c = at(s.frame + s.after);
+        return c.sc.layers.length ? { layers: [...c.sc.layers], boxes: c.sc.boxes.filter((b) => b.kind === 'hit') } : null;
+      }
       // đạn bay tới 1 chỗ rồi đứng yên (s.rest: mìn Sora 214L/M, mũi tên Pekora 22S) -> vẽ ở chỗ dừng
       const rf = s.rest && depth === 0 ? restFrame(s.prefab) : null;
       if (rf != null) {

@@ -6493,9 +6493,10 @@
           "description": "Đặt bom đỏ, phát nổ sau một khoảng thời gian hoặc khi chạm đối thủ.",
           "description_en": "Places a red bomb which explodes after a set period time or upon contact with the enemy.",
           "hitbox_urls": [
-            "/hitboxes/game/pekora/22l.png"
+            "/hitboxes/game/pekora/22l_1.png",
+            "/hitboxes/game/pekora/22l_2.png"
           ],
-          "hitbox_caption": "Frame 19 (Projectile)"
+          "hitbox_caption": "Frame 19 (Projectile, đặt xuống), 19 (Projectile, khi nổ)"
         },
         {
           "CHAR_MOVE": "Just a Prank, Peko... (Blue) (22M)",
@@ -6648,7 +6649,7 @@
             "/hitboxes/game/pekora/22h_3.png",
             "/hitboxes/game/pekora/22h_4.png"
           ],
-          "hitbox_caption": "Frame 17, 17 (Projectile), 19 (Projectile, đang bay), 19 (Projectile, khi nổ/trúng)"
+          "hitbox_caption": "Frame 17, 17 + 19 (Projectile, đang bay), 17 (Projectile, khi nổ), 19 (Projectile, khi nổ)"
         },
         {
           "CHAR_MOVE": "HA↗HA↘HA↗ (22S)",
@@ -6669,7 +6670,7 @@
           "hitbox_urls": [
             "/hitboxes/game/pekora/22s.png"
           ],
-          "hitbox_caption": "Frame 15, 30, 46, 60 (Projectile, vị trí dừng)"
+          "hitbox_caption": "Frame 15 + 30 + 46 + 60 (Projectile, vị trí dừng)"
         },
         {
           "CHAR_MOVE": "Great War Mortar! (214H)",
