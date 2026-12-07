@@ -245,6 +245,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   (Fubuki đứng yên, đồng đội giả của dev)). Vd đạn do script sinh: ninja Iroha (`IrohaOffCollabProjectile` →
   CO_Iroha_Ninja_slash), hạt dẻ Risu (CO_Risu_nutfollow); sóng Kanata / lực hút Moona phủ cả sân → cắt gần collab.
   `COLLAB_ONLY=<regex prefab>` vẽ lại vài chiêu khi thử (chạy thẳng extract_game_framedata.js với `COLLAB_HITBOX_OUT`).
+  Renderer collab bỏ cả `SquareWhite` (Square ×30 chớp màn hình ở Moona call-in làm ảnh vượt 4000px); hitbox phủ cả
+  màn (Kronii dừng thời gian 50×50) → `crop`.
+- Renderer: sprite tên `empty` (ô trong suốt, frame 0 của Oruyanke/bắp ngô Fubuki 236X) không tính là có sprite →
+  ảnh đạn lùi tới frame có hình. Chạy lại extractor nhân vật làm mọi PNG đổi vài pixel do nén palette → chỉ commit
+  ảnh thật sự khác (so pixel với bản cũ).
   Kế hoạch các bước tiếp (DB, API, admin): `docs/PLAN_COLLAB_VA_GLOSSARY.md`.
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.

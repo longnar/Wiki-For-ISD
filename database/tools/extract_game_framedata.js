@@ -561,7 +561,7 @@ const COLLAB_HB_DIR = path.join(__dirname, '..', '..', 'public', 'hitboxes', 'co
 const COLLAB_HB_URL = '/hitboxes/collab';
 const COLLAB_KIND = { callin: 'star_call_in', offcollab: 'off_collab' };
 // renderer riêng cho collab: bỏ lớp chớp trắng phủ màn hình (vd suisei_ult_white trong Time Slow của Ame)
-const HBC = createRenderer(exportsDirs, { respectAlpha: true, skipSprite: (sp) => /_white\.png$/i.test(sp.texture) });
+const HBC = createRenderer(exportsDirs, { respectAlpha: true, skipSprite: (sp) => /(_white|SquareWhite)\.png$/i.test(sp.texture) }); // + Square x30 chớp màn hình (Moona call-in)
 // 2 ảnh gần như giống hệt (sóng Kanata lặp lại, xe tải Risu chạy ngang) -> chỉ giữ ảnh đầu
 async function nearlySame(a, b) {
   const sharp = require('sharp');
@@ -629,6 +629,11 @@ const COLLAB_FIX = {
     { partner: true },
     { clip: 'AC_Fauna_offcollab.anim', frame: 24 },
   ] }] },
+  // đứng chờ bị đánh (charging: Hitbox (1) bật suốt) -> trúng thì dừng thời gian: hitbox 50x50 phủ cả màn -> cắt gần Kronii
+  'kronii/offcollab': { replace: true, images: [
+    { label: 'charging 31 (chờ bị đánh)', pieces: [{ clip: 'CO_kronii_offcollab_charging.anim', frame: 30 }] },
+    { label: '7 (dừng thời gian)', crop: { x0: -2, x1: 2, y0: -1.3, y1: 1.7 }, pieces: [{ clip: 'CO_kronii_offcollab.anim', frame: 6 }] },
+  ] },
   // 3 mầm cây ở 3 khoảng cách cố định (Spawner frame 30 / 50 / 70) -> 1 ảnh lúc cả 3 đã mọc
   'fauna/callin': { replace: true, images: [{ label: '31 + 51 + 71 (Projectile)', pieces: [
     { clip: 'AC_Fauna_callin.anim', frame: 90, hits: false },

@@ -461,9 +461,10 @@
           "hitbox_urls": [
             "/hitboxes/collab/moona/call-in_1.png",
             "/hitboxes/collab/moona/call-in_2.png",
-            "/hitboxes/collab/moona/call-in_3.png"
+            "/hitboxes/collab/moona/call-in_3.png",
+            "/hitboxes/collab/moona/call-in_4.png"
           ],
-          "hitbox_caption": "Frame callin_followup 1, callin_followup 96, callin_followup 135",
+          "hitbox_caption": "Frame callin 31, callin_followup 1, callin_followup 96, callin_followup 135",
           "hitbox_pose": false
         },
         {
@@ -705,10 +706,11 @@
           "description": "Kronii đứng trên sân trong chốc lát. Nếu đối thủ đánh trúng Kronii, cô sẽ dừng thời gian, để đối thủ không thể phòng thủ.",
           "description_en": "Kronii stands on screen briefly. If an opponent strikes Kronii, she will stop time, leaving the opponent vulnerable.",
           "hitbox_urls": [
-            "/hitboxes/collab/kronii/off-collab.png"
+            "/hitboxes/collab/kronii/off-collab_1.png",
+            "/hitboxes/collab/kronii/off-collab_2.png"
           ],
-          "hitbox_caption": "Frame 99 (tư thế)",
-          "hitbox_pose": true
+          "hitbox_caption": "Frame charging 31 (chờ bị đánh), 7 (dừng thời gian)",
+          "hitbox_pose": false
         }
       ]
     },

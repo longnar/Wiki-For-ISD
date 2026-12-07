@@ -96,7 +96,7 @@ function createRenderer(assetsDirs, ropts = {}) {
     const tex = (t.match(/\n    texture: \{fileID: \d+, guid: (\w+)/) || [])[1];
     if (!rect || !tex || !textureFiles[tex]) return (spriteCache[guid] = null);
     return (spriteCache[guid] = {
-      guid, x: +rect[1], y: +rect[2], w: +rect[3], h: +rect[4],
+      guid, name: path.basename(f, '.asset'), x: +rect[1], y: +rect[2], w: +rect[3], h: +rect[4],
       pivot: vec(field(t, 'm_Pivot')) || { x: 0.5, y: 0.5 },
       ppu: parseFloat(field(t, 'm_PixelsToUnits') || 100),
       texture: textureFiles[tex],
@@ -311,7 +311,8 @@ function createRenderer(assetsDirs, ropts = {}) {
         const flip = fl.m_FlipX ? stepKeys(fl.m_FlipX, f) >= 0.5 : n.sprite.flipX;
         // ropts.respectAlpha: sprite trong suốt (m_Color.a ~ 0, kể cả do clip đặt) không hiện trong game -> không vẽ
         const alpha = ropts.respectAlpha ? (fl['m_Color.a'] ? evalKeys(fl['m_Color.a'], f) : n.sprite.alpha) : 1;
-        if (sp && alpha > 0.05 && !(ropts.skipSprite && ropts.skipSprite(sp))) layers.push({ name: p != null ? p : n.name, root: id === t.root, sprite: sp, m: flip ? mul(m, [-1, 0, 0, 1, 0, 0]) : m });
+        // sprite "empty" (ô trong suốt, vd frame 0 của bắp ngô/Oruyanke Fubuki 236X) = chưa hiện -> không tính là có sprite
+        if (sp && sp.name !== 'empty' && alpha > 0.05 && !(ropts.skipSprite && ropts.skipSprite(sp))) layers.push({ name: p != null ? p : n.name, root: id === t.root, sprite: sp, m: flip ? mul(m, [-1, 0, 0, 1, 0, 0]) : m });
       }
       if (n.box && (n.kind === 'hit' || (n.kind === 'hurt' && opts.hurt)) && (!opts.hitFilter || n.kind !== 'hit' || opts.hitFilter(n.name))) {
         const strike = n.kind !== 'hurt' || ['headVulnerable', 'midVulnerable', 'lowVulnerable', 'sweepVulnerable'].some((k) => (fl[k] ? stepKeys(fl[k], f) >= 0.5 : n.flags[k]));
