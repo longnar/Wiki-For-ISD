@@ -233,6 +233,31 @@ export default function CharacterSelectGrid({
     setHoveredButtonKey(null);
   };
 
+  // Màn chi tiết: chuyển sang nhân vật trước/sau theo thứ tự trong game (vòng tròn), có cả phím ← →
+  const rosterChars = CHARACTER_SELECT_BUTTONS.map((btn) => ({ btn, char: resolveCharacter(btn) }));
+  const currentRosterIdx = rosterChars.findIndex((r) => currentChar && r.char.name === currentChar.name);
+  const currentKey = rosterChars[currentRosterIdx]?.btn.key;
+  const goToRelativeChar = (step) => {
+    const n = rosterChars.length;
+    if (!n) return;
+    const i = currentRosterIdx < 0 ? 0 : (currentRosterIdx + step + n) % n;
+    const char = rosterChars[i].char;
+    setActiveChar(char);
+    if (onSelectCharacter) onSelectCharacter(char);
+  };
+
+  useEffect(() => {
+    if (viewMode !== 'showcase' || isEditingChar) return undefined;
+    const onKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowLeft') goToRelativeChar(-1);
+      else if (e.key === 'ArrowRight') goToRelativeChar(1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   // Mở modal sửa thông tin nhân vật (Admin)
   const handleOpenEditChar = () => {
     if (!currentChar) return;
@@ -490,6 +515,32 @@ export default function CharacterSelectGrid({
 
             {/* Khung giữa: Tranh vẽ nhân vật kích thước lớn (Figma Node 122:13) */}
             <div className="figma-showcase-art-panel">
+              <button
+                type="button"
+                className="figma-showcase-nav-arrow prev"
+                onClick={() => goToRelativeChar(-1)}
+                aria-label="Nhân vật trước"
+                title={`Nhân vật trước (←)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) - 1 + rosterChars.length) % rosterChars.length].btn.name : ''}`}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="figma-showcase-nav-arrow next"
+                onClick={() => goToRelativeChar(1)}
+                aria-label="Nhân vật sau"
+                title={`Nhân vật sau (→)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) + 1) % rosterChars.length].btn.name : ''}`}
+              >
+                ›
+              </button>
+              {currentKey && CHARACTER_LOGOS[currentKey] && (
+                <img
+                  key={`logo-${currentKey}`}
+                  className="figma-showcase-logo"
+                  src={CHARACTER_LOGOS[currentKey]}
+                  alt={currentChar?.name}
+                />
+              )}
               {currentArt ? (
                 <img
                   src={currentArt}
@@ -505,8 +556,7 @@ export default function CharacterSelectGrid({
 
             {/* Khung bên phải: Danh sách chuyển nhanh giữa các nhân vật */}
             <aside className="figma-showcase-sidebar-roster" aria-label="Danh sách nhân vật khác">
-              {CHARACTER_SELECT_BUTTONS.map((btn) => {
-                const char = resolveCharacter(btn);
+              {rosterChars.map(({ btn, char }) => {
                 const isCur = currentChar && currentChar.name === char.name;
                 return (
                   <button

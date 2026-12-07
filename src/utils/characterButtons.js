@@ -87,4 +87,10 @@ export const CHARACTER_SELECT_SLOTS = GAME_LAYOUT.map(({ key, gx, gy }) => ({
 }));
 
 // 13 nhân vật theo thứ tự trên màn chọn của game (từ trên xuống, trái sang phải)
-export const CHARACTER_SELECT_BUTTONS = CHARACTER_SELECT_SLOTS.filter((b) => !b.isRandom);
+// Thứ tự nhân vật trong game (theo thế hệ) cho các danh sách dạng hàng/cột và nút trước/sau;
+// lưới kim cương vẫn giữ vị trí ô như CharacterSelect.unity.
+export const CHARACTER_ROSTER_ORDER = ['sora', 'suisei', 'fubuki', 'aki', 'ayame', 'korone', 'pekora', 'coco', 'botan', 'ollie', 'ina', 'koyori', 'biboo'];
+
+export const CHARACTER_SELECT_BUTTONS = CHARACTER_SELECT_SLOTS
+  .filter((b) => !b.isRandom)
+  .sort((x, y) => CHARACTER_ROSTER_ORDER.indexOf(x.key) - CHARACTER_ROSTER_ORDER.indexOf(y.key));
