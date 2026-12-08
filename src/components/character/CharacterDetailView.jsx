@@ -776,7 +776,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                       <th>Recovery</th>
                       <th>On Block</th>
                       <th>On Hit</th>
-                      <th>Kháng Đòn</th>
+                      <th>Miễn nhiễm</th>
                       {isAuthenticated && <th>Thao Tác</th>}
                     </tr>
                   </thead>
