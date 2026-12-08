@@ -1133,7 +1133,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                 <th>Recovery</th>
                                 <th>On Block</th>
                                 <th>On Hit</th>
-                                <th>Kháng Đòn</th>
+                                <th>Miễn nhiễm</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -1325,7 +1325,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
               </div>
 
               <div className="figma-detail-edit-field">
-                <label htmlFor="move-input-invul">Trạng thái kháng đòn (Invulnerability)</label>
+                <label htmlFor="move-input-invul">Trạng thái miễn nhiễm (Invulnerability)</label>
                 <input
                   id="move-input-invul"
                   type="text"
