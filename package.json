@@ -30,7 +30,7 @@
   "license": "MIT",
   "type": "commonjs",
   "engines": {
-    "node": "20.x"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.15",

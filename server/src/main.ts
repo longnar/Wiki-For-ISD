@@ -38,6 +38,7 @@ async function bootstrap() {
         allowedOrigins.includes(normalizedOrigin) ||
         (appUrl && normalizedOrigin === appUrl) ||
         normalizedOrigin.endsWith('.pages.dev') ||
+        normalizedOrigin.endsWith('.workers.dev') ||
         normalizedOrigin.endsWith('.onrender.com') ||
         normalizedOrigin.endsWith('.koyeb.app')
       ) {
