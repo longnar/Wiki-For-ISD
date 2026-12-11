@@ -14,11 +14,17 @@ async function bootstrap() {
   const expressApp = app.getHttpAdapter().getInstance();
   expressApp.set('trust proxy', 1);
 
+  const extraFrontendOrigins = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   const allowedOrigins = [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:5000',
     'http://127.0.0.1:5000',
+    ...extraFrontendOrigins,
   ];
 
   app.enableCors({
@@ -26,11 +32,14 @@ async function bootstrap() {
       // Cho phép requests không có origin (ví dụ server-to-server, mobile app, postman, curl)
       if (!origin) return callback(null, true);
 
-      const appUrl = process.env.APP_URL;
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
       if (
-        allowedOrigins.includes(origin) ||
-        (appUrl && origin === appUrl) ||
-        origin.endsWith('.onrender.com')
+        allowedOrigins.includes(normalizedOrigin) ||
+        (appUrl && normalizedOrigin === appUrl) ||
+        normalizedOrigin.endsWith('.pages.dev') ||
+        normalizedOrigin.endsWith('.onrender.com') ||
+        normalizedOrigin.endsWith('.koyeb.app')
       ) {
         return callback(null, true);
       }

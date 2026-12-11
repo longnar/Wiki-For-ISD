@@ -3,7 +3,7 @@ import { characterApi } from '../../api/character.api';
 import brandIcon from '../../assets/branding/IdolShowdownIcon.png';
 import selectionFrame from '../../assets/decorative/selection-frame.svg';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
-import { getCharacterArt, getCharacterTpArt, preloadCharacterAssets } from '../../utils/characterAssets';
+import { getCharacterArt, getCharacterTpArt, preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
 import { CHARACTER_SELECT_BUTTONS, CHARACTER_SELECT_SLOTS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
 import { CHARACTER_LOGOS, CHARACTER_PIXELS } from '../../utils/characterSelectAssets';
 import CharacterDetailView from './CharacterDetailView';
@@ -143,8 +143,8 @@ export default function CharacterSelectGrid({
   }, [characters]);
 
   useEffect(() => {
-    preloadCharacterAssets();
-  }, []);
+    preloadCharacterAssets(selectedCharacter?.name || 'Fubuki');
+  }, [selectedCharacter?.name]);
 
   // Ánh xạ key nút bấm với ID chuẩn trong Database
   const KEY_TO_ID_MAP = {
@@ -226,7 +226,10 @@ export default function CharacterSelectGrid({
 
   const handleSlotMouseEnter = (btnConfig) => {
     setHoveredButtonKey(btnConfig.key);
-    if (!btnConfig.isRandom) setPreviewKey(btnConfig.key);
+    if (!btnConfig.isRandom) {
+      setPreviewKey(btnConfig.key);
+      preloadCharacterByName(btnConfig.name);
+    }
   };
 
   const handleSlotMouseLeave = () => {

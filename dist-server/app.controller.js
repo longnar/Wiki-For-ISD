@@ -21,6 +21,13 @@ let AppController = class AppController {
             timestamp: new Date().toISOString(),
         };
     }
+    getApiHealth() {
+        return {
+            status: 'ok',
+            mode: process.env.SERVE_FRONTEND === 'false' ? 'api-only' : 'fullstack',
+            timestamp: new Date().toISOString(),
+        };
+    }
     getHealthDb() {
         return {
             status: 'ok',
@@ -37,6 +44,13 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], AppController.prototype, "getApiStatus", null);
+__decorate([
+    (0, common_1.Get)('api/health'),
+    (0, swagger_1.ApiOperation)({ summary: 'Health check gọn nhẹ cho Render / Koyeb / UptimeRobot' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], AppController.prototype, "getApiHealth", null);
 __decorate([
     (0, common_1.Get)('health/db'),
     (0, swagger_1.ApiOperation)({ summary: 'Kiểm tra kết nối CSDL (Compatibility Route)' }),

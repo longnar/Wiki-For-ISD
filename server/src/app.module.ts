@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import * as fs from 'fs';
 import * as path from 'path';
 
 import { User } from './entities/user.entity';
@@ -58,13 +59,25 @@ import { AppController } from './app.controller';
       },
     }),
     ServeStaticModule.forRoot({
-      rootPath: path.join(process.cwd(), 'uploads'),
+      rootPath: (() => {
+        const uploadsDir = path.join(process.cwd(), 'uploads');
+        if (!fs.existsSync(uploadsDir)) {
+          fs.mkdirSync(uploadsDir, { recursive: true });
+        }
+        return uploadsDir;
+      })(),
       serveRoot: '/uploads',
     }),
-    ServeStaticModule.forRoot({
-      rootPath: path.join(process.cwd(), 'dist'),
-      exclude: ['/api/(.*)', '/health/(.*)'],
-    }),
+    // Chế độ API-Only (khi Frontend tách sang Cloudflare Pages): chỉ nạp thư mục dist/ nếu có tồn tại và chưa tắt SERVE_FRONTEND
+    ...(process.env.SERVE_FRONTEND !== 'false' &&
+    fs.existsSync(path.join(process.cwd(), 'dist', 'index.html'))
+      ? [
+          ServeStaticModule.forRoot({
+            rootPath: path.join(process.cwd(), 'dist'),
+            exclude: ['/api/(.*)', '/health/(.*)'],
+          }),
+        ]
+      : []),
     StorageModule,
     AuthModule,
     CharacterModule,

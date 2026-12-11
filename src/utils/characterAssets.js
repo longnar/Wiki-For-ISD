@@ -180,21 +180,41 @@ export function getCharacterCutout(name) {
   return matchAsset(name, characterCutoutMap);
 }
 
-// Ham tai truoc (Preload) toan bo anh nhan vat vao bo nho Cache cua trinh duyet
-export function preloadCharacterAssets() {
-  if (typeof window === 'undefined') return;
-  const allUrls = [
-    ...Object.values(characterTpArtMap),
-    ...Object.values(characterArtMap),
-    ...Object.values(characterCutoutMap),
-  ];
-  const uniqueUrls = Array.from(new Set(allUrls));
-  // Tuan tu hoac song song tai vao cache trinh duyet
-  uniqueUrls.forEach((url) => {
-    if (url) {
-      const img = new Image();
-      img.src = url;
-    }
-  });
+// Danh sach 13 the nhan vat WebP cho Carousel trang chu (thay the 118MB Base64 .txt cu)
+export const HOME_CHARACTER_CARDS = [
+  { name: 'Aki', url: akiArt },
+  { name: 'Ayame', url: ayameArt },
+  { name: 'Biboo', url: bibooArt },
+  { name: 'Botan', url: botanArt },
+  { name: 'Coco', url: cocoArt },
+  { name: 'Fubuki', url: fubukiArt },
+  { name: 'Ina', url: inaArt },
+  { name: 'Korone', url: koroneArt },
+  { name: 'Koyori', url: koyoriArt },
+  { name: 'Ollie', url: ollieArt },
+  { name: 'Pekora', url: pekoraArt },
+  { name: 'Sora', url: soraArt },
+  { name: 'Suisei', url: suiseiArt },
+];
+
+const preloadedUrlSet = new Set();
+
+function preloadSingleUrl(url) {
+  if (typeof window === 'undefined' || !url || preloadedUrlSet.has(url)) return;
+  preloadedUrlSet.add(url);
+  const img = new Image();
+  img.src = url;
+}
+
+// Tai truoc theo nhu cau (on-hover / on-select) cho 1 nhan vat cu the de tiet kiem ~90% bang thong
+export function preloadCharacterByName(name) {
+  if (!name) return;
+  preloadSingleUrl(getCharacterTpArt(name));
+  preloadSingleUrl(getCharacterCutout(name));
+}
+
+// Chi tai truoc nhan vat mac dinh ban dau thay vi keo dong loat 39 tam anh (~35MB)
+export function preloadCharacterAssets(initialName = 'Fubuki') {
+  preloadCharacterByName(initialName);
 }
 

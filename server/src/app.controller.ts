@@ -15,6 +15,16 @@ export class AppController {
     };
   }
 
+  @Get('api/health')
+  @ApiOperation({ summary: 'Health check gọn nhẹ cho Render / Koyeb / UptimeRobot' })
+  getApiHealth() {
+    return {
+      status: 'ok',
+      mode: process.env.SERVE_FRONTEND === 'false' ? 'api-only' : 'fullstack',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
   @Get('health/db')
   @ApiOperation({ summary: 'Kiểm tra kết nối CSDL (Compatibility Route)' })
   getHealthDb() {

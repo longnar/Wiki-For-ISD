@@ -1,5 +1,16 @@
 const tokenKey = 'idol-showdown-token'
 
+// Khi deploy Frontend tách rời trên Cloudflare Pages, cấu hình VITE_API_URL=https://<backend>.onrender.com
+// Khi chạy local dev (không cấu hình VITE_API_URL), giữ chuỗi rỗng để dùng Vite proxy (/api/...)
+export const API_BASE_URL = String(import.meta.env?.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+
+export function buildApiUrl(url) {
+  if (!url || /^https?:\/\//i.test(url) || !API_BASE_URL) return url
+  return `${API_BASE_URL}${url.startsWith('/') ? url : `/${url}`}`
+}
+
 // Đọc thời điểm hết hạn (ms) từ payload JWT, trả null nếu token hỏng hoặc không có exp
 export function getTokenExpiry(token) {
   try {
@@ -35,7 +46,7 @@ export async function apiRequest(url, options = {}) {
     headers.set('Content-Type', 'application/json')
   }
 
-  const response = await fetch(url, { ...options, headers })
+  const response = await fetch(buildApiUrl(url), { ...options, headers })
   const contentType = response.headers.get('content-type') || ''
   const payload = contentType.includes('application/json')
     ? await response.json()

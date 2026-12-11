@@ -1,6 +1,9 @@
 node_modules
 dist
 uploads
+asset
+public
+src
 .env
 .env.*
 !.env.docker.example
