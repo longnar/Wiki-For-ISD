@@ -44,6 +44,7 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const typeorm_1 = require("@nestjs/typeorm");
 const serve_static_1 = require("@nestjs/serve-static");
+const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const user_entity_1 = require("./entities/user.entity");
 const character_entity_1 = require("./entities/character.entity");
@@ -100,13 +101,24 @@ exports.AppModule = AppModule = __decorate([
                 },
             }),
             serve_static_1.ServeStaticModule.forRoot({
-                rootPath: path.join(process.cwd(), 'uploads'),
+                rootPath: (() => {
+                    const uploadsDir = path.join(process.cwd(), 'uploads');
+                    if (!fs.existsSync(uploadsDir)) {
+                        fs.mkdirSync(uploadsDir, { recursive: true });
+                    }
+                    return uploadsDir;
+                })(),
                 serveRoot: '/uploads',
             }),
-            serve_static_1.ServeStaticModule.forRoot({
-                rootPath: path.join(process.cwd(), 'dist'),
-                exclude: ['/api/(.*)', '/health/(.*)'],
-            }),
+            ...(process.env.SERVE_FRONTEND !== 'false' &&
+                fs.existsSync(path.join(process.cwd(), 'dist', 'index.html'))
+                ? [
+                    serve_static_1.ServeStaticModule.forRoot({
+                        rootPath: path.join(process.cwd(), 'dist'),
+                        exclude: ['/api/(.*)', '/health/(.*)'],
+                    }),
+                ]
+                : []),
             storage_module_1.StorageModule,
             auth_module_1.AuthModule,
             character_module_1.CharacterModule,

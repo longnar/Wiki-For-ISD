@@ -5,6 +5,11 @@ export declare class AppController {
         version: string;
         timestamp: string;
     };
+    getApiHealth(): {
+        status: string;
+        mode: string;
+        timestamp: string;
+    };
     getHealthDb(): {
         status: string;
         database: string;

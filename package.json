@@ -8,6 +8,8 @@
     "dev:server": "npm run build:nestjs && nodemon server.js",
     "dev:client": "vite",
     "build": "tsc -p tsconfig.server.json && vite build",
+    "build:client": "vite build",
+    "build:api": "tsc -p tsconfig.server.json",
     "build:nestjs": "tsc -p tsconfig.server.json",
     "start": "node database/migrate.js && node server.js",
     "start:server": "node database/migrate.js && node server.js",
@@ -28,7 +30,7 @@
   "license": "MIT",
   "type": "commonjs",
   "engines": {
-    "node": "20.x"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.15",

@@ -7,8 +7,8 @@ import pixelFubuki from './assets/characters/Pixel Fubuki.png'
 import pixelKoyori from './assets/characters/Pixel Koyori.png'
 import selectionFrame from './assets/decorative/selection-frame.svg'
 import selectionPolygon from './assets/decorative/selection-polygon.svg'
-import { decodeBase64Image } from './utils/decodeImage'
-import { api, getValidToken } from './api/client'
+import { HOME_CHARACTER_CARDS } from './utils/characterAssets'
+import { api, buildApiUrl, getValidToken } from './api/client'
 import { reportApi } from './api/report.api'
 import GlossaryBasicScreen from './components/glossary/GlossaryBasicScreen'
 import GlossaryAdvancedScreen from './components/glossary/GlossaryAdvancedScreen'
@@ -46,9 +46,7 @@ function App() {
   const [mainCharacterImagePreview, setMainCharacterImagePreview] = useState('')
   const logoFileInputRef = useRef(null)
   const selectionAddDragRef = useRef(null)
-  const [characterCards, setCharacterCards] = useState([])
-  const [cardUrls, setCardUrls] = useState({})
-  const cardUrlsRef = useRef({})
+  const characterCards = HOME_CHARACTER_CARDS
   const [characterForm, setCharacterForm] = useState({
     name: '', debut_date: '', description: '', difficulty: 1, type: '', image: null
   })
@@ -73,32 +71,7 @@ function App() {
     }
   }, [isLoginOpen])
 
-  useEffect(() => {
-    let isMounted = true
-
-    fetch('/cards/manifest.json')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Unable to load card manifest: ${response.status}`)
-        }
-        return response.json()
-      })
-      .then((manifest) => {
-        if (isMounted) {
-          setCharacterCards(manifest)
-        }
-      })
-      .catch((error) => {
-        console.error('Unable to load encoded character cards.', error)
-      })
-
-    return () => {
-      isMounted = false
-    }
-  }, [])
-
-  // Carousel chỉ chạy ở trang chủ: mỗi thẻ là file base64 4-7MB, chạy ngầm ở trang khác
-  // sẽ tải ~118MB và chiếm băng thông của các request lưu dữ liệu
+  // Carousel chỉ chạy ở trang chủ với bộ ảnh WebP tối ưu (loại bỏ 118MB Base64 .txt cũ)
   const isHomePage = activePage === 'home'
 
   useEffect(() => {
@@ -122,47 +95,6 @@ function App() {
     return () => window.clearInterval(intervalId)
   }, [characterCards.length, isHomePage])
 
-  useEffect(() => {
-    if (characterCards.length === 0 || !isHomePage) {
-      return undefined
-    }
-
-    let isMounted = true
-    const indicesToLoad = [activeCard, (activeCard + 1) % characterCards.length]
-
-    Promise.all(indicesToLoad.map(async (index) => {
-      const card = characterCards[index]
-      if (cardUrlsRef.current[card.name]) {
-        return [card.name, cardUrlsRef.current[card.name]]
-      }
-
-      const response = await fetch(`/cards/${encodeURIComponent(card.file)}`)
-      if (!response.ok) {
-        throw new Error(`Unable to load encoded card: ${card.file}`)
-      }
-      const encodedText = await response.text()
-      const objectUrl = decodeBase64Image(encodedText, card.mimeType)
-      cardUrlsRef.current[card.name] = objectUrl
-      return [card.name, objectUrl]
-    }))
-      .then((loadedCards) => {
-        if (isMounted) {
-          setCardUrls((current) => Object.fromEntries([...Object.entries(current), ...loadedCards]))
-        }
-      })
-      .catch((error) => {
-        console.error('Unable to decode character card.', error)
-      })
-
-    return () => {
-      isMounted = false
-    }
-  }, [activeCard, characterCards, isHomePage])
-
-  useEffect(() => () => {
-    Object.values(cardUrlsRef.current).forEach((objectUrl) => URL.revokeObjectURL(objectUrl))
-  }, [])
-
   const handleSubmit = async (event) => {
     event.preventDefault()
     setLoginError('')
@@ -172,7 +104,7 @@ function App() {
     const password = formData.get('password')
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(buildApiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -352,7 +284,7 @@ function App() {
   useEffect(() => {
     const token = getValidToken()
     if (!token) return
-    fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(buildApiUrl('/api/auth/me'), { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (response.status === 401 || response.status === 403) {
           window.localStorage.removeItem('idol-showdown-token')
@@ -561,17 +493,17 @@ function App() {
           <aside className="character-carousel" aria-label="Thẻ nhân vật">
             <div className="carousel-frame">
               <div className={`carousel-track ${isCardSliding ? 'is-sliding' : ''} ${isCardResetting ? 'is-resetting' : ''}`}>
-                {characterCards.length > 0 && cardUrls[characterCards[activeCard].name] && (
+                {characterCards.length > 0 && (
                   <img
                     className="carousel-card carousel-card-current"
-                    src={cardUrls[characterCards[activeCard].name]}
+                    src={characterCards[activeCard].url}
                     alt={`${characterCards[activeCard].name} character card`}
                   />
                 )}
-                {characterCards.length > 0 && cardUrls[characterCards[(activeCard + 1) % characterCards.length].name] && (
+                {characterCards.length > 0 && (
                   <img
                     className="carousel-card carousel-card-next"
-                    src={cardUrls[characterCards[(activeCard + 1) % characterCards.length].name]}
+                    src={characterCards[(activeCard + 1) % characterCards.length].url}
                     alt=""
                     aria-hidden="true"
                   />
