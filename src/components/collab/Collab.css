@@ -218,26 +218,127 @@
   text-transform: uppercase;
   color: #94a3b8;
   cursor: help;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
+/* Icon loại chiêu lấy từ game (Icon-StarAssist / Icon-OffCollab) */
+.collab-move-kind-icon {
+  height: 30px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* Nhãn thanh năng lượng: vẽ lại thanh STAR (4 ô) / Superchat (3 ô) bằng ảnh của game */
 .collab-meter {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 17px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .collab-meter.star {
-  background: rgba(250, 204, 21, 0.18);
   color: #fde047;
-  border: 1px solid rgba(250, 204, 21, 0.55);
 }
 
 .collab-meter.superchat {
-  background: rgba(244, 114, 182, 0.18);
   color: #f9a8d4;
-  border: 1px solid rgba(244, 114, 182, 0.55);
+}
+
+/* Thanh vẽ theo tọa độ ô đo từ ảnh khung của game (đơn vị % theo kích thước ảnh khung).
+   Phần đầy (đã cắt lề trong suốt) to hơn ô 3px (STAR) / 5px (Superchat) mỗi cạnh, nằm lấn dưới viền. */
+.collab-meter-bar {
+  position: relative;
+  display: block;
+  width: 134px;
+}
+
+.collab-meter-bar::before {
+  /* Nền tối bên trong thanh */
+  content: '';
+  position: absolute;
+  inset: 12% 1.5%;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.75);
+}
+
+/* Khung viền vẽ đè lên phần đầy */
+.collab-meter-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.collab-meter-bar i {
+  position: absolute;
+  background: center / 100% 100% no-repeat;
+}
+
+/* STAR: khung Star-Meter-Fill-Border 502×45, ô x 10-126 | 137-245 | 256-363 | 374-491, y 10-34 */
+.collab-meter.star .collab-meter-bar {
+  aspect-ratio: 502 / 45;
+}
+
+.collab-meter.star .collab-meter-bar::after {
+  background-image: url('../../assets/ui/game/star-meter-border.png');
+}
+
+.collab-meter.star .collab-meter-bar i {
+  top: 15.556%;
+  height: 68.889%;
+}
+
+.collab-meter.star .collab-meter-bar i:nth-child(1) { left: 1.394%; width: 24.502%; }
+.collab-meter.star .collab-meter-bar i:nth-child(2) { left: 26.693%; width: 22.908%; }
+.collab-meter.star .collab-meter-bar i:nth-child(3) { left: 50.398%; width: 22.709%; }
+.collab-meter.star .collab-meter-bar i:nth-child(4) { left: 73.904%; width: 24.701%; }
+
+.collab-meter.star .collab-meter-bar i.on {
+  background-image: url('../../assets/ui/game/star-meter-fill-2.png');
+}
+
+.collab-meter.star .collab-meter-bar i.on:first-child {
+  background-image: url('../../assets/ui/game/star-meter-fill-1.png');
+}
+
+.collab-meter.star .collab-meter-bar i.on:last-child {
+  background-image: url('../../assets/ui/game/star-meter-fill-3.png');
+}
+
+/* Superchat: khung Superchat-Meter-3Border 428×22, ô x 7-138 | 148-278 | 289-419, y 5-16 */
+.collab-meter.superchat .collab-meter-bar {
+  aspect-ratio: 428 / 22;
+}
+
+.collab-meter.superchat .collab-meter-bar::after {
+  background-image: url('../../assets/ui/game/superchat-meter-border.png');
+}
+
+.collab-meter.superchat .collab-meter-bar i {
+  top: 11.364%;
+  height: 77.273%;
+}
+
+.collab-meter.superchat .collab-meter-bar i:nth-child(1) { left: 0.467%; width: 33.178%; }
+.collab-meter.superchat .collab-meter-bar i:nth-child(2) { left: 33.411%; width: 32.944%; }
+.collab-meter.superchat .collab-meter-bar i:nth-child(3) { left: 66.355%; width: 32.944%; }
+
+.collab-meter.superchat .collab-meter-bar i.on {
+  background-image: url('../../assets/ui/game/superchat-meter-fill-2.png');
+}
+
+.collab-meter.superchat .collab-meter-bar i.on:first-child {
+  background-image: url('../../assets/ui/game/superchat-meter-fill-1.png');
+}
+
+.collab-meter.superchat .collab-meter-bar i.on:last-child {
+  background-image: url('../../assets/ui/game/superchat-meter-fill-3.png');
 }
 
 .collab-move-name {
@@ -263,25 +364,29 @@
   gap: 8px;
 }
 
+/* Tag thuộc tính: khung xiên News-Banner-Title-Back của game, giãn theo chiều ngang */
 .collab-tag {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-  font-size: 17px;
+  padding: 0;
+  border-style: solid;
+  border-width: 7px 14px 9px;
+  border-image: url('../../assets/ui/game/tag-banner.png') 11 24 15 24 fill / 7px 14px 9px stretch;
+  background: none;
+  color: #e0f2fe;
+  font-size: 16px;
+  line-height: 1.2;
   font-family: inherit;
 }
 
 .collab-tag.linked {
   cursor: pointer;
+  color: #7dd3fc;
   text-decoration: underline dotted;
 }
 
 .collab-tag.linked:hover {
-  background: rgba(56, 189, 248, 0.35);
   color: #fff;
+  filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.8));
 }
 
 .collab-notes {

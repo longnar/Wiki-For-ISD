@@ -1,20 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
 import { collabApi } from '../../api/collab.api';
 import { COLLAB_FALLBACK } from '../../data/collabFallbackData';
+import iconStarAssist from '../../assets/ui/game/icon-star-assist.png';
+import iconOffCollab from '../../assets/ui/game/icon-off-collab.png';
 import './Collab.css';
 
 const KIND_INFO = {
   star_call_in: {
     label: 'STAR Call-In',
     hint: 'Gọi collab vào đánh một đòn, tốn thanh STAR.',
+    icon: iconStarAssist,
   },
   off_collab: {
     label: 'Off-Collab',
     hint: 'Collab ở lại hỗ trợ một thời gian, tốn thanh Superchat.',
+    icon: iconOffCollab,
   },
 };
 
 const METER_LABEL = { star: 'STAR', superchat: 'Superchat' };
+// Số ô của thanh năng lượng trong game (Star-Meter 4 ô, Superchat-Meter 3 ô)
+const METER_MAX = { star: 4, superchat: 3 };
 
 // Các tên tra được của 1 thuật ngữ: "Invincible (Invulnerability)" → invincible (invulnerability), invincible, invulnerability
 function glossaryKeys(term) {
@@ -134,10 +140,25 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                 return (
                   <section className={`collab-move ${m.kind}`} key={m.id ?? m.kind}>
                     <div className="collab-move-top">
-                      <span className="collab-move-kind" title={kind.hint}>{kind.label}</span>
+                      <span className="collab-move-kind" title={kind.hint}>
+                        {kind.icon && <img className="collab-move-kind-icon" src={kind.icon} alt="" />}
+                        {kind.label}
+                      </span>
                       {m.meter_cost != null && (
-                        <span className={`collab-meter ${m.meter_type}`}>
-                          {m.meter_cost} thanh {METER_LABEL[m.meter_type] || m.meter_type}
+                        <span
+                          className={`collab-meter ${m.meter_type}`}
+                          title={`Tốn ${m.meter_cost} thanh ${METER_LABEL[m.meter_type] || m.meter_type}`}
+                        >
+                          {METER_MAX[m.meter_type] && (
+                            <span className="collab-meter-bar" aria-hidden="true">
+                              {Array.from({ length: METER_MAX[m.meter_type] }, (_, i) => (
+                                <i key={i} className={i < m.meter_cost ? 'on' : ''} />
+                              ))}
+                            </span>
+                          )}
+                          <span className="collab-meter-text">
+                            {m.meter_cost} thanh {METER_LABEL[m.meter_type] || m.meter_type}
+                          </span>
                         </span>
                       )}
                     </div>
