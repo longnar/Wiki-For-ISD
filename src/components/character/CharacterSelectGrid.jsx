@@ -524,18 +524,14 @@ export default function CharacterSelectGrid({
                 onClick={() => goToRelativeChar(-1)}
                 aria-label="Nhân vật trước"
                 title={`Nhân vật trước (←)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) - 1 + rosterChars.length) % rosterChars.length].btn.name : ''}`}
-              >
-                ‹
-              </button>
+              />
               <button
                 type="button"
                 className="figma-showcase-nav-arrow next"
                 onClick={() => goToRelativeChar(1)}
                 aria-label="Nhân vật sau"
                 title={`Nhân vật sau (→)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) + 1) % rosterChars.length].btn.name : ''}`}
-              >
-                ›
-              </button>
+              />
               {currentKey && CHARACTER_LOGOS[currentKey] && (
                 <img
                   key={`logo-${currentKey}`}

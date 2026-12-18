@@ -2265,22 +2265,27 @@
 .figma-framedata-table tr.move-section-row:hover td {
   position: static;
   text-align: left;
-  padding: 10px 16px 6px;
-  background: rgba(2, 132, 199, 0.28);
-  color: #7dd3fc;
+  padding: 14px 16px 8px;
+  background: transparent;
+  color: #fff;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border-bottom: 2px solid rgba(125, 211, 252, 0.45);
+  border-bottom: 0;
   box-shadow: none;
 }
 
-/* ô tiêu đề trải hết bảng nên không dính được -> cho chữ bên trong dính mép trái */
+/* ô tiêu đề trải hết bảng nên không dính được -> cho chữ bên trong dính mép trái.
+   Nền là thanh Tutorial-Bar của game (403×79, giãn ngang: mép trái 52px, phải 122px) */
 .move-section-label {
   display: inline-block;
   position: sticky;
   left: 16px;
+  min-width: 220px;
+  padding: 7px 44px 7px 24px;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/tutorial-bar.png') 0 122 0 52 fill / 0 62px 0 26px;
 }
 
 .move-section-count {
@@ -2290,13 +2295,15 @@
   text-transform: none;
 }
 
+/* Thanh xiên Mode-Bar của game (659×115, giãn ngang: mép trái 178px, phải 228px) */
 .move-section-heading {
   margin: 10px 0 0;
-  padding: 8px 12px;
-  border-left: 4px solid #38bdf8;
-  background: rgba(2, 132, 199, 0.22);
-  border-radius: 6px;
-  color: #7dd3fc;
+  padding: 10px 44px 10px 32px;
+  min-height: 46px;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/mode-bar.png') 0 228 0 178 fill / 0 91px 0 71px;
+  color: #fff;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.04em;

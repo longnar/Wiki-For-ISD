@@ -1481,28 +1481,20 @@
 /* =========================================================
    Màn chi tiết nhân vật: nút chuyển nhân vật trước/sau + logo tên
    ========================================================= */
+/* Mũi tên lấy từ game (Arrow-Left / Arrow-Right 62×64) */
 .figma-showcase-nav-arrow {
   position: absolute;
   top: 50%;
   z-index: 3;
   width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  background: rgba(15, 23, 42, 0.65);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 38px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 4px;
+  height: 54px;
+  border: 0;
+  padding: 0;
+  background: url('../../assets/ui/game/arrow-left.png') center / contain no-repeat;
   cursor: pointer;
   transform: translateY(-50%);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .figma-showcase-nav-arrow.prev {
@@ -1511,12 +1503,17 @@
 
 .figma-showcase-nav-arrow.next {
   right: 0;
+  background-image: url('../../assets/ui/game/arrow-right.png');
+}
+
+.figma-showcase-nav-arrow:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .figma-showcase-nav-arrow:hover {
-  background: rgba(56, 189, 248, 0.55);
-  border-color: #38bdf8;
-  transform: translateY(-50%) scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.9));
+  transform: translateY(-50%) scale(1.1);
 }
 
 .figma-showcase-logo {
@@ -1541,7 +1538,6 @@
 @media (max-width: 600px) {
   .figma-showcase-nav-arrow {
     width: 40px;
-    height: 40px;
-    font-size: 28px;
+    height: 42px;
   }
 }

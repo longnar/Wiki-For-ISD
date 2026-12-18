@@ -183,6 +183,31 @@
   cursor: pointer;
 }
 
+/* Ô tick kiểu game: khung border_square + dấu tick pixel UICheckMark (11×11, phóng 2x) */
+.collab-lang-toggle input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-image: url('../../assets/ui/game/border-square.png') 2 / 2px;
+  background: rgba(2, 6, 23, 0.6) center / 22px 22px no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.collab-lang-toggle input:checked {
+  background-image: url('../../assets/ui/game/check-mark.png');
+}
+
+.collab-lang-toggle input:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
 .collab-moves {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
