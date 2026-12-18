@@ -3,7 +3,7 @@ import { characterApi } from '../../api/character.api';
 import brandIcon from '../../assets/branding/IdolShowdownIcon.png';
 import selectionFrame from '../../assets/decorative/selection-frame.svg';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
-import { getCharacterArt, getCharacterTpArt, preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
+import { getCharacterTpArt, preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
 import { CHARACTER_SELECT_BUTTONS, CHARACTER_SELECT_SLOTS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
 import { CHARACTER_LOGOS, CHARACTER_PIXELS } from '../../utils/characterSelectAssets';
 import CharacterDetailView from './CharacterDetailView';
@@ -127,7 +127,7 @@ export default function CharacterSelectGrid({
   isAuthenticated,
   onBackHome
 }) {
-  // viewMode: 'diamond' (Màn hình chọn nhân vật Figma node 782:887) | 'showcase' (Màn hình chi tiết tướng Figma node 112:109)
+  // viewMode: 'diamond' (màn chọn nhân vật, kèm bảng thông tin bên phải) | 'detail' (frame data của nhân vật)
   const [viewMode, setViewMode] = useState('diamond');
   const [isFrameImportOpen, setIsFrameImportOpen] = useState(false);
   const [hoveredButtonKey, setHoveredButtonKey] = useState(null);
@@ -163,7 +163,7 @@ export default function CharacterSelectGrid({
     biboo: 13
   };
 
-  // State chỉnh sửa thông tin nhân vật (Admin) ở màn hình Showcase
+  // State chỉnh sửa thông tin nhân vật (Admin) từ bảng thông tin
   const [isEditingChar, setIsEditingChar] = useState(false);
   const [charForm, setCharForm] = useState({
     name: '',
@@ -204,7 +204,6 @@ export default function CharacterSelectGrid({
   };
 
   const currentChar = activeChar || selectedCharacter || resolveCharacter(CHARACTER_SELECT_BUTTONS.find((b) => b.key === 'fubuki'));
-  const currentArt = currentChar ? (getCharacterTpArt(currentChar.name) || getCharacterArt(currentChar.name)) : null;
 
   // Khung xem trước bên trái (giống màn chọn trong game): nhân vật đang rê chuột, hoặc nhân vật rê chuột gần nhất
   // Như con trỏ trong game: luôn có 1 nhân vật đang xem trước (mặc định nhân vật vừa chọn, không có thì Fubuki)
@@ -212,16 +211,29 @@ export default function CharacterSelectGrid({
     CHARACTER_SELECT_BUTTONS.find((b) => b.name === selectedCharacter?.name)?.key || 'fubuki'
   ));
   const previewBtn = CHARACTER_SELECT_BUTTONS.find((b) => b.key === previewKey) || null;
+  // Bảng thông tin bên phải đi theo nhân vật đang xem trước
+  const infoChar = previewBtn ? resolveCharacter(previewBtn) : null;
+
+  // Mở frame data của 1 nhân vật
+  const openDetail = (char) => {
+    if (!char) return;
+    setActiveChar(char);
+    if (onSelectCharacter) onSelectCharacter(char);
+    setViewMode('detail');
+  };
 
   const handleSlotClick = (btnConfig) => {
     // Ô Random: chọn ngẫu nhiên 1 trong 13 nhân vật như trong game
     const target = btnConfig.isRandom
       ? CHARACTER_SELECT_BUTTONS[Math.floor(Math.random() * CHARACTER_SELECT_BUTTONS.length)]
       : btnConfig;
-    const char = resolveCharacter(target);
-    setActiveChar(char);
-    if (onSelectCharacter) onSelectCharacter(char);
-    setViewMode('showcase');
+    // Màn cảm ứng không có rê chuột: chạm lần đầu chỉ xem thông tin, chạm lại ô đó (hoặc nút Chi Tiết) mới mở
+    if (!btnConfig.isRandom && window.matchMedia?.('(hover: none)').matches && previewKey !== btnConfig.key) {
+      setPreviewKey(btnConfig.key);
+      preloadCharacterByName(btnConfig.name);
+      return;
+    }
+    openDetail(resolveCharacter(target));
   };
 
   const handleSlotMouseEnter = (btnConfig) => {
@@ -236,40 +248,16 @@ export default function CharacterSelectGrid({
     setHoveredButtonKey(null);
   };
 
-  // Màn chi tiết: chuyển sang nhân vật trước/sau theo thứ tự trong game (vòng tròn), có cả phím ← →
-  const rosterChars = CHARACTER_SELECT_BUTTONS.map((btn) => ({ btn, char: resolveCharacter(btn) }));
-  const currentRosterIdx = rosterChars.findIndex((r) => currentChar && r.char.name === currentChar.name);
-  const currentKey = rosterChars[currentRosterIdx]?.btn.key;
-  const goToRelativeChar = (step) => {
-    const n = rosterChars.length;
-    if (!n) return;
-    const i = currentRosterIdx < 0 ? 0 : (currentRosterIdx + step + n) % n;
-    const char = rosterChars[i].char;
-    setActiveChar(char);
-    if (onSelectCharacter) onSelectCharacter(char);
-  };
-
-  useEffect(() => {
-    if (viewMode !== 'showcase' || isEditingChar) return undefined;
-    const onKey = (e) => {
-      const tag = e.target?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
-      if (e.key === 'ArrowLeft') goToRelativeChar(-1);
-      else if (e.key === 'ArrowRight') goToRelativeChar(1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-
   // Mở modal sửa thông tin nhân vật (Admin)
-  const handleOpenEditChar = () => {
-    if (!currentChar) return;
+  const handleOpenEditChar = (char) => {
+    if (!char) return;
+    setActiveChar(char);
     setCharForm({
-      name: currentChar.name || '',
-      type: currentChar.type || 'Fighter',
-      difficulty: currentChar.difficulty ?? 3,
-      debut_date: currentChar.debut_date ? currentChar.debut_date.slice(0, 10) : '',
-      description: currentChar.description || '',
+      name: char.name || '',
+      type: char.type || 'Fighter',
+      difficulty: char.difficulty ?? 3,
+      debut_date: char.debut_date ? char.debut_date.slice(0, 10) : '',
+      description: char.description || '',
     });
     setIsEditingChar(true);
   };
@@ -320,7 +308,7 @@ export default function CharacterSelectGrid({
       <CharacterDetailView
         character={currentChar}
         isAuthenticated={isAuthenticated}
-        onBack={() => setViewMode('showcase')}
+        onBack={() => setViewMode('diamond')}
         onCharacterUpdated={(updatedChar) => {
           if (updatedChar) {
             setActiveChar(updatedChar);
@@ -335,7 +323,7 @@ export default function CharacterSelectGrid({
 
   return (
     <main className="figma-selection-screen" aria-label="Màn hình chọn nhân vật Idol Showdown">
-      {viewMode === 'diamond' ? (
+      {viewMode === 'diamond' && (
         /* =========================================================
            FIGMA NODE 782:887: SELECTION SCREEN
            ========================================================= */
@@ -436,144 +424,67 @@ export default function CharacterSelectGrid({
               </button>
             )}
           </div>
-        </div>
-      ) : (
-        /* =========================================================
-           FIGMA NODE 112:109: CHARACTER SCREEN (e.g. Fubuki Screen)
-           ========================================================= */
-        <div className="figma-showcase-screen">
-          {/* Thanh trên cùng chứa nút quay lại màn hình chọn tướng */}
-          <div className="figma-showcase-top-bar">
-            <button
-              type="button"
-              className="figma-showcase-back-btn brand-icon-btn"
-              onClick={() => setViewMode('diamond')}
-              aria-label="Quay lại danh sách nhân vật"
-              title="Quay lại danh sách chọn nhân vật"
-            >
-              <img src={brandIcon} alt="Quay lại" className="figma-showcase-back-brand-img" />
-            </button>
-          </div>
 
-          {/* Bố cục Showcase chi tiết */}
-          <div className="figma-showcase-layout">
-            {/* Khung bên trái: Thông tin cơ bản (Figma Node 112:111) */}
-            <section className="figma-showcase-info-card">
-              <div className="figma-showcase-decor" aria-hidden="true">
-                <img className="figma-showcase-frame" src={selectionFrame} alt="" />
-                <img className="figma-showcase-polygon" src={selectionPolygon} alt="" />
-              </div>
-
-              <div className="figma-showcase-text-content">
-                <div className="figma-showcase-header-row">
-                  <h2 className="figma-showcase-title">Thông tin cơ bản:</h2>
-                  {isAuthenticated && (
-                    <button
-                      type="button"
-                      className="figma-showcase-edit-btn"
-                      onClick={handleOpenEditChar}
-                      title="Sửa thông tin nhân vật (Admin)"
-                    >
-                      ✎ Sửa thông tin
-                    </button>
-                  )}
-                </div>
-                <h3 className="figma-showcase-char-name">{currentChar?.name}</h3>
-
-                <div className="figma-showcase-props">
-                  <p>
-                    <strong>Ngày debut :</strong>{' '}
-                    {currentChar?.debut_date
-                      ? new Date(currentChar.debut_date).toLocaleDateString('vi-VN')
-                      : '05/05/2023'}
-                  </p>
-                  <p>
-                    <strong>Mô tả :</strong>{' '}
-                    {/* pre-line: giữ các dòng/đoạn admin đã xuống dòng trong mô tả */}
-                    <span style={{ whiteSpace: 'pre-line' }}>
-                      {currentChar?.description || 'Bậc thầy chiến đấu của Hololive!'}
-                    </span>
-                  </p>
-                  <p>
-                    <strong>Phân loại :</strong> {currentChar?.type || 'well-rounded (shoto)'}
-                  </p>
-                  <p className="figma-showcase-difficulty">
-                    <strong>Độ khó :</strong>{' '}
-                    {'★'.repeat(Math.min(6, Math.max(1, currentChar?.difficulty || 1)))}
-                    {'☆'.repeat(Math.max(0, 6 - Math.min(6, Math.max(1, currentChar?.difficulty || 1))))}
-                  </p>
+          {/* Bảng thông tin bên phải: nhân vật đang xem trước (trên màn hẹp nằm dưới lưới) */}
+          {infoChar && (
+            <aside className="css-info" key={`info-${previewKey}`} aria-live="polite">
+              <section className="figma-showcase-info-card">
+                <div className="figma-showcase-decor" aria-hidden="true">
+                  <img className="figma-showcase-frame" src={selectionFrame} alt="" />
+                  <img className="figma-showcase-polygon" src={selectionPolygon} alt="" />
                 </div>
 
-                {/* Nút Chi Tiết mở Màn hình Frame Data toàn cảnh (Phương án A) */}
-                <button
-                  type="button"
-                  className="figma-more-info-btn"
-                  onClick={() => setViewMode('detail')}
-                  aria-label="Xem chi tiết Frame Data"
-                >
-                  Chi Tiết
-                </button>
-              </div>
-            </section>
+                <div className="figma-showcase-text-content">
+                  <div className="figma-showcase-header-row">
+                    <h2 className="figma-showcase-title">Thông tin cơ bản:</h2>
+                    {isAuthenticated && (
+                      <button
+                        type="button"
+                        className="figma-showcase-edit-btn"
+                        onClick={() => handleOpenEditChar(infoChar)}
+                        title="Sửa thông tin nhân vật (Admin)"
+                      >
+                        ✎ Sửa thông tin
+                      </button>
+                    )}
+                  </div>
+                  <h3 className="figma-showcase-char-name">{infoChar.name}</h3>
 
-            {/* Khung giữa: Tranh vẽ nhân vật kích thước lớn (Figma Node 122:13) */}
-            <div className="figma-showcase-art-panel">
-              <button
-                type="button"
-                className="figma-showcase-nav-arrow prev"
-                onClick={() => goToRelativeChar(-1)}
-                aria-label="Nhân vật trước"
-                title={`Nhân vật trước (←)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) - 1 + rosterChars.length) % rosterChars.length].btn.name : ''}`}
-              />
-              <button
-                type="button"
-                className="figma-showcase-nav-arrow next"
-                onClick={() => goToRelativeChar(1)}
-                aria-label="Nhân vật sau"
-                title={`Nhân vật sau (→)${rosterChars.length ? ': ' + rosterChars[(Math.max(0, currentRosterIdx) + 1) % rosterChars.length].btn.name : ''}`}
-              />
-              {currentKey && CHARACTER_LOGOS[currentKey] && (
-                <img
-                  key={`logo-${currentKey}`}
-                  className="figma-showcase-logo"
-                  src={CHARACTER_LOGOS[currentKey]}
-                  alt={currentChar?.name}
-                />
-              )}
-              {currentArt ? (
-                <img
-                  src={currentArt}
-                  alt={currentChar?.name}
-                  className="figma-showcase-big-art"
-                  loading="eager"
-                  decoding="async"
-                />
-              ) : (
-                <div className="figma-showcase-art-placeholder">{currentChar?.name}</div>
-              )}
-            </div>
+                  <div className="figma-showcase-props">
+                    <p>
+                      <strong>Ngày debut :</strong>{' '}
+                      {infoChar.debut_date ? new Date(infoChar.debut_date).toLocaleDateString('vi-VN') : '05/05/2023'}
+                    </p>
+                    <p>
+                      <strong>Mô tả :</strong>{' '}
+                      {/* pre-line: giữ các dòng/đoạn admin đã xuống dòng trong mô tả */}
+                      <span style={{ whiteSpace: 'pre-line' }}>
+                        {infoChar.description || 'Bậc thầy chiến đấu của Hololive!'}
+                      </span>
+                    </p>
+                    <p>
+                      <strong>Phân loại :</strong> {infoChar.type || 'well-rounded (shoto)'}
+                    </p>
+                    <p className="figma-showcase-difficulty">
+                      <strong>Độ khó :</strong>{' '}
+                      {'★'.repeat(Math.min(6, Math.max(1, infoChar.difficulty || 1)))}
+                      {'☆'.repeat(Math.max(0, 6 - Math.min(6, Math.max(1, infoChar.difficulty || 1))))}
+                    </p>
+                  </div>
 
-            {/* Khung bên phải: Danh sách chuyển nhanh giữa các nhân vật */}
-            <aside className="figma-showcase-sidebar-roster" aria-label="Danh sách nhân vật khác">
-              {rosterChars.map(({ btn, char }) => {
-                const isCur = currentChar && currentChar.name === char.name;
-                return (
+                  {/* Nút Chi Tiết mở frame data của nhân vật */}
                   <button
                     type="button"
-                    key={btn.key}
-                    className={`figma-mini-slot ${isCur ? 'active' : ''}`}
-                    onClick={() => {
-                      setActiveChar(char);
-                      if (onSelectCharacter) onSelectCharacter(char);
-                    }}
-                    title={btn.name}
+                    className="figma-more-info-btn"
+                    onClick={() => openDetail(infoChar)}
+                    aria-label={`Xem frame data của ${infoChar.name}`}
                   >
-                    <img src={btn.defaultImg} alt={btn.name} />
+                    Chi Tiết
                   </button>
-                );
-              })}
+                </div>
+              </section>
             </aside>
-          </div>
+          )}
         </div>
       )}
 

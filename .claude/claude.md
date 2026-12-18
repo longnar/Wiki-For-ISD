@@ -228,7 +228,9 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - Màn chọn nhân vật xếp theo `CharacterSelect.unity` của game (`src/utils/characterButtons.js`: tọa độ game → %
   trong khung, ô Random `?` trên cùng); khung xem trước bên trái (promo art + sprite pixel `asset/pixel/` + logo,
   `src/utils/characterSelectAssets.js`) ẩn khi màn hình ≤1280px.
-  Danh sách/nút trước-sau dùng thứ tự game `CHARACTER_ROSTER_ORDER` (Sora → Bijou); màn chi tiết có nút ‹ › (phím ← →) + logo.
+  Danh sách dùng thứ tự game `CHARACTER_ROSTER_ORDER` (Sora → Bijou). Bảng thông tin nhân vật nằm bên phải màn chọn
+  (đi theo nhân vật đang rê chuột, ≤1280px xuống dưới lưới); bấm ô vào thẳng frame data (màn cảm ứng: chạm lần đầu chỉ
+  xem thông tin). Không còn màn showcase trung gian.
 - **Collab** (`src/components/collab/CollabScreen.jsx`, giữa Character và Glossary ở trang chủ/menu/footer): lưới 16
   collab + 2 chiêu STAR Call-In / Off-Collab. Gọi `GET /api/collabs` (chưa có backend → dùng
   `src/data/collabFallbackData.js` = `database/data/game_collabdata.json`). Tag trùng tên Glossary thành link.

@@ -1,5 +1,5 @@
 /* =========================================================
-   FIGMA SELECTION SCREEN (NODE 782:887) & CHARACTER SHOWCASE (NODE 112:109)
+   FIGMA SELECTION SCREEN (NODE 782:887): lưới chọn + xem trước bên trái + bảng thông tin bên phải
    ========================================================= */
 
 /* Main Selection Container */
@@ -219,80 +219,7 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 15px rgba(255, 255, 255, 0.6);
 }
 
-/* =========================================================
-   2. FIGMA NODE 112:109: CHARACTER SHOWCASE SCREEN (e.g. Fubuki Screen)
-   ========================================================= */
-
-.figma-showcase-screen {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* 76px chừa khoảng trống cho SiteHeader cố định (cao 64px) + khoảng đệm an toàn */
-  padding: 76px clamp(16px, 2.5vw, 40px) 16px;
-  box-sizing: border-box;
-}
-
-.figma-showcase-top-bar {
-  width: 100%;
-  max-width: min(1660px, 94vw);
-  margin: 0 auto 8px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.figma-showcase-back-btn {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  padding: 0;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  flex-shrink: 0;
-}
-
-.figma-showcase-back-btn:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: #38bdf8;
-  transform: scale(1.12);
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
-}
-
-.figma-showcase-back-brand-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.figma-showcase-back-btn:hover .figma-showcase-back-brand-img {
-  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
-}
-
-.figma-showcase-layout {
-  max-width: min(1660px, 94vw);
-  width: 100%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(460px, 560px) 1fr 144px;
-  gap: clamp(18px, 2.5vw, 40px);
-  align-items: center;
-  min-height: calc(100vh - 136px);
-}
-
-/* Left Info Card (Figma Node 112:111: Tinh chỉnh padding vừa khít 1 màn hình laptop) */
+/* Bảng thông tin nhân vật (Figma Node 112:111), nằm bên phải màn chọn */
 .figma-showcase-info-card {
   position: relative;
   background: rgba(30, 48, 55, 0.48);
@@ -418,87 +345,9 @@
   box-shadow: 0 8px 20px rgba(255, 255, 255, 0.35);
 }
 
-/* Center/Right Art Panel (Tối ưu tỷ lệ không làm tràn chiều cao trang) */
-.figma-showcase-art-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 128px);
-  max-height: 840px;
-  min-height: 480px;
-  position: relative;
-}
-
-.figma-showcase-big-art {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.6));
-  animation: figmaFadeIn 0.35s ease;
-}
-
 @keyframes figmaFadeIn {
   from { opacity: 0; transform: scale(0.96) translateX(20px); }
   to { opacity: 1; transform: scale(1) translateX(0); }
-}
-
-.figma-showcase-art-placeholder {
-  font-size: 32px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-/* Right Side Quick Roster Switcher: Lưới 2 cột mini (60px x 60px) hiện trọn vẹn 13 tướng không cần cuộn */
-.figma-showcase-sidebar-roster {
-  display: grid;
-  grid-template-columns: repeat(2, 60px);
-  gap: 8px;
-  justify-content: center;
-  align-content: center;
-  align-self: center;
-  margin: auto 0;
-  max-height: calc(100vh - 128px);
-  padding: 4px;
-  box-sizing: border-box;
-}
-
-.figma-mini-slot {
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  background: rgba(15, 23, 42, 0.8);
-  overflow: hidden;
-  padding: 0;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.figma-mini-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.figma-mini-slot span {
-  font-size: 16px;
-  font-weight: 800;
-  color: #60a5fa;
-}
-
-.figma-mini-slot:hover {
-  border-color: #fff;
-  transform: scale(1.08);
-}
-
-.figma-mini-slot.active {
-  border-color: #38bdf8;
-  box-shadow: 0 0 12px #38bdf8;
-  transform: scale(1.06);
 }
 
 /* =========================================================
@@ -1233,59 +1082,11 @@
 }
 
 /* =========================================================
-   RESPONSIVE MEDIA QUERIES FOR SELECTION & SHOWCASE SCREENS
+   RESPONSIVE MEDIA QUERIES FOR SELECTION SCREEN
    ========================================================= */
 
-/* Khi chiều rộng màn hình <= 1280px: Chuyển Showcase từ 3 cột sang 2 cột, dải tướng chuyển xuống dưới dạng hàng ngang */
-@media (max-width: 1280px) {
-  .figma-showcase-layout {
-    grid-template-columns: minmax(400px, 500px) 1fr;
-    gap: 20px;
-  }
-
-  .figma-showcase-sidebar-roster {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: row;
-    max-height: none;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 8px;
-    padding-top: 4px;
-    gap: 8px;
-    justify-content: flex-start;
-    margin: 0;
-  }
-
-  .figma-mini-slot {
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
-  }
-}
-
-/* Khi chiều rộng màn hình <= 860px (Tablet / Cửa sổ chia đôi): Xếp chồng các khối, bảo toàn padding cho SiteHeader */
+/* Khi chiều rộng màn hình <= 860px (Tablet / Cửa sổ chia đôi) */
 @media (max-width: 860px) {
-  .figma-showcase-screen {
-    /* 80px chừa chỗ an toàn cho SiteHeader (58px khi <= 700px) */
-    padding: 80px 16px 20px;
-    min-height: 100vh;
-    height: auto;
-  }
-
-  .figma-showcase-back-btn {
-    width: 52px;
-    height: 52px;
-  }
-
-  .figma-showcase-layout {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 20px;
-    min-height: auto;
-  }
-
   .figma-showcase-info-card {
     padding: 24px 20px;
     border-radius: 24px;
@@ -1296,12 +1097,6 @@
   .figma-showcase-frame {
     width: 100%;
     min-width: 320px;
-  }
-
-  .figma-showcase-art-panel {
-    height: 45vh;
-    max-height: 380px;
-    width: 100%;
   }
 
   .figma-more-info-btn {
@@ -1327,10 +1122,6 @@
 
 /* Khi chiều rộng màn hình <= 480px (Mobile nhỏ) */
 @media (max-width: 480px) {
-  .figma-showcase-screen {
-    padding: 76px 12px 16px;
-  }
-
   .figma-showcase-char-name {
     font-size: 26px;
     margin: 6px 0 14px;
@@ -1340,12 +1131,6 @@
     font-size: 17px;
     gap: 8px;
   }
-
-  .figma-mini-slot {
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
-  }
 }
 
 /* Khi chiều cao màn hình nhỏ (Low-height viewport như laptop 1366x768 scale 125%/150%) */
@@ -1353,31 +1138,6 @@
   .figma-selection-stage {
     min-height: calc(100vh - 20px);
     padding: 4px 0;
-  }
-
-  .figma-showcase-screen {
-    padding: 72px 20px 12px;
-  }
-
-  .figma-showcase-top-bar {
-    margin-bottom: 6px;
-  }
-
-  .figma-showcase-back-btn {
-    width: 52px;
-    height: 52px;
-  }
-
-  .figma-showcase-layout {
-    min-height: auto;
-    gap: 16px;
-    grid-template-columns: minmax(400px, 480px) 1fr 126px;
-  }
-
-  .figma-showcase-art-panel {
-    height: calc(100vh - 110px);
-    max-height: 560px;
-    min-height: 380px;
   }
 
   .figma-showcase-info-card {
@@ -1401,16 +1161,6 @@
     margin-top: 14px;
     height: 46px;
     font-size: 18px;
-  }
-
-  .figma-mini-slot {
-    width: 50px;
-    height: 50px;
-  }
-
-  .figma-showcase-sidebar-roster {
-    grid-template-columns: repeat(2, 50px);
-    gap: 6px;
   }
 }
 
@@ -1505,72 +1255,72 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+/* =========================================================
+   Bảng thông tin bên phải màn chọn: đối xứng với khung xem trước bên trái, đi theo nhân vật đang xem trước.
+   Màn <= 1280px không đủ chỗ hai bên -> khung xem trước ẩn, bảng thông tin xuống dưới lưới.
+   ========================================================= */
+.css-info {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(50% - min(814px, 92vw, calc((100vh - 60px) * 814 / 960)) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(16px, 2vw, 44px) 0 clamp(8px, 1vw, 20px);
+  box-sizing: border-box;
+  z-index: 6;
+  animation: css-info-in 0.25s ease-out;
+}
+
+.css-info .figma-showcase-info-card {
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+/* Cột bên phải hẹp hơn cột thông tin cũ -> chữ co theo chiều rộng màn hình */
+.css-info .figma-showcase-char-name {
+  font-size: clamp(26px, 2.2vw, 42px);
+}
+
+.css-info .figma-showcase-props {
+  font-size: clamp(17px, 1.1vw, 21px);
+  gap: 10px;
+}
+
+.css-info .figma-showcase-props strong {
+  font-size: clamp(16px, 1vw, 19px);
+}
+
+@keyframes css-info-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 @media (max-width: 1280px) {
   .css-preview {
     display: none;
   }
-}
 
-/* =========================================================
-   Màn chi tiết nhân vật: nút chuyển nhân vật trước/sau + logo tên
-   ========================================================= */
-/* Mũi tên lấy từ game (Arrow-Left / Arrow-Right 62×64) */
-.figma-showcase-nav-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  width: 52px;
-  height: 54px;
-  border: 0;
-  padding: 0;
-  background: url('../../assets/ui/game/arrow-left.png') center / contain no-repeat;
-  cursor: pointer;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
+  .figma-selection-stage {
+    flex-direction: column;
+    gap: 8px;
+  }
 
-.figma-showcase-nav-arrow.prev {
-  left: 0;
-}
+  .css-info {
+    position: static;
+    width: min(560px, 100%);
+    padding: 0 0 24px;
+    animation: none;
+  }
 
-.figma-showcase-nav-arrow.next {
-  right: 0;
-  background-image: url('../../assets/ui/game/arrow-right.png');
-}
+  .css-info .figma-showcase-char-name {
+    font-size: clamp(26px, 4vw, 38px);
+  }
 
-.figma-showcase-nav-arrow:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
-}
-
-.figma-showcase-nav-arrow:hover {
-  filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.9));
-  transform: translateY(-50%) scale(1.1);
-}
-
-.figma-showcase-logo {
-  position: absolute;
-  left: 50%;
-  bottom: 2%;
-  z-index: 2;
-  width: min(70%, 460px);
-  max-height: 22%;
-  object-fit: contain;
-  transform: translateX(-50%);
-  pointer-events: none;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
-  animation: figma-logo-in 0.35s ease;
-}
-
-@keyframes figma-logo-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (max-width: 600px) {
-  .figma-showcase-nav-arrow {
-    width: 40px;
-    height: 42px;
+  .css-info .figma-showcase-props {
+    font-size: clamp(16px, 2.4vw, 20px);
   }
 }
