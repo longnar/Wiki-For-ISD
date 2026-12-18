@@ -2,12 +2,13 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { News } from '../../entities/news.entity';
 import { NewsService } from './news.service';
+import { NewsImportService } from './news-import.service';
 import { NewsController } from './news.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([News])],
   controllers: [NewsController],
-  providers: [NewsService],
+  providers: [NewsService, NewsImportService],
   exports: [NewsService],
 })
 export class NewsModule {}

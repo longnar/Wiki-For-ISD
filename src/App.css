@@ -188,6 +188,27 @@ img {
   text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
 }
 
+/* Thanh menu có 7 mục + ô tìm kiếm: thu nhỏ chữ trên màn hẹp để không tràn ra ngoài */
+@media (max-width: 1300px) {
+  .main-nav {
+    font-size: 17px;
+  }
+
+  .nav-link,
+  .login-trigger {
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .main-nav .header-search-input-box {
+    width: 140px;
+  }
+
+  .main-nav .header-search-input-box:focus-within {
+    width: 180px;
+  }
+}
+
 .hero {
   position: relative;
   width: 100%;

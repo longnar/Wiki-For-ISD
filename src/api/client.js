@@ -79,4 +79,5 @@ export const api = {
   createNews: (body) => apiRequest('/api/admin/news', { method: 'POST', body }),
   updateNews: (id, body) => apiRequest(`/api/admin/news/${id}`, { method: 'PUT', body }),
   deleteNews: (id) => apiRequest(`/api/admin/news/${id}`, { method: 'DELETE' }),
+  importNews: (body) => apiRequest('/api/admin/news/import', { method: 'POST', body }),
 }

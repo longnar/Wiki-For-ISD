@@ -1,0 +1,1486 @@
+{
+  "source": "Steam News — Idol Showdown (appid 1742020), tóm tắt tiếng Việt",
+  "generatedAt": "2026-12-18T20:13:17.964Z",
+  "patches": [
+    {
+      "source_id": "1844115010490747",
+      "version": "v6.0.3",
+      "title": "Patch 6.0.3",
+      "release_date": "2026-09-17",
+      "is_major": 0,
+      "content": "Sửa lỗi:\n- Coco: 214M đôi khi khiến nhân vật khác không dùng được đạn của mình.\n- Sora: A-chan không bị đối thủ đánh trúng.\n- Fauna: cây non (sapling) không bị đối thủ đánh trúng.\nCập nhật banner tin tức ở menu chính.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010490747"
+    },
+    {
+      "source_id": "1835871199314385",
+      "version": "v6.0.2",
+      "title": "Patch 6.0.2",
+      "release_date": "2026-06-23",
+      "is_major": 0,
+      "content": "Bijou:\n- 214: sửa lỗi chiêu làm reset bộ đếm combo trong một số combo tung người.\n- 214: sửa lỗi đối thủ có thể air tech ngay lập tức trong vài tình huống.\nHệ thống:\n- Điều chỉnh để tránh các đòn gây máu xám (grey health) vô tình hạ gục đối thủ bằng chip damage.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199314385"
+    },
+    {
+      "source_id": "1835236783556196",
+      "version": "v6.0.1",
+      "title": "Patch 6.0.1",
+      "release_date": "2026-06-10",
+      "is_major": 0,
+      "content": "Bijou:\n- j.S / j.214L / j.214M: sửa lỗi chiêu tiêu tốn 1 thanh năng lượng.\nCửa hàng:\n- Sửa nhiều chỗ không khớp giữa trang phục cosplay hiển thị và trang phục đã mua.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835236783556196"
+    },
+    {
+      "source_id": "1834602721194963",
+      "version": "v6.0.0",
+      "title": "Bijou Update v6.0.0",
+      "release_date": "2026-06-06",
+      "is_major": 1,
+      "content": "Nhân vật mới: Koseki Bijou (hololive English -Advent-) gia nhập đội hình.\n- Phong cách brawler lì đòn: kết hợp armor với lối tấn công phá thủ, dồn ép đối thủ.\n\nCollab mới: hai trùm của chế độ Virtual Frontier là Ouro Kronii và R-TRUS được thêm vào làm collab.\n\nÂm nhạc: thêm bài nhạc mới \"Gem Alert\".\nCửa hàng: thêm cosplay và Oshimark của FLOW GLOW.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721194963"
+    },
+    {
+      "source_id": "1828894815564648",
+      "version": "v5.2.4",
+      "title": "Patch v5.2.4",
+      "release_date": "2026-04-06",
+      "is_major": 0,
+      "content": "Cập nhật banner tin tức: giải EVO Japan 2026 (2/5) và Combo Breaker 2026 (22–24/5).\n\nChọn phiên bản cũ: giờ có thể chơi lại các bản Idol Showdown đã phát hành trước đây.\n- Vào Steam → chuột phải game → Properties... → tab \"Game Versions & Betas\".\n- Lưu ý: đổi phiên bản có thể reset ELO và tiến trình game. Có thể sao lưu save tại C:\\Users\\<tên người dùng>\\AppData\\LocalLow\\BestoGameStudios\\Idol Showdown\\Saves (ELO vẫn bị reset).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1828894815564648"
+    },
+    {
+      "source_id": "1828894815553703",
+      "version": "v5.4.1",
+      "title": "Balance Patch v5.4.1 (Cá tháng Tư)",
+      "release_date": "2026-04-01",
+      "is_major": 0,
+      "content": "Bài đăng đùa ngày Cá tháng Tư (1/4/2026): \"patch note\" toàn câu nhận xét vui về từng nhân vật (Aki dịch chuyển ngầu, Coco tóm là chết, \"TNT go boom\" của Pekora...).\nKhông có thay đổi gameplay thật nào.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1828894815553703"
+    },
+    {
+      "source_id": "1827626365767238",
+      "version": "v5.2.3",
+      "title": "Patch 5.2.3",
+      "release_date": "2026-03-25",
+      "is_major": 0,
+      "content": "Mạng:\n- Nhiều điều chỉnh để giảm desync và mất kết nối.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1827626365767238"
+    },
+    {
+      "source_id": "1827626365756184",
+      "version": "v5.2.2",
+      "title": "Patch v5.2.2",
+      "release_date": "2026-03-20",
+      "is_major": 0,
+      "content": "Cập nhật banner tin tức với lịch giải đấu 2026:\n- Texas Showdown 2026: 27–29/3\n- TNS Online: 29/3\n- EVO Japan 2026: 1–3/5\n- EVO 2026 BYOC: 26–28/6\n- KGP 2026: 18–19/7\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1827626365756184"
+    },
+    {
+      "source_id": "1827626365749095",
+      "version": "v5.2.1",
+      "title": "Patch v5.2.1",
+      "release_date": "2026-03-18",
+      "is_major": 0,
+      "content": "Ayame:\n- 214H: sửa lỗi hurtbox phía sau có miễn nhiễm đạn (projectile invulnerability) muộn hơn các phần còn lại.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1827626365749095"
+    },
+    {
+      "source_id": "1826992588602656",
+      "version": "v5.2.0",
+      "title": "Balance Patch v5.2.0",
+      "release_date": "2026-03-17",
+      "is_major": 1,
+      "content": "Hệ thống:\n- Bộ đệm nhập lệnh khi đang blockstun tăng 4 → 5 frame.\n- Universal overhead: giờ -5 khi bị đỡ.\n- Superchat reversal giờ kích hoạt IPS (hệ thống chống combo vô hạn).\n- Gần như mọi đòn light normal được ít năng lượng hơn khi bị đỡ (ngoại lệ ghi riêng).\n- Mọi chiêu EX (1 thanh) bị phạt năng lượng lâu hơn 1 giây.\n- Burst: lượng tài nguyên cần để burst giờ tính theo % máu của nhân vật (trước là 800 cho mọi nhân vật); không thể burst đáp lại burst; neutral burst cho 90 superchat (3 thanh).\n\nNhân vật (các thay đổi chính):\n- Fubuki: 5M thu hẹp hitbox ở frame 7; tăng recovery 4H (+5), 214L/LSSR (+5), 22H (+7); 236S startup +2.\n- Korone: 5M thu hẹp hitbox ở frame 7; 2M đẩy lùi xa hơn khi bị đỡ; 22L giảm hất dọc; 22H damage 160 → 140.\n- Sora: 22L hất thấp hơn và có thể điều hướng trái/phải trên không; 236S thêm hitbox phía trên Sora.\n- Suisei: 5L/2L không bị giảm năng lượng; 2M lên attack level 2; 5H startup -2; 3H blockstun +2; 236H armor bật sớm hơn (11 → 7); 214M damage 30 → 60; 214H đạn tồn tại lâu hơn 60 frame; 22S không còn khóa cancel và cho hiệu ứng thêm khi cancel bằng dash (tăng tốc) / backdash (miễn nhiễm).\n- Ayame: 3H giờ tiến lên, giảm blockstun; tăng recovery 236L (+4), 236M (+8); 214H đi ngắn hơn, miễn nhiễm đạn sớm hơn (7 → 5); 22H damage 180 → 160; hồn ma 22S biến mất khi Ayame bị burst.\n- Coco: lửa tồn tại gấp đôi; backdash giảm miễn nhiễm, tăng recovery; 3H, 214L, 236S chậm hơn; 214M tầm ngắn hơn; 214H giảm blockstun 7; 214G scaling 0.5 → 0.25; 22G recovery khi trượt tăng; 22S cho superchat khi dùng và khi giữ, miễn nhiễm đạn sớm hơn (14 → 10).\n- Aki: sửa lỗi tech đổi bên khi bị ném; 5H giảm blockstun và đẩy lùi; 6M kéo ít hơn khi bị đỡ; j.H thêm hitbox thấp; 236M/214M chỉnh góc, tăng attack level, 214M không còn trượt đối thủ ngồi; [8]L giảm recovery 5.\n- Botan: chỉnh hurtbox khi nhảy; 5H tăng attack level và đẩy lùi ngang khi bị đỡ.\n- Pekora: 214M damage 120 → 80; sửa lỗi 22M làm đối thủ air tech; j.S nới rộng hurtbox ngang.\n- Ollie: dash startup 7 → 4; 5H hitbox trên to hơn; j.2S hết landing lag; j.M untech lâu hơn; 236L các đợt sau giảm blockstun; 236M/H tăng hitstun/blockstun 5; 214M armor sớm 1 frame; nhiều chỉnh sửa cho j.214L/M/H.\n- Ina: 4M có thể cancel khi đánh trúng đạn; 3M chỉ cancel được bằng special; [8]H damage 180 → 160 và khóa trúng đủ mọi hit; tako của 22S tồn tại lâu hơn và không mất khi Ina bị đánh.\n- Koyori: g.2H damage 85 → 110; j.L 60 → 40; j.H 90 → 100; g.2M 50 → 45; c.236H startup còn 10; ném có thể cancel sang 5S; c.2H tầm xa hơn; nhiều chỉnh sửa hitbox/hất tung khác.\n\nCollab:\n- Roboco (off-collab): tên lửa rơi nhanh hơn, giãn cách hơn, hitbox to hơn.\n- Marine: off-collab không biến mất khi người gọi bị đánh; call-in damage các hit là 100 / 50 / 25 / 25.\n- Moona: off-collab kéo dài thêm 1 giây.\n- Kaela: off-collab buff phòng thủ tỉ lệ nghịch với máu tối đa; ở lại lâu hơn 2 giây.\n- Fauna: off-collab không cho máu xám nữa, thay bằng hồi 100 máu trong 10 giây (mất khi dính hitstun).\n- Subaru: off-collab sinh thêm một nhân vật chạy trốn (damage mỗi con 80 → 40, tổng không đổi), không còn hitstop người tấn công, giảm attack level.\n- Miko: off-collab xuất hiện xa hơn phía trước.\n- Kanata: call-in damage giảm còn 300.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826992588602656"
+    },
+    {
+      "source_id": "1819386365124667",
+      "version": "v5.1.12",
+      "title": "Patch v5.1.12",
+      "release_date": "2026-01-06",
+      "is_major": 0,
+      "content": "Cập nhật banner tin tức với giải đấu Genesis.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1819386365124667"
+    },
+    {
+      "source_id": "1819386365119814",
+      "version": "v5.1.11",
+      "title": "Patch v5.1.11",
+      "release_date": "2026-01-02",
+      "is_major": 0,
+      "content": "Gỡ tích hợp Discord vì gây crash game.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1819386365119814"
+    },
+    {
+      "source_id": "1811772772550873",
+      "version": "v5.1.10",
+      "title": "Patch v5.1.10",
+      "release_date": "2025-10-04",
+      "is_major": 0,
+      "content": "Bảo mật: vá lỗ hổng bảo mật của Unity.\nOnline: điều chỉnh độ dung sai đồng bộ frame time.\nMenu chính: thêm banner giải Frosty Faustings.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1811772772550873"
+    },
+    {
+      "source_id": "1810503566466281",
+      "version": "v5.1.9",
+      "title": "Patch v5.1.9",
+      "release_date": "2025-09-13",
+      "is_major": 0,
+      "content": "Online:\n- Giảm kích thước gói tin mạng.\n- Điều chỉnh net pause để giảm tình trạng rollback một phía.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1810503566466281"
+    },
+    {
+      "source_id": "1809235871601501",
+      "version": "v5.1.8",
+      "title": "Patch v5.1.8",
+      "release_date": "2025-08-28",
+      "is_major": 0,
+      "content": "Menu chính / Cửa hàng: khôi phục lại giao diện Next Fes ban đầu.\nGameplay: sửa lỗi khi Sora đánh trúng A-chan gây trục trặc.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1809235871601501"
+    },
+    {
+      "source_id": "1806064758726698",
+      "version": "v5.1.8",
+      "title": "Patch v5.1.8",
+      "release_date": "2025-07-28",
+      "is_major": 0,
+      "content": "Menu chính: cập nhật banner tin tức.\nExtras: cập nhật mã nhận thưởng (reward code).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758726698"
+    },
+    {
+      "source_id": "1806064758682826",
+      "version": "v5.1.7",
+      "title": "Patch v5.1.7",
+      "release_date": "2025-07-26",
+      "is_major": 0,
+      "content": "Botan: sửa lỗi 5M không cancel được sang 2H.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758682826"
+    },
+    {
+      "source_id": "1806064758566846",
+      "version": "v5.1.4",
+      "title": "Patch v5.1.4",
+      "release_date": "2025-07-23",
+      "is_major": 0,
+      "content": "Âm thanh: sửa lỗi mất/hỏng âm thanh.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758566846"
+    },
+    {
+      "source_id": "1806064758565078",
+      "version": "v5.1.5",
+      "title": "Patch v5.1.5",
+      "release_date": "2025-07-23",
+      "is_major": 0,
+      "content": "Ina: chỉnh lại đòn ném để giữ frame advantage như cũ sau khi ném.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758565078"
+    },
+    {
+      "source_id": "1806064758563316",
+      "version": "v5.1.4",
+      "title": "Patch v5.1.4",
+      "release_date": "2025-07-23",
+      "is_major": 0,
+      "content": "BLAZING Ball Bash: sửa lỗi trận đấu đôi khi vẫn hết giờ.\nKoyori: sửa lỗi một số chiêu trên không có vận tốc dọc khác nhau tùy bên trái/phải.\nIna: làm lại đòn ném để không thể combo tiếp từ cú nảy đất của đòn ném.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806064758563316"
+    },
+    {
+      "source_id": "1805431065422879",
+      "version": "v5.1.4",
+      "title": "Patch v5.1.4",
+      "release_date": "2025-07-20",
+      "is_major": 0,
+      "content": "Online: sửa lỗi người xem (spectator) không thấy chế độ BLAZING Ball Bash.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1805431065422879"
+    },
+    {
+      "source_id": "1805431065416757",
+      "version": "v5.1.3",
+      "title": "Patch v5.1.3",
+      "release_date": "2025-07-20",
+      "is_major": 0,
+      "content": "Botan:\n- 5M~M: sửa lỗi nửa sau của chiêu không cancel được sang 6M.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1805431065416757"
+    },
+    {
+      "source_id": "1805431065389272",
+      "version": "v5.1.2",
+      "title": "Patch v5.1.2",
+      "release_date": "2025-07-19",
+      "is_major": 0,
+      "content": "BLAZING Ball Bash:\n- Bỏ đồng hồ, trận đấu giờ không giới hạn thời gian.\n- Sửa lỗi bóng bị đánh \"xuống\" sau khi chạm mép trên lưới.\n- Sửa lỗi một số chiêu không tăng bộ đếm juggle khi dùng ngay sau chiêu trước.\n- Sửa lỗi bóng không va lưới nếu bị đánh lên ngay sau khi chạm đất.\n- Giảm mạnh lỗi bóng xuyên qua tường hai bên.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1805431065389272"
+    },
+    {
+      "source_id": "1805431065350559",
+      "version": "v5.1.1",
+      "title": "Patch v5.1.1",
+      "release_date": "2025-07-17",
+      "is_major": 0,
+      "content": "BLAZING Ball Bash:\n- Sửa lỗi đòn nhiều hit bị tính là 2 lần chạm.\n- Sửa lỗi chọn được nhân vật trùm.\nMenu chính: thêm banner EVO.\nGameplay: sửa lỗi thanh năng lượng bị ẩn ở các chế độ thường.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1805431065350559"
+    },
+    {
+      "source_id": "1805065414362430",
+      "version": "v5.1.0",
+      "title": "BLAZING: Ball Bash Update v5.1.0",
+      "release_date": "2025-07-15",
+      "is_major": 1,
+      "content": "Chế độ chơi mới BLAZING Ball Bash: đánh bóng kiểu bóng chuyền bằng nhân vật đối kháng.\n- Chơi online / offline và có chế độ luyện tập.\n\nMenu chính: làm mới với hình và nhạc nền hololive Summer (holonatsu).\nCửa hàng: thêm hình nền hồ sơ holonatsu Paradise, skin bóng biển, Kiara/background phiên bản hè và loại tiền mới \"natsu coin\".\nSàn đấu: thêm sàn bãi biển cùng nhạc mới.\nDemo (replay): sửa lỗi chỉ lưu trận gần nhất khi chơi nhiều trận liên tiếp.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1805065414362430"
+    },
+    {
+      "source_id": "1803527891816601",
+      "version": "v5.0.19",
+      "title": "Patch v5.0.19",
+      "release_date": "2025-07-06",
+      "is_major": 0,
+      "content": "Giao diện: sửa lỗi biểu tượng kết nối online hiện cả ở chế độ khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891816601"
+    },
+    {
+      "source_id": "1803527891813146",
+      "version": "v5.0.18",
+      "title": "Hotfix v5.0.18",
+      "release_date": "2025-07-05",
+      "is_major": 0,
+      "content": "Nhập lệnh: sửa lỗi bàn phím khi đang đấu.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891813146"
+    },
+    {
+      "source_id": "1803527891811846",
+      "version": "v5.0.17",
+      "title": "Patch v5.0.17",
+      "release_date": "2025-07-05",
+      "is_major": 0,
+      "content": "Online:\n- Thêm biểu tượng hiển thị tình trạng kết nối của người chơi.\n- Nhiều cải thiện độ ổn định.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891811846"
+    },
+    {
+      "source_id": "1803527891782845",
+      "version": "v5.0.16",
+      "title": "Hotfix v5.0.16",
+      "release_date": "2025-07-04",
+      "is_major": 0,
+      "content": "Online: tối ưu gói tin cho trận online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891782845"
+    },
+    {
+      "source_id": "1803527891780640",
+      "version": "v5.0.15",
+      "title": "Hotfix 5.0.15",
+      "release_date": "2025-07-04",
+      "is_major": 0,
+      "content": "Online: điều chỉnh bộ phát hiện desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891780640"
+    },
+    {
+      "source_id": "1803527891778885",
+      "version": "v5.0.14",
+      "title": "Patch v5.0.14",
+      "release_date": "2025-07-04",
+      "is_major": 0,
+      "content": "Online: chỉnh lại cách tính mất gói tin cho chính xác hơn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891778885"
+    },
+    {
+      "source_id": "1803527891755654",
+      "version": "v5.0.13",
+      "title": "Patch v5.0.13",
+      "release_date": "2025-07-04",
+      "is_major": 0,
+      "content": "Online: thêm điều chỉnh để xử lý tình trạng đứng hình (net freeze).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891755654"
+    },
+    {
+      "source_id": "1803527891689012",
+      "version": "v5.0.12",
+      "title": "Patch v5.0.12",
+      "release_date": "2025-07-02",
+      "is_major": 0,
+      "content": "Online:\n- Xử lý timeout tốt hơn.\n- Sửa lỗi đứng hẳn game ở màn sau trận.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891689012"
+    },
+    {
+      "source_id": "1803527891655015",
+      "version": "v5.0.11",
+      "title": "Patch v5.0.11",
+      "release_date": "2025-07-01",
+      "is_major": 0,
+      "content": "Online: thêm các điều chỉnh độ ổn định.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891655015"
+    },
+    {
+      "source_id": "1803527891639870",
+      "version": "v5.0.10",
+      "title": "Patch v5.0.10",
+      "release_date": "2025-06-30",
+      "is_major": 0,
+      "content": "Online: sửa lỗi trận đấu bị dừng hẳn khi kết nối ở khoảng cách xa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891639870"
+    },
+    {
+      "source_id": "1803527891586198",
+      "version": "v5.0.9",
+      "title": "Patch v5.0.9",
+      "release_date": "2025-06-28",
+      "is_major": 0,
+      "content": "Online: sửa lỗi desync khi gói tin bị mất trong thời gian dài.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891586198"
+    },
+    {
+      "source_id": "1803527891564627",
+      "version": "v5.0.8",
+      "title": "Patch v5.0.8",
+      "release_date": "2025-06-28",
+      "is_major": 0,
+      "content": "Online: thêm các bản sửa desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891564627"
+    },
+    {
+      "source_id": "1803527891557198",
+      "version": "v5.0.7",
+      "title": "Patch v5.0.7",
+      "release_date": "2025-06-27",
+      "is_major": 0,
+      "content": "Online: sửa lỗi bộ phát hiện desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891557198"
+    },
+    {
+      "source_id": "1803527891554487",
+      "version": "v5.0.6",
+      "title": "Patch v5.0.6",
+      "release_date": "2025-06-27",
+      "is_major": 0,
+      "content": "Menu chính: cập nhật banner tin tức.\nOnline: sửa nhiều lỗi desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1803527891554487"
+    },
+    {
+      "source_id": "1802893906810763",
+      "version": "v5.0.5",
+      "title": "Patch v5.0.5",
+      "release_date": "2025-06-22",
+      "is_major": 0,
+      "content": "Online: sửa lỗi crash phải khởi động lại khi đối thủ thoát hoặc lỗi kết nối giữa trận.\nVirtual Frontier: sửa lỗi không đạt được thành tựu \"Definitely Not Poison\"; bỏ nhiều tình huống kẹt game.\nKorone: 236L/M vẫn được năng lượng dù đáng lẽ bị miễn — đã sửa.\nKoyori: guard cancel ít hơn 3 frame recovery so với nhân vật khác — đã sửa; đòn ném combo được sang assist — đã sửa.\nIna: đòn ném combo được sang assist — đã sửa.\nBotan: j.236X phần tiếp đất quay ngược và gây knockdown khi bị đánh từ sau — đã sửa.\nSửa hàng loạt lỗi bảng màu (palette).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1802893906810763"
+    },
+    {
+      "source_id": "1802354289713083",
+      "version": "v5.0.4",
+      "title": "Hotfix v5.0.4",
+      "release_date": "2025-06-17",
+      "is_major": 0,
+      "content": "Virtual Frontier: sửa lỗi kẹt cứng game sau khi đấu xong một trận.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1802354289713083"
+    },
+    {
+      "source_id": "1802354289641885",
+      "version": "v5.0.3",
+      "title": "Patch v5.0.3",
+      "release_date": "2025-06-14",
+      "is_major": 0,
+      "content": "Sau trận: sửa lỗi đứng game khi chọn P2 trong VS AI; sửa lỗi hiển thị sai kết quả.\nOnline: sửa lỗi đứng game khi rematch quá nhanh; sửa nhiều lỗi của trình xem hồ sơ; sửa nút ESC trong danh sách người chơi ở lobby.\nNgôn ngữ: sửa bản dịch mức superchat của Ina, font danh sách hồ sơ ở lobby, bản tiếng Nhật của tùy chọn \"Region Lock\".\nTraining: sửa lỗi tùy chọn giao diện giữ giá trị cũ; tùy chọn 3 thanh STAR meter giờ reset đúng.\nMenu chính: thêm slide mới cho banner tin tức.\nCửa hàng: sửa lỗi không trang bị được danh hiệu Shubatomo/スバ友.\nGameplay: sửa âm thanh trúng đòn 2M của Pekora; sửa hiển thị cut-in của Koyori.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1802354289641885"
+    },
+    {
+      "source_id": "1801617199438728",
+      "version": "v5.0.1",
+      "title": "Hotfix v5.0.1",
+      "release_date": "2025-06-06",
+      "is_major": 0,
+      "content": "Trận offline: sửa lỗi kẹt nút ở màn hình sau trận.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1801617199438728"
+    },
+    {
+      "source_id": "1801617199407363",
+      "version": "v5.0.0",
+      "title": "Koyori Update v5.0.0",
+      "release_date": "2025-06-06",
+      "is_major": 1,
+      "content": "Nhân vật mới: Hakui Koyori — \"thiên tài của hai lĩnh vực\". Lối đánh lắt léo, đổi qua lại giữa hai thế: dùng hóa học để khống chế khoảng cách, hoặc dùng gadget để áp sát.\n\nTính năng mới:\n- Hồ sơ người chơi: tùy chỉnh hình nền, banner, danh hiệu, Oshimark (mua trong shop); xem được hồ sơ đối thủ khi đấu online.\n- Reward Code: màn hình nhập mã nhận thưởng (phát ở giải đấu, sự kiện, mạng xã hội).\n- Làm lại màn chọn nhân vật: dùng con trỏ, bảng chọn collab và cosplay dễ nhìn hơn.\n- Nhạc mới: Expired Mayo (Koyori), Bejeweled Cavern's Glow và Ground Zero (MOOM: Last Promise).\n- Shop của Kiara thêm cosplay, sticker online, banner, danh hiệu.\n- Training: chế độ \"Random Playback\" (đối thủ chọn ngẫu nhiên các đoạn ghi sẵn) và tự động tech ném.\n\nSửa lỗi đáng chú ý:\n- Nhập lệnh: lỗi kẹt game khi dùng nhiều tay cầm / đổi phím; một lần bấm bị tính hai lần ở vài menu.\n- Training: đặt số thanh STAR meter giờ hồi về đúng mức sau một lúc (trước đó thành năng lượng vô hạn).\n- Archive: replay của bản cũ không xem được do đây là bản lớn.\n- Virtual Frontier: bỏ nhiều tình huống kẹt game với trùm cuối, sửa lỗi thua khi thắng ở 1 HP...\n- Đấu: thêm bộ đệm nhập lệnh đầu hiệp cho offline giống online; chỉnh vật lý góc sân để chặn các setup cướp góc; sửa lỗi nhảy đệm ra trễ 1 frame; sửa lỗi mọi chiêu armor có armor vô hạn (giờ đúng số hit thiết kế); reset thống kê thắng/thua do lỗi ghi sai.\n\nThay đổi hệ thống:\n- Vị trí bắt đầu hiệp cách xa hơn; không gọi collab được khi đang command grab.\n- Bộ đệm blockstun 3 → 4 frame; universal overhead proration 0.85 → 0.7.\n- STAR meter: air normal chạm đối thủ 25 → 28; special không còn cho năng lượng khi tung, nhưng chạm đối thủ được gấp đôi; hầu hết đạn chỉ được một nửa.\n- Ném: command grab cùng frame thì cả hai trượt; command grab thắng ném thường; grab super thắng cả hai.\n\nNhân vật (tóm tắt):\n- Aki: 22M damage 100 → 120; các chiêu đã buff tách hit có hitstop, 236H/214H buff tăng attack level nhưng giảm damage mỗi hit; 22S ngắn hơn, buff 3 đạn kế tiếp, bỏ miễn nhiễm đạn; 236S 205 → 250; backdash recovery +6.\n- Ayame: 214L né đòn thấp, hitstun +1; 214H miễn nhiễm đạn sớm hơn (8 → 6); 22S giảm blockstun.\n- Botan: chiêu mới j.236X (hitgrab trên không, knockdown); 2H, j.2H nới hurtbox; j.S attack level 4 → 6; 4HHH bỏ chip; 236L/M chip 20% → 10%; 22S armor 3 hit, recovery +5; backdash ngắn hơn.\n- Coco: cháy (burn) kéo dài gấp 4; 5L/2L đẩy xa hơn; sửa armor vô hạn của 5M, 236M; 214L/214M/22H giảm damage cháy; 236H 160 → 100; 22S superchat 5 → 4; backdash recovery +4.\n- Fubuki: gộp bộ đếm \"pity\" SSR còn 3 nhóm (236X, 22X, 214X), ngưỡng 10 → 7 và có hiệu ứng màu báo trước; nhiều chiêu tăng recovery; SSR 236L/M hất tung + knockdown, tăng damage nhiều SSR; 22S bỏ giới hạn thời gian của burger; backdash recovery +4.\n- Ina: chiêu mới 22S (EX gọi 2 Takodachi tồn tại lâu); 214S tách riêng; giảm đẩy lùi 5H, [6]L, [6]M; [6]H tách hit, attack level 6 → 3; 3M proration 0.85 → 0.7.\n- Korone: đi bộ/dash nhanh hơn; 22H startup 10 → 6; 214L thêm hitstun hit cuối; 22S ngắn hơn; backdash recovery +4.\n- Ollie: chiêu mới 22\\ (bật nhảy có thể hành động trên không); tăng STAR meter 5M/2M/j.M; 236M/H không hất tung nữa mà gây hitstun dài trên đất; sửa armor vô hạn 214M/214H; 3H startup 13 → 11.\n- Pekora: 2M startup 11 → 7; 2M/2H/6H đánh trúng TNT/cối được cancel như trúng đối thủ; TNT đỏ 120 → 180 frame; 214H bắn 3 phát, không bị phản lại.\n- Sora: máu 1000 → 975; 236M recovery +3; 214H và 236H biến mất khi Sora bị đánh; 236H bay tới tận góc.\n- Suisei: bỏ né đòn thấp ở frame 1 của universal overhead; 236L attack level 3 → 5; sửa armor vô hạn 236H; 2M damage 60 → 45; 22L startup 5 → 8; 22M miễn nhiễm đầu frame 5~13; 236S trượt thêm 10 frame recovery.\n\nCollab (tóm tắt): Amelia, Kiara, Marine bỏ đóng băng màn hình khi call-in (startup dài hơn); Kanata call-in damage 250 → 350, không còn combo/OTG sau ném; Fauna off-collab máu xám không hồi sinh được nữa, kéo dài hơn; Miko, Mio off-collab gọi được trên không; Marine off-collab bỏ damage; Roboco laser call-in tăng blockstun, off-collab có chip 10%; Subaru call-in thêm hitbox dọc, knockdown khi trúng xa; nhiều collab đổi vị trí xuất hiện ở góc cho dễ nhìn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1801617199407363"
+    },
+    {
+      "source_id": "1794830911043160",
+      "version": "v4.3.31",
+      "title": "Patch v4.3.31",
+      "release_date": "2025-03-25",
+      "is_major": 0,
+      "content": "Online: ghi log thêm để điều tra desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794830911043160"
+    },
+    {
+      "source_id": "1794830910985034",
+      "version": "v4.3.30",
+      "title": "Hotfix v4.3.30",
+      "release_date": "2025-03-24",
+      "is_major": 0,
+      "content": "Gameplay: phản lại một viên đạn đã bị phản sẽ phá hủy nó, khắc phục nhiều lỗi desync và giật lag liên quan đến chiêu phản đạn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794830910985034"
+    },
+    {
+      "source_id": "1794830910922647",
+      "version": "v4.3.29",
+      "title": "Hotfix v4.3.29",
+      "release_date": "2025-03-22",
+      "is_major": 0,
+      "content": "Online: tăng thời gian chờ trước khi ngắt kết nối khi mạng chập chờn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794830910922647"
+    },
+    {
+      "source_id": "1794102528306720",
+      "version": "v4.3.28",
+      "title": "Hotfix v4.3.28",
+      "release_date": "2025-03-20",
+      "is_major": 0,
+      "content": "Gameplay: sửa lỗi phát âm thanh hạ gục của người thắng khi kết thúc hiệp.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794102528306720"
+    },
+    {
+      "source_id": "1794102528247413",
+      "version": "v4.3.27",
+      "title": "Hotfix v4.3.27",
+      "release_date": "2025-03-18",
+      "is_major": 0,
+      "content": "Online: sửa lỗi rollback lúc kết thúc hiệp.\nÂm thanh: sửa lỗi mất âm thanh của một số nhân vật.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794102528247413"
+    },
+    {
+      "source_id": "1794102528241824",
+      "version": "v4.3.26",
+      "title": "Patch v4.3.26",
+      "release_date": "2025-03-18",
+      "is_major": 0,
+      "content": "Cập nhật banner tin tức với sự kiện và thông tin mới.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1794102528241824"
+    },
+    {
+      "source_id": "1791580426065053",
+      "version": "v4.3.25",
+      "title": "Hotfix v4.3.25",
+      "release_date": "2025-02-16",
+      "is_major": 0,
+      "content": "Online: sửa lỗi máy chủ phòng (host) bị chậm, gây desync cho người xem.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1791580426065053"
+    },
+    {
+      "source_id": "1790848102601556",
+      "version": "v4.3.24",
+      "title": "Patch v4.3.24",
+      "release_date": "2025-02-06",
+      "is_major": 0,
+      "content": "Menu: cập nhật banner tin tức.\nOnline: sửa lỗi người xem bị chậm.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1790848102601556"
+    },
+    {
+      "source_id": "1789580505457005",
+      "version": "v4.3.23",
+      "title": "Patch v4.3.23",
+      "release_date": "2025-01-28",
+      "is_major": 0,
+      "content": "Gameplay: sửa lỗi giữ lùi rồi chuyển sang chéo lùi-xuống lại thành backdash.\nOnline: người xem luôn được đồng bộ với trận đấu.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789580505457005"
+    },
+    {
+      "source_id": "1788311419097265",
+      "version": "v4.3.22",
+      "title": "Patch v4.3.22",
+      "release_date": "2025-01-12",
+      "is_major": 0,
+      "content": "Gameplay:\n- Mio: sửa lỗi lá bài tarot của off-collab gây \"sát thương cháy\" khi Coco dùng.\n- Botan: sửa lỗi superchat cancel một số follow-up 22L~H khiến không superchat cancel được follow-up tương ứng của 22M và ngược lại.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311419097265"
+    },
+    {
+      "source_id": "1788311419058915",
+      "version": "v4.3.21",
+      "title": "Patch v4.3.21",
+      "release_date": "2025-01-10",
+      "is_major": 0,
+      "content": "Banner tin tức: thêm tiếng Nhật.\nOnline: sửa lỗi input delay cao bất thường.\nHiệu năng: sửa lỗi tụt FPS sau trận online.\nTraining: sửa lỗi AI kẹt ở tư thế ngồi dù đã đặt đứng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311419058915"
+    },
+    {
+      "source_id": "1788311418968301",
+      "version": "v4.3.20",
+      "title": "Patch v4.3.20: World VS!",
+      "release_date": "2025-01-08",
+      "is_major": 0,
+      "content": "Thêm bảng tin trong game để cập nhật sự kiện Idol Showdown, kèm link đăng ký giải online World VS.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1788311418968301"
+    },
+    {
+      "source_id": "1787858252846144",
+      "version": "v4.3.19",
+      "title": "Patch v4.3.19",
+      "release_date": "2025-01-06",
+      "is_major": 0,
+      "content": "Virtual Frontier: sửa lỗi không bắt đầu được trận.\nGameplay: chỉnh thanh burst dễ nhìn hơn khi gần đầy.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1787858252846144"
+    },
+    {
+      "source_id": "1787858252823700",
+      "version": "v4.3.18",
+      "title": "Patch v4.3.18",
+      "release_date": "2025-01-05",
+      "is_major": 0,
+      "content": "Hiệu năng: sửa lỗi giật lag khi đánh nhiều trận liên tiếp.\nKhác: sửa lỗi lệch nhạc khi đấu online; sửa chân dung nhân vật lúc tung Ultimate bị lệch tâm ở một số độ phân giải.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1787858252823700"
+    },
+    {
+      "source_id": "1787858252790956",
+      "version": "v4.3.17",
+      "title": "Hotfix v4.3.17",
+      "release_date": "2025-01-04",
+      "is_major": 0,
+      "content": "Offline: sửa lỗi không rematch được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1787858252790956"
+    },
+    {
+      "source_id": "1787858252784666",
+      "version": "v4.3.16",
+      "title": "Patch v4.1.16",
+      "release_date": "2025-01-04",
+      "is_major": 0,
+      "content": "(Tiêu đề trên Steam ghi v4.1.16, theo thứ tự thực tế là bản v4.3.16.)\nGiao diện / Gameplay: chỉnh kích thước màn VS; chỉnh đoạn giới thiệu sàn đấu; đồng bộ sự kiện của sàn Holo Office và nhạc do chủ phòng chọn; sửa lỗi mất đồng hồ / số hiệp; cải thiện hiệu năng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1787858252784666"
+    },
+    {
+      "source_id": "1786573930897693",
+      "version": "v4.3.15",
+      "title": "Patch v4.3.15",
+      "release_date": "2024-12-28",
+      "is_major": 0,
+      "content": "Gameplay:\n- Sửa lỗi Ina, Coco, Ollie đôi khi đỡ được trong lúc bắt đầu nhảy (jump startup).\n- Sửa lỗi Ollie đôi khi không đỡ được trên không sau khi đã hết jump startup.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930897693"
+    },
+    {
+      "source_id": "1786573930867993",
+      "version": "v4.3.14",
+      "title": "Patch v4.3.14",
+      "release_date": "2024-12-27",
+      "is_major": 0,
+      "content": "Training: sửa lỗi P2 bị khóa nút sau khi P1 chọn nhân vật.\nGameplay: sửa hiệu ứng làm tối màn hình khi tung super; tối ưu hậu kỳ hình ảnh của sàn Eternity Bright; tiếp tục chỉnh để nhân vật có thể bị đánh trong lúc bắt đầu nhảy.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930867993"
+    },
+    {
+      "source_id": "1786573930839004",
+      "version": "v4.3.13",
+      "title": "Patch v4.3.13",
+      "release_date": "2024-12-26",
+      "is_major": 0,
+      "content": "Aki: đổi lại proration của 5L/2L — mở combo bằng 2L giống các đòn light đánh mid khác, mở bằng 5L giống các đòn light đánh thấp khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930839004"
+    },
+    {
+      "source_id": "1786573930838128",
+      "version": "v4.3.12",
+      "title": "Patch v4.3.12",
+      "release_date": "2024-12-26",
+      "is_major": 0,
+      "content": "Giao diện: sửa lỗi khóa màn chọn P2 trong training.\nGameplay:\n- Tạm tắt bộ phát hiện desync vì báo nhầm làm trận kết thúc sớm (vd khi Suisei dùng command grab).\n- Nhân vật không còn đỡ được trong lúc chuẩn bị nhảy (jump squat).\n- Chuẩn hóa hành vi khi hai đòn ném va nhau.\nAki: chỉnh scaling và proration của 2L giống 2L của nhân vật khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930838128"
+    },
+    {
+      "source_id": "1786573930832460",
+      "version": "v4.3.11",
+      "title": "Patch v4.3.11",
+      "release_date": "2024-12-26",
+      "is_major": 0,
+      "content": "Gameplay:\n- Sửa lỗi sàn Kronii bị desync khi online.\n- Sửa lỗi reset sàn Kronii làm đạn vẫn còn trên sân.\n- Tối ưu texture và logic đạn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930832460"
+    },
+    {
+      "source_id": "1786573930824250",
+      "version": "v4.3.10",
+      "title": "Patch v4.3.10",
+      "release_date": "2024-12-25",
+      "is_major": 0,
+      "content": "Gameplay:\n- Nhiều điều chỉnh để phá ném (grab break) ổn định hơn.\n- Aki: sửa lỗi 5L có proration cao hơn; giờ giống 5L của nhân vật khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930824250"
+    },
+    {
+      "source_id": "1786573930804368",
+      "version": "v4.3.9",
+      "title": "Patch v4.3.9",
+      "release_date": "2024-12-25",
+      "is_major": 0,
+      "content": "Gameplay: sửa lỗi khi nhân vật ở góc phá được ném, đối thủ bị đẩy lùi ngắn hơn bình thường.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930804368"
+    },
+    {
+      "source_id": "1786573930796198",
+      "version": "v4.3.8",
+      "title": "Patch v4.3.8",
+      "release_date": "2024-12-24",
+      "is_major": 0,
+      "content": "Training: sửa lỗi đòn light không cancel được sang chiêu khác.\nVirtual Frontier: sửa lỗi gây hỏng nhiều trận đấu.\nGameplay:\n- Korone: lại bỏ khả năng dash cancel 6M(2); 6M(2) giờ chỉ cancel được sang 3H và special, không sang đòn heavy.\n- Va chạm hai đòn ném giờ xử lý giống phá ném thông thường.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930796198"
+    },
+    {
+      "source_id": "1786573930793072",
+      "version": "v4.3.7",
+      "title": "Patch v4.3.7",
+      "release_date": "2024-12-24",
+      "is_major": 0,
+      "content": "Tối ưu: khóa FPS ít ảnh hưởng hiệu năng hơn; tối ưu asset và material.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930793072"
+    },
+    {
+      "source_id": "1786573930753719",
+      "version": "v4.3.6",
+      "title": "Hotfix v4.3.6",
+      "release_date": "2024-12-23",
+      "is_major": 0,
+      "content": "Gameplay: sửa lỗi 6M(2) của Korone dash cancel được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930753719"
+    },
+    {
+      "source_id": "1786573930742176",
+      "version": "v4.3.5",
+      "title": "Hotfix v4.3.5",
+      "release_date": "2024-12-23",
+      "is_major": 0,
+      "content": "Gameplay:\n- Sửa lỗi phá ném ở góc đôi khi không đẩy người ném ra.\n- Sửa lỗi 6M(2) của Korone chỉ cancel được sang 3H.\nCài đặt: đổi tên \"Performance Mode\" trở lại thành \"POLtato Mode\".\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930742176"
+    },
+    {
+      "source_id": "1786573930739993",
+      "version": "v4.3.4",
+      "title": "Hotfix v4.3.4",
+      "release_date": "2024-12-23",
+      "is_major": 0,
+      "content": "Gameplay: sửa lỗi phá ném; bộ đếm combo hoạt động lại như bản trước.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930739993"
+    },
+    {
+      "source_id": "1786573930737351",
+      "version": "v4.3.3",
+      "title": "Patch v4.3.3 - Grab fixes, optimization, and audio adjustments",
+      "release_date": "2024-12-23",
+      "is_major": 0,
+      "content": "Tối ưu: giảm tải texture sàn đấu, giao diện và hiệu ứng.\nÂm thanh: khi rollback không còn bị cắt tiếng hay phát trùng.\nArchive: sửa lỗi crash khi tải quá nhiều demo; sửa font chữ Nhật.\nGameplay:\n- Không hiện familiar trong đoạn giới thiệu sàn.\n- Hai đòn ném va nhau cùng frame không còn làm cả hai bị \"đóng băng\" — giờ giống phá ném, cả hai được superchat.\n- Sửa hitstop của đòn ném Ina gây phá ném không ổn định.\nTraining: sửa lỗi nhân vật trùm cứ đi lùi.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1786573930737351"
+    },
+    {
+      "source_id": "1785774543673525",
+      "version": "v4.3.2",
+      "title": "Patch v4.3.2",
+      "release_date": "2024-12-17",
+      "is_major": 0,
+      "content": "Online: sửa desync làm hỏng các trận sau; khắc phục đứng hình hoàn toàn.\nCài đặt: đổi tên \"Poltato Mode\" thành \"Performance Mode\", có thông báo khi bật/tắt, tự bật trên máy ít VRAM.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785774543673525"
+    },
+    {
+      "source_id": "1785774543641920",
+      "version": "v4.3.1",
+      "title": "Patch v4.3.1",
+      "release_date": "2024-12-16",
+      "is_major": 0,
+      "content": "Cài đặt: dời nút đổi ngôn ngữ để tránh bấm nhầm; Poltato mode giờ khởi động lại game và hạ độ phân giải để máy yếu / card onboard chơi online được.\nArchive: tùy chọn hiện hitbox hoạt động đúng; sửa độ rộng thông báo; sửa lỗi desync khi xem lại.\nTraining: sửa lỗi phát lại đoạn ghi ghi đè trạng thái đứng/ngồi/nhảy của AI.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785774543641920"
+    },
+    {
+      "source_id": "1785774543476954",
+      "version": "v4.3.0",
+      "title": "Patch v4.3.0",
+      "release_date": "2024-12-11",
+      "is_major": 0,
+      "content": "Làm lại hoàn toàn Archive (xem lại trận):\n- Sửa lỗi không lưu được replay; lưu ngay sau trận không phải chờ.\n- Tua demo mượt hơn; luôn hiện frame data của cả hai bên.\n- Có thể giành quyền điều khiển (replay takeover) ngay trong demo; input của cả hai bên tiếp tục tới khi bạn bấm nút.\n- Thêm đánh dấu đầu mỗi hiệp và lịch sử input của P1, P2.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785774543476954"
+    },
+    {
+      "source_id": "1785321795756974",
+      "version": "v4.2.17",
+      "title": "Patch v4.2.17",
+      "release_date": "2024-12-10",
+      "is_major": 0,
+      "content": "Gameplay: thêm viền sáng quanh nhân vật trong lúc chuẩn bị universal overhead để dễ nhận biết.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785321795756974"
+    },
+    {
+      "source_id": "1785321795683423",
+      "version": "v4.2.16",
+      "title": "Patch v4.1.16",
+      "release_date": "2024-12-07",
+      "is_major": 0,
+      "content": "(Tiêu đề trên Steam ghi v4.1.16, theo thứ tự thực tế là bản v4.2.16.)\nOnline: giảm đồng bộ lại frame để tránh giật mạnh; chỉnh frame delay ở một số mức ping.\nDiscord/Steam: thêm Rich Presence (hiện trạng thái trong game); tham gia trận qua Discord — mở lobby sẽ có nút tạo phòng trên Discord.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785321795683423"
+    },
+    {
+      "source_id": "1785321795658648",
+      "version": "v4.2.15",
+      "title": "Patch v4.2.15",
+      "release_date": "2024-12-07",
+      "is_major": 0,
+      "content": "Online: đồng bộ frame chính xác hơn nhờ dự đoán frame time của đối thủ tốt hơn; sửa lỗi giật lag mạnh.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1785321795658648"
+    },
+    {
+      "source_id": "1784506359227603",
+      "version": "v4.2.13",
+      "title": "Patch v4.2.13",
+      "release_date": "2024-12-05",
+      "is_major": 0,
+      "content": "Online: chỉnh logic timeout; thêm biện pháp chống đứng hình lâu.\nKhác: sửa lỗi đường dẫn thư mục khiến game không khởi động được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359227603"
+    },
+    {
+      "source_id": "1784506359181787",
+      "version": "v4.2.12",
+      "title": "Patch v4.2.12",
+      "release_date": "2024-12-03",
+      "is_major": 0,
+      "content": "Online: sửa lỗi các trận tiếp theo bị lag.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359181787"
+    },
+    {
+      "source_id": "1784506359130548",
+      "version": "v4.2.11",
+      "title": "Patch v4.2.11",
+      "release_date": "2024-12-02",
+      "is_major": 0,
+      "content": "Online: chỉnh cách tính frame advantage trong trận online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359130548"
+    },
+    {
+      "source_id": "1784506359056218",
+      "version": "v4.2.10",
+      "title": "Patch v4.2.10",
+      "release_date": "2024-11-29",
+      "is_major": 0,
+      "content": "Online: đồng bộ trận mạnh tay hơn để tránh rollback một phía.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1784506359056218"
+    },
+    {
+      "source_id": "1783872412155651",
+      "version": "v4.2.9",
+      "title": "Patch v4.2.9",
+      "release_date": "2024-11-26",
+      "is_major": 0,
+      "content": "Online: xử lý timeout kết nối; input delay tối thiểu còn 1 frame; giảm kích thước gói tin.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412155651"
+    },
+    {
+      "source_id": "1783872412086110",
+      "version": "v4.2.8",
+      "title": "Patch v4.2.8",
+      "release_date": "2024-11-24",
+      "is_major": 0,
+      "content": "Online: điều chỉnh xử lý tình trạng đứng game khi đấu online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412086110"
+    },
+    {
+      "source_id": "1783872412054194",
+      "version": "v4.2.7",
+      "title": "Patch v4.2.7",
+      "release_date": "2024-11-23",
+      "is_major": 0,
+      "content": "Online: chỉnh logic rollback để xử lý đứng hình tốt hơn.\nKhác: thêm tùy chọn khởi động \"-demomode\" cho máy arcade (ẩn nút thoát game); gỡ phần còn sót của thư viện GGPO.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412054194"
+    },
+    {
+      "source_id": "1783872412026365",
+      "version": "v4.2.6",
+      "title": "Patch v4.2.6",
+      "release_date": "2024-11-22",
+      "is_major": 0,
+      "content": "Online: chặn vòng lặp khi rollback chạm mức tối đa — giờ chỉ đứng 1 frame, đổi lại đôi khi rollback nhiều trong trường hợp xấu nhất.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412026365"
+    },
+    {
+      "source_id": "1783872412003134",
+      "version": "v4.2.5",
+      "title": "Patch v4.2.5",
+      "release_date": "2024-11-22",
+      "is_major": 0,
+      "content": "Online: sửa lỗi đứng hẳn game khi đấu online.\nKhác: logo BestoNet mới.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872412003134"
+    },
+    {
+      "source_id": "1783872411995022",
+      "version": "v4.2.4",
+      "title": "Patch v4.2.4",
+      "release_date": "2024-11-21",
+      "is_major": 0,
+      "content": "Online (người xem): chỉ dùng frame đã xác nhận để tránh desync; bỏ bộ phát hiện desync ở phía người xem; giảm độ trễ từ người chơi tới người xem.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872411995022"
+    },
+    {
+      "source_id": "1783872411960577",
+      "version": "v4.2.3",
+      "title": "Patch v4.2.3",
+      "release_date": "2024-11-20",
+      "is_major": 0,
+      "content": "Online: rút ngắn thời gian chờ kết nối; chỉnh phía người xem để tránh desync; thông báo lỗi khớp với lỗi thực tế.\nDemo: sửa demo khi delay lớn hơn 0.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783872411960577"
+    },
+    {
+      "source_id": "1783238125362241",
+      "version": "v4.2.2",
+      "title": "Patch v4.2.2",
+      "release_date": "2024-11-19",
+      "is_major": 0,
+      "content": "Online: hiệu chỉnh frame timing nhẹ tay hơn, tránh vòng lặp hiệu chỉnh qua lại giữa hai máy.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783238125362241"
+    },
+    {
+      "source_id": "1783238125317491",
+      "version": "v4.2.1",
+      "title": "Patch v4.2.1",
+      "release_date": "2024-11-17",
+      "is_major": 0,
+      "content": "Online: sửa timeout khi kết nối khoảng cách xa; hoàn tác một số tối ưu gây desync.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783238125317491"
+    },
+    {
+      "source_id": "1783238125288146",
+      "version": "v4.2.0",
+      "title": "Patch v4.2.0",
+      "release_date": "2024-11-16",
+      "is_major": 1,
+      "content": "Ra mắt BestoNet — hệ thống netcode rollback tự viết, mã nguồn mở (github.com/BestoGames/BestoNet), thay thế hoàn toàn GGPO.\n- Kết nối trước đây không chơi được giờ ít rollback và ít giật hơn nhiều.\n- Không còn crash giữa trận online.\n- Ổn định hơn khi mạng xấu (ping cao, mất gói, gói đến sai thứ tự).\n- Dự đoán rollback tốt hơn, tránh rollback thừa; cải thiện ping.\n- Tối ưu lưu/tải trạng thái khi rollback.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1783238125288146"
+    },
+    {
+      "source_id": "6146943657174004718",
+      "version": "v4.1.16",
+      "title": "Patch v4.1.16",
+      "release_date": "2024-11-03",
+      "is_major": 0,
+      "content": "Coco: sửa lỗi burst có thuộc tính hitbox hơi khác nhân vật khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6146943657174004718"
+    },
+    {
+      "source_id": "6146943657173979480",
+      "version": "v4.1.15",
+      "title": "Patch v4.1.15",
+      "release_date": "2024-11-02",
+      "is_major": 0,
+      "content": "Online: sửa lỗi dùng khóa frame kiểu cũ dù đang bật khóa frame mặc định.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6146943657173979480"
+    },
+    {
+      "source_id": "6212244583188504205",
+      "version": "v4.1.14",
+      "title": "Patch v4.1.14",
+      "release_date": "2024-10-21",
+      "is_major": 0,
+      "content": "Hệ thống: áp dụng lại bản sửa để chiêu 214 tung đúng frame bị đánh không bị tính là đỡ. Lần này không còn gây lỗi đứng dậy lại (restand) — lỗi từng cho Suisei đòn thấp không đỡ được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583188504205"
+    },
+    {
+      "source_id": "6212244583185510091",
+      "version": "v4.1.13",
+      "title": "Hotfix v4.1.13",
+      "release_date": "2024-10-20",
+      "is_major": 0,
+      "content": "Hệ thống: tạm hoàn tác bản sửa liên quan tới chiêu 214 ra cùng frame bị đánh, vì nó gây lỗi restand cho Suisei đòn thấp không đỡ được. Sẽ áp dụng lại sau khi điều tra.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583185510091"
+    },
+    {
+      "source_id": "6212244583182072483",
+      "version": "v4.1.12",
+      "title": "Patch v4.1.12",
+      "release_date": "2024-10-19",
+      "is_major": 0,
+      "content": "Hệ thống: sửa lỗi nhập chiêu 214 đúng frame bị đánh lại thành đỡ và được \"superchat gấp đôi\".\nOllie: 214H nhập đúng frame bị đánh bị ép vào thế đỡ — đã sửa.\nPekora: chỉnh hurtbox lúc chuẩn bị 2H khớp hoạt ảnh.\nSuisei: không còn dùng được 22S cancel (\"Idol Step\") khi đang dính hiệu ứng ERROR của AZKi.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583182072483"
+    },
+    {
+      "source_id": "6212244583178111993",
+      "version": "v4.1.11",
+      "title": "Patch v4.1.11",
+      "release_date": "2024-10-18",
+      "is_major": 0,
+      "content": "Suisei: bỏ cơ chế dự phòng nhập 22S khi thiếu năng lượng sẽ ra 22M. Khắc phục nhiều lỗi của 22M và bỏ một số combo chỉ dùng được với vài nhân vật.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583178111993"
+    },
+    {
+      "source_id": "6212244583174571390",
+      "version": "v4.1.10",
+      "title": "Hotfix v4.1.10",
+      "release_date": "2024-10-17",
+      "is_major": 0,
+      "content": "Sửa lỗi hiệu ứng universal overhead của đối thủ không hiện khi đấu online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583174571390"
+    },
+    {
+      "source_id": "6212244583174345185",
+      "version": "v4.1.9",
+      "title": "Patch v4.1.9",
+      "release_date": "2024-10-17",
+      "is_major": 0,
+      "content": "Hệ thống: thêm hiệu ứng cho mọi universal overhead; chỉnh hoạt ảnh overhead của Fubuki, Korone, Ina cho dễ nhận biết.\nFubuki: sửa lỗi 5L không bị counter hit.\nOllie: attack level của universal overhead giống nhân vật khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6212244583174345185"
+    },
+    {
+      "source_id": "6339469370194958916",
+      "version": "v4.1.8",
+      "title": "Patch v4.1.8",
+      "release_date": "2024-09-30",
+      "is_major": 0,
+      "content": "Online:\n- Chế độ xoay vòng cho streamer: P1 cố định, người xem lần lượt vào P2 bất kể thắng thua.\n- Sửa lỗi chủ phòng không nhận trạng thái sẵn sàng; sửa đồng hồ trận biến mất.\n- Việc đổi vai do chủ phòng xử lý, tránh hai người xem cùng vào P2.\n- Tối ưu nhận gói tin.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370194958916"
+    },
+    {
+      "source_id": "6339469370176899276",
+      "version": "v4.1.7",
+      "title": "Patch v4.1.7",
+      "release_date": "2024-09-25",
+      "is_major": 0,
+      "content": "Hệ thống: sửa lỗi cancel đòn sang burst đúng frame trúng super (thoát super bằng burst); sửa lỗi special nhập kiểu đơn giản (simple input) được nhiều năng lượng hơn nhập tay.\nKorone: sửa lỗi follow-up 6M muộn đôi khi khiến hit Rekka thứ hai không cancel được sang sweep.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370176899276"
+    },
+    {
+      "source_id": "6250522009529010998",
+      "version": "v4.1.6",
+      "title": "Patch v4.1.6",
+      "release_date": "2024-09-16",
+      "is_major": 0,
+      "content": "Hiệu năng: tối ưu tính toán vị trí hitbox và hàng đợi chiêu.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009529010998"
+    },
+    {
+      "source_id": "6250522009511143174",
+      "version": "v4.1.5",
+      "title": "Patch v4.1.5",
+      "release_date": "2024-09-12",
+      "is_major": 0,
+      "content": "Virtual Frontier: sửa lỗi không đánh trúng được Fubuzilla.\nOnline: lobby công khai có cài đặt (kick/ban) và áp dụng khóa vùng; bật tham gia qua Steam cho lobby riêng; bỏ rank tự đặt trong danh sách lobby.\nCài đặt: sửa lỗi vào menu nút bấm làm khóa thao tác cài đặt.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009511143174"
+    },
+    {
+      "source_id": "6250522009507841825",
+      "version": "v4.1.4",
+      "title": "Hotfix v4.1.4",
+      "release_date": "2024-09-11",
+      "is_major": 0,
+      "content": "Online: tạm tắt tham gia/mời qua Steam cho lobby riêng để sửa lỗi vào phòng bằng mã; sửa lỗi lobby công khai không hiện.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009507841825"
+    },
+    {
+      "source_id": "6250522009507568082",
+      "version": "v4.1.3",
+      "title": "Patch v4.1.3",
+      "release_date": "2024-09-11",
+      "is_major": 0,
+      "content": "Gameplay: tối ưu tương tác hitbox/hurtbox.\nOnline/Steam: mời và tham gia qua bạn bè Steam; tách tùy chọn tạo lobby công khai và lobby riêng.\nCoco: j.M không còn bỏ qua miễn nhiễm đầu.\nIna: sửa lỗi một hitbox của 2H tồn tại suốt chiêu.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6250522009507568082"
+    },
+    {
+      "source_id": "6242640076602771880",
+      "version": "v4.1.2",
+      "title": "Hotfix v4.1.2",
+      "release_date": "2024-09-07",
+      "is_major": 0,
+      "content": "Ina: sửa lỗi mọi hoạt ảnh đứng dùng hurtbox ngồi.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6242640076602771880"
+    },
+    {
+      "source_id": "6242640076602667428",
+      "version": "v4.1.1",
+      "title": "Hotfix v4.1.1",
+      "release_date": "2024-09-07",
+      "is_major": 0,
+      "content": "Online: sửa lỗi xoay vòng áp dụng cho lobby công khai, ELO ở lobby công khai, lần đầu chọn nhân vật làm hỏng lobby, bộ lọc tìm lobby; input delay tính ổn định hơn.\nGiao diện: sửa lỗi co giãn theo độ phân giải.\nAki: 22H bị đỡ ở vài khoảng cách lặp hoạt ảnh — giờ luôn 2 hit; 28H không bị ngắt được trong training — đã sửa.\nIna: hurtbox khi bị đánh lúc ngồi giống nhân vật khác.\nFauna: sửa lỗi crash khi nhân vật được Fauna buff dính collab / hiệu ứng khác (nhất là làm chậm thời gian của Amelia).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6242640076602667428"
+    },
+    {
+      "source_id": "6242640076598807540",
+      "version": "v4.0.18",
+      "title": "Hotfix v4.0.18",
+      "release_date": "2024-09-06",
+      "is_major": 0,
+      "content": "Giao diện: tối ưu thanh thông tin trận.\nÂm thanh: sửa âm thanh 214H của Korone và burst của Botan/Sora.\nAki: 236H/214H bản buff giờ trúng 3 hit như thiết kế (trước chỉ 1); 214H thường trúng 2 hit.\nIna: một hitbox của 4H tồn tại suốt chiêu — đã sửa (hitbox giờ ra 4 frame thay vì 2).\nSuisei: thử sửa lỗi 22M dùng sát lúc hết giờ gây trục trặc cho đối thủ đầu hiệp sau.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6242640076598807540"
+    },
+    {
+      "source_id": "6242640076595205260",
+      "version": "v4.0.17",
+      "title": "Balance Patch v4.0.17",
+      "release_date": "2024-09-05",
+      "is_major": 1,
+      "content": "Hệ thống:\n- Online: mở lại lobby công khai và tìm lobby; cải thiện frame time.\n- Giao diện: thêm chế độ \"POLtato PC\" bỏ bớt hiệu ứng cho máy yếu; nén giao diện, tối ưu vật thể sàn đấu.\n- Shop: banner và Oshimark của hololive English -Justice-.\n\nNhân vật:\n- Korone: 5H bỏ tiến lên, thu hitbox; 2M recovery -1; 3H startup -2 và né thấp sớm hơn; 214L ba hit đầu attack level 1 → 3; 214H hitstop 3 → 1, startup 23 → 19.\n- Aki: 3H bỏ né thấp; 28H đi ngắn như 28L, recovery +10; đạn 236H/214H mất khi Aki bị đánh; 2M thu hitbox, nới hurtbox; 3M recovery +5.\n- Ollie: 22M superchat 2 → 1; 214L/M superchat 3 → 6.\n- Suisei: 236L attack level 2 → 3; 2M startup -1.\n- Botan: 4H ép đứng, không còn trượt khi đối thủ dùng 22L.\n- Ina: đi nhanh hơn (11.2 → 12); thời gian tích lực chung 30 frame; 2L hitbox to hơn; 2H khóa trúng khi trúng phần dưới xúc tu; 4H, 5H nhiều chỉnh sửa hitbox/hurtbox, 5H active 2 → 3.\n\nCollab:\n- Kiara call-in startup +10; Subaru off-collab tốn 3 thanh (trước 2).\n- Kaela: sửa lỗi buff làm nhân vật quay ngược; AZKi: sửa lỗi nhân vật trúng ghim hành động được trước hit thứ hai.\n- Amelia, Moona: off-collab không phá đạn nữa; Amelia thử sửa lỗi làm chậm vĩnh viễn.\n\nKhác: không macro cancel đòn thường sang burst được nữa (sửa lỗi burst thoát hitgrab super); đóng băng màn hình khi phá ném dời ra sau lúc hai nhân vật tách nhau.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6242640076595205260"
+    },
+    {
+      "source_id": "5963413094361506204",
+      "version": "v4.0.16",
+      "title": "Hotfix v4.0.16",
+      "release_date": "2024-07-29",
+      "is_major": 0,
+      "content": "Chỉnh frame delay theo ping: dưới 30ms → 0; dưới 60ms → 1; dưới 100ms → 2; dưới 175ms → 3; dưới 225ms → 4; dưới 300ms → 5; trên 300ms → 6.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094361506204"
+    },
+    {
+      "source_id": "5963413094353347207",
+      "version": "v4.0.15",
+      "title": "Hotfix v4.0.15",
+      "release_date": "2024-07-26",
+      "is_major": 0,
+      "content": "Online: sửa lỗi người xem bị treo ở màn sau trận — chủ phòng tự kick người xem bị kẹt sau 1 phút.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094353347207"
+    },
+    {
+      "source_id": "5963413094349602119",
+      "version": "v4.0.14",
+      "title": "Hotfix v4.0.14",
+      "release_date": "2024-07-25",
+      "is_major": 0,
+      "content": "Online: gỡ tùy chọn mở thư mục log vì làm hỏng điều hướng lobby.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094349602119"
+    },
+    {
+      "source_id": "5963413094346791610",
+      "version": "v4.0.13",
+      "title": "Patch v4.0.13",
+      "release_date": "2024-07-25",
+      "is_major": 0,
+      "content": "Online: thêm lối tắt tới thư mục log; sửa banner người chơi không cập nhật khi rời / đổi vai; sửa hiển thị input delay; ping trong lobby sát với ping trong trận.\nChỉnh frame delay theo ping: dưới 50ms → 0; dưới 100ms → 1; dưới 175ms → 2; dưới 225ms → 3; dưới 300ms → 4; trên 300ms → 5.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094346791610"
+    },
+    {
+      "source_id": "5963413094343060916",
+      "version": "v4.0.12",
+      "title": "Patch v4.0.12",
+      "release_date": "2024-07-24",
+      "is_major": 0,
+      "content": "Online: sửa lỗi chọn làm người xem khóa nút ở trận offline.\nGameplay: không còn macro cancel từ special sang special dạng phím tắt (từ đòn thường vẫn được). Khắc phục lỗi chiêu bay lên bị cancel sang chiêu dưới đất (vd chuỗi 22 của Suisei) và lỗi nhận năng lượng nhiều lần khi macro cancel.\nAki: sửa lỗi dùng được 214H khi không có năng lượng.\nKhác: sửa lỗi co giãn độ phân giải.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5963413094343060916"
+    },
+    {
+      "source_id": "5969041959981814989",
+      "version": "v4.0.11",
+      "title": "Patch v4.0.11",
+      "release_date": "2024-07-23",
+      "is_major": 0,
+      "content": "Online: người xem cập nhật mỗi giây thay vì mỗi frame (nhẹ hơn nhiều); sửa màn đen khi P1 không phải chủ phòng rời sau trận; sửa delay về 0 khi chủ phòng là người xem.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5969041959981814989"
+    },
+    {
+      "source_id": "6890025005347146538",
+      "version": "v4.0.10",
+      "title": "Patch v4.0.10",
+      "release_date": "2024-06-13",
+      "is_major": 0,
+      "content": "Online: lobby công khai/riêng ổn định hơn; sửa lỗi mất ELO trong lobby riêng; sửa crash do cổng mạng còn treo khi vào lại lobby nhiều lần.\nGameplay: mọi đòn ném không còn cho superchat counter hit.\n- Aki: tia của 214L/M đôi khi vẫn bắn ra từ Icon khi Aki đang bị đánh — đã sửa.\n- Suisei: góc văng sau đòn ném thả giữa không trung (vd 236H) giờ nhất quán.\n- Kiara: call-in dùng ở góc giờ xuất hiện đúng phía sau người chơi.\nĐổi phím: sửa nhiều lỗi quyền điều khiển của P2 và con trỏ chồng lên màn đổi phím.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6890025005347146538"
+    },
+    {
+      "source_id": "5742731639325160784",
+      "version": "v4.0.9",
+      "title": "Patch v4.0.9",
+      "release_date": "2024-05-29",
+      "is_major": 0,
+      "content": "Online: hiện số frame delay; sửa rematch trong lobby Quickplay.\nTraining: chỉ báo miễn nhiễm khi bật \"Show hitboxes\" giờ khớp frame miễn nhiễm thật.\nGameplay:\n- Kiara: không còn tạo vụ nổ khi người gọi bị đánh; bỏ hitbox \"ma\" của call-in; call-in và các đòn khóa chân giờ burst thoát được.\n- Không hành động được sau khi đối thủ đã bị hạ; máu không đổi sau khi hạ; collab bị phá không còn kéo nhân vật ra ngoài màn hình; sửa lỗi không chạy được sau khi bị KO bởi đòn nảy đất ở hiệp trước.\nKhác: sửa bảng màu Suisei.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5742731639325160784"
+    },
+    {
+      "source_id": "5747233970430575549",
+      "version": "v4.0.8",
+      "title": "Patch v4.0.8",
+      "release_date": "2024-05-19",
+      "is_major": 0,
+      "content": "Hiệu năng: tùy chọn \"Frame Lock\" (mặc định bật) cho FPS ổn định, online mượt hơn; bỏ tùy chọn GGPO delay, delay tự đặt theo ping đầu trận.\nQuickplay: sửa tìm trận vô hạn, từ chối rematch, tăng ổn định; thêm khung rank đồng (1700), bạc (2000), vàng (2300), kim cương (2700).\nGiao diện: sửa chữ người xem chồng lên giao diện trận; bỏ cài đặt trận ở lobby công khai.\nArchive: nhiều sửa lỗi (nhớ số trận thắng, biến thể sàn, nickname...), mở vod trong File Explorer, thêm lịch sử 150 trận gần nhất.\nGameplay: sửa lỗi cancel chiêu tốn năng lượng sang chiêu không tốn bằng phím tắt; nhảy được đệm quá lâu sau chuỗi đòn; lợi thế đầu hiệp do input delay khác nhau.\n- Fubuki: đạn SSR có frame advantage kém hơn đạn thường — đã sửa.\n- Aki: chuỗi đạn QCB (214) giờ tuân giới hạn số đạn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5747233970430575549"
+    },
+    {
+      "source_id": "5768625435408732961",
+      "version": "v4.0.7",
+      "title": "Hotfix v4.0.7",
+      "release_date": "2024-05-13",
+      "is_major": 0,
+      "content": "Offline: thêm chế độ AI vs AI, có thể giành quyền điều khiển; đổi tên các tùy chọn offline.\nOnline: thêm khóa vùng cho Quickplay; sửa âm thanh; nhạc lobby không còn tắt khi quay lại từ màn chọn nhân vật; ảnh đại diện ở trạng thái sẵn sàng to hơn; sửa desync do sát thương lửa của Coco và vật thể sinh ngoài màn hình.\nTraining: sửa thiếu chiêu; bảng thông số to hơn.\nShop / Thành tựu: sửa hộp thoại, nhiều lỗi thành tựu, shop chồng menu.\nSàn đấu: tối ưu sàn Gang City.\nArchive: sửa màn đen khi mở vod.\nVirtual Frontier: AI của Kronii và Flayon dùng nhiều chiêu hơn.\nKhác: đổi phím được cho nút Select; tối ưu hiệu năng; sửa lỗi collab Subaru của P2 đôi khi chạy sai hướng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5768625435408732961"
+    },
+    {
+      "source_id": "5768625435396744275",
+      "version": "v4.0.6",
+      "title": "Hotfix v4.0.6",
+      "release_date": "2024-05-09",
+      "is_major": 0,
+      "content": "Sửa lỗi va chạm của đạn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5768625435396744275"
+    },
+    {
+      "source_id": "5768625435396585764",
+      "version": "v4.0.5",
+      "title": "Hotfix v4.0.5: Performance and networking",
+      "release_date": "2024-05-09",
+      "is_major": 0,
+      "content": "Gameplay: tối ưu mạnh cho máy yếu, giảm độ trễ.\nOnline: bộ lọc Quickplay tìm đủ mọi người đang xếp hàng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5768625435396585764"
+    },
+    {
+      "source_id": "5768625435395865994",
+      "version": "v4.0.4",
+      "title": "Hotfix v4.0.4",
+      "release_date": "2024-05-09",
+      "is_major": 0,
+      "content": "Archive: sửa vod hiện sai phiên bản; làm mới giao diện, điều hướng, âm thanh, thêm bản dịch; ẩn bộ lọc khi không có vod; thư mục vod chuyển sang \\Assets\\StreamingAssets\\Files\\Vods.\nGameplay:\n- Ina: super giờ phá được chiêu super armor; hurtbox khi đỡ ngồi giờ đúng là hurtbox ngồi.\n- Pekora: cối của 22H không còn bị đá ra ngoài sân.\n- Suisei: 6H không còn văng quá xa khi counter hit.\n- Iroha, Mio: call-in khóa camera để dội tường ổn định.\n- Fauna: off-collab giờ burst được.\nVirtual Frontier: sửa AI thụ động do vật phẩm (vd Daifuku); Rio xuất hiện ở world 3; trận ngẫu nhiên có thể ở sàn AquaMarine / Holo Office; sửa thời gian hồi Daifuku, Holocards; giảm hiệu ứng Ikemen Instruction Guide.\nOnline / Quickplay: xác nhận trước khi vào lobby; sửa bộ lọc lobby; lọc lobby đã từ chối / hết giờ; sửa bảng lệnh không tắt.\nKhác: sửa bản dịch, âm thanh giao diện; thanh máu khớp máu thật; không burst được super tung ra từ hành động khác.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5768625435395865994"
+    },
+    {
+      "source_id": "5768625435390477317",
+      "version": "v4.0.3",
+      "title": "Hotfix v4.0.3",
+      "release_date": "2024-05-08",
+      "is_major": 0,
+      "content": "Gameplay:\n- Ina: xúc tu của super biến mất nếu Ina bị đánh lúc chuẩn bị; 22S không còn bị kích hoạt bởi đạn không phải của Ina.\n- Pekora: backdash không còn bị tính là trạng thái counter hit.\n- Aki: không gọi collab được trong lúc dịch chuyển 28H (không gọi collab khi đang reversal); 22H giờ dừng đúng ở đối thủ đang blockstun.\n- Kaela: sửa lỗi không cộng phòng thủ.\nOnline: không còn chọn được nhân vật trùm.\nGiao diện: tối ưu, sửa thanh máu / burst, bổ sung bản dịch.\nKhác: nhập cheat Tournament Mode sẽ tạm mở khóa mọi bài nhạc.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5768625435390477317"
+    },
+    {
+      "source_id": "5766372999959839502",
+      "version": "v4.0.2",
+      "title": "Hotfix v4.0.2",
+      "release_date": "2024-05-07",
+      "is_major": 0,
+      "content": "Gameplay:\n- Ina: đạn tạo bằng phím tắt giờ tuân giới hạn số đạn.\n- Sora: sửa lỗi hình ảnh khi super trúng.\nVirtual Frontier: sửa lỗi nước Pioneer vẫn có hiệu ứng khi Snack chưa bật; sửa lỗi trận VF xong trong dưới 5 giây.\nOnline: tăng thời gian chờ khi vào lobby.\nGiao diện: tối ưu, sửa khóa điều hướng.\nSửa nhiều lỗi bản dịch.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5766372999959839502"
+    },
+    {
+      "source_id": "5766372999956773126",
+      "version": "v4.0.1",
+      "title": "Hotfix v4.0.1 - Quickplay adjustments",
+      "release_date": "2024-05-06",
+      "is_major": 0,
+      "content": "Quickplay: vào trận ổn định hơn; sửa lỗi không nhận được tin chấp nhận của đối thủ.\nLỗi đã biết: khi quay về menu chính bằng tay cầm có thể bị kẹt điều hướng — bấm A (hoặc nút tương ứng) để khắc phục.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5766372999956773126"
+    },
+    {
+      "source_id": "5766372999952951807",
+      "version": "v4.0.0",
+      "title": "Idol Showdown: Next Fes",
+      "release_date": "2024-05-05",
+      "is_major": 1,
+      "content": "Bản cập nhật lớn Idol Showdown: Next Fes — thay đổi gần như mọi mặt của game.\n\nTính năng mới:\n- Quick Play: ghép trận online theo ELO, có thể vào training trong lúc chờ.\n- Extras: cửa hàng (mua cosplay, nhạc, sticker, danh hiệu... bằng Nenecoin kiếm được khi chơi) và Thành tựu (đổi lấy Nenecoin).\n- Sàn đấu mới trong shop: Hololive Office, KINGWORLD, Beyond Time; mở khóa Eternity Bright và chọn biến thể sàn.\n- Mỗi idol thêm 4 cosplay, chỉnh lại bảng màu mặc định; sticker cho lobby online.\n- Cập nhật tutorial theo cơ chế mới.\n\nCơ chế chung mới:\n- Superchat Reversal: khi đang đỡ, giữ tiến + M + H → đòn bất tử không gây damage, đẩy đối thủ ra (tốn 2 thanh superchat).\n- Jab chain: đòn light tự nối vào chính nó, kể cả khi trượt (giới hạn tùy nhân vật).\n- Backdash bất tử ở đầu chiêu (trừ Suisei).\n- Simple input: bấm S + nút lực để ra special tương ứng (vd Korone giữ lùi + S + H = EX chainsaw).\n\nCân bằng chung:\n- Không combo tiếp được sau chiêu 1 thanh bất tử frame 1; không superchat cancel / gọi collab khi đang dùng chiêu bất tử hoặc armor frame 1; armor frame 1 mất chống ném khi đứng dậy.\n- Chiêu EX có lợi thế khi bị đỡ bị giảm mạnh; đòn OTG có giới hạn IPS là 1.\n- Chiêu hitbox tách rời có hurtbox đúng; không còn miễn nhiễm đầu frame 1 (nhanh nhất frame 3).\n- Instant block cho superchat tùy damage đòn bị đỡ; burst chậm hơn nhưng hitbox to hơn; ném tầm ngắn hơn; tech ném đẩy xa hơn, cho nhiều superchat hơn.\n- Chuẩn hóa frame data universal overhead; đỡ ở góc bị đẩy ra xa hơn; không cướp góc bằng cách nhảy vào góc; có bộ đệm cho dash; hiệu ứng tia sét báo đòn có hitstun dài.\n\nNhân vật mới: Ninomae Ina'nis — nhân vật charge tầm trung, khống chế không gian bằng xúc tu. Vầng hào quang sáng khi đã tích lực xuống, cuốn sách sáng khi đã tích lực lùi.\n\nNhân vật cũ (điểm chính):\n- Fubuki: hướng tới lối chơi neutral kiên nhẫn. Special bằng simple input không bao giờ ra SSR; Burger cho 2 SSR bảo đảm (tối đa giữ 2); SSR 214 dính tường thay vì dội tường, không đổi bên giữa màn; SSR 22L/M bỏ bất tử frame 1.\n- Korone: tập trung vào ép đòn, giảm neutral và phòng thủ. Super tách riêng: 236S ra X-potato, 214S ra uppercut nhanh có bất tử; 22S không tốn năng lượng; 5M có hurtbox dài, ít lợi thế hơn; chainsaw làm lại (recovery dài hơn, bản L mất miễn nhiễm đạn, bản H chậm hơn, chip cao hơn).\n- Suisei: giữ lối vortex ép đòn mạnh nhưng phòng thủ yếu — backdash duy nhất không bất tử nhưng nhanh nhất game. Super không cần cài trước: 236S tiến tới, 214S chống không chiến, nhưng mất bất tử; 236H thêm armor (bật trễ); 236L âm hơn khi bị đỡ; 2M chậm hơn, có hurtbox; 3M trượt lợi thế hơn.\n- Sora: giữ nguyên bản sắc setplay/zoner, chỉ giảm các công cụ quá mạnh: 6M chậm và hurtbox dài hơn; 236L thành đạn 1 hit; mìn 214L/M mất khi Sora bị đánh.\n- Ayame: bù cho việc mất reversal 22H combo được. Chuỗi Rekka L thêm follow-up M (đánh thấp) và H (overhead); Rekka H bỏ follow-up nhưng hất tung; j.S nảy đất khi trúng trên không; sweep tầm xa hơn.\n- Coco: làm lại cấu trúc combo do OTG thay đổi, thêm scaling cho damage lửa; sweep hút đối thủ lại; 214M tính là đạn; 22H gây lửa, 22G đặt đối thủ gần hơn.\n- Aki: làm lại thành zoner thực thụ. 236L/M bắn chéo xuống; 236H đạn nhiều hit thẳng; chuỗi 214 thành đạn (L/M chống không chiến, H nổ chậm); chiêu Muki chuyển sang lệnh 22; dịch chuyển dùng lệnh charge xuống → lên và lùi về sau, bản EX bất tử; 22S thêm 1 hit cho đạn thay vì đuổi mục tiêu.\n- Botan: super mới 214S (bất tử đầu chiêu, xả đạn); xe đẩy (armor frame 1) giờ yếu trước ném khi đứng dậy; 22M thêm follow-up L đánh thấp; 2M hitbox dài hơn; lựu đạn mất khi trúng.\n- Pekora: bớt áp đảo khi ép đòn và zoning. 214L lùi ít hơn; TNT 22H mất khi trúng; 214M trúng OTG gây hard knockdown; 214H bắn nhanh, mạnh hơn, đá được; 22L không đặt TNT mới khi TNT cũ đang bị đá; 22S và super không air tech được.\n- Ollie: khó mở đầu tấn công hơn. 3H/5H recovery dài hơn nhưng hitstun/blockstun tăng; 22S tia đầu gây máu hồi được; 236L trúng đất không air tech được.\n\nCollab:\n- Không còn bấm L + H để gọi off-collab (phải dùng nút collab); call-in = giữ tiến + nút collab.\n- Superchat luôn tối đa 3 thanh, giá off-collab tùy collab; bị đánh ngay sau khi gọi thì collab biến mất.\n- Collab mới: Fauna (off-collab: đẩy đối thủ, chuyển nửa damage nhận vào thành máu hồi được; call-in: 3 cây non kéo đối thủ lại) và Subaru (off-collab: cảnh sát Oozora rượt đuổi đánh mọi thứ; call-in: đập cây xúc xích khổng lồ xuống đất).\n- Cân bằng lại để không collab nào áp đảo (trước đây Ame, Miko, Roboco gần như luôn được chọn): nhiều collab đổi giá superchat, scaling về 0.85x, Marine off-collab chỉ làm chậm, Kaela +20% công / +30% thủ, Roboco và Miko call-in chậm hơn...\n\nOnline: hiện danh hiệu/sticker/banner trong lobby; reset ELO về 1500; khung viền cho ELO 3000+; phạt ELO khi thoát giữa trận; Quickplay mới (ghép theo ELO, báo ping, tìm trận từ training).\n\nVirtual Frontier: thêm trùm cuối (R-Trus, Fubuzilla & Kurokami, Kronii; Error Sora chỉ còn ở Arcade); shop của Shion (nâng / hạ / đổi vật phẩm) và Rio (cất vật phẩm cho lần chơi sau); vật phẩm chỉ số; tùy chọn độ khó (Auto-block, Auto-combo, vật phẩm khởi đầu, Milestone); thêm biểu tượng phần thưởng, thống kê sau trận, seed bản đồ.\n\nGiao diện và âm thanh: làm mới gần như toàn bộ giao diện; thêm 15 bài nhạc mới (Next Fes là nhạc chủ đề mới), gỡ 5 bài cũ.\nBản 3.0.15 cũ vẫn chơi được qua nhánh beta riêng \"IdolShowdownBeta\" trên Steam.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5766372999952951807"
+    },
+    {
+      "source_id": "5589599109273842076",
+      "version": "v3.0.15",
+      "title": "Hotfix v3.0.15 - Networking adjustments",
+      "release_date": "2024-02-10",
+      "is_major": 0,
+      "content": "Mạng:\n- Hoàn tác thay đổi thư viện GGPO cho người xem.\n- Chỉ nhận gói tin liên quan tới game.\n- Sửa lỗi tạo file văn bản rỗng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5589599109273842076"
+    },
+    {
+      "source_id": "6300039510127847922",
+      "version": "v3.0.14",
+      "title": "Hotfix v3.0.14 - Lobby and Networking fixes",
+      "release_date": "2024-01-13",
+      "is_major": 0,
+      "content": "Lobby và mạng:\n- Chỉnh GGPO để tránh crash.\n- Không còn vào lobby giữa trận được.\n- Sửa lỗi người xem không có lựa chọn nào được chọn.\n- Sửa lỗi rời phòng lúc đếm ngược làm khóa nút.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6300039510127847922"
+    },
+    {
+      "source_id": "5510783579244983683",
+      "version": "v3.0.13",
+      "title": "Hotfix v3.0.13 - Audio bug fix",
+      "release_date": "2024-01-10",
+      "is_major": 0,
+      "content": "Âm thanh: sửa lỗi đỡ đòn không có tiếng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5510783579244983683"
+    },
+    {
+      "source_id": "5410576585198138382",
+      "version": "v3.0.12",
+      "title": "Hotfix v3.0.12 - Desync trigger fix",
+      "release_date": "2024-01-09",
+      "is_major": 0,
+      "content": "Sửa lỗi bộ phát hiện desync của người xem không kích hoạt.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585198138382"
+    },
+    {
+      "source_id": "5410576585197010119",
+      "version": "v3.0.11",
+      "title": "Hotfix v3.0.11 - Spectator Desync bugfix",
+      "release_date": "2024-01-08",
+      "is_major": 0,
+      "content": "Người xem: phát hiện desync và tự rollback; sửa lỗi spam thông báo desync.\nSửa lỗi tính sai giới hạn số vod.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585197010119"
+    },
+    {
+      "source_id": "5410576585157706655",
+      "version": "v3.0.10",
+      "title": "Hotfix v3.0.10 - Archive bugfix",
+      "release_date": "2023-12-29",
+      "is_major": 0,
+      "content": "Archive:\n- Sửa lỗi không lưu được nhiều vod trong một lần chơi.\n- Sửa lỗi tạo nhiều banner khi lưu vod.\n- Sửa lỗi lưu lại vod sau khi bấm Rematch online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585157706655"
+    },
+    {
+      "source_id": "5410576585154019486",
+      "version": "v3.0.9",
+      "title": "Hotfix v3.0.9 - Feature Cleanup and Quality of Life Updates",
+      "release_date": "2023-12-28",
+      "is_major": 0,
+      "content": "Archive: tên lưu hiện tên nhân vật ở trận offline; thêm nút quay lại archive trong menu tạm dừng; không lưu vod ở Arcade / VF; vod chuyển sang thư mục /Vods; vod lưu thủ công ở màn sau trận (có tùy chọn tự lưu trong cài đặt); thêm menu xóa hàng loạt (vod hỏng, theo bộ lọc, tất cả); tải archive nhanh hơn nhiều; sửa lỗi vod chỉ lưu khoảng 3 phút.\nÂm thanh: bỏ tiếng tru của Mio ở sàn Moonlit Gates trong training; sửa nhạc tự tắt hoặc phát trùng; âm thanh nền ổn định hơn.\nNgười xem: thêm log input ở dev mode; gửi input tới người xem tin cậy hơn; kiểm tra gói tin hỏng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585154019486"
+    },
+    {
+      "source_id": "5410576585132074423",
+      "version": "v3.0.8",
+      "title": "Hotfix v3.0.8 - More Lobby Bugfixes",
+      "release_date": "2023-12-22",
+      "is_major": 0,
+      "content": "Lobby:\n- Sửa lỗi xoay vòng làm hỏng lobby.\n- Thêm timeout cho người xem.\n- Sửa màn đen của P2 khi người xem rời phòng.\n- Tải màn sau trận ổn định hơn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585132074423"
+    },
+    {
+      "source_id": "5410576585128545063",
+      "version": "v3.0.7",
+      "title": "Hotfix v3.0.7 - Lobby Bugfixes",
+      "release_date": "2023-12-21",
+      "is_major": 0,
+      "content": "Lobby:\n- Sửa lỗi lobby ngừng hoạt động khi P2 vào.\n- Lobby công khai không còn hiện người xem.\n- Sửa bản dịch trong training.\n- Sửa lỗi kẹt game khi desync lúc có người xem.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585128545063"
+    },
+    {
+      "source_id": "5410576585124693735",
+      "version": "v3.0.6",
+      "title": "Hotfix v3.0.6 - Lobby Spectator Stability patch",
+      "release_date": "2023-12-20",
+      "is_major": 0,
+      "content": "Lobby / người xem:\n- Sửa và chỉnh giao diện màn lobby; thêm biểu tượng tải.\n- Người xem kết nối kiểu delay-based, mạng của người xem không còn ảnh hưởng người chơi.\n- Phạm vi tìm lobby tính theo ping.\n- Nhiều điều chỉnh mạng nội bộ.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5410576585124693735"
+    },
+    {
+      "source_id": "5288974951219077454",
+      "version": "v3.0.5",
+      "title": "v3.0.5",
+      "release_date": "2023-11-05",
+      "is_major": 0,
+      "content": "Sửa lỗi sprite của Korone bị hỏng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5288974951219077454"
+    },
+    {
+      "source_id": "5288974951218744143",
+      "version": "v3.0.4",
+      "title": "Hotfix v3.0.4 Lobby Stability",
+      "release_date": "2023-11-05",
+      "is_major": 0,
+      "content": "Lobby: hiện số người chơi khi tìm lobby; tìm theo vùng rộng bao gồm cả vùng gần; người xem có nút quay lại lobby.\nSửa lỗi: bản dịch tìm lobby, tính năng ban, ổn định khi chủ phòng là người xem và cả P1, P2 rời đi, màn sau trận khi có người xem.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5288974951218744143"
+    },
+    {
+      "source_id": "5288974951200927187",
+      "version": "v3.0.3",
+      "title": "Hotfix v3.0.3",
+      "release_date": "2023-11-01",
+      "is_major": 0,
+      "content": "- Kaela: off-collab không cộng buff khi đang dính super hoặc ném — đã sửa.\n- Sửa lỗi dash được trước khi hiệp bắt đầu.\n- Sửa lỗi ELO không cập nhật.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5288974951200927187"
+    },
+    {
+      "source_id": "5229301621588752923",
+      "version": "v3.0.2",
+      "title": "Hotfix v3.0.2",
+      "release_date": "2023-10-30",
+      "is_major": 0,
+      "content": "Gameplay: không gọi collab được trước khi hiệp bắt đầu; sửa lỗi chiêu không có knockback can thiệp vào knockback (rõ nhất ở off-collab của Ame).\nGiao diện: sửa lỗi chọn nút ẩn trong training làm kẹt; sửa biểu tượng khóa ở màn chọn sàn.\nLobby: ổn định khi người xem vào/rời lúc đếm ngược; sửa lỗi kẹt ở màn sau trận.\nOllie: 5L không bị counter hit — đã sửa; recovery ném +1 cho giống nhân vật khác; super mất bất tử khi va chạm — đã sửa; thêm lời thoại cho super.\nAyame: 236H nhát chém thứ 4 không ra — đã sửa.\nKaela: call-in không bị phản lại; off-collab có hiệu ứng âm thanh mới.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5229301621588752923"
+    },
+    {
+      "source_id": "5229301621583963130",
+      "version": "v3.0.1",
+      "title": "Hotfix v3.0.1",
+      "release_date": "2023-10-28",
+      "is_major": 0,
+      "content": "Sửa lỗi chung: bỏ lời thoại khi Counter (phát sai điều kiện); nhạc không còn kéo sang sàn khác; dội tường không còn sớm 2 frame (rõ nhất ở combo bắn tỉa của Botan); Random không còn chọn trúng nhân vật không chơi được (ERROR Sora); bảng lệnh không bị đơ khi cuộn nhanh.\nOllie: special và super giờ gây chip damage bình thường; 22H (giữ) không còn đưa Ollie lên không; hit cuối của super không trúng nhiều lần khi gọi collab; cập nhật chân dung trong bảng lệnh.\nKorone: chỉnh vị trí lời thoại 5L.\nKaela: off-collab \"khiên\" chỉ chặn chip damage, không hồi máu khi đỡ; call-in biến mất khi người gọi bị đánh; thêm lời thoại khi chọn.\nMio: off-collab thêm lá bài \"Defense Down\" (nhận thêm 20% damage khi dính).\nLưu ý: bản này làm mọi vod cũ không xem được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5229301621583963130"
+    },
+    {
+      "source_id": "5229301621581226079",
+      "version": "v3.0.0",
+      "title": "Ollie Update v3.0.0",
+      "release_date": "2023-10-27",
+      "is_major": 1,
+      "content": "Bản cập nhật nhân vật — không phải bản cân bằng, các nhân vật cũ gần như giữ nguyên.\n\nNhân vật mới: Kureiji Ollie (hololive Indonesia gen 2) — tốc độ rất cao, máu thấp, nhiều cơ hội mixup.\nCollab mới: Kaela Kovalskia (hololive Indonesia gen 3)\n- Off-collab \"Lvl.69 Smithing Grindset\": lần lượt cho đồng đội 3 buff — Khiên (không nhận chip damage), Kiếm (+10% công), Giáp (+10% thủ).\n- Call-in \"Get Some Help!\": cú búa hất văng đối thủ, gần góc thì dính tường.\n\nTính năng mới:\n- Archive: lưu replay mọi trận local và online; đánh dấu, xem lại, xóa; lọc, sắp xếp; tua từng frame, tạm dừng; bật hitbox, ẩn/hiện HUD; giành quyền điều khiển một bên để tập lại tình huống.\n- Lobby: giảm ảnh hưởng của người xem; tự do đổi giữa người chơi và người xem; chủ phòng đặt xoay vòng thắng ở lại, thua ra.\n- Màn chọn sàn hỗ trợ hơn 6 sàn; chỉnh sửa Moonlit Gates, Main Stage, Gang City.\n- AI làm lại: dễ thì dễ hơn, khó thì khó hơn; Ollie xuất hiện ở VF và Arcade; AI học cách đỡ mixup bạn hay dùng; độ khó Arcade tăng dần; Classic Arcade dễ hơn.\n- Training: thêm chú thích màu và thông tin startup/active/recovery cho thanh frame data; AI chỉ đỡ thấp / mid / cao.\n\nThay đổi khác: vào trạng thái IPS trên không không còn bị ép restand; hỗ trợ lệnh \"Tiger Knee\"; biểu tượng P1/P2 trên collab; quay mặt sớm hơn khi đối thủ nhảy qua đầu; thêm lời thoại khi Counter; cải thiện mạng.\n\nSửa lỗi nhân vật: Aki (đuôi tóc hiện trước nhân vật ở intro); Botan (hurtbox đỡ ngồi to hơn hurtbox ngồi, super không tắt khi thắng hiệp); Coco (hoạt ảnh backdash); Korone (lời thoại 6MM; đòn trượt Fubuki khi Korone dùng Yubi); Fubuki (đòn trượt khi Fubuki dùng 5H); Suisei (hurtbox khi bị tung không đều, đối thủ chớp trước khi bị quan tài tetris che); Miko (off-collab nói mãi sau khi rời sân).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5229301621581226079"
+    },
+    {
+      "source_id": "5219165352629732450",
+      "version": "v2.2.2",
+      "title": "v2.2.2 Fixed Collab In-Between Rounds Issue",
+      "release_date": "2023-09-23",
+      "is_major": 0,
+      "content": "Sửa lỗi gọi được collab trong lúc đếm ngược giữa các hiệp.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5219165352629732450"
+    },
+    {
+      "source_id": "5480373588795446915",
+      "version": "v2.2.1",
+      "title": "Hotfix v2.2.1 Bugfixes",
+      "release_date": "2023-09-18",
+      "is_major": 0,
+      "content": "Sửa lỗi:\n- Coco gây lửa được qua đạn đã bị phản bằng collab Kiara.\n- AZKi sinh nhiều ghim nếu người gọi bị đánh đúng lúc ghim trúng đối thủ.\n- Giữ hướng trong lúc đếm ngược đầu hiệp giờ nhân vật đi đúng hướng khi bắt đầu (phải giữ trong lúc đếm ngược, không phải ở menu).\n- Chọn collab cho P1 trong Training / VS AI tự chọn luôn nhân vật P2.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5480373588795446915"
+    },
+    {
+      "source_id": "5159491482921887876",
+      "version": "v2.2.0",
+      "title": "Patch v2.2.0 - Input Rebinding Update",
+      "release_date": "2023-09-11",
+      "is_major": 0,
+      "content": "Tính năng mới: đổi phím ngay ở màn chọn nhân vật; màn đổi phím gọn hơn.\nSửa lỗi:\n- Aki: sau j.S thấp, đòn ném combo tiếp được do đối thủ vẫn đứng.\n- Trạng thái IPS không tắt nếu đánh ngay khi thoát IPS.\n- Coco: 22H đôi khi làm đối thủ đứng lại — giờ luôn knockdown.\n- Burst kéo đối thủ về phía mình.\n- Call-in không biến mất khi người gọi bị knockdown / ném thẳng (không ảnh hưởng call-in vốn không mất khi trúng đòn, vd Kanata).\n- Off-collab của Kanata, Moona, Mio, Ame giảm damage ngẫu nhiên trong combo.\n- Training hiện \"KD\" thay vì số 5 chữ số ở frame advantage khi knockdown.\n- Cải thiện độ ổn định mạng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5159491482921887876"
+    },
+    {
+      "source_id": "5141475722333509980",
+      "version": "v2.1.1",
+      "title": "Hotfix v2.1.1",
+      "release_date": "2023-08-26",
+      "is_major": 0,
+      "content": "Sửa lỗi burst kéo đối thủ vào trong; burst giờ đẩy theo hướng người dùng đang nhìn.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5141475722333509980"
+    },
+    {
+      "source_id": "5141475722332670702",
+      "version": "v2.1.0",
+      "title": "Hotfix v2.1.0",
+      "release_date": "2023-08-26",
+      "is_major": 0,
+      "content": "Điều chỉnh gameplay:\n- Sau khi burst không dùng được call-in của collab.\n- Call-in dẫn thẳng tới knockdown (AZKi, Moona, Kanata, Risu) có scaling combo cao hơn nhiều, để nhân vật có OTG không được lợi quá mức.\nSửa lỗi: tốc độ rơi thay đổi sau khi trúng đòn; counter hit kích hoạt IPS sớm; cải thiện mạng.\nNhân vật / collab:\n- Fubuki: SSR của 214L không miễn nhiễm đạn như bản thường — đã sửa.\n- Pekora: mọi TNT giờ áp dụng scaling như special; âm thanh 22L khớp thời lượng.\n- Moona: call-in xuất hiện gần người gọi hơn và biến mất khi người gọi bị đánh.\n- Kiara: call-in không còn xuất hiện lơ lửng.\nGiao diện: chỉnh âm thanh; nút collab ngẫu nhiên không còn lộ lựa chọn qua lời thoại; sửa hoạt ảnh điều hướng collab của P2.\nSàn đấu: sửa sàn Aquamarine bị tối đen.\nÂm thanh: sửa tiếng \"ống sắt\" khi đỡ ngồi.\nVirtual Frontier: bỏ đòn \"Flashbang\" của trùm ERROR Sora.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5141475722332670702"
+    },
+    {
+      "source_id": "5141475722321812252",
+      "version": "v2.0.9",
+      "title": "Hotfix v2.0.9",
+      "release_date": "2023-08-23",
+      "is_major": 0,
+      "content": "Sửa lỗi (xuất hiện từ v2.0.7) burst đôi khi kéo đối thủ vào trong.\nMoona: call-in xuất hiện gần người chơi hơn, dễ thấy hơn khi dùng ở góc.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5141475722321812252"
+    },
+    {
+      "source_id": "5127964289189865570",
+      "version": "v2.0.8",
+      "title": "Patch 2.0.8 Hotfix",
+      "release_date": "2023-08-22",
+      "is_major": 0,
+      "content": "Nhân vật: sửa lỗi tốc độ chạy của Sora thấp hơn thiết kế.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5127964289189865570"
+    },
+    {
+      "source_id": "5127964289189612278",
+      "version": "v2.0.7",
+      "title": "Hotfix v2.0.7",
+      "release_date": "2023-08-22",
+      "is_major": 0,
+      "content": "Sửa lỗi:\n- Cải thiện độ ổn định mạng.\n- Đỡ đòn nảy đất (Pekora 236M) không còn ảnh hưởng cú dash tiếp theo.\n- Pekora: TNT của j.S không nổ khi Pekora bị đánh; thời điểm OTG giống nhân vật khác; universal overhead văng xa hơn cho giống nhân vật khác.\n- Sora: 22L luôn lên cùng một độ cao.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5127964289189612278"
+    },
+    {
+      "source_id": "5127964289178591059",
+      "version": "v2.0.6",
+      "title": "Hotfix v2.0.6",
+      "release_date": "2023-08-19",
+      "is_major": 0,
+      "content": "Sửa lỗi desync khi Hệ thống chống combo vô hạn (IPS) kích hoạt.\nSửa một số trận trong Virtual Frontier không tải đúng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5127964289178591059"
+    },
+    {
+      "source_id": "5127964289175496746",
+      "version": "v2.0.5",
+      "title": "Patch 2.0.5 Hotfix",
+      "release_date": "2023-08-18",
+      "is_major": 0,
+      "content": "Hệ thống: sửa lỗi chiêu phản đạn làm crash game hoặc hoạt động sai.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5127964289175496746"
+    },
+    {
+      "source_id": "5127964289175287866",
+      "version": "v2.0.4",
+      "title": "Patch 2.0.4",
+      "release_date": "2023-08-18",
+      "is_major": 0,
+      "content": "Reset toàn bộ ELO do lỗi tính toán và bị ảnh hưởng bởi lobby riêng trước đây.\nSửa lỗi: cập nhật thư viện GGPO (ít crash hơn khi có người xem); sửa desync.\nGameplay: collab có hiệu ứng kéo dài (như lực hút của Moona) làm mất hard knockdown — đã sửa; dùng armor đỡ đòn knockdown khiến combo sau bỏ qua luật cancel — đã sửa; kẹt cứng khi đạn trúng đối thủ sau khi bị collab tóm (vd call-in Moona) — đã sửa.\nPekora: TNT đỏ 22M đặt ngay trên người đối thủ giờ trúng; TNT đỏ 22L bị 2H hất lên rơi trúng đối thủ giờ có damage; TNT đỏ 22H không mất khi Pekora bị đánh (giống TNT xanh).\nSora: 22M — một số đạn bị phá thay vì bị A-chan phản — đã sửa; mìn bị Sora khác phản không kích nổ tay được nữa.\nAZKi: hit thứ hai của call-in không còn là đòn không đỡ được.\nKiara: off-collab gọi đè lên đối thủ làm trượt hit sau hoặc biến hard knockdown thành soft knockdown — đã sửa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5127964289175287866"
+    },
+    {
+      "source_id": "5839532486223694531",
+      "version": "v2.0.4",
+      "title": "Hotfix v2.0.4",
+      "release_date": "2023-08-14",
+      "is_major": 0,
+      "content": "Hoàn tác thay đổi API đồ họa khiến một số người không mở được game; sửa lỗi giới hạn số set trong lobby cho chơi quá số set.\nAyame: hồn ma 22S bị phản khi online gây desync, và áp quá nhiều scaling — đã sửa.\nPekora: TNT đỏ 22L bị 2H hất lên trúng nhiều lần — đã sửa.\nMoona: kích hoạt được IPS khi đối thủ đang bị kẹt trong call-in — đã sửa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486223694531"
+    },
+    {
+      "source_id": "5839532486220694482",
+      "version": "v2.0.3",
+      "title": "Hotfix v 2.0.3 (revert of 2.0.2)",
+      "release_date": "2023-08-13",
+      "is_major": 0,
+      "content": "Bản này khắc phục lỗi kết nối mạng của v2.0.2 và vẫn giữ đủ các thay đổi của v2.0.2.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486220694482"
+    },
+    {
+      "source_id": "5839532486220565254",
+      "version": "v2.0.1",
+      "title": "Reverted to patch 2.0.1 to investigate networking issues.",
+      "release_date": "2023-08-13",
+      "is_major": 0,
+      "content": "Tạm quay về bản 2.0.1 để điều tra lỗi mạng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486220565254"
+    },
+    {
+      "source_id": "5839532486220466623",
+      "version": "v2.0.2",
+      "title": "Hotfix 2.0.2 - Bugfixes",
+      "release_date": "2023-08-13",
+      "is_major": 0,
+      "content": "Fubuki: 5L — trả hitstun về giá trị đúng (trước đó dính giá trị debug).\nPekora: super giờ phá được armor.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486220466623"
+    },
+    {
+      "source_id": "5839532486220114826",
+      "version": "v2.0.1",
+      "title": "Patch 2.0.1 - Bugfixes after Pekora Update",
+      "release_date": "2023-08-13",
+      "is_major": 0,
+      "content": "Sửa các lỗi phát hiện sau bản Pekora Update.\nHệ thống: đổi API đồ họa để cải thiện hiệu năng GPU; cosplay trước đây chỉ mở bằng chế độ một người giờ cũng mở được bằng số trận nhiều người chơi (online lẫn local).\nOnline: sửa kẹt game khi một bên rời và bên kia rematch; thêm giới hạn số set trong lobby; ELO không cập nhật trong lobby riêng; sửa crash do off-collab Mio.\nÂm thanh: khôi phục tiếng của nhiều chiêu (Aki 214H, 6M; Korone 22M; Sora 2L, 22S, 6H; người dẫn ở màn chọn của Ayame).\nCombat: hit thứ hai của combo dùng scaling trong combo; không giữ đà dash sang cú dash khác; dash không di chuyển trước khi hoạt ảnh bắt đầu; sửa desync của IPS.\nNhân vật / collab: Aki 5L ra lại ở frame 6; Ayame 22S giảm hitstun; AZKi off-collab (ERROR) không gây hitstun/damage; Coco: damage cháy tăng thanh burst của người bị đánh, nhào lộn phải giữ nút; Marine không chặn đạn nữa; Pekora: đòn trên không có thuộc tính \"head\", TNT (trừ EX) và cối biến mất khi Pekora bị đánh, cối chỉ bắn phía trước, 236S gây chip damage.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486220114826"
+    },
+    {
+      "source_id": "5839532486216088266",
+      "version": "v2.0.0",
+      "title": "Pekora Update v2.0.0",
+      "release_date": "2023-08-11",
+      "is_major": 1,
+      "content": "Bản cập nhật tập trung vào trải nghiệm nhiều người chơi (tính năng online, công cụ luyện tập), làm lại Coco và cân bằng collab.\n\nNhân vật mới: Usada Pekora — \"CEO điên rồ của Usada Construction\", kẻ chơi khăm đặt bẫy thuốc nổ, thắng đậm hoặc thua đậm.\nCollab mới:\n- AZKi — off-collab \"ERROR\": chạm vào đối thủ thì đối thủ tạm không dùng được STAR special / Super STAR; call-in \"ZeroGuessr\": thả ghim bản đồ lên đối thủ làm choáng ngắn.\n- Moona Hoshinova — off-collab \"Gravity\": lực hút kéo đối thủ lại; call-in \"High Tide\": nhát rìu tầm xa, trúng thì chém liên hoàn trên không.\n\nTính năng mới:\n- Training: menu tạm dừng mới, thanh frame meter, hiện hitbox/hurtbox, AI có thể tung từng chiêu để tập reversal.\n- Sàn mới The AquaMarine (tàu cướp biển của Marine, đổi biến thể theo nhạc); Eternity Bright có thêm hình và đánh dấu biên sân.\n- Online: chế độ xem (spectator), lobby nhiều người, xoay vòng người chơi, xếp hạng ELO, biểu tượng loại mạng.\n- Arcade: chọn độ khó cố định, thêm Pekora, rẽ nhánh chọn đối thủ, chỉnh tính điểm.\n- Tùy chỉnh trận cho Local PvP / VS AI (số hiệp, thời gian, máu, STAR meter, superchat); hỗ trợ thêm tay cầm.\n- Nhạc mới cho AquaMarine: Fugue in R♭, Ahoy!, WAHoy!.\n\nHệ thống:\n- Chống ném sau blockstun 4 → 6 frame; cửa sổ tech ném 6 frame; chống ném sau knockdown 5 → 6 frame; ném trúng khi trừng phạt / counter hit không tech được.\n- Nhảy sau khi chạy giữ một phần đà; burst phá được mọi collab; damage đòn nhiều hit chia đều hơn; mọi đòn ném thường có frame data như nhau; hầu hết call-in có scaling 85%.\n- Thêm hiệu ứng khi đánh trúng super armor, Kon'ter của Fubuki; đổi màu thông báo (Reversal, Invulnerable, Counter, Punish).\n- Sửa nhiều lỗi: hitstun/blockstun thiếu 1 frame (frame advantage giờ khớp training), bộ đếm combo tính sai, collab trúng nhiều lần trong super freeze, option select khi đứng dậy, đẩy lùi ở góc sai...\n\nCoco (làm lại, nhấn mạnh vai grappler):\n- Cơ chế mới \"Burn\": đòn lửa tích sát thương cháy, chuyển thành sát thương thật khi trúng command grab \"Dragon Drop\".\n- j.H mới để áp sát; j.2H (Hip Drop) giữ frame data j.H cũ; 236L chỉ ném khi giữ L; 236H chuyển sang grab \"meme\"; 214L/M gần như chiêu mới; 214H thành đạn lửa nhiều hit nhanh để chống zoning; 22H damage 155 → 180.\n\nNhân vật khác chủ yếu sửa lỗi và đồng bộ: recovery ném của nhiều nhân vật lên 21 frame; Aki 2H miễn nhiễm đầu; Botan 236H miễn nhiễm đầu, không đỡ trên không được; Suisei 3M hitstun 13 → 14 (nối lại 236L), super thiếu năng lượng ra command grab; Fubuki j.H hit muộn là overhead, SSR 214L thành chiêu riêng; Korone ném active 4 → 2, j.H startup 10 → 15; Sora sóng xung kích 22S đánh thấp.\n\nCollab: Roboco không gọi call-in khi tên lửa còn; Amelia call-in scaling 0.75x, làm chậm còn ~6 giây; Iroha call-in dội tường, off-collab làm lại; Risu call-in damage 150 → 260, off-collab còn 2 thanh.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5839532486216088266"
+    },
+    {
+      "source_id": "5124582150125459948",
+      "version": "v1.3.11",
+      "title": "v1.3.11 - Hotfix - Rematch softlock bug",
+      "release_date": "2023-06-28",
+      "is_major": 0,
+      "content": "Sửa lỗi đôi khi bị kẹt game khi rematch với đối thủ online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5124582150125459948"
+    },
+    {
+      "source_id": "5896948309841536232",
+      "version": "v1.3.10",
+      "title": "Hotfix v1.3.10",
+      "release_date": "2023-06-16",
+      "is_major": 0,
+      "content": "Sửa lỗi hoạt ảnh hitgrab kích hoạt lên đối thủ có super armor mà không tóm được. Từ giờ mọi super đều phá được armor; hitgrab không phải super trúng armor sẽ tính như bị đỡ.\nKorone: cancel đòn light sang 6M không còn lách được luật cancel.\nBotan: super bị collab ngắt lúc chuẩn bị thì đoạn trực thăng sau đó không còn là đòn không đỡ được.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5896948309841536232"
+    },
+    {
+      "source_id": "5896948309839463606",
+      "version": "v1.3.9",
+      "title": "Hotfix v1.3.9",
+      "release_date": "2023-06-15",
+      "is_major": 0,
+      "content": "Sửa lỗi đánh trúng đối thủ đang có armor cho phép hủy hoạt ảnh knockdown của mình.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5896948309839463606"
+    },
+    {
+      "source_id": "5896948309838065505",
+      "version": "v1.3.7",
+      "title": "V1.3.7 Beta Branch now on Standard Branch",
+      "release_date": "2023-06-15",
+      "is_major": 1,
+      "content": "Các thay đổi của nhánh Beta (1.3.0 → 1.3.7) chính thức lên bản thường. Mục tiêu: xử lý những vấn đề gây khó chịu nhất và cân bằng tài nguyên giữa các nhân vật — chủ yếu là giảm sức mạnh các chiêu / chiến thuật quá mạnh.\n\nSTAR meter:\n- Năng lượng nhận được giảm dần trong combo (×0.9 mỗi đòn, tối thiểu 0.2).\n- Nhận nhiều hơn khi bị đánh / khi đỡ.\n- Sau khi dùng STAR special, Super STAR, call-in, superchat cancel: chỉ nhận 0.3× trong một khoảng thời gian; dash không còn cho năng lượng.\n\nSuperchat:\n- Lượng superchat từ nhập lệnh khác nhau theo chiêu, trung bình 5 → 3.\n- Anti air 10 → 15; counter hit 5 → 10; trừng phạt 5 → 15; phá ném 10 → 15; ném thường trúng +5.\n- Burst trúng khi neutral +60 (2 thanh), trúng giữa combo +30 (1 thanh).\n- Idol Skill cho nhiều superchat hơn; counter hit / anti air / trừng phạt bằng đạn không tính.\n\nMáu riêng cho từng nhân vật: Aki 950, Ayame 950, Botan 1000, Coco 1100, Fubuki 1000, Korone 1050, Sora 1000, Suisei 1000.\n\nGameplay khác: instant block giảm 2 frame blockstun; burst trên không không đánh / đỡ được tới khi chạm đất; burst recovery 15 → 30; bị đánh khi dash / backdash không tính counter hit; thêm chỉ báo \"Reversal\"; reversal bất tử combo được có proration; hard knockdown 45 → 65 frame; bộ đệm nhập lệnh 3 frame khi đang blockstun / hitstun.\nSửa nhiều lỗi: không gọi collab khi đang bị ném hay trong super freeze, đòn trên không ra được dưới đất, phá ném bằng nhả nút, kẹt hitstun khi burst đòn nhiều hit, ném chống không có chống ném, camera kẹt zoom sau KO...\n\nNhân vật (tóm tắt):\n- Aki: giảm áp sát / mixup, tập trung zoning — nhiều đòn không còn jump cancel, j.M là overhead nhưng tầm ngắn hơn, đạn 236 recovery 20 → 27 và mất khi chạm đối thủ, dịch chuyển chậm hơn (9 → 14), 22L/M/H bất tử 9 → 2 frame, j.S bỏ bất tử; Idol Skill cho mọi đạn đuổi mục tiêu trong 360 frame.\n- Ayame: hurtbox khi bị tung như mọi người; 2H không đỡ trên không được và miễn nhiễm đầu; rekka cho superchat mỗi lần nhập; 214L an toàn hơn khi bị đỡ; 22H proration 50%.\n- Botan: tăng rủi ro — 5M follow-up recovery 18 → 26; j.H là overhead, 1 hit; j.2H landing 4 → 10; mỗi loại lựu đạn chỉ 1 quả trên sân; Idol Skill chậm hơn, hit cuối hard knockdown.\n- Coco: 5M ép đứng, tăng hitstun/blockstun; 236H bỏ super freeze; j.S cancel từ frame 20 (bản làm lại sẽ đến sau).\n- Fubuki: 5M đẩy xa hơn; j.H có điểm trúng yếu (60 damage); SSR 236L/M gây thêm damage (100); 236H knockdown ở hit 2; j.S bản thường giảm hitstun 60 → 15 (instant overhead bị phạt được); 22H proration 50%; Burger Fox cho 10 superchat.\n- Korone: 5M ít lợi thế hơn, dễ phản lại; 2M tầm xa hơn; sweep né thấp từ frame 4; hit đầu 6M cancel được sang heavy; j.S giảm scaling, landing 10 → 7; 22H proration 75%.\n- Sora: 5H tầm xa hơn nhiều; 2M tầm ngang xa hơn; sweep combo sang kích nổ mìn; A-chan (22M) ra chậm hơn và mất khi Sora bị đánh; chiêu mới kích nổ mìn trên không; đạn 236L/M mất khi Sora bị đánh.\n- Suisei: j.S là đòn \"head\" (trượt 2H), thêm 6 frame landing; 214L/M đạn chưa tích giảm blockstun và mất khi Suisei bị đánh.\n\nCollab: Risu (chỉ 2H đánh hạt dẻ lên, call-in đánh được OTG); Marine off-collab xuất phát xa hơn; Kiara call-in hất cao, không air tech được; Kanata call-in bỏ super freeze; Ame làm chậm không trúng OTG nữa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5896948309838065505"
+    },
+    {
+      "source_id": "5126832680918325110",
+      "version": "v1.3.8",
+      "title": "Hotfix v1.3.8 for Beta branch",
+      "release_date": "2023-06-14",
+      "is_major": 0,
+      "content": "Nhánh Beta:\n- Botan: 22S super armor bắt đầu từ frame 1; j.H landing lag trả về 7 → 4 và là overhead.\n- Korone: 6M cancel được sang 5H.\n- Aki: j.M là overhead.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5126832680918325110"
+    },
+    {
+      "source_id": "5126832680916122493",
+      "version": "v1.3.7",
+      "title": "Hotfix v1.3.7",
+      "release_date": "2023-06-14",
+      "is_major": 0,
+      "content": "- Fubuki: sửa lỗi đôi khi không superchat cancel được bản SSR.\n- Sora: sửa lỗi không kích nổ được mìn M trên không khi có cả hai mìn.\n- Không instant block được đòn không có blockstun.\n- Cải thiện mạng.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5126832680916122493"
+    },
+    {
+      "source_id": "5129083846355796868",
+      "version": "v1.3.6",
+      "title": "BETA Hotfix 1.3.6",
+      "release_date": "2023-06-13",
+      "is_major": 0,
+      "content": "Nhánh Beta:\n- Fubuki: SSR 236L/M giờ hoạt động như Oruyanke M nhưng gây 100 damage (bản thường 65); 236H chỉ ra hit đầu khi dùng ở góc — đã sửa.\n- Korone: 236H chỉ ra hit đầu khi dùng ở góc — đã sửa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5129083846355796868"
+    },
+    {
+      "source_id": "5129083846354180518",
+      "version": "v1.3.5",
+      "title": "Hotfix v1.3.5 for Beta branch",
+      "release_date": "2023-06-12",
+      "is_major": 0,
+      "content": "Nhánh Beta:\n- Sửa hiển thị nút reset trong training.\n- Fubuki: đạn 236H vẫn còn khi Fubuki bị đánh.\n- Suisei 214M, Sora 236L: sửa va chạm, đạn giờ biến mất khi người dùng bị đánh.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5129083846354180518"
+    },
+    {
+      "source_id": "5129083846352154133",
+      "version": "v1.3.4",
+      "title": "Hotfix v1.3.4: Audio Issues",
+      "release_date": "2023-06-12",
+      "is_major": 0,
+      "content": "Sửa lỗi không có âm thanh trên một số máy.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5129083846352154133"
+    },
+    {
+      "source_id": "5129083846352022219",
+      "version": "v1.3.3",
+      "title": "Beta Branch v1.3.3 update",
+      "release_date": "2023-06-12",
+      "is_major": 0,
+      "content": "Nhánh Beta:\n- Hard knockdown 45 → 65 frame; thêm bộ đệm nhập lệnh 3 frame khi đang blockstun / hitstun (dễ trừng phạt hơn).\n- Aki: 214M phần OTG chỉ gây 5 damage — đã sửa.\n- Suisei: 214L/M đạn chưa tích giảm blockstun 5, xuất hiện xa hơn, mất khi Suisei bị đánh; bản M trượt đối thủ ngồi ở gần.\n- Fubuki, Korone: đạn 236L/M/H xuất hiện xa hơn, bản L/M mất khi bị đánh. Korone: hit đầu 6M không còn cancel sang 2M / 5H (vẫn sang 2H).\n- Botan: burst giờ phá được đạn.\n- Sora: đạn 236L/M mất khi Sora bị đánh.\n- Kiara: call-in không chạy ra ngoài màn hình ở góc; Ame: làm chậm không trúng OTG.\n(Lưu ý từ Besto: j.2H của Botan không có thay đổi như ghi nhầm ở bản trước.)\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5129083846352022219"
+    },
+    {
+      "source_id": "5151601211240361277",
+      "version": "v1.3.2",
+      "title": "Hotfix 1.3.2 for Beta Branch",
+      "release_date": "2023-06-05",
+      "is_major": 0,
+      "content": "Nhánh Beta:\n- Sửa lỗi alt-tab khi bật tắt tiếng nền chỉ tắt nhạc; lời người dẫn bị lặp.\n- Aki: thiếu âm thanh dội tường và burst; đạn 236 đã buff bị phản gây crash — đã sửa.\n- Coco: không superchat cancel được sang một biến thể grab chống không — đã sửa; 22G không cho superchat — giờ cho 5.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5151601211240361277"
+    },
+    {
+      "source_id": "5151601211235877739",
+      "version": "v1.3.1",
+      "title": "Hotfix 1.3.1 for Beta Branch",
+      "release_date": "2023-06-04",
+      "is_major": 0,
+      "content": "Nhánh Beta — sửa lỗi phát hiện khi thử nghiệm:\n- Combo được vào đòn ném trên không trở lại.\n- Nhập lệnh và dùng phím tắt cho cùng scaling.\n- Sửa desync khi dùng call-in.\n- Sora: 5H trúng nhiều lần; 22H blockstun thừa — đã sửa.\n- Suisei: không superchat cancel được lúc kích hoạt super — đã sửa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5151601211235877739"
+    },
+    {
+      "source_id": "5151601211233485490",
+      "version": "v1.3.0",
+      "title": "Balance Patch 1.3.0",
+      "release_date": "2023-06-03",
+      "is_major": 1,
+      "content": "Bản cân bằng đầu tiên (phát hành trên nhánh Beta). Sau tháng đầu ra mắt, Besto xử lý các lỗi hệ thống và chiêu bị lạm dụng, chủ yếu giảm sức mạnh những công cụ quá mạnh; thay đổi hệ thống nhằm giúp nhân vật yếu.\n- STAR meter: giảm dần trong combo, nhận nhiều hơn khi bị đánh / đỡ, phạt 0.3× sau khi dùng STAR special, Super, call-in, superchat cancel; dash không cho năng lượng.\n- Superchat: cân bằng lại (anti air, counter hit, trừng phạt, phá ném tăng; nhập lệnh giảm); burst trúng cho superchat; Idol Skill cho nhiều hơn.\n- Máu riêng từng nhân vật (Aki / Ayame 950, Coco 1100, Korone 1050, còn lại 1000).\n- Instant block giảm 2 frame blockstun; burst recovery 15 → 30; thêm chỉ báo Reversal; reversal bất tử combo được có proration.\n- Nhân vật: giảm áp sát / mixup của Aki để tập trung zoning; tăng rủi ro cho Botan; chỉnh instant overhead của Fubuki; 5M của Korone dễ phản lại hơn; Sora thêm chiêu kích nổ mìn trên không; chỉnh nhẹ Ayame, Coco, Suisei.\n- Collab: Risu call-in đánh OTG, Kiara call-in không air tech được, Kanata call-in bỏ super freeze, Marine off-collab xuất phát xa hơn.\nDanh sách đầy đủ sau khi hoàn thiện xem ở bản v1.3.7 (đưa nhánh Beta lên bản thường).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5151601211233485490"
+    },
+    {
+      "source_id": "5140340943321850112",
+      "version": "v1.2.3",
+      "title": "v1.2.3 - Beta Branch changes are now on Main Branch",
+      "release_date": "2023-05-23",
+      "is_major": 0,
+      "content": "Các thay đổi của nhánh Beta (v1.2.2 Collab Update và v1.2.3) đã được đưa lên bản chính thức. Xem chi tiết ở hai bản đó.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5140340943321850112"
+    },
+    {
+      "source_id": "5140340943316023406",
+      "version": "v1.2.3",
+      "title": "Hotfix v1.2.3 - Bugfixes",
+      "release_date": "2023-05-21",
+      "is_major": 0,
+      "content": "Nhánh Beta công khai — sửa lỗi:\n- Lách luật cancel khi đánh ngay frame đầu sau khi đứng dậy.\n- Đạn trúng trong lúc dùng chiêu khác cho phép cancel chiêu đó.\n- Tạo nhiều hiệu ứng STAR special trong super freeze của đối thủ; lách luật cancel khi dùng chiêu trong super freeze.\n- Gọi collab trong lúc ném đạn làm đạn mất thuộc tính khi trúng (scaling, follow-up như Super của Fubuki).\nCách vào nhánh Beta: Steam → Idol Showdown → Properties → Betas → nhập mã \"IdolShowdownBeta\".\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5140340943316023406"
+    },
+    {
+      "source_id": "5140340943314712614",
+      "version": "v1.2.2",
+      "title": "v1.2.2 Beta Branch - Collab Update",
+      "release_date": "2023-05-21",
+      "is_major": 0,
+      "content": "Bản tập trung vào collab (phát hành trên nhánh Beta).\nTính năng: tay cầm thứ hai đổi phím được, xóa phím đã gán; tùy chọn tắt tiếng khi game không được chọn; lời thoại mới cho Aki, Fubuki; nhạc mới cho sàn Gang City và Main Stage.\nSửa lỗi: giảm dùng CPU, ổn định online; reversal ra được ở frame 1 sau knockdown; dash / backdash không kích hoạt IPS; không OTG được sau burst; bộ đệm lệnh không còn nhận giữ chéo vô hạn; làm chậm thời gian không kéo sang hiệp sau; giảm độ sáng sàn Eternity Bright khi super flash.\nNhân vật: Fubuki (Oruyanke M không phá miễn nhiễm đạn, 4H không counter burst, sửa 5H, overhead không hiện sai cờ bất tử); Suisei super chống không scaling tối thiểu 0.4×; Ayame 214H tăng juggle và blockstun.\nCollab: Risu (hạt dẻ active lâu hơn, call-in bỏ đóng băng); Roboco (tên lửa không trúng lúc bay lên, sửa lỗi tia laser); Marine off-collab tốn 3 thanh, proration 50%; Kiara call-in nổ sau vài hit để combo tiếp; Iroha (ninja ra nhiều hơn 66%, mỗi con 40 → 30 damage, call-in không đỡ trên không được, startup 33 → 21); Mio call-in bỏ super freeze giữa chiêu; Miko off-collab 500 → 300 frame.\nChế độ một người: sửa lỗi kẹt ở trận \"Comets Straddle the Night\", lỗi Pedas Manja; AI dễ ít ném / phá ném hơn; Light Armor +25% phòng thủ.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5140340943314712614"
+    },
+    {
+      "source_id": "5140340943312931735",
+      "version": "v1.1.1",
+      "title": "1.2.2 reverted to 1.1.1",
+      "release_date": "2023-05-20",
+      "is_major": 0,
+      "content": "Bản 1.2.2 phát hành hôm nay gây nhiều lỗi gameplay nên bản chính được quay về 1.1.1. Besto mở nhánh beta công khai trên Steam: từ nay hầu hết bản vá lên beta ít nhất 1 tuần trước khi lên bản chính.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5140340943312931735"
+    },
+    {
+      "source_id": "6557848386948688501",
+      "version": "v1.1.1",
+      "title": "Update Version 1.1.1",
+      "release_date": "2023-05-13",
+      "is_major": 1,
+      "content": "Tập trung sửa lỗi và thay đổi cơ chế tech (bản 1.1.0 trước đó gây lỗi nhập lệnh với vài tay cầm nên tính năng đổi phím mới bị tạm tắt).\nTính năng: gắn tag cho lobby (none / newcomer / casual / veteran / god) và lọc theo tag; tùy chọn GGPO frame delay; training hiện frame advantage (đang thử nghiệm).\nTech: tech trên không / dưới đất bằng cách giữ một nút đánh bất kỳ, vẫn chọn hướng được; sau air tech bất tử tới khi chạm đất hoặc hành động trên không. IPS trên không: bất tử tới khi tech hoặc chạm đất.\nSửa lỗi chung: đủ 250 năng lượng vẫn không dùng được EX; burst không hủy đà văng; vài combo không làm được ở sàn Idol Showdown (giờ mọi sàn như nhau); tutorial không công nhận đã làm đúng; frame data không ổn định đầu trận.\nNhân vật: Fubuki (SSR 22H không đỡ trên không được, SSR 214 miễn nhiễm đạn như bản thường, Oruyanke hitstun/blockstun quá thấp — đã sửa); Suisei 5M hitstun/blockstun không ổn định; Sora (236M blockstun cao hơn hitstun, phản hồn ma của Ayame vẫn bị nguyền); Botan (j.H gây chip, j.2H lệch sprite); Aki (j.S không cho STAR meter, 236M không tuân giới hạn đạn); Korone (6M nối 2 hit ổn định hơn, 5M gây chip); Coco (22H đánh văng quá xa).\nVirtual Frontier: màn Collections chỉ hiện xô KFP — đã sửa.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6557848386948688501"
+    },
+    {
+      "source_id": "5138087875097810861",
+      "version": "v1.0.8",
+      "title": "Hotfix Version 1.0.8",
+      "release_date": "2023-05-09",
+      "is_major": 0,
+      "content": "Sửa lỗi kẹt game khi chuyển sang Tutorial / Training; sửa cuộn chữ ở màn Credits.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875097810861"
+    },
+    {
+      "source_id": "5138087875097328340",
+      "version": "v1.0.7",
+      "title": "Hotfix Version 1.0.7",
+      "release_date": "2023-05-09",
+      "is_major": 0,
+      "content": "Gameplay: Botan — giảm blockstun đòn follow-up của 5M.\nSửa lỗi: sau khi thắng không điều khiển được nhân vật nếu bên kia chưa ghi nhận chiến thắng; cải thiện mạng.\nKhác: sửa màn đen khi khởi động do tải cài đặt lỗi; bỏ lỗi AI Houshou Marine bị Botan khai thác; cải thiện bản dịch.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875097328340"
+    },
+    {
+      "source_id": "5138087875092307670",
+      "version": "v1.0.6",
+      "title": "Hotfix Version 1.0.6",
+      "release_date": "2023-05-08",
+      "is_major": 0,
+      "content": "Thêm lời thoại mới cho Sora.\nSửa lỗi gameplay:\n- Người thắng đôi khi mất điều khiển sau KO, để bên kia thắng.\n- Command grab thắng ném thường khi hai bên ném cùng lúc.\n- Nhận nhiều superchat trong super freeze.\n- Hiệu ứng vòng combo vô hạn không khớp thời gian bất tử thật.\n- Giật lag khi dùng STAR special / Super.\n- Một số chuỗi khiến ném gây gấp đôi, gấp ba damage.\n- Sora: mìn Re:Play gây ít damage hơn thiết kế.\n- Botan: 6M vượt qua đối thủ ở góc.\nKhác: file log lỗi chiếm nhiều dung lượng; ổn định online; cập nhật tutorial.\nBesto đang xem xét lại Hệ thống chống combo vô hạn (IPS).\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875092307670"
+    },
+    {
+      "source_id": "5138087875090204582",
+      "version": "v1.0.5",
+      "title": "Hotfix Version 1.0.5",
+      "release_date": "2023-05-07",
+      "is_major": 0,
+      "content": "Bắt đầu thay lời thoại của Botan bằng các câu do chính Botan yêu cầu.\nSửa lỗi: AI không nhận ra lựu đạn của Botan là đạn; tùy chọn Instant Block trong training không giảm đẩy lùi; lỗi không mở được game trên vài máy; lỗi online.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875090204582"
+    },
+    {
+      "source_id": "5138087875089232516",
+      "version": "v1.0.4",
+      "title": "Hotfix 1.0.4",
+      "release_date": "2023-05-07",
+      "is_major": 0,
+      "content": "Thêm bài nhạc mới vào màn Collections.\nSửa lỗi: ổn định online; bản dịch; AI không tắt khi vào Tutorial sau khi chơi Arcade; Botan bị ném được khi đang knockdown.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875089232516"
+    },
+    {
+      "source_id": "5138087875087367580",
+      "version": "v1.0.3",
+      "title": "Hotfix 1.0.3",
+      "release_date": "2023-05-06",
+      "is_major": 0,
+      "content": "Giao diện: sửa lỗi màn chọn nhân vật / sàn bị tải giữa trận; nút Leave nằm sau nút lobby; Arcade hiện đúng số màn; banner bắt đầu trận vẫn hiện khi vào training; tạm tắt video xem trước sàn do gây crash trên vài máy.\nGameplay: burst phá đạn của chính mình; combo được sau burst; giữ đà nhảy sau vài đòn j.S; đòn trên không ra dưới đất — đã sửa.\nNhân vật: sửa mô tả 6H của Suisei, 214H của Sora; Botan super bị cancel giữa chừng; Korone bị ngắt sau khi super đã trúng; Sora 236L không kích nổ được mìn, 22M hitstop; Kanata call-in khi người gọi bị đánh, off-collab sóng và scaling; Ame off-collab khiến đối thủ luôn bị tính đang trong combo.\nLỗi đang xử lý: gán phím mũi tên, collab hiện trong bảng lệnh, giật lag khi dùng STAR special liên tục.\n\nBài gốc (tiếng Anh): https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5138087875087367580"
+    }
+  ]
+}

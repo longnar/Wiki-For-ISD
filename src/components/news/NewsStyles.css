@@ -501,3 +501,34 @@
   }
 }
 
+
+/* Bộ lọc "Chỉ bản cập nhật lớn" dưới tiêu đề danh sách */
+.figma-news-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  font-size: 13px;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.figma-news-filter input {
+  accent-color: #38bdf8;
+}
+
+.figma-news-filter-count {
+  margin-left: auto;
+  color: rgba(226, 232, 240, 0.55);
+}
+
+/* Link trong nội dung patch (bài gốc trên Steam, link giải đấu) */
+.figma-news-link {
+  color: #7dd3fc;
+  word-break: break-all;
+}
+
+.figma-news-link:hover {
+  color: #e0f2fe;
+}

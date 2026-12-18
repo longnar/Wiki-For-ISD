@@ -5,6 +5,7 @@ export default function SiteHeader({
   onNavigateHome,
   onNavigateSelection,
   onNavigateCollab,
+  onNavigateGlossary,
   onNavigateNews,
   onNavigateContacts,
   onOpenReport,
@@ -42,6 +43,11 @@ export default function SiteHeader({
         {onNavigateCollab && (
           <button type="button" className="nav-link" onClick={onNavigateCollab}>
             Collab
+          </button>
+        )}
+        {onNavigateGlossary && (
+          <button type="button" className="nav-link" onClick={onNavigateGlossary}>
+            Glossary
           </button>
         )}
         <a

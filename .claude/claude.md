@@ -43,7 +43,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │           ├── auth/          # login/register, JwtStrategy, JwtAuthGuard + RolesGuard, @Roles()
 │           ├── character/     # CRUD nhân vật, moves (kèm ảnh hitbox), base stats
 │           ├── glossary/      # CRUD thuật ngữ (kèm ảnh)
-│           ├── news/          # CRUD patch notes (JSON body)
+│           ├── news/          # CRUD patch notes (JSON body) + nhập JSON (news-import.service)
 │           └── security/      # IDS middleware, audit log, Discord webhook
 ├── dist-server/               # Output build NestJS (ĐƯỢC commit vào git — build lại sau mỗi lần sửa server/src)
 ├── src/                       # ★ React frontend
@@ -54,7 +54,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   ├── components/
 │   │   ├── character/         # CharacterSelectGrid, CharacterDetailView (frame data), FrameDataJsonImportModal
 │   │   ├── glossary/          # GlossaryScreen (list + search + CRUD)
-│   │   └── news/              # NewsScreen (patch notes + CRUD)
+│   │   └── news/              # NewsScreen (patch notes + CRUD), NewsJsonImportModal
 │   ├── data/                  # Dữ liệu fallback offline: characterFallbackData, glossaryData, newsData
 │   ├── utils/                 # characterAssets (map tên → ảnh), characterButtons, decodeImage
 │   └── assets/                # Ảnh branding, cards, buttons, decorative
@@ -115,6 +115,9 @@ Admin (JWT Bearer + `@Roles('admin')`):
   "📦 Nhập JSON" (admin) ở màn chọn nhân vật → `FrameDataJsonImportModal`. Giới hạn body JSON nâng lên 5MB trong `main.ts`.
 - `POST|PUT|DELETE /api/admin/glossaries[/:id]` — multipart, field `image`
 - `POST|PUT|DELETE /api/admin/news[/:id]` — JSON `{ title, content, version?, release_date?, is_major? }`, trả `{ message, patch }`
+- `POST /api/admin/news/import` — JSON `{ data: <game_news.json>, apply?, replace? }`; `apply=false` chỉ chạy thử. Bản đã có khớp theo
+  link bài gốc Steam (chứa `source_id`) trong `content`, không thì theo tiêu đề + ngày; `replace` xóa bản không có trong file.
+  Giao diện: nút "📦 Nhập JSON" (admin) ở trang News → `NewsJsonImportModal` (có nút dùng luôn dữ liệu đóng gói trong web).
 - `GET /api/admin/security/logs?limit=`, `POST /api/admin/security/test-webhook`
 
 Upload lưu ở `uploads/` với tên `<fieldname>-<timestamp>-<random><ext>`, DB lưu URL `/uploads/...`;
@@ -253,6 +256,13 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   ảnh đạn lùi tới frame có hình. Chạy lại extractor nhân vật làm mọi PNG đổi vài pixel do nén palette → chỉ commit
   ảnh thật sự khác (so pixel với bản cũ).
   Kế hoạch các bước tiếp (DB, API, admin): `docs/PLAN_COLLAB_VA_GLOSSARY.md`.
+- **News** (patch notes): dữ liệu chuẩn ở `database/data/game_news.json` (185 bản, v1.0.3 → 6.0.3), sinh bởi
+  `database/tools/extract_steam_news.js` từ Steam Web API `ISteamNews/GetNewsForApp` (appid 1742020, chỉ bài
+  Community Announcements). Không chép nguyên văn patch notes: nội dung = tóm tắt tiếng Việt trong
+  `database/data/news_summaries_vi.json` (khóa = gid bài Steam; `major`, `version`, `title` để ghi đè) + dòng
+  `Bài gốc (tiếng Anh): <link>`. Bài mới trên Steam → chạy lại script, nó báo bài chưa có tóm tắt
+  (`DUMP_MISSING=<file>` xuất nội dung gốc để viết), rồi admin nhập lại. `src/data/newsData.js` dùng file này làm
+  dữ liệu dự phòng. Trang News có lọc "Chỉ bản cập nhật lớn", link trong nội dung tự thành thẻ <a>.
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.
 

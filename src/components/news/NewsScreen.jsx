@@ -1,7 +1,17 @@
 import { useState, useEffect } from 'react';
 import { api } from '../../api/client';
 import { INITIAL_NEWS_PATCHES } from '../../data/newsData';
+import NewsJsonImportModal from './NewsJsonImportModal';
 import './NewsStyles.css';
+
+// Tách link http(s) trong nội dung thành thẻ <a> (link bài gốc trên Steam, link giải đấu...)
+function renderContent(text) {
+  return String(text || '').split(/(https?:\/\/[^\s]+)/g).map((part, i) => (
+    /^https?:\/\//.test(part)
+      ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="figma-news-link">{part}</a>
+      : part
+  ));
+}
 
 export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
   const [patches, setPatches] = useState([]);
@@ -9,6 +19,8 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
   const [activePatchId, setActivePatchId] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const [majorOnly, setMajorOnly] = useState(false);
 
   // Form state cho Admin
   const [formData, setFormData] = useState({
@@ -47,6 +59,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
   }, []);
 
   const activePatch = patches.find((p) => p.id === activePatchId) || patches[0];
+  const visiblePatches = majorOnly ? patches.filter((p) => Number(p.is_major)) : patches;
 
   const handleSelectPatch = (patch) => {
     setActivePatchId(patch.id);
@@ -76,7 +89,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
       title: 'Balance Patch v...',
       version: 'v5.x.x',
       release_date: today,
-      content: 'He thong (System)\n  - ...\n\nNhan vat (Characters)\n  - ...'
+      content: 'Hệ thống:\n- ...\n\nNhân vật:\n- ...'
     });
     setIsCreating(true);
     setIsEditing(false);
@@ -85,7 +98,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
   // Xóa bản Patch (Admin)
   const handleDeletePatch = async () => {
     if (!activePatch) return;
-    const confirmDelete = window.confirm(`Ban co chac chan muon xoa ban cap nhat "${activePatch.title}"?`);
+    const confirmDelete = window.confirm(`Bạn có chắc chắn muốn xóa bản cập nhật "${activePatch.title}"?`);
     if (!confirmDelete) return;
 
     try {
@@ -104,7 +117,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
     e.preventDefault();
 
     if (!formData.title.trim()) {
-      alert('Vui long nhap tieu de ban cap nhat.');
+      alert('Vui lòng nhập tiêu đề bản cập nhật.');
       return;
     }
 
@@ -133,7 +146,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
       } else {
         setPatches(patches.map((p) => (p.id === activePatch.id ? { ...p, ...payload } : p)));
       }
-      console.warn('Luu cuc bo do backend chua san sang:', err.message);
+      console.warn('Lưu cục bộ do backend chưa sẵn sàng:', err.message);
     }
 
     setIsEditing(false);
@@ -146,11 +159,11 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
   };
 
   return (
-    <main className="figma-news-screen" aria-label="Man hinh tin tuc cap nhat">
+    <main className="figma-news-screen" aria-label="Màn hình tin tức cập nhật">
       {/* Khung tong the (Figma Node 396:263) */}
       <section className="figma-news-container">
         {/* COT TRAI: DANH SACH BAN PATCH */}
-        <aside className="figma-news-sidebar" aria-label="Danh sach cac ban cap nhat">
+        <aside className="figma-news-sidebar" aria-label="Danh sách các bản cập nhật">
           <div className="figma-news-sidebar-header">
             <div className="figma-news-header-actions">
               {/* Nut Back quay lai trang chu */}
@@ -160,8 +173,8 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
                 onClick={() => {
                   if (onBackHome) onBackHome();
                 }}
-                aria-label="Quay lai trang chinh"
-                title="Quay lai Trang Chu"
+                aria-label="Quay lại trang chính"
+                title="Quay lại trang chủ"
               >
                 <span aria-hidden="true">&larr;</span>
                 <span>Back</span>
@@ -171,26 +184,42 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
               </h2>
             </div>
 
-            {/* Nut them moi danh cho Admin */}
+            {/* Nút thêm mới / nhập JSON dành cho Admin */}
             {isAuthenticated && (
-              <button
-                type="button"
-                className="figma-news-add-btn"
-                onClick={handleStartCreate}
-                title="Them ban cap nhat moi"
-              >
-                + Them
-              </button>
+              <div className="figma-news-header-actions">
+                <button
+                  type="button"
+                  className="figma-news-add-btn"
+                  onClick={() => setIsImportOpen(true)}
+                  title="Nhập danh sách patch notes từ file JSON"
+                >
+                  📦 Nhập JSON
+                </button>
+                <button
+                  type="button"
+                  className="figma-news-add-btn"
+                  onClick={handleStartCreate}
+                  title="Thêm bản cập nhật mới"
+                >
+                  + Thêm
+                </button>
+              </div>
             )}
           </div>
+
+          <label className="figma-news-filter">
+            <input type="checkbox" checked={majorOnly} onChange={(e) => setMajorOnly(e.target.checked)} />
+            Chỉ bản cập nhật lớn
+            <span className="figma-news-filter-count">{visiblePatches.length}/{patches.length}</span>
+          </label>
 
           <div className="figma-news-list" role="tablist">
             {isLoading && patches.length === 0 ? (
               <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8' }}>
-                Dang tai...
+                Đang tải...
               </div>
             ) : (
-              patches.map((patch) => {
+              visiblePatches.map((patch) => {
                 const isActive = activePatch?.id === patch.id;
                 const dateStr = patch.release_date
                   ? String(patch.release_date).substring(0, 10)
@@ -206,6 +235,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
                   >
                     <div className="figma-news-patch-name">
                       <span>{patch.title}</span>
+                      {Number(patch.is_major) ? <span className="figma-news-badge-major">Bản lớn</span> : null}
                     </div>
                     {dateStr && <div className="figma-news-patch-date">{dateStr}</div>}
                   </button>
@@ -215,7 +245,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
 
             {!isLoading && patches.length === 0 && (
               <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8' }}>
-                Chua co ban cap nhat nao.
+                Chưa có bản cập nhật nào.
               </div>
             )}
           </div>
@@ -229,7 +259,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
               <div className="figma-news-form-grid">
                 <div className="figma-news-field">
                   <label className="figma-news-label" htmlFor="patch-title-input">
-                    Tieu de ban cap nhat
+                    Tiêu đề bản cập nhật
                   </label>
                   <input
                     id="patch-title-input"
@@ -244,7 +274,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
 
                 <div className="figma-news-field">
                   <label className="figma-news-label" htmlFor="patch-version-input">
-                    Phien ban
+                    Phiên bản
                   </label>
                   <input
                     id="patch-version-input"
@@ -259,14 +289,14 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
 
               <div className="figma-news-field" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <label className="figma-news-label" htmlFor="patch-content-textarea">
-                  Noi dung chi tiet (Patch Notes)
+                  Nội dung chi tiết (Patch Notes)
                 </label>
                 <textarea
                   id="patch-content-textarea"
                   className="figma-news-textarea"
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder="Nhap noi dung cac muc can bang he thong, nhan vat, tro thu..."
+                  placeholder="Nhập nội dung: hệ thống, nhân vật, collab..."
                   rows={14}
                   required
                 />
@@ -274,10 +304,10 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
 
               <div className="figma-news-form-actions">
                 <button type="button" className="figma-news-btn-cancel" onClick={handleCancelForm}>
-                  Huy
+                  Hủy
                 </button>
                 <button type="submit" className="figma-news-btn-save">
-                  {isCreating ? 'Dang' : 'Luu'}
+                  {isCreating ? 'Đăng' : 'Lưu'}
                 </button>
               </div>
             </form>
@@ -289,13 +319,14 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
                   <div className="figma-news-article-title-wrap">
                     <h1 className="figma-news-article-title">{activePatch.title}</h1>
                     <div className="figma-news-article-meta">
-                      {activePatch.version && <span>Phien ban: {activePatch.version}</span>}
+                      {activePatch.version && <span>Phiên bản: {activePatch.version}</span>}
                       {activePatch.release_date && (
                         <>
                           <span>-</span>
-                          <span>Ngay phat hanh: {String(activePatch.release_date).substring(0, 10)}</span>
+                          <span>Ngày phát hành: {String(activePatch.release_date).substring(0, 10)}</span>
                         </>
                       )}
+                      {Number(activePatch.is_major) ? <span className="figma-news-badge-major">Bản cập nhật lớn</span> : null}
                     </div>
                   </div>
 
@@ -306,30 +337,36 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
                         type="button"
                         className="figma-news-btn-edit"
                         onClick={handleStartEdit}
-                        title="Chinh sua ban cap nhat"
+                        title="Chỉnh sửa bản cập nhật"
                       >
-                        Sua
+                        Sửa
                       </button>
                       <button
                         type="button"
                         className="figma-news-btn-delete"
                         onClick={handleDeletePatch}
-                        title="Xoa ban cap nhat"
+                        title="Xóa bản cập nhật"
                       >
-                        Xoa
+                        Xóa
                       </button>
                     </div>
                   )}
                 </header>
 
                 <div className="figma-news-body-scroll">
-                  <pre className="figma-news-body-text">{activePatch.content}</pre>
+                  <pre className="figma-news-body-text">{renderContent(activePatch.content)}</pre>
                 </div>
               </>
             )
           )}
         </article>
       </section>
+
+      <NewsJsonImportModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+        onSuccess={() => fetchPatches()}
+      />
     </main>
   );
 }

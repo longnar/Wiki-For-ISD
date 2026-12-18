@@ -16,12 +16,14 @@ exports.NewsController = void 0;
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const news_service_1 = require("./news.service");
+const news_import_service_1 = require("./news-import.service");
 const create_news_dto_1 = require("./dto/create-news.dto");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
 const roles_decorator_1 = require("../auth/roles.decorator");
 let NewsController = class NewsController {
-    constructor(newsService) {
+    constructor(newsService, newsImportService) {
         this.newsService = newsService;
+        this.newsImportService = newsImportService;
     }
     getAllNews() {
         return this.newsService.getAllNews();
@@ -31,6 +33,9 @@ let NewsController = class NewsController {
     }
     createNews(dto) {
         return this.newsService.createNews(dto);
+    }
+    importNews(data, apply, replace) {
+        return this.newsImportService.importNews(data, { apply: apply === true, replace: replace === true });
     }
     updateNews(id, dto) {
         return this.newsService.updateNews(id, dto);
@@ -67,6 +72,23 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], NewsController.prototype, "createNews", null);
 __decorate([
+    (0, common_1.Post)('admin/news/import'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, jwt_auth_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('admin'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Nhập patch notes từ file JSON (Admin)',
+        description: 'Body: { data: <nội dung game_news.json>, apply?: boolean, replace?: boolean }. '
+            + 'apply=false (mặc định) chỉ chạy thử và trả về kế hoạch thay đổi; replace=true xóa bản không có trong JSON.',
+    }),
+    __param(0, (0, common_1.Body)('data')),
+    __param(1, (0, common_1.Body)('apply')),
+    __param(2, (0, common_1.Body)('replace')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Boolean, Boolean]),
+    __metadata("design:returntype", void 0)
+], NewsController.prototype, "importNews", null);
+__decorate([
     (0, common_1.Put)('admin/news/:id'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, jwt_auth_guard_1.RolesGuard),
     (0, roles_decorator_1.Roles)('admin'),
@@ -92,6 +114,7 @@ __decorate([
 exports.NewsController = NewsController = __decorate([
     (0, swagger_1.ApiTags)('News'),
     (0, common_1.Controller)('api'),
-    __metadata("design:paramtypes", [news_service_1.NewsService])
+    __metadata("design:paramtypes", [news_service_1.NewsService,
+        news_import_service_1.NewsImportService])
 ], NewsController);
 //# sourceMappingURL=news.controller.js.map

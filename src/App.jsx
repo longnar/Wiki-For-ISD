@@ -411,6 +411,7 @@ function App() {
       onNavigateHome={() => setActivePage('home')}
       onNavigateSelection={() => setActivePage('selection')}
       onNavigateCollab={() => setActivePage('collab')}
+      onNavigateGlossary={() => setActivePage('glossary')}
       onNavigateNews={() => setActivePage('news')}
       onNavigateContacts={() => setActivePage('contacts')}
       onOpenReport={() => setIsReportOpen(true)}
