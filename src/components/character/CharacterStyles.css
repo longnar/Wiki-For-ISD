@@ -146,14 +146,47 @@
   -webkit-user-drag: none;
 }
 
-/* Hiệu ứng khi rê chuột vào nút hoặc nút đang active */
+/* Rê chuột / focus = ô P1 đang chọn như trong game: khung Idol-Selection (ButtonOverlay của mỗi nút trong
+   CharacterSelect.unity) tô màu p1Color #1adcfd, mép ngoài xanh đậm. Khung game 149px đặt trên nút 162px;
+   ở đây phóng cho phần đặc của khung (137px) phủ đúng viền trắng của ảnh nút (153/174px). */
+.figma-char-slot::before,
+.figma-char-slot::after {
+  content: '';
+  position: absolute;
+  left: 1.6%;
+  top: 3.3%;
+  width: 95.6%;
+  height: 95.6%;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask: url('../../assets/ui/game/idol-selection.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/ui/game/idol-selection.png') center / 100% 100% no-repeat;
+  transition: opacity 0.07s linear; /* game: colorTransitionSpeed 15 */
+}
+
+.figma-char-slot::before {
+  background: #0a5f73;
+  transform: scale(1.035);
+}
+
+.figma-char-slot::after {
+  background: #1adcfd;
+}
+
 .figma-char-slot:hover,
 .figma-char-slot.is-hovered,
 .figma-char-slot:focus-visible {
-  transform: scale(1.12);
-  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 25px rgba(56, 189, 248, 0.8));
   z-index: 25;
   outline: none;
+}
+
+.figma-char-slot:hover::before,
+.figma-char-slot:hover::after,
+.figma-char-slot.is-hovered::before,
+.figma-char-slot.is-hovered::after,
+.figma-char-slot:focus-visible::before,
+.figma-char-slot:focus-visible::after {
+  opacity: 1;
 }
 
 /* Nút Admin '+' thêm nhân vật ở góc trên bên phải container (an toàn, không tràn mép màn hình) */
