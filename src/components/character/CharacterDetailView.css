@@ -880,11 +880,12 @@
   box-shadow: none;
 }
 
+/* Khung đen bóng viền trắng mảnh của Command List trong game (3-Command-Box, thu 1/2) */
 .figma-table-expanded-drawer {
-  background: rgba(16, 45, 72, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 3px solid rgba(56, 189, 248, 0.6);
-  padding: 4px 16px 10px;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/command-box.png') 6 fill / 3px;
+  padding: 10px 18px 14px;
+  margin: 4px 0 8px;
   display: flex;
   flex-direction: column;
   gap: 6px;

@@ -3,6 +3,7 @@ import { collabApi } from '../../api/collab.api';
 import { COLLAB_FALLBACK } from '../../data/collabFallbackData';
 import iconStarAssist from '../../assets/ui/game/icon-star-assist.png';
 import iconOffCollab from '../../assets/ui/game/icon-off-collab.png';
+import DotPattern from './DotPattern';
 import './Collab.css';
 
 const KIND_INFO = {
@@ -51,6 +52,7 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
   const [activeSlug, setActiveSlug] = useState(COLLAB_FALLBACK[0]?.slug);
   const [showEnglish, setShowEnglish] = useState(false);
   const [zoom, setZoom] = useState(null); // { url, title, caption }
+  const [backActive, setBackActive] = useState(false); // nút Trang chủ đang rê chuột / focus
 
   useEffect(() => {
     if (!zoom) return undefined;
@@ -89,8 +91,17 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
         <aside className="collab-roster-panel">
           <div className="collab-roster-header">
             {onBackHome && (
-              <button type="button" className="collab-back-btn" onClick={onBackHome}>
-                ← Trang chủ
+              <button
+                type="button"
+                className="collab-back-btn"
+                onClick={onBackHome}
+                onPointerEnter={() => setBackActive(true)}
+                onPointerLeave={() => setBackActive(false)}
+                onFocus={() => setBackActive(true)}
+                onBlur={() => setBackActive(false)}
+              >
+                <DotPattern running={backActive} />
+                Trang chủ
               </button>
             )}
             <h1 className="collab-title">Collab</h1>

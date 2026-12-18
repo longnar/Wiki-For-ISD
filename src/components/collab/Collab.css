@@ -40,35 +40,79 @@
 .collab-roster-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
 }
 
+/* Nút về trang chủ: nút của menu tạm dừng trong game (Lobby-Bar 531×88, giữ đúng tỉ lệ nên không méo).
+   Rê chuột / focus = trạng thái đang chọn như nút EXIT: cùng hình Lobby-Bar làm mask, tô viền xanh
+   + nền chấm bi chuyển động (<DotPattern>, game vẽ bằng shader UIDotPattern). */
 .collab-back-btn {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 14px;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 200px;
+  aspect-ratio: 531 / 88;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
+  font-family: 'Be Vietnam Pro', var(--font-title);
+  font-size: 16px;
   font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.collab-back-btn:hover {
-  background: rgba(56, 189, 248, 0.35);
-  border-color: #38bdf8;
-  color: #38bdf8;
+.collab-back-btn::before,
+.collab-back-btn .dot-fx {
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+  -webkit-mask: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
+  mask: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
 }
 
+.collab-back-btn::before {
+  content: '';
+  inset: 0;
+  background: #22d3ee;
+}
+
+.collab-back-btn .dot-fx {
+  inset: 3px 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 6px);
+}
+
+.collab-back-btn:hover,
+.collab-back-btn:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.6));
+}
+
+.collab-back-btn:hover::before,
+.collab-back-btn:hover .dot-fx,
+.collab-back-btn:focus-visible::before,
+.collab-back-btn:focus-visible .dot-fx {
+  opacity: 1;
+}
+
+/* Tiêu đề trang: băng chấm bi đen của tiêu đề COMMAND LIST / Training Menu (1-Pause-Banner-2, thu 1/2) */
 .collab-title {
   margin: 0;
-  font-family: var(--font-title);
+  font-family: 'Be Vietnam Pro', var(--font-title);
+  font-weight: 700;
   font-size: 30px;
-  color: #a3e635;
-  text-shadow: 0 3px 0 #365314;
-  letter-spacing: 1px;
+  line-height: 1.2;
+  color: #fff;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/title-banner.png') 0 20 0 20 fill / 0 16px;
+  padding: 10px 26px 12px;
 }
 
 .collab-intro {
@@ -161,16 +205,33 @@
   background: linear-gradient(160deg, rgba(163, 230, 53, 0.3), rgba(15, 23, 42, 0.85));
 }
 
+/* Tên collab + dòng phụ: thanh tên stage (2-Bar-Text) và thanh phụ đề (2-Bar-SubText,
+   đã xóa icon quả địa cầu và mảng xám ở đầu phải, thanh ôm sát chữ) */
 .collab-detail-name {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-family: var(--font-title);
-  font-size: 32px;
+  font-family: 'Dela Gothic One', var(--font-title);
+  font-weight: 400;
+  font-size: 28px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #0284c7;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/name-bar.png') 0 130 0 70 fill / 0 46px 0 25px;
+  padding: 8px 54px 10px 30px;
 }
 
 .collab-detail-sub {
-  margin: 4px 0 0;
-  color: #94a3b8;
-  font-size: 18px;
+  display: block;
+  width: max-content;
+  margin: -8px 0 0 22px;
+  font: 700 17px/1.2 Arial, 'Liberation Sans', sans-serif;
+  text-transform: uppercase;
+  color: #111827;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/sub-bar.png') 0 45 0 35 fill / 0 21px 0 16px;
+  padding: 10px 22px 5px 18px;
 }
 
 .collab-lang-toggle {
@@ -214,38 +275,43 @@
   gap: 18px;
 }
 
+/* Thẻ chiêu: khung STAGE INFO của màn chọn stage (5-Info-StageInfo) */
 .collab-move {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 4px solid #facc15;
-  border-radius: 18px;
-  padding: 18px 20px;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/stage-info.png') 36 fill / 18px;
+  padding: 24px 26px 26px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.collab-move.off_collab {
-  border-top-color: #f472b6;
-}
-
 .collab-move-top {
   display: flex;
+  flex-wrap: wrap; /* thẻ hẹp: thanh năng lượng xuống dòng thay vì đè lên nhãn */
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
+/* Nhãn loại chiêu: khung xiên tên nhân vật ở Command List (2-Button-1), vàng = STAR Call-In, hồng = Off-Collab */
 .collab-move-kind {
   font-family: var(--font-title);
   font-size: 16px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #fde047;
+  white-space: nowrap;
   cursor: help;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  border: 0 solid transparent;
+  border-image: url('../../assets/ui/game/kind-banner.png') 0 40 0 40 fill / 0 28px;
+  padding: 2px 30px 2px 26px;
+}
+
+.collab-move.off_collab .collab-move-kind {
+  color: #f9a8d4;
 }
 
 /* Icon loại chiêu lấy từ game (Icon-StarAssist / Icon-OffCollab) */
@@ -257,6 +323,7 @@
 
 /* Nhãn thanh năng lượng: vẽ lại thanh STAR (4 ô) / Superchat (3 ô) bằng ảnh của game */
 .collab-meter {
+  margin-left: auto;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-end;
@@ -414,12 +481,33 @@
   filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.8));
 }
 
+/* Ghi chú: gạch đầu dòng là con trỏ tam giác xanh của menu game (3-Stage-Pointer) */
 .collab-notes {
+  list-style: none;
   margin: 0;
-  padding-left: 20px;
+  padding-left: 0;
   font-size: 19px;
   line-height: 1.5;
   color: #cbd5e1;
+}
+
+.collab-notes li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.collab-notes li + li {
+  margin-top: 4px;
+}
+
+.collab-notes li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.36em;
+  width: 17px;
+  height: 19px;
+  background: url('../../assets/ui/game/stage-pointer.png') center / contain no-repeat;
 }
 
 @keyframes collab-fade-in {
@@ -465,7 +553,8 @@
   }
 
   .collab-detail-name {
-    font-size: 24px;
+    font-size: 22px;
+    padding: 7px 46px 9px 26px;
   }
 }
 

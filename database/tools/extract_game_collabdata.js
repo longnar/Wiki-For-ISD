@@ -39,8 +39,9 @@ for (const line of fs.readFileSync(DAT, 'utf8').split('\n')) {
 
 // Thứ tự như lưới chọn collab trong game (2 cột, đọc từ trái sang phải, trên xuống dưới).
 // key = tiền tố khóa trong general.dat ("Ouro Kronii_*" là bản cũ bị tráo 2 chiêu → dùng "Kronii_*").
+// fullName ghi đè tên đầy đủ lấy từ OSHIMARK_* (game ghi "Roboco-san", wiki dùng "Roboco").
 const COLLABS = [
-  { key: 'Roboco', oshi: 'ROBOCO', icon: 'Roboco_icon' },
+  { key: 'Roboco', oshi: 'ROBOCO', icon: 'Roboco_icon', fullName: 'Roboco' },
   { key: 'Miko', oshi: 'MIKO', icon: 'miko_icon' },
   { key: 'Mio', oshi: 'MIO', icon: 'Mio_Icon' },
   { key: 'Marine', oshi: 'MARINE', icon: 'marine_icon' },
@@ -141,7 +142,7 @@ COLLABS.forEach((c, i) => {
   collabs.push({
     name: c.name || c.key,
     slug,
-    full_name: (LOC[`OSHIMARK_${c.oshi}`] || c.name || c.key).trim(),
+    full_name: (c.fullName || LOC[`OSHIMARK_${c.oshi}`] || c.name || c.key).trim(),
     sort_order: i + 1,
     image_url: imageUrl,
     moves,
