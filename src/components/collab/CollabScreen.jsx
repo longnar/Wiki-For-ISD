@@ -4,6 +4,7 @@ import { COLLAB_FALLBACK } from '../../data/collabFallbackData';
 import iconStarAssist from '../../assets/ui/game/icon-star-assist.png';
 import iconOffCollab from '../../assets/ui/game/icon-off-collab.png';
 import DotPattern from './DotPattern';
+import GameBackButton from '../GameBackButton';
 import './Collab.css';
 
 const KIND_INFO = {
@@ -47,12 +48,37 @@ function sortMoves(moves = []) {
   return [...moves].sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 }
 
-export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHome }) {
+// Tag thuộc tính có trong Glossary: chữ trắng như tag thường, rê chuột / focus = hiệu ứng của nút Trang chủ
+// (viền xanh + nền chấm bi chuyển động) trong khung tag.
+function GlossaryTagLink({ label, onClick }) {
+  const [active, setActive] = useState(false);
+  return (
+    <button
+      type="button"
+      className="collab-tag linked"
+      onClick={onClick}
+      onPointerEnter={() => setActive(true)}
+      onPointerLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
+      title="Xem trong Glossary"
+    >
+      <DotPattern running={active} />
+      {label}
+    </button>
+  );
+}
+
+// initialSlug / onActiveChange: App nhớ collab đang mở để nút Back của Glossary quay lại đúng collab đó
+export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHome, initialSlug, onActiveChange }) {
   const [collabs, setCollabs] = useState(COLLAB_FALLBACK);
-  const [activeSlug, setActiveSlug] = useState(COLLAB_FALLBACK[0]?.slug);
+  const [activeSlug, setActiveSlugState] = useState(initialSlug || COLLAB_FALLBACK[0]?.slug);
+  const setActiveSlug = (slug) => {
+    setActiveSlugState(slug);
+    if (onActiveChange) onActiveChange(slug);
+  };
   const [showEnglish, setShowEnglish] = useState(false);
   const [zoom, setZoom] = useState(null); // { url, title, caption }
-  const [backActive, setBackActive] = useState(false); // nút Trang chủ đang rê chuột / focus
 
   useEffect(() => {
     if (!zoom) return undefined;
@@ -90,20 +116,7 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
       <div className="collab-container">
         <aside className="collab-roster-panel">
           <div className="collab-roster-header">
-            {onBackHome && (
-              <button
-                type="button"
-                className="collab-back-btn"
-                onClick={onBackHome}
-                onPointerEnter={() => setBackActive(true)}
-                onPointerLeave={() => setBackActive(false)}
-                onFocus={() => setBackActive(true)}
-                onBlur={() => setBackActive(false)}
-              >
-                <DotPattern running={backActive} />
-                Trang chủ
-              </button>
-            )}
+            {onBackHome && <GameBackButton label="Trang chủ" onClick={onBackHome} />}
             <h1 className="collab-title">Collab</h1>
           </div>
           <p className="collab-intro">
@@ -182,9 +195,7 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                           return (
                             <li key={t}>
                               {g && onOpenGlossary ? (
-                                <button type="button" className="collab-tag linked" onClick={() => onOpenGlossary(g)} title="Xem trong Glossary">
-                                  {t}
-                                </button>
+                                <GlossaryTagLink label={t} onClick={() => onOpenGlossary(g)} />
                               ) : (
                                 <span className="collab-tag">{t}</span>
                               )}

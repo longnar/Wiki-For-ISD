@@ -125,10 +125,17 @@ export default function CharacterSelectGrid({
   onAddNewCharacter,
   onCharacterUpdated,
   isAuthenticated,
-  onBackHome
+  onBackHome,
+  initialViewMode = 'diamond',
+  onViewModeChange
 }) {
   // viewMode: 'diamond' (màn chọn nhân vật, kèm bảng thông tin bên phải) | 'detail' (frame data của nhân vật)
-  const [viewMode, setViewMode] = useState('diamond');
+  // initialViewMode: App truyền 'detail' khi quay lại từ Glossary lúc đang xem frame data dở
+  const [viewMode, setViewModeState] = useState(initialViewMode);
+  const setViewMode = (mode) => {
+    setViewModeState(mode);
+    if (onViewModeChange) onViewModeChange(mode);
+  };
   const [isFrameImportOpen, setIsFrameImportOpen] = useState(false);
   const [hoveredButtonKey, setHoveredButtonKey] = useState(null);
   const [activeChar, setActiveChar] = useState(null);
@@ -227,7 +234,7 @@ export default function CharacterSelectGrid({
     const target = btnConfig.isRandom
       ? CHARACTER_SELECT_BUTTONS[Math.floor(Math.random() * CHARACTER_SELECT_BUTTONS.length)]
       : btnConfig;
-    // Màn cảm ứng không có rê chuột: chạm lần đầu chỉ xem thông tin, chạm lại ô đó (hoặc nút Chi Tiết) mới mở
+    // Màn cảm ứng không có rê chuột: chạm lần đầu chỉ xem thông tin, chạm lại ô đó mới mở
     if (!btnConfig.isRandom && window.matchMedia?.('(hover: none)').matches && previewKey !== btnConfig.key) {
       setPreviewKey(btnConfig.key);
       preloadCharacterByName(btnConfig.name);
@@ -471,16 +478,6 @@ export default function CharacterSelectGrid({
                       {'☆'.repeat(Math.max(0, 6 - Math.min(6, Math.max(1, infoChar.difficulty || 1))))}
                     </p>
                   </div>
-
-                  {/* Nút Chi Tiết mở frame data của nhân vật */}
-                  <button
-                    type="button"
-                    className="figma-more-info-btn"
-                    onClick={() => openDetail(infoChar)}
-                    aria-label={`Xem frame data của ${infoChar.name}`}
-                  >
-                    Chi Tiết
-                  </button>
                 </div>
               </section>
             </aside>

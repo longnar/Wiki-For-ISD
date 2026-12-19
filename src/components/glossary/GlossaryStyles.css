@@ -25,35 +25,6 @@
   gap: 12px;
 }
 
-/* Nút Back ở góc trên thanh Sidebar Header */
-.figma-glossary-back-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  flex-shrink: 0;
-}
-
-.figma-glossary-back-btn:hover {
-  background: rgba(56, 189, 248, 0.35);
-  border-color: #38bdf8;
-  color: #38bdf8;
-  transform: translateX(-2px);
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
-}
-
 /* Khung nền kính mờ tổng thể (Tối ưu tỉ lệ chuẩn tra cứu Master-Detail) */
 .figma-glossary-container {
   position: relative;
@@ -875,11 +846,6 @@
     justify-content: flex-start;
   }
 
-  .figma-glossary-back-btn {
-    padding: 5px 10px;
-    font-size: 12px;
-  }
-
   .figma-glossary-container {
     width: 100%;
     margin: 0 auto;
@@ -906,11 +872,6 @@
     padding-top: 76px;
     padding-bottom: 16px;
     overflow-y: auto;
-  }
-
-  .figma-glossary-back-btn {
-    padding: 5px 10px;
-    font-size: 12px;
   }
 
   .figma-glossary-container {

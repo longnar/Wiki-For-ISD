@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import GameBackButton from '../GameBackButton';
 import { api } from '../../api/client';
 import { INITIAL_NEWS_PATCHES } from '../../data/newsData';
 import NewsJsonImportModal from './NewsJsonImportModal';
@@ -166,19 +167,8 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
         <aside className="figma-news-sidebar" aria-label="Danh sách các bản cập nhật">
           <div className="figma-news-sidebar-header">
             <div className="figma-news-header-actions">
-              {/* Nut Back quay lai trang chu */}
-              <button
-                type="button"
-                className="figma-news-back-btn"
-                onClick={() => {
-                  if (onBackHome) onBackHome();
-                }}
-                aria-label="Quay lại trang chính"
-                title="Quay lại trang chủ"
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back</span>
-              </button>
+              {/* Nút về trang chủ (kiểu nút menu game) */}
+              <GameBackButton label="Trang chủ" onClick={() => onBackHome?.()} ariaLabel="Quay lại trang chính" />
               <h2 className="figma-news-sidebar-title">
                 <span>Patch Notes</span>
               </h2>

@@ -20,6 +20,7 @@ import AdminReportsModal from './components/report/AdminReportsModal'
 import Footer from './components/Footer'
 import HeaderSearchBar from './components/HeaderSearchBar'
 import SiteHeader from './components/SiteHeader'
+import GameBackButton from './components/GameBackButton'
 import { INITIAL_GLOSSARY_TERMS } from './data/glossaryData'
 import { INITIAL_NEWS_PATCHES } from './data/newsData'
 import './components/character/CharacterStyles.css'
@@ -28,6 +29,14 @@ import './App.css'
 function App() {
   const [activePage, setActivePage] = useState('home')
   const [selectedGlossaryId, setSelectedGlossaryId] = useState(null)
+  // Trang đang xem dở trước khi mở 1 thuật ngữ Glossary (link tag Collab, ô tìm kiếm): nút Back của Glossary quay về đó
+  // { page, scrollY, selectionMode }. null = vào Glossary từ danh mục → Back về danh mục.
+  const [glossaryReturn, setGlossaryReturn] = useState(null)
+  // Trạng thái bên trong trang để quay lại đúng chỗ: collab đang mở; đang xem frame data hay màn chọn nhân vật
+  const [collabSlug, setCollabSlug] = useState(null)
+  const selectionViewModeRef = useRef('diamond')
+  // 'detail' chỉ khi vừa quay lại từ Glossary lúc đang xem frame data; vào trang Character bằng đường khác luôn là màn chọn
+  const [selectionInitialMode, setSelectionInitialMode] = useState('diamond')
   const [isLoginOpen, setIsLoginOpen] = useState(false)
   const [isReportOpen, setIsReportOpen] = useState(false)
   const [isAdminReportsOpen, setIsAdminReportsOpen] = useState(false)
@@ -359,6 +368,41 @@ function App() {
       .catch((err) => console.warn('Using fallback news for search.', err))
   }, [])
 
+  // Mở 1 thuật ngữ từ trang khác: ghi nhớ trang + vị trí cuộn hiện tại để nút Back quay lại
+  const openGlossaryTerm = (item) => {
+    if (!activePage.startsWith('glossary')) {
+      setGlossaryReturn({ page: activePage, scrollY: window.scrollY, selectionMode: selectionViewModeRef.current })
+    }
+    setSelectedGlossaryId(item.id)
+    setActivePage(item.level === 'advanced' ? 'glossary-advanced' : 'glossary-basic')
+  }
+
+  const backFromGlossaryTerm = () => {
+    setSelectedGlossaryId(null)
+    if (!glossaryReturn) {
+      setActivePage('glossary')
+      return
+    }
+    const { page, scrollY, selectionMode } = glossaryReturn
+    setGlossaryReturn(null)
+    if (page === 'selection') {
+      selectionViewModeRef.current = selectionMode
+      setSelectionInitialMode(selectionMode)
+    }
+    setActivePage(page)
+    // Chờ trang cũ render xong rồi cuộn lại chỗ đang đọc
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, scrollY)))
+  }
+
+  // Rời Glossary bằng đường khác (menu, logo...) thì bỏ trang đã nhớ
+  useEffect(() => {
+    if (!activePage.startsWith('glossary-')) setGlossaryReturn(null)
+    if (activePage !== 'selection') {
+      selectionViewModeRef.current = 'diamond'
+      setSelectionInitialMode('diamond')
+    }
+  }, [activePage])
+
   useEffect(() => {
     if (activePage === 'selection' || activePage === 'selection-add') {
       loadCharacters()
@@ -424,10 +468,7 @@ function App() {
         setSelectedCharacter(char)
         setActivePage('selection')
       }}
-      onSelectGlossary={(item) => {
-        setSelectedGlossaryId(item.id)
-        setActivePage(item.level === 'advanced' ? 'glossary-advanced' : 'glossary-basic')
-      }}
+      onSelectGlossary={openGlossaryTerm}
       onSelectNews={() => {
         setActivePage('news')
       }}
@@ -603,10 +644,7 @@ function App() {
       <GlossaryBasicScreen
         isAuthenticated={isAuthenticated}
         initialTermId={selectedGlossaryId}
-        onBackHome={() => {
-          setSelectedGlossaryId(null)
-          setActivePage('glossary')
-        }}
+        onBackHome={backFromGlossaryTerm}
         onNavigateToAdvanced={(termId) => {
           setSelectedGlossaryId(termId || null)
           setActivePage('glossary-advanced')
@@ -621,10 +659,7 @@ function App() {
       <GlossaryAdvancedScreen
         isAuthenticated={isAuthenticated}
         initialTermId={selectedGlossaryId}
-        onBackHome={() => {
-          setSelectedGlossaryId(null)
-          setActivePage('glossary')
-        }}
+        onBackHome={backFromGlossaryTerm}
         onNavigateToBasic={(termId) => {
           setSelectedGlossaryId(termId || null)
           setActivePage('glossary-basic')
@@ -648,6 +683,8 @@ function App() {
       }}
       isAuthenticated={isAuthenticated}
       onBackHome={() => setActivePage('home')}
+      initialViewMode={selectionInitialMode}
+      onViewModeChange={(mode) => { selectionViewModeRef.current = mode }}
     />
     </>
   )
@@ -657,11 +694,10 @@ function App() {
       {renderSharedHeader()}
       <CollabScreen
         glossaries={searchGlossaries}
-        onOpenGlossary={(item) => {
-          setSelectedGlossaryId(item.id)
-          setActivePage(item.level === 'advanced' ? 'glossary-advanced' : 'glossary-basic')
-        }}
+        onOpenGlossary={openGlossaryTerm}
         onBackHome={() => setActivePage('home')}
+        initialSlug={collabSlug}
+        onActiveChange={setCollabSlug}
       />
     </>
   )
@@ -680,9 +716,7 @@ function App() {
         <img className="selection-add-polygon" src={selectionPolygon} alt="" />
       </div>
 
-      <button type="button" className="selection-add-back" onClick={() => setActivePage('selection')} aria-label="Quay lại màn hình selection">
-        <span aria-hidden="true">←</span>
-      </button>
+      <GameBackButton className="selection-add-back" onClick={() => setActivePage('selection')} ariaLabel="Quay lại màn chọn nhân vật" />
 
       <section className="selection-add-image-panel" aria-label="Khu vực thêm ảnh nhân vật">
         {mainCharacterImagePreview ? (

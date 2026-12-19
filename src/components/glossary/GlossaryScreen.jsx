@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import GameBackButton from '../GameBackButton';
 import { api } from '../../api/client';
 import { INITIAL_GLOSSARY_TERMS } from '../../data/glossaryData';
 import { parseDefinitionWithLinks } from './glossaryParser';
@@ -730,19 +731,8 @@ export default function GlossaryScreen({
         <aside className="figma-glossary-sidebar" aria-label={`Danh sách ${pageTitle}`}>
           <div className="figma-glossary-sidebar-header">
             <div className="figma-glossary-header-actions">
-              {/* Nút Back quay lại trang danh mục Glossary */}
-              <button
-                type="button"
-                className="figma-glossary-back-btn"
-                onClick={() => {
-                  if (onBackHome) onBackHome();
-                }}
-                aria-label="Quay lại danh mục Glossary"
-                title="Quay lại danh mục Glossary"
-              >
-                <span aria-hidden="true">&larr;</span>
-                <span>Back</span>
-              </button>
+              {/* Nút quay lại: về trang đang xem dở (vd Collab) hoặc danh mục Glossary */}
+              <GameBackButton onClick={() => onBackHome?.()} ariaLabel="Quay lại trang trước" />
               <h2 className="figma-glossary-sidebar-title">
                 <span>{pageTitle}</span>
               </h2>

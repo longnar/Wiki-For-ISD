@@ -1,4 +1,5 @@
 import { Fragment, useState, useEffect } from 'react';
+import GameBackButton from '../GameBackButton';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
 import { getFallbackDetails } from '../../data/characterFallbackData';
@@ -421,17 +422,8 @@ export default function CharacterDetailView({ character, isAuthenticated = false
         {/* Header thông tin nhân vật */}
         <header className="figma-detail-header">
           <div className="figma-detail-header-left">
-            {/* Nút Back quay lại màn hình Showcase */}
-            <button
-              type="button"
-              className="figma-detail-back-btn"
-              onClick={onBack}
-              aria-label="Quay lại màn hình xem tướng"
-              title="Quay lại"
-            >
-              <span aria-hidden="true">&larr;</span>
-              <span>Back</span>
-            </button>
+            {/* Nút quay lại màn chọn nhân vật (kiểu nút menu game, giống nút Trang chủ) */}
+            <GameBackButton onClick={onBack} ariaLabel="Quay lại màn chọn nhân vật" />
 
             {charAvatar && (
               <img src={charAvatar} alt={character?.name} className="figma-detail-char-avatar" />

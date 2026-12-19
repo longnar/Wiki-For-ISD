@@ -24,36 +24,6 @@
   user-select: none;
 }
 
-/* Nút Back quay lại màn hình Showcase - In-flow Header Button */
-.figma-detail-back-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 9999px;
-  color: #ffffff;
-  font-family: var(--font-title);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
-
-.figma-detail-back-btn:hover {
-  background: rgba(255, 255, 255, 0.32);
-  border-color: #38bdf8;
-  color: #38bdf8;
-  transform: translateX(-2px);
-}
-
 /* =========================================================
    KHUNG TỔNG THỂ FIGMA DETAIL CONTAINER (MỞ RỘNG 1.5x - 2x)
    Không hạ thấp độ sáng nền, dùng kính mờ trong trẻo
@@ -1674,11 +1644,6 @@
     min-height: 100vh;
     overflow-y: auto;
     justify-content: flex-start;
-  }
-
-  .figma-detail-back-btn {
-    padding: 6px 14px;
-    font-size: 16px;
   }
 
   .figma-detail-container {

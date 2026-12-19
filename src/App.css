@@ -853,29 +853,12 @@ footer:not(.main-footer) {
   transform: rotate(-89.92deg) scaleY(-1);
 }
 
+/* Nút quay lại (GameBackButton) ở góc trên bên trái màn thêm nhân vật */
 .selection-add-back {
   position: absolute;
   top: 45px;
   left: 10px;
   z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border: 5px solid rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.12);
-  font-size: 34px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
-}
-
-.selection-add-back:hover,
-.selection-add-back:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .selection-add-image-panel {

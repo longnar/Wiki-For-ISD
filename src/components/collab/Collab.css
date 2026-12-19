@@ -44,64 +44,6 @@
   gap: 14px;
 }
 
-/* Nút về trang chủ: nút của menu tạm dừng trong game (Lobby-Bar 531×88, giữ đúng tỉ lệ nên không méo).
-   Rê chuột / focus = trạng thái đang chọn như nút EXIT: cùng hình Lobby-Bar làm mask, tô viền xanh
-   + nền chấm bi chuyển động (<DotPattern>, game vẽ bằng shader UIDotPattern). */
-.collab-back-btn {
-  position: relative;
-  isolation: isolate;
-  flex: none;
-  width: 200px;
-  aspect-ratio: 531 / 88;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
-  font-family: 'Be Vietnam Pro', var(--font-title);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #fff;
-  cursor: pointer;
-}
-
-.collab-back-btn::before,
-.collab-back-btn .dot-fx {
-  position: absolute;
-  z-index: -1;
-  opacity: 0;
-  -webkit-mask: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
-  mask: url('../../assets/ui/game/lobby-bar.png') center / 100% 100% no-repeat;
-  transition: opacity 0.15s ease;
-  pointer-events: none;
-}
-
-.collab-back-btn::before {
-  content: '';
-  inset: 0;
-  background: #22d3ee;
-}
-
-.collab-back-btn .dot-fx {
-  inset: 3px 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 6px);
-}
-
-.collab-back-btn:hover,
-.collab-back-btn:focus-visible {
-  outline: none;
-  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.6));
-}
-
-.collab-back-btn:hover::before,
-.collab-back-btn:hover .dot-fx,
-.collab-back-btn:focus-visible::before,
-.collab-back-btn:focus-visible .dot-fx {
-  opacity: 1;
-}
-
 /* Tiêu đề trang: băng chấm bi đen của tiêu đề COMMAND LIST / Training Menu (1-Pause-Banner-2, thu 1/2) */
 .collab-title {
   margin: 0;
@@ -470,15 +412,60 @@
   font-family: inherit;
 }
 
+/* Tag có trong Glossary (bấm để mở): chữ trắng như tag thường; rê chuột / focus = hiệu ứng của nút Trang chủ:
+   khung tag tô xanh + nền chấm bi chuyển động (<DotPattern>), cắt theo đúng khung tag bằng mask 9-slice. */
 .collab-tag.linked {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
   cursor: pointer;
-  color: #7dd3fc;
-  text-decoration: underline dotted;
 }
 
-.collab-tag.linked:hover {
-  color: #fff;
-  filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.8));
+.collab-tag.linked::before,
+.collab-tag.linked .dot-fx {
+  position: absolute;
+  z-index: -1;
+  inset: -7px -14px -9px;
+  width: calc(100% + 28px);
+  height: calc(100% + 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  -webkit-mask-box-image: url('../../assets/ui/game/tag-banner.png') 11 24 15 24 / 7px 14px 9px stretch;
+  mask-border: url('../../assets/ui/game/tag-banner.png') 11 24 15 24 / 7px 14px 9px stretch;
+}
+
+.collab-tag.linked::before {
+  content: '';
+  background: #22d3ee;
+}
+
+/* Lớp chấm bi nằm trong viền xanh */
+.collab-tag.linked .dot-fx {
+  inset: -4px -11px -6px;
+  width: calc(100% + 22px);
+  height: calc(100% + 10px);
+}
+
+.collab-tag.linked:hover,
+.collab-tag.linked:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.6));
+}
+
+.collab-tag.linked:hover::before,
+.collab-tag.linked:hover .dot-fx,
+.collab-tag.linked:focus-visible::before,
+.collab-tag.linked:focus-visible .dot-fx {
+  opacity: 1;
+}
+
+/* Trình duyệt không hỗ trợ mask 9-slice (Firefox): chỉ giữ hiệu ứng phát sáng */
+@supports not ((-webkit-mask-box-image: none) or (mask-border: none)) {
+  .collab-tag.linked::before,
+  .collab-tag.linked .dot-fx {
+    display: none;
+  }
 }
 
 /* Ghi chú: gạch đầu dòng là con trỏ tam giác xanh của menu game (3-Stage-Pointer) */

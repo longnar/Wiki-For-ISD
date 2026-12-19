@@ -24,35 +24,6 @@
   gap: 12px;
 }
 
-/* Nút Back tích hợp trong Sidebar Header */
-.figma-news-back-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  flex-shrink: 0;
-}
-
-.figma-news-back-btn:hover {
-  background: rgba(56, 189, 248, 0.35);
-  border-color: #38bdf8;
-  color: #38bdf8;
-  transform: translateX(-2px);
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
-}
-
 /* Khung nền kính mờ tổng thể (Figma Node 396:263: 1455px x 812px, r: 30px) */
 .figma-news-container {
   position: relative;
@@ -462,11 +433,6 @@
   .figma-news-screen {
     padding: 16px 12px;
     justify-content: flex-start;
-  }
-
-  .figma-news-back-btn {
-    padding: 5px 10px;
-    font-size: 12px;
   }
 
   .figma-news-container {

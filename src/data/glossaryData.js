@@ -231,5 +231,46 @@ export const INITIAL_GLOSSARY_TERMS = [
     video_url: '',
     image_url: '',
     created_at: '2026-10-01'
+  },
+  // --- Thuật ngữ dùng làm tag ở trang Collab (chép từ DB live để link tag vẫn bấm được khi không có backend) ---
+  {
+    id: 101,
+    term: 'Multi-Hit',
+    level: 'basic',
+    parent_id: null,
+    definition: 'Đòn đánh có thể gây sát thương nhiều lần liên tiếp trống một lần thực hiện.',
+    video_url: '',
+    image_url: '',
+    created_at: '2026-12-19'
+  },
+  {
+    id: 102,
+    term: 'Anti-air',
+    level: 'basic',
+    parent_id: null,
+    definition: 'Đánh đối thủ đang nhảy.',
+    video_url: 'https://youtu.be/U2MrfZvQTNQ',
+    image_url: '',
+    created_at: '2026-10-25'
+  },
+  {
+    id: 103,
+    term: 'Knockdown',
+    level: 'basic',
+    parent_id: null,
+    definition: 'Đánh ngã đối thủ.',
+    video_url: '',
+    image_url: '',
+    created_at: '2026-10-25'
+  },
+  {
+    id: 104,
+    term: 'Command Grab (Command Throw)',
+    level: 'basic',
+    parent_id: null,
+    definition: 'Những đòn grab (throw) dưới dạng special move.',
+    video_url: 'https://youtu.be/p6oNoAMu9n4',
+    image_url: '',
+    created_at: '2026-11-09'
   }
 ];
