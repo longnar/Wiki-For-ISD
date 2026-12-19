@@ -9,6 +9,8 @@ export declare class GlossaryService {
     constructor(glossaryRepo: Repository<Glossary>, storageService: StorageService);
     private deleteUploadedFile;
     private parseImageUrls;
+    private parseRelatedTerms;
+    private renameInRelatedLists;
     private normalizeFiles;
     private validateNoCycle;
     getAllGlossaries(): Promise<Glossary[]>;

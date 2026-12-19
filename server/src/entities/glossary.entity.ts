@@ -35,6 +35,10 @@ export class Glossary {
   @Column({ length: 255, nullable: true })
   video_url: string | null;
 
+  // NULL = mục "Có thể bạn sẽ quan tâm" gắn tự động; chuỗi JSON mảng tên thuật ngữ = admin chọn tay
+  @Column({ type: 'text', nullable: true })
+  related_terms: string | null;
+
   @CreateDateColumn({ name: 'created_at' })
   created_at: Date;
 

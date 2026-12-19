@@ -52,4 +52,13 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateGlossaryDto.prototype, "image_urls", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        example: '["Zoner", "Zoning"]',
+        description: 'Mục "Có thể bạn sẽ quan tâm": JSON mảng tên thuật ngữ (chọn tay). Chuỗi rỗng = gắn tự động',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateGlossaryDto.prototype, "related_terms", void 0);
 //# sourceMappingURL=create-glossary.dto.js.map

@@ -20,7 +20,7 @@ const ACTIVE = [
 const HOVER = [
   '.figma-glossary-card',
   '.figma-glossary-child-card',
-  '.figma-glossary-related-chip',
+  '.figma-glossary-related-chip:not(.is-static)',
   '.figma-glossary-subterm-mini-card',
   '.figma-glossary-switch-page-btn',
   '.figma-glossary-add-btn',

@@ -33,4 +33,12 @@ export class CreateGlossaryDto {
   @IsOptional()
   @IsString()
   image_urls?: string;
+
+  @ApiPropertyOptional({
+    example: '["Zoner", "Zoning"]',
+    description: 'Mục "Có thể bạn sẽ quan tâm": JSON mảng tên thuật ngữ (chọn tay). Chuỗi rỗng = gắn tự động',
+  })
+  @IsOptional()
+  @IsString()
+  related_terms?: string;
 }

@@ -18,6 +18,42 @@ function isDirectVideoUrl(url) {
   return /\.(mp4|webm|ogg)($|\?)/i.test(url);
 }
 
+// Mục "Có thể bạn sẽ quan tâm": related_terms NULL = gắn tự động, JSON mảng tên thuật ngữ = admin chọn tay
+function parseRelatedTerms(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (raw === null || raw === undefined || String(raw).trim() === '') return null;
+  try {
+    const list = JSON.parse(raw);
+    return Array.isArray(list) ? list.map((n) => String(n).trim()).filter(Boolean) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Gợi ý tự động, chỉ lấy quan hệ chắc chắn (cha và con đã hiện ở breadcrumb / mục Thuật ngữ con):
+// - cùng nhóm cha (nhóm do người viết Glossary sắp);
+// - trùng tên: tên thuật ngữ này nằm trong tên thuật ngữ kia (Projectile <-> Projectile Invulnerability);
+// - nhắc nhau: định nghĩa của mỗi bên đều nhắc tới bên kia (nhắc một chiều thì đã là link ngay trong bài).
+function computeAutoRelated(term, glossaries) {
+  if (!term || !(term.term || '').trim()) return [];
+  const childIds = glossaries.filter((g) => term.id && g.parent_id === term.id).map((g) => g.id);
+  const skip = new Set([term.id, term.parent_id, ...childIds]);
+  const escape = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordRe = (k) => new RegExp(`(^|[^\\p{L}\\p{N}])${escape(k)}(?=$|[^\\p{L}\\p{N}])`, 'iu');
+  const keysOf = (g) => glossaryKeys(g.term).filter((k) => k.length >= 3).map(wordRe);
+  const activeKeys = keysOf(term);
+  const mentions = (text, keys) => keys.some((re) => re.test(text || ''));
+  return glossaries
+    .filter((g) => {
+      if (skip.has(g.id)) return false;
+      if (term.parent_id && g.parent_id === term.parent_id) return true;
+      const keys = keysOf(g);
+      if (mentions(g.term, activeKeys) || mentions(term.term, keys)) return true;
+      return mentions(g.definition, activeKeys) && mentions(term.definition, keys);
+    })
+    .slice(0, 10);
+}
+
 function getAncestorIds(termId, termMap) {
   const ancestors = [];
   const visited = new Set([termId]);
@@ -313,28 +349,22 @@ export default function GlossaryScreen({
     return glossaries.filter((g) => g.parent_id === activeTerm.id);
   }, [activeTerm, glossaries]);
 
-  // Thuật ngữ liên quan, chỉ lấy quan hệ chắc chắn (cha và con đã hiện ở breadcrumb / mục Thuật ngữ con):
-  // - cùng nhóm cha (nhóm do người viết Glossary sắp);
-  // - trùng tên: tên thuật ngữ này nằm trong tên thuật ngữ kia (Projectile <-> Projectile Invulnerability);
-  // - nhắc nhau: định nghĩa của mỗi bên đều nhắc tới bên kia (nhắc một chiều thì đã là link ngay trong bài).
+  // Bảng tra tên thuật ngữ (không phân biệt hoa thường) cho danh sách "Có thể bạn sẽ quan tâm" chọn tay
+  const glossariesByName = useMemo(() => {
+    const map = new Map();
+    glossaries.forEach((g) => map.set((g.term || '').trim().toLowerCase(), g));
+    return map;
+  }, [glossaries]);
+
+  // Mục "Có thể bạn sẽ quan tâm": admin chọn tay thì theo danh sách đó, không thì gợi ý tự động
   const relatedTerms = useMemo(() => {
     if (!activeTerm) return [];
-    const skip = new Set([activeTerm.id, activeTerm.parent_id, ...activeTermChildren.map((c) => c.id)]);
-    const escape = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const wordRe = (k) => new RegExp(`(^|[^\\p{L}\\p{N}])${escape(k)}(?=$|[^\\p{L}\\p{N}])`, 'iu');
-    const keysOf = (g) => glossaryKeys(g.term).filter((k) => k.length >= 3).map(wordRe);
-    const activeKeys = keysOf(activeTerm);
-    const mentions = (text, keys) => keys.some((re) => re.test(text || ''));
-    return glossaries
-      .filter((g) => {
-        if (skip.has(g.id)) return false;
-        if (activeTerm.parent_id && g.parent_id === activeTerm.parent_id) return true;
-        const keys = keysOf(g);
-        if (mentions(g.term, activeKeys) || mentions(activeTerm.term, keys)) return true;
-        return mentions(g.definition, activeKeys) && mentions(activeTerm.definition, keys);
-      })
-      .slice(0, 10);
-  }, [activeTerm, activeTermChildren, glossaries]);
+    const manual = parseRelatedTerms(activeTerm.related_terms);
+    if (!manual) return computeAutoRelated(activeTerm, glossaries);
+    return manual
+      .map((name) => glossariesByName.get(name.toLowerCase()))
+      .filter((g) => g && g.id !== activeTerm.id);
+  }, [activeTerm, glossaries, glossariesByName]);
   const otherLevel = (t) => (t.level || 'basic').toLowerCase() !== (isAdvanced ? 'advanced' : 'basic');
 
   // Thuật ngữ cha trực tiếp (nếu có)
@@ -481,6 +511,9 @@ export default function GlossaryScreen({
       image_urls: activeTerm.image_urls || '',
       image_urls_text: existingList.join(', '),
       remove_image: false,
+      related_mode: parseRelatedTerms(activeTerm.related_terms) ? 'manual' : 'auto',
+      related_list: parseRelatedTerms(activeTerm.related_terms)
+        || computeAutoRelated(activeTerm, glossaries).map((g) => g.term),
     });
     setIsEditing(true);
     setIsCreating(false);
@@ -500,9 +533,61 @@ export default function GlossaryScreen({
       image_urls: '',
       image_urls_text: '',
       remove_image: false,
+      related_mode: 'auto',
+      related_list: [],
     });
     setIsCreating(true);
     setIsEditing(false);
+  };
+
+  // Gợi ý tự động theo nội dung đang nhập trong form (tên, định nghĩa, nhóm cha)
+  const formAutoRelated = useMemo(() => {
+    if (!isEditing && !isCreating) return [];
+    return computeAutoRelated(
+      { id: formData.id, term: formData.term, definition: formData.definition, parent_id: formData.parent_id },
+      glossaries,
+    );
+  }, [isEditing, isCreating, formData.id, formData.term, formData.definition, formData.parent_id, glossaries]);
+
+  // Thuật ngữ còn có thể thêm vào danh sách chọn tay (bỏ chính nó và cái đã chọn), chia theo cấp độ
+  const relatedOptions = useMemo(() => {
+    const picked = new Set((formData.related_list || []).map((n) => n.toLowerCase()));
+    const self = (formData.term || '').trim().toLowerCase();
+    const free = glossaries
+      .filter((g) => g.id !== formData.id && (g.term || '').trim().toLowerCase() !== self)
+      .filter((g) => !picked.has((g.term || '').trim().toLowerCase()))
+      .sort((a, b) => a.term.localeCompare(b.term));
+    return {
+      basic: free.filter((g) => (g.level || 'basic').toLowerCase() !== 'advanced'),
+      advanced: free.filter((g) => (g.level || 'basic').toLowerCase() === 'advanced'),
+    };
+  }, [glossaries, formData.id, formData.term, formData.related_list]);
+
+  const setRelatedMode = (mode) => {
+    setFormData((prev) => ({
+      ...prev,
+      related_mode: mode,
+      // Chuyển sang sửa tay khi danh sách trống thì lấy sẵn gợi ý tự động để sửa tiếp
+      related_list: mode === 'manual' && !(prev.related_list || []).length
+        ? formAutoRelated.map((g) => g.term)
+        : prev.related_list || [],
+    }));
+  };
+  const addRelatedTerm = (name) => {
+    if (!name) return;
+    setFormData((prev) => ({ ...prev, related_list: [...(prev.related_list || []), name] }));
+  };
+  const removeRelatedTerm = (name) => {
+    setFormData((prev) => ({ ...prev, related_list: (prev.related_list || []).filter((n) => n !== name) }));
+  };
+  const moveRelatedTerm = (idx, delta) => {
+    setFormData((prev) => {
+      const list = [...(prev.related_list || [])];
+      const to = idx + delta;
+      if (to < 0 || to >= list.length) return prev;
+      [list[idx], list[to]] = [list[to], list[idx]];
+      return { ...prev, related_list: list };
+    });
   };
 
   // Lấy danh sách ảnh hiện tại trong form (gồm ảnh URL cũ + ảnh mới chọn từ máy)
@@ -589,6 +674,8 @@ export default function GlossaryScreen({
     const hasAnyImage = imgArray.length > 0 || uploadedFiles.length > 0;
     const primaryImgUrl = imgArray[0] || uploadedFiles[0]?.preview || (formData.remove_image || !hasAnyImage ? '' : (formData.image_preview || ''));
     const imageUrlsJson = imgArray.length > 0 ? JSON.stringify(imgArray) : '';
+    // Chuỗi rỗng = gắn tự động (server ghi NULL)
+    const relatedJson = formData.related_mode === 'manual' ? JSON.stringify(formData.related_list || []) : '';
 
     try {
       const form = new FormData();
@@ -600,6 +687,7 @@ export default function GlossaryScreen({
       form.append('video_url', formData.video_url ? formData.video_url.trim() : '');
       // Luôn gửi image_urls (kể cả rỗng) để backend cập nhật đồng bộ
       form.append('image_urls', imageUrlsJson);
+      form.append('related_terms', relatedJson);
       if (formData.remove_image || !hasAnyImage) {
         form.append('remove_image', 'true');
       }
@@ -608,11 +696,16 @@ export default function GlossaryScreen({
       });
 
       let savedId = formData.id;
+      let res = null;
       if (isCreating) {
-        const res = await api.createGlossary(form);
+        res = await api.createGlossary(form);
         savedId = res?.glossary?.id || savedId;
       } else if (isEditing && formData.id) {
-        await api.updateGlossary(formData.id, form);
+        res = await api.updateGlossary(formData.id, form);
+      }
+      // Backend bản cũ chưa có cột related_terms -> bỏ qua trường này mà không báo lỗi
+      if (relatedJson && res?.glossary && !('related_terms' in res.glossary)) {
+        alert('Đã lưu thuật ngữ, nhưng server chưa hỗ trợ mục "Có thể bạn sẽ quan tâm" chọn tay (cần deploy backend bản mới). Mục này vẫn đang gắn tự động.');
       }
 
       await fetchGlossaries();
@@ -635,6 +728,7 @@ export default function GlossaryScreen({
         video_url: formData.video_url ? formData.video_url.trim() : '',
         image_url: hasAnyImage ? primaryImgUrl : null,
         image_urls: hasAnyImage && imageUrlsJson ? imageUrlsJson : null,
+        related_terms: relatedJson || null,
       };
 
       setGlossaries((prev) => {
@@ -1006,6 +1100,105 @@ export default function GlossaryScreen({
                 </div>
               </div>
 
+              <div className="figma-glossary-field figma-glossary-related-field">
+                <div className="figma-glossary-field-title-wrap">
+                  <span className="figma-glossary-label">Có thể bạn sẽ quan tâm</span>
+                  <div className="figma-glossary-related-mode" role="radiogroup" aria-label="Cách gắn thuật ngữ">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={formData.related_mode !== 'manual'}
+                      className={`figma-glossary-related-mode-btn${formData.related_mode !== 'manual' ? ' active' : ''}`}
+                      onClick={() => setRelatedMode('auto')}
+                    >
+                      <span>Gắn tự động</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={formData.related_mode === 'manual'}
+                      className={`figma-glossary-related-mode-btn${formData.related_mode === 'manual' ? ' active' : ''}`}
+                      onClick={() => setRelatedMode('manual')}
+                    >
+                      <span>Sửa tay</span>
+                    </button>
+                  </div>
+                </div>
+
+                {formData.related_mode !== 'manual' ? (
+                  <>
+                    <p className="figma-glossary-related-hint">
+                      Tự gắn thuật ngữ cùng nhóm cha, tên chứa nhau hoặc định nghĩa nhắc tới nhau.
+                      {formAutoRelated.length === 0 && ' Hiện chưa có thuật ngữ nào khớp.'}
+                    </p>
+                    {formAutoRelated.length > 0 && (
+                      <div className="figma-glossary-related-list">
+                        {formAutoRelated.map((t) => (
+                          <span key={t.id} className="figma-glossary-related-chip is-static">
+                            <span>{t.term}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p className="figma-glossary-related-hint">
+                      Chỉ hiện các thuật ngữ bạn chọn, theo đúng thứ tự dưới đây. Để trống = không hiện mục này.
+                    </p>
+                    {(formData.related_list || []).length > 0 && (
+                      <div className="figma-glossary-related-list">
+                        {formData.related_list.map((name, idx) => {
+                          const found = glossariesByName.get(name.toLowerCase());
+                          return (
+                            <span
+                              key={name}
+                              className={`figma-glossary-related-chip is-static${found ? '' : ' is-missing'}`}
+                              title={found ? '' : 'Không còn thuật ngữ tên này (sẽ không hiện)'}
+                            >
+                              <span>{name}</span>
+                              <span className="figma-glossary-related-tools">
+                                <button type="button" onClick={() => moveRelatedTerm(idx, -1)} disabled={idx === 0} title="Đưa lên trước" aria-label={`Đưa ${name} lên trước`}>◀</button>
+                                <button type="button" onClick={() => moveRelatedTerm(idx, 1)} disabled={idx === formData.related_list.length - 1} title="Đưa xuống sau" aria-label={`Đưa ${name} xuống sau`}>▶</button>
+                                <button type="button" onClick={() => removeRelatedTerm(name)} title="Bỏ khỏi danh sách" aria-label={`Bỏ ${name}`}>✕</button>
+                              </span>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <div className="figma-glossary-related-add">
+                      <select
+                        className="figma-glossary-input"
+                        value=""
+                        onChange={(e) => addRelatedTerm(e.target.value)}
+                        aria-label="Thêm thuật ngữ vào danh sách"
+                      >
+                        <option value="">+ Thêm thuật ngữ...</option>
+                        {relatedOptions.basic.length > 0 && (
+                          <optgroup label="Cơ bản">
+                            {relatedOptions.basic.map((g) => <option key={g.id} value={g.term}>{g.term}</option>)}
+                          </optgroup>
+                        )}
+                        {relatedOptions.advanced.length > 0 && (
+                          <optgroup label="Nâng cao">
+                            {relatedOptions.advanced.map((g) => <option key={g.id} value={g.term}>{g.term}</option>)}
+                          </optgroup>
+                        )}
+                      </select>
+                      <button
+                        type="button"
+                        className="figma-glossary-related-reset-btn"
+                        onClick={() => setFormData((prev) => ({ ...prev, related_list: formAutoRelated.map((g) => g.term) }))}
+                        title="Thay danh sách bằng các gợi ý tự động hiện tại"
+                      >
+                        ↺ Lấy lại gợi ý tự động
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
               <div className="figma-glossary-field" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <label className="figma-glossary-label" htmlFor="glossary-def-textarea">
                   Định nghĩa &amp; Hướng dẫn chi tiết (*)
@@ -1166,7 +1359,7 @@ export default function GlossaryScreen({
                       {/* Thuật ngữ liên quan */}
                       {relatedTerms.length > 0 && (
                         <div className="figma-glossary-related">
-                          <h3 className="figma-glossary-related-title">Liên quan</h3>
+                          <h3 className="figma-glossary-related-title">Có thể bạn sẽ quan tâm</h3>
                           <div className="figma-glossary-related-list">
                             {relatedTerms.map((t) => (
                               <button

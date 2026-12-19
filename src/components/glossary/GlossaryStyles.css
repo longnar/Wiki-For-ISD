@@ -1888,3 +1888,117 @@
 .figma-glossary-media-title {
   color: var(--isd-yellow);
 }
+
+/* Form admin: mục "Có thể bạn sẽ quan tâm" - chọn Gắn tự động / Sửa tay */
+.figma-glossary-related-field {
+  gap: 10px;
+}
+
+.figma-glossary-related-mode {
+  display: inline-flex;
+  gap: 8px;
+  padding-right: 6px;
+}
+
+.figma-glossary-related-mode-btn {
+  border: 2px solid #fff;
+  border-radius: 0;
+  background: linear-gradient(100deg, #24282e, #000 70%);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 14px;
+  transform: skewX(-14deg);
+  cursor: pointer;
+}
+
+.figma-glossary-related-mode-btn > span {
+  display: inline-block;
+  transform: skewX(14deg);
+}
+
+.figma-glossary-related-mode-btn:hover {
+  border-color: var(--isd-cyan);
+}
+
+.figma-glossary-related-mode-btn.active {
+  border-color: var(--isd-cyan);
+  background: linear-gradient(100deg, #0d4f73, var(--isd-navy) 70%);
+  color: var(--isd-cyan);
+}
+
+.figma-glossary-related-hint {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.figma-glossary-related-chip.is-static {
+  cursor: default;
+}
+
+.figma-glossary-related-chip.is-static:hover {
+  border-color: #fff;
+  background: linear-gradient(100deg, #24282e, #000 70%);
+}
+
+.figma-glossary-related-chip.is-missing {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.figma-glossary-related-tools {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.figma-glossary-related-tools button {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 12px;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.figma-glossary-related-tools button:hover:not(:disabled) {
+  color: var(--isd-cyan);
+}
+
+.figma-glossary-related-tools button:last-child:hover {
+  color: var(--isd-pink);
+}
+
+.figma-glossary-related-tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.figma-glossary-related-add {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.figma-glossary-related-add select {
+  flex: 1;
+  min-width: 220px;
+}
+
+.figma-glossary-related-reset-btn {
+  background: #000;
+  border: 2px solid var(--isd-yellow, #ffdd00);
+  color: var(--isd-yellow, #ffdd00);
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.figma-glossary-related-reset-btn:hover {
+  background: var(--isd-yellow, #ffdd00);
+  color: #000;
+}

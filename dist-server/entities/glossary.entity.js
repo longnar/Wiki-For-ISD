@@ -56,6 +56,10 @@ __decorate([
     __metadata("design:type", String)
 ], Glossary.prototype, "video_url", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", String)
+], Glossary.prototype, "related_terms", void 0);
+__decorate([
     (0, typeorm_1.CreateDateColumn)({ name: 'created_at' }),
     __metadata("design:type", Date)
 ], Glossary.prototype, "created_at", void 0);

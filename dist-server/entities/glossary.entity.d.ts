@@ -10,6 +10,7 @@ export declare class Glossary {
     image_url: string | null;
     image_urls: string | null;
     video_url: string | null;
+    related_terms: string | null;
     created_at: Date;
     updated_at: Date;
 }

@@ -49,6 +49,57 @@ let GlossaryService = class GlossaryService {
             .map((u) => u.trim())
             .filter(Boolean);
     }
+    parseRelatedTerms(raw) {
+        if (raw === undefined || raw === null)
+            return null;
+        const trimmed = String(raw).trim();
+        if (!trimmed || trimmed === 'null' || trimmed === 'auto')
+            return null;
+        let list;
+        try {
+            list = JSON.parse(trimmed);
+        }
+        catch {
+            throw new common_1.BadRequestException('related_terms phải là JSON mảng tên thuật ngữ.');
+        }
+        if (!Array.isArray(list)) {
+            throw new common_1.BadRequestException('related_terms phải là JSON mảng tên thuật ngữ.');
+        }
+        const seen = new Set();
+        const names = [];
+        for (const item of list) {
+            const name = String(item ?? '').trim();
+            if (!name || seen.has(name.toLowerCase()))
+                continue;
+            seen.add(name.toLowerCase());
+            names.push(name);
+        }
+        return JSON.stringify(names);
+    }
+    async renameInRelatedLists(oldName, newName) {
+        const oldKey = oldName.trim().toLowerCase();
+        const rows = await this.glossaryRepo.find({ where: { related_terms: (0, typeorm_2.Not)((0, typeorm_2.IsNull)()) }, select: ['id', 'related_terms'] });
+        for (const row of rows) {
+            let list;
+            try {
+                list = JSON.parse(row.related_terms || '[]');
+            }
+            catch {
+                continue;
+            }
+            if (!Array.isArray(list))
+                continue;
+            let changed = false;
+            const next = list.map((n) => {
+                if (String(n).trim().toLowerCase() !== oldKey)
+                    return n;
+                changed = true;
+                return newName;
+            });
+            if (changed)
+                await this.glossaryRepo.update(row.id, { related_terms: JSON.stringify(next) });
+        }
+    }
     normalizeFiles(filesInput) {
         if (!filesInput)
             return [];
@@ -134,6 +185,7 @@ let GlossaryService = class GlossaryService {
                 image_url: primaryImageUrl,
                 image_urls: finalImageUrls,
                 video_url: video_url && video_url.trim() !== '' ? video_url.trim() : null,
+                related_terms: this.parseRelatedTerms(dto.related_terms),
             });
             const saved = await this.glossaryRepo.save(newGlossary);
             return { message: 'Glossary term created successfully.', glossary: saved };
@@ -195,6 +247,7 @@ let GlossaryService = class GlossaryService {
                 await this.deleteUploadedFile(oldUrl);
             }
         }
+        const oldTerm = glossary.term;
         glossary.parent_id = nextParentId;
         glossary.term = dto.term !== undefined ? dto.term : glossary.term;
         glossary.definition = dto.definition !== undefined ? dto.definition : glossary.definition;
@@ -204,7 +257,13 @@ let GlossaryService = class GlossaryService {
         if (dto.video_url !== undefined) {
             glossary.video_url = dto.video_url && dto.video_url.trim() !== '' ? dto.video_url.trim() : null;
         }
+        if (dto.related_terms !== undefined) {
+            glossary.related_terms = this.parseRelatedTerms(dto.related_terms);
+        }
         const saved = await this.glossaryRepo.save(glossary);
+        if (oldTerm !== saved.term) {
+            await this.renameInRelatedLists(oldTerm, saved.term);
+        }
         return { message: 'Glossary term updated successfully.', glossary: saved };
     }
     async deleteGlossary(id) {

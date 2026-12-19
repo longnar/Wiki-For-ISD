@@ -6,4 +6,5 @@ export declare class CreateGlossaryDto {
     parent_id?: number | null;
     video_url?: string;
     image_urls?: string;
+    related_terms?: string;
 }
