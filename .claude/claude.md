@@ -277,7 +277,10 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - Thông tin nhân vật (loại, độ khó thang 1-6, ngày debut, mô tả) nằm trong DB; bản chuẩn + dữ liệu dự phòng của màn chọn ở
   `database/data/character_profiles_vi.json` (sửa ở đây rồi admin bấm "Nhập thông tin" ở màn chọn nhân vật → `CharacterProfileImportModal`:
   chạy thử so với DB, ghi trường đổi qua `PUT /api/admin/characters/:id`).
-- Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
+- Trang chủ = `src/components/home/HomeScreen.jsx` (+ CSS riêng): banner luân phiên 6 ảnh, thẻ patch mới nhất, 4 ô vào wiki,
+  dải chân dung 13 nhân vật tự mở trái → phải và khung poster (Promo Art Big) của nhân vật đang mở, nút mở thẳng frame data.
+  Ảnh lấy từ Idol Showdown Media Kit, đã chuyển WebP ở `public/home/` (`hero*`, `por_*` cắt giữa mặt, `logo_*`, `big_*`).
+  Kiểu chơi / độ khó / mô tả đọc từ `database/data/character_profiles_vi.json`.
 - Mỗi màn hình có file CSS riêng cạnh component.
 
 ## Điểm nổi bật

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import heroArtImage from './assets/characters/IdolShowdownNextFesBiboo_1.png'
 import contactCharacterImage from './assets/characters/fbk-eating.gif'
 import gameLogo from './assets/branding/IdolShowdownNF_logo.png'
 import brandIcon from './assets/branding/IdolShowdownIcon.png'
@@ -7,7 +6,6 @@ import pixelFubuki from './assets/characters/Pixel Fubuki.png'
 import pixelKoyori from './assets/characters/Pixel Koyori.png'
 import selectionFrame from './assets/decorative/selection-frame.svg'
 import selectionPolygon from './assets/decorative/selection-polygon.svg'
-import { HOME_CHARACTER_CARDS } from './utils/characterAssets'
 import { api, buildApiUrl, getValidToken } from './api/client'
 import { reportApi } from './api/report.api'
 import GlossaryBasicScreen from './components/glossary/GlossaryBasicScreen'
@@ -15,6 +13,7 @@ import GlossaryAdvancedScreen from './components/glossary/GlossaryAdvancedScreen
 import CharacterSelectGrid from './components/character/CharacterSelectGrid'
 import NewsScreen from './components/news/NewsScreen'
 import CollabScreen from './components/collab/CollabScreen'
+import HomeScreen from './components/home/HomeScreen'
 import ReportModal from './components/report/ReportModal'
 import AdminReportsModal from './components/report/AdminReportsModal'
 import Footer from './components/Footer'
@@ -27,7 +26,6 @@ import { INITIAL_NEWS_PATCHES } from './data/newsData'
 
 // Bản cập nhật mới nhất (patch notes lấy từ Steam): hiện ở khung giới thiệu trang chủ
 const LATEST_PATCH = INITIAL_NEWS_PATCHES[0]
-const formatViDate = (value) => String(value || '').slice(0, 10).split('-').reverse().join('/')
 import './components/character/CharacterStyles.css'
 import './App.css'
 import './components/GameDots.css'
@@ -54,16 +52,12 @@ function App() {
   const [loginError, setLoginError] = useState('')
   // true khi modal login được mở do phiên hết hạn (đăng nhập lại), false khi bấm nút Login
   const isReloginRef = useRef(false)
-  const [activeCard, setActiveCard] = useState(0)
-  const [isCardSliding, setIsCardSliding] = useState(false)
-  const [isCardResetting, setIsCardResetting] = useState(false)
   const [selectionAddImage, setSelectionAddImage] = useState('')
   const [selectionAddImagePosition, setSelectionAddImagePosition] = useState({ x: 0, y: 0 })
   const [selectionAddImageScale, setSelectionAddImageScale] = useState(1)
   const [mainCharacterImagePreview, setMainCharacterImagePreview] = useState('')
   const logoFileInputRef = useRef(null)
   const selectionAddDragRef = useRef(null)
-  const characterCards = HOME_CHARACTER_CARDS
   const [characterForm, setCharacterForm] = useState({
     name: '', debut_date: '', description: '', difficulty: 1, type: '', image: null
   })
@@ -88,29 +82,6 @@ function App() {
     }
   }, [isLoginOpen])
 
-  // Carousel chỉ chạy ở trang chủ với bộ ảnh WebP tối ưu (loại bỏ 118MB Base64 .txt cũ)
-  const isHomePage = activePage === 'home'
-
-  useEffect(() => {
-    if (characterCards.length === 0 || !isHomePage) {
-      return undefined
-    }
-
-    const intervalId = window.setInterval(() => {
-      setIsCardSliding(true)
-
-      window.setTimeout(() => {
-        setActiveCard((current) => (current + 1) % characterCards.length)
-        setIsCardResetting(true)
-        setIsCardSliding(false)
-        window.requestAnimationFrame(() => {
-          setIsCardResetting(false)
-        })
-      }, 650)
-    }, 4000)
-
-    return () => window.clearInterval(intervalId)
-  }, [characterCards.length, isHomePage])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -517,92 +488,27 @@ function App() {
     />
   )
 
+  // Nút "Xem frame data" ở trang chủ: mở thẳng frame data của nhân vật (DB nếu có, không thì dữ liệu dự phòng)
+  const openCharacterDetail = (profile) => {
+    const fromDb = dbCharacters.find((c) => Number(c.id) === Number(profile.id))
+      || dbCharacters.find((c) => c.name?.toLowerCase() === profile.name?.toLowerCase())
+    const { key: _key, ...fallback } = profile
+    setSelectedCharacter(fromDb || fallback)
+    selectionViewModeRef.current = 'detail'
+    setSelectionInitialMode('detail')
+    setActivePage('selection')
+    window.scrollTo(0, 0)
+  }
+
   const renderHome = () => (
     <>
       {renderSharedHeader()}
 
-      <main>
-        <section className="hero" id="hero">
-          <div className="hero-art" aria-hidden="true" style={{ backgroundImage: `url(${heroArtImage})` }} />
-          <div className="hero-overlay" aria-hidden="true"> 
-          <div className="hero-content">
-            <img className="game-logo" src={gameLogo} alt="Idol Showdown Next Fest" />
-            <p className="game-meta">
-              Phát hành: 06/05/2023
-              <br />
-              Cập nhật: {formatViDate(LATEST_PATCH?.release_date)} ({LATEST_PATCH?.version})
-              <br />
-              Nhà phát triển: Besto Game Team
-            </p>
-            <a
-              className="download-button"
-              href="https://store.steampowered.com/app/1742020/Idol_Showdown/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Download
-            </a>
-          </div>
-        </div>
-      </section>
-
-        <section className="home-lower">
-          <div className="home-copy">
-            <section className="intro" id="about">
-              <p>
-                Idol Showdown là game đối kháng 2D miễn phí trên Steam, do Besto Games (một nhóm indie
-                mê game đối kháng và hololive) làm trong 2 năm.
-              </p>
-            </section>
-
-            <section className="welcome">
-              <p>
-                Game có 13 nhân vật, 16 collab trợ chiến và chơi online bằng rollback netcode. Special
-                có thể ra bằng S + nút lực thay cho nhập lệnh, nên người mới vào khá nhanh.
-              </p>
-              <p>
-                Wiki này gom frame data, thuật ngữ và patch notes bằng tiếng Việt. Chưa quen đối kháng
-                thì đọc Glossary trước, còn muốn tra chiêu thì vào thẳng Character.
-              </p>
-            </section>
-          </div>
-
-          <aside className="character-carousel" aria-label="Thẻ nhân vật">
-            <div className="carousel-frame">
-              <div className={`carousel-track ${isCardSliding ? 'is-sliding' : ''} ${isCardResetting ? 'is-resetting' : ''}`}>
-                {characterCards.length > 0 && (
-                  <img
-                    className="carousel-card carousel-card-current"
-                    src={characterCards[activeCard].url}
-                    alt={`${characterCards[activeCard].name} character card`}
-                  />
-                )}
-                {characterCards.length > 0 && (
-                  <img
-                    className="carousel-card carousel-card-next"
-                    src={characterCards[(activeCard + 1) % characterCards.length].url}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-            </div>
-            <p className="carousel-caption">{characterCards.length > 0 ? characterCards[activeCard].name : 'Loading...'}</p>
-          </aside>
-        </section>
-
-        <section className="directory" aria-label="Khám phá nội dung">
-          <button type="button" className="directory-card" onClick={() => setActivePage('selection')}>
-            Character
-          </button>
-          <button type="button" className="directory-card" onClick={() => setActivePage('collab')}>
-            Collab
-          </button>
-          <button type="button" className="directory-card" onClick={() => setActivePage('glossary')}>
-            Glossary
-          </button>
-        </section>
-      </main>
+      <HomeScreen
+        latestPatch={LATEST_PATCH}
+        onNavigate={(page) => setActivePage(page)}
+        onOpenCharacter={openCharacterDetail}
+      />
 
       <Footer onNavigate={(page) => setActivePage(page)} onOpenReport={() => setIsReportOpen(true)} />
     </>

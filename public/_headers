@@ -9,3 +9,6 @@
 
 /collabs/*
   Cache-Control: public, max-age=86400
+
+/home/*
+  Cache-Control: public, max-age=604800
