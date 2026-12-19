@@ -658,11 +658,15 @@
   text-underline-offset: 4px;
 }
 
-/* Dải bóng nhân vật */
+/* Dải bóng nhân vật: ảnh đã cắt sẵn đúng vùng có nhân vật (1920×370), dải giữ tỉ lệ đó để không mất đầu/chân.
+   Màn hẹp: giữ chiều cao tối thiểu, chỉ cắt bớt 2 bên */
 .home2-band {
-  height: 220px;
+  width: 100%;
+  aspect-ratio: 1920 / 370;
+  min-height: 120px;
+  max-height: 420px;
   margin-top: 64px;
-  background: url('/home/silhouette.webp') center 58% / cover no-repeat;
+  background: #6cc4f0 url('/home/silhouette.webp') center / cover no-repeat;
   border-top: 3px solid #fff;
   border-bottom: 3px solid #fff;
 }
