@@ -2574,3 +2574,68 @@
 .adv-skd { border-color: #ffdd00; color: #ffe866 !important; }
 .adv-launch { border-color: #33bbff; color: #8fdcff !important; }
 .adv-special { border-color: #ff4d79; color: #ff8fab !important; }
+
+/* Chế độ Thẻ Wiki: thẻ đòn cùng kiểu khung game với chế độ Bảng (đen bóng viền trắng, label vàng) */
+.figma-mizuumi-card {
+  background:
+    linear-gradient(115deg, transparent 62%, rgba(255, 255, 255, 0.07) 66%, transparent 71%),
+    linear-gradient(170deg, #1b2026, #050505 80%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+}
+
+.figma-mizuumi-card:hover {
+  background:
+    linear-gradient(115deg, transparent 62%, rgba(255, 255, 255, 0.07) 66%, transparent 71%),
+    linear-gradient(170deg, #1b2026, #050505 80%);
+  border-color: #33bbff;
+}
+
+.figma-mizuumi-card-table-wrap {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+}
+
+.figma-mizuumi-subtable th {
+  background: #000;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.figma-mizuumi-subtable td {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Thuộc tính: hộp đen viền vàng thay cho ô cam trong suốt */
+.figma-mizuumi-card-properties {
+  background: #000;
+  border: 2px solid #ffdd00;
+  border-radius: 10px;
+}
+
+.figma-mizuumi-prop-content {
+  color: #fff;
+}
+
+.figma-mizuumi-card-desc {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  color: #e6ebf0;
+}
+
+.figma-mizuumi-hitbox-frame {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+}
+
+.figma-mizuumi-hitbox-frame.has-image:hover {
+  border-color: #33bbff;
+  box-shadow: 0 0 12px rgba(51, 187, 255, 0.5);
+}
+
+/* Bảng nhỏ trong thẻ không cần cột ghim: ô đầu cùng nền với các ô khác */
+html .figma-mizuumi-subtable td:first-child {
+  background: rgba(0, 0, 0, 0.55);
+}

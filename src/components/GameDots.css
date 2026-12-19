@@ -30,10 +30,6 @@ html .admin-status-tab.active {
   box-shadow: 0 0 0 2px #fff;
 }
 
-/* Chữ trên nền chấm bi: viền đen 1px sắc nét (không làm mờ như bóng 12px cũ của thanh menu) */
-html .has-dot-fx {
-  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
-}
 
 /* Các nút có thể mang hiệu ứng luôn là khung định vị (React có thể xóa class has-dot-fx khi đổi trạng thái) */
 html :is(.figma-glossary-card, .figma-glossary-child-card, .figma-glossary-related-chip,

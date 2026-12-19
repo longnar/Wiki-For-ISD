@@ -635,3 +635,16 @@
   border-color: var(--isd-cyan);
   color: #fff;
 }
+
+/* Ngày phát hành: to hơn một chút; khi bản patch có nền chấm bi (đang chọn / rê chuột)
+   thì đặt chữ lên nhãn đen để không lẫn vào chấm */
+.figma-news-patch-date {
+  font-size: 17px;
+}
+
+html .figma-news-patch-item.has-dot-fx .figma-news-patch-date {
+  align-self: flex-start;
+  padding: 1px 8px;
+  background: #000;
+  color: #fff;
+}
