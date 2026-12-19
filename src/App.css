@@ -1880,3 +1880,23 @@ footer:not(.main-footer) {
   }
 }
 
+/* Contacts / trang chọn Glossary có thanh menu cố định (cao 64px) ở trên: dời logo và khung xuống dưới thanh menu */
+.with-site-header.contacts-screen .contacts-logo {
+  top: 76px;
+}
+
+.with-site-header.glossary-screen .glossary-panel {
+  top: max(12.13%, 84px);
+}
+
+@media (max-width: 900px) {
+  .with-site-header.glossary-screen {
+    padding-top: 96px;
+  }
+}
+
+@media (max-width: 700px) {
+  .with-site-header.contacts-screen .contacts-panel {
+    top: max(16%, 140px);
+  }
+}

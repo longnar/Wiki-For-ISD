@@ -4,6 +4,7 @@ import { api } from '../../api/client';
 import { INITIAL_GLOSSARY_TERMS } from '../../data/glossaryData';
 import { parseDefinitionWithLinks } from './glossaryParser';
 import GlossaryJsonImportModal from './GlossaryJsonImportModal';
+import { glossaryKeys } from '../../utils/glossaryLinks';
 import './GlossaryStyles.css';
 
 function getYouTubeEmbedUrl(url) {
@@ -311,6 +312,30 @@ export default function GlossaryScreen({
     if (!activeTerm) return [];
     return glossaries.filter((g) => g.parent_id === activeTerm.id);
   }, [activeTerm, glossaries]);
+
+  // Thuật ngữ liên quan, chỉ lấy quan hệ chắc chắn (cha và con đã hiện ở breadcrumb / mục Thuật ngữ con):
+  // - cùng nhóm cha (nhóm do người viết Glossary sắp);
+  // - trùng tên: tên thuật ngữ này nằm trong tên thuật ngữ kia (Projectile <-> Projectile Invulnerability);
+  // - nhắc nhau: định nghĩa của mỗi bên đều nhắc tới bên kia (nhắc một chiều thì đã là link ngay trong bài).
+  const relatedTerms = useMemo(() => {
+    if (!activeTerm) return [];
+    const skip = new Set([activeTerm.id, activeTerm.parent_id, ...activeTermChildren.map((c) => c.id)]);
+    const escape = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wordRe = (k) => new RegExp(`(^|[^\\p{L}\\p{N}])${escape(k)}(?=$|[^\\p{L}\\p{N}])`, 'iu');
+    const keysOf = (g) => glossaryKeys(g.term).filter((k) => k.length >= 3).map(wordRe);
+    const activeKeys = keysOf(activeTerm);
+    const mentions = (text, keys) => keys.some((re) => re.test(text || ''));
+    return glossaries
+      .filter((g) => {
+        if (skip.has(g.id)) return false;
+        if (activeTerm.parent_id && g.parent_id === activeTerm.parent_id) return true;
+        const keys = keysOf(g);
+        if (mentions(g.term, activeKeys) || mentions(activeTerm.term, keys)) return true;
+        return mentions(g.definition, activeKeys) && mentions(activeTerm.definition, keys);
+      })
+      .slice(0, 10);
+  }, [activeTerm, activeTermChildren, glossaries]);
+  const otherLevel = (t) => (t.level || 'basic').toLowerCase() !== (isAdvanced ? 'advanced' : 'basic');
 
   // Thuật ngữ cha trực tiếp (nếu có)
   const parentTerm = useMemo(() => {
@@ -1090,9 +1115,8 @@ export default function GlossaryScreen({
                         <div className="figma-glossary-children-box">
                           <div className="figma-glossary-children-header">
                             <div className="figma-glossary-children-title-wrap">
-                              <span className="figma-glossary-children-icon">📂</span>
                               <h3 className="figma-glossary-media-title">
-                                Các nhánh con trực tiếp ({activeTermChildren.length}):
+                                Thuật ngữ con ({activeTermChildren.length})
                               </h3>
                             </div>
                             <span className="figma-glossary-children-hint">Bấm vào thẻ để mở chi tiết &amp; nhánh sâu hơn</span>
@@ -1127,14 +1151,39 @@ export default function GlossaryScreen({
                                   <div className="figma-glossary-subterm-card-footer">
                                     {grandChildrenCount > 0 && (
                                       <span className="figma-glossary-subterm-nested-badge">
-                                        📂 +{grandChildrenCount} nhánh con
+                                        +{grandChildrenCount} thuật ngữ con
                                       </span>
                                     )}
-                                    <span className="figma-glossary-subterm-card-link">Xem chi tiết ➔</span>
+                                    <span className="figma-glossary-subterm-card-link">Xem</span>
                                   </div>
                                 </button>
                               );
                             })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Thuật ngữ liên quan */}
+                      {relatedTerms.length > 0 && (
+                        <div className="figma-glossary-related">
+                          <h3 className="figma-glossary-related-title">Liên quan</h3>
+                          <div className="figma-glossary-related-list">
+                            {relatedTerms.map((t) => (
+                              <button
+                                key={t.id}
+                                type="button"
+                                className={`figma-glossary-related-chip${otherLevel(t) ? ' other-level' : ''}`}
+                                onClick={() => handleSelectCrossLink(t, true)}
+                                title={(t.definition || '').slice(0, 160)}
+                              >
+                                <span>{t.term}</span>
+                                {otherLevel(t) && (
+                                  <span className="figma-glossary-related-level">
+                                    {isAdvanced ? 'Cơ bản' : 'Nâng cao'}
+                                  </span>
+                                )}
+                              </button>
+                            ))}
                           </div>
                         </div>
                       )}

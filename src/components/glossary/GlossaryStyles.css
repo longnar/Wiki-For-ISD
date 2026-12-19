@@ -1573,3 +1573,318 @@
   }
 }
 
+/* Khung chi tiết co theo nội dung (định nghĩa thường chỉ 1-2 câu), dài thì vẫn cuộn trong khung */
+.figma-glossary-content-panel {
+  height: auto;
+  max-height: 100%;
+  align-self: flex-start;
+}
+
+.figma-glossary-content-panel .figma-glossary-body-scroll {
+  flex: 0 0 auto;
+}
+
+/* Mục "Liên quan": thuật ngữ cùng nhóm và thuật ngữ có nhắc tới thuật ngữ đang xem */
+.figma-glossary-related {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.figma-glossary-related-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.figma-glossary-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.figma-glossary-related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.figma-glossary-related-chip:hover {
+  border-color: #7dd3fc;
+  background: rgba(125, 211, 252, 0.14);
+}
+
+.figma-glossary-related-level {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+/* =========================================================
+   KHUNG KIỂU MENU GAME (dựng lại bằng CSS theo texture Idol Showdown:
+   4-Menu-Box / 3-Command-Box = đen bóng viền trắng + vệt sáng chéo + chấm bi góc,
+   Lobby-P1-Plate = tấm xanh mục đang chọn, Menu-ModeBar-Fill = thanh tiêu đề, 2-Button-1 = nút xéo)
+   ========================================================= */
+.figma-glossary-screen {
+  --isd-cyan: #33bbff;
+  --isd-navy: #002233;
+  --isd-pink: #ff4d79;
+  --isd-yellow: #ffdd00;
+  --isd-bar: linear-gradient(90deg, #66ccff, #00bbee 60%, #aaffcc);
+  --isd-gloss: linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%);
+}
+
+.figma-glossary-container {
+  isolation: isolate;
+  background: var(--isd-gloss), linear-gradient(160deg, #15191e, #000 70%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.figma-glossary-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 50%, #000 90%);
+  mask-image: linear-gradient(135deg, transparent 50%, #000 90%);
+}
+
+.figma-glossary-sidebar,
+.figma-glossary-content-panel {
+  background: var(--isd-gloss), linear-gradient(170deg, #1b2026, #050505 80%);
+  border: 2px solid #fff;
+  border-radius: 16px;
+}
+
+.figma-glossary-sidebar-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.figma-glossary-sidebar-title {
+  color: var(--isd-yellow);
+}
+
+.figma-glossary-search-input {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 9px 16px;
+}
+
+.figma-glossary-search-input:focus {
+  background: #000;
+  border-color: var(--isd-cyan);
+  box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(51, 187, 255, 0.6);
+}
+
+.figma-glossary-search-input::placeholder {
+  color: #8a96a3;
+}
+
+/* Mục trong danh sách: viên thuốc đen viền trắng như nút menu game */
+.figma-glossary-card,
+.figma-glossary-node-row,
+.figma-glossary-child-card,
+.depth-2 .figma-glossary-child-card,
+.depth-3 .figma-glossary-child-card,
+.depth-4 .figma-glossary-child-card {
+  position: relative;
+  background: linear-gradient(100deg, #1d2127, #000 75%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  color: #fff;
+  padding-left: 16px;
+}
+
+.figma-glossary-card:hover,
+.figma-glossary-child-card:hover {
+  background: linear-gradient(100deg, #26303a, #000 75%);
+  border-color: var(--isd-cyan);
+  box-shadow: none;
+}
+
+/* Mục đang chọn: tấm xanh Lobby-P1-Plate + mũi tên chỉ như Menu-Pointer */
+.figma-glossary-card.active,
+.figma-glossary-child-card.active {
+  background: linear-gradient(100deg, #0d4f73, var(--isd-navy) 70%);
+  border-color: var(--isd-cyan);
+  color: #fff;
+  padding-left: 36px;
+  box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(51, 187, 255, 0.6);
+}
+
+.figma-glossary-card.active::before,
+.figma-glossary-child-card.active::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 16px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: var(--isd-cyan);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 1px #fff);
+}
+
+.figma-glossary-child-count {
+  color: #001522;
+  background: var(--isd-cyan);
+  border: none;
+}
+
+.figma-glossary-arrow-toggle {
+  background: transparent;
+  border: none;
+  color: #fff;
+}
+
+.figma-glossary-arrow-toggle.open {
+  color: var(--isd-cyan);
+}
+
+/* Tiêu đề bài nằm trên thanh gradient Menu-ModeBar-Fill, cắt xéo đuôi */
+.figma-glossary-article-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.figma-glossary-article-title {
+  align-self: flex-start;
+  color: #001522;
+  background: var(--isd-bar);
+  padding: 4px 30px 4px 14px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  letter-spacing: 0;
+}
+
+.figma-glossary-badge.basic {
+  background: #000;
+  color: var(--isd-cyan);
+  border: 2px solid var(--isd-cyan);
+}
+
+.figma-glossary-badge.advanced {
+  background: #000;
+  color: var(--isd-pink);
+  border: 2px solid var(--isd-pink);
+}
+
+.figma-glossary-hierarchy-nav {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.figma-glossary-breadcrumb-item.parent {
+  color: var(--isd-cyan);
+}
+
+.figma-glossary-children-box {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.figma-glossary-subterm-mini-card {
+  background: linear-gradient(120deg, #1d2127, #000 75%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+}
+
+.figma-glossary-subterm-mini-card:hover {
+  background: linear-gradient(120deg, #0d4f73, var(--isd-navy) 75%);
+  border-color: var(--isd-cyan);
+  transform: none;
+  box-shadow: 0 0 12px rgba(51, 187, 255, 0.5);
+}
+
+/* Liên quan: tiêu đề vàng như chữ STAR, chip xéo như nút 2-Button-1 */
+.figma-glossary-related {
+  border-top: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.figma-glossary-related-title {
+  color: var(--isd-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.figma-glossary-related-list {
+  gap: 10px;
+  padding-left: 4px;
+}
+
+.figma-glossary-related-chip {
+  border-radius: 0;
+  border: 2px solid #fff;
+  background: linear-gradient(100deg, #24282e, #000 70%);
+  transform: skewX(-14deg);
+  padding: 5px 14px;
+}
+
+.figma-glossary-related-chip > * {
+  transform: skewX(14deg);
+}
+
+.figma-glossary-related-chip:hover {
+  border-color: var(--isd-cyan);
+  background: linear-gradient(100deg, #0d4f73, var(--isd-navy) 70%);
+}
+
+.figma-glossary-related-chip.other-level {
+  border-color: var(--isd-pink);
+}
+
+.figma-glossary-related-level {
+  border-radius: 0;
+  background: var(--isd-pink);
+  color: #fff;
+}
+
+.figma-glossary-switch-page-btn {
+  background: #000;
+  border: 2px solid var(--isd-pink);
+  border-radius: 999px;
+  color: #fff;
+}
+
+.figma-glossary-switch-page-btn:hover {
+  background: linear-gradient(100deg, #5a1a2c, #000 75%);
+  border-color: var(--isd-pink);
+  color: #fff;
+}
+
+.figma-glossary-article-aside,
+.figma-glossary-media-sidebar-box {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.figma-glossary-media-header-compact,
+.figma-glossary-media-title {
+  color: var(--isd-yellow);
+}

@@ -606,11 +606,11 @@ function App() {
     </>
   )
 
+  // Contacts / Glossary / News dùng chung thanh menu trên cùng (nút về trang chủ nằm ở logo thanh menu)
   const renderContacts = () => (
-    <main className="contacts-screen">
-      <button type="button" className="back-button" aria-label="Quay lại trang chính" onClick={() => setActivePage('home')}>
-        <img src={brandIcon} alt="" />
-      </button>
+    <>
+    {renderSharedHeader()}
+    <main className="contacts-screen with-site-header">
 
       <img className="contacts-logo" src={gameLogo} alt="Idol Showdown Next Fest" />
 
@@ -639,10 +639,13 @@ function App() {
 
       <img className="contacts-character" src={contactCharacterImage} alt="" />
     </main>
+    </>
   )
 
   const renderGlossary = () => (
-    <main className="glossary-screen">
+    <>
+    {renderSharedHeader()}
+    <main className="glossary-screen with-site-header">
       <button type="button" className="glossary-center-mark" onClick={() => setActivePage('home')} aria-label="Quay lại trang trước">
         <img src={brandIcon} alt="Quay lại" />
       </button>
@@ -665,6 +668,7 @@ function App() {
         </div>
       </button>
     </main>
+    </>
   )
 
   // GlossaryStyles.css đã chừa sẵn padding-top 84px cho SiteHeader (fixed, cao 64px)
@@ -735,6 +739,8 @@ function App() {
   )
 
   const renderNews = () => (
+    <>
+    {renderSharedHeader()}
     <NewsScreen
       isAuthenticated={isAuthenticated}
       onBackHome={() => setActivePage('home')}
@@ -743,6 +749,7 @@ function App() {
       initialPatchId={newsPatchId}
       onActivePatchChange={setNewsPatchId}
     />
+    </>
   )
 
   const renderSelectionAdd = () => (
