@@ -2639,3 +2639,11 @@
 html .figma-mizuumi-subtable td:first-child {
   background: rgba(0, 0, 0, 0.55);
 }
+
+/* Ảnh đại diện (promo art 3000x4100): khung theo đúng tỉ lệ ảnh để hiện trọn, không bị cắt */
+html .figma-detail-char-avatar {
+  width: auto;
+  aspect-ratio: 3000 / 4100;
+  border-radius: 10px;
+  object-fit: contain;
+}
