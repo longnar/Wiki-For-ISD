@@ -34,3 +34,12 @@ html .admin-status-tab.active {
 html .has-dot-fx {
   text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
 }
+
+/* Các nút có thể mang hiệu ứng luôn là khung định vị (React có thể xóa class has-dot-fx khi đổi trạng thái) */
+html :is(.figma-glossary-card, .figma-glossary-child-card, .figma-glossary-related-chip,
+  .figma-glossary-subterm-mini-card, .figma-glossary-switch-page-btn, .figma-glossary-add-btn,
+  .figma-detail-filter-btn, .figma-view-mode-btn, .figma-news-patch-item, .figma-news-add-btn,
+  .collab-tile, .report-category-pill, .admin-status-tab, .report-btn-cancel, .report-btn-submit) {
+  position: relative;
+  isolation: isolate;
+}

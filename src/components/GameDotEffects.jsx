@@ -41,6 +41,9 @@ const SMALL_HEIGHT = 40;
 const SMALL_DOTS = { alpha: 0.35, scale: 0.34 };
 const dotOptions = (host) => (host.clientHeight < SMALL_HEIGHT ? SMALL_DOTS : undefined);
 const HOST_CLASS = 'has-dot-fx';
+// Style định vị gắn thẳng vào canvas: React ghi đè cả thuộc tính class của nút khi đổi trạng thái (vd .active),
+// nếu canvas chỉ dựa vào class của nút thì sẽ thành phần tử thường, mỗi khung hình vẽ to thêm và treo trang.
+const CANVAS_STYLE = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;border-radius:inherit;';
 
 export default function GameDotEffects() {
   useEffect(() => {
@@ -52,7 +55,11 @@ export default function GameDotEffects() {
     const loop = (now) => {
       running.forEach((host) => {
         const canvas = host.querySelector(`:scope > canvas.${CANVAS_CLASS}`);
-        if (canvas && host.isConnected) drawDotFrame(canvas, still ? 0 : now, dotOptions(host));
+        if (canvas && host.isConnected) {
+          // React có thể vừa ghi đè class của nút -> gắn lại
+          if (!host.classList.contains(HOST_CLASS)) host.classList.add(HOST_CLASS);
+          drawDotFrame(canvas, still ? 0 : now, dotOptions(host));
+        }
         else running.delete(host);
       });
       raf = running.size && !still ? requestAnimationFrame(loop) : 0;
@@ -65,6 +72,7 @@ export default function GameDotEffects() {
         canvas = document.createElement('canvas');
         canvas.className = CANVAS_CLASS;
         canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText = CANVAS_STYLE;
         host.prepend(canvas);
       }
       host.classList.add(HOST_CLASS);
@@ -83,6 +91,7 @@ export default function GameDotEffects() {
     // Mục đang chọn: quét lại mỗi khi DOM / class thay đổi
     const syncActive = () => {
       document.querySelectorAll(ACTIVE).forEach(start);
+      running.forEach((host) => host.classList.add(HOST_CLASS));
       running.forEach((host) => stop(host));
     };
 
