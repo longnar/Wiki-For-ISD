@@ -538,7 +538,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Tải trên Steam
+              Download
             </a>
           </div>
         </div>
