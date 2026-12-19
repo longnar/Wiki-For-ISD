@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import characterProfiles from '../../../database/data/character_profiles_vi.json';
 import { CHARACTER_ROSTER_ORDER } from '../../utils/characterButtons';
+import { findGameStats } from '../../data/gameCharacterStats';
 import { drawDotFrame, prefersStill } from '../collab/DotPattern';
 import './HomeScreen.css';
 
@@ -24,7 +25,72 @@ const SWAP_DELAY = 350;
 
 const CHARACTERS = CHARACTER_ROSTER_ORDER
   .map((key) => ({ key, ...characterProfiles.characters[key] }))
-  .filter((c) => c.name);
+  .filter((c) => c.name)
+  .map((c) => ({ ...c, radar: findGameStats({ id: c.id, name: c.name })?.radar || null }));
+
+// Ngũ giác chỉ số của màn chọn nhân vật (StatsRadarChart.cs): 5 trục cách nhau 72° theo chiều kim đồng hồ từ đỉnh,
+// bán kính 50 * giá trị / 6. Ảnh lưới Radar-Chart 138x138, mesh RadarGraph lệch (2.9, -4.65) so với tâm ảnh
+// (CharacterSelect.unity) -> tâm (71.9, 73.65) trong ảnh. Nhãn trên ảnh: SPD, DMG, DEF, ZON (tầm đánh), OFF.
+const RADAR_AXES = [
+  ['speed', 'Tốc độ'],
+  ['damage', 'Sát thương'],
+  ['defense', 'Phòng thủ'],
+  ['range', 'Tầm đánh'],
+  ['offense', 'Tấn công'],
+];
+const RADAR_CX = 71.9;
+const RADAR_CY = 73.65;
+const RADAR_R = 50;
+const RADAR_MAX = 6;
+
+// Giá trị đổi dần trong ~0,3 giây như game (CSSDataUpdater chạy coroutine tăng/giảm từng nấc)
+function useTweened(target, duration = 300) {
+  const [vals, setVals] = useState(target);
+  const fromRef = useRef(target);
+  const key = target.join(',');
+  useEffect(() => {
+    const from = fromRef.current;
+    if (prefersStill()) {
+      fromRef.current = target;
+      setVals(target);
+      return undefined;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / duration);
+      const e = 1 - (1 - k) ** 3;
+      const cur = target.map((v, i) => from[i] + (v - from[i]) * e);
+      fromRef.current = cur;
+      setVals(cur);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return vals;
+}
+
+function RadarChart({ radar }) {
+  const vals = useTweened(RADAR_AXES.map(([k]) => Number(radar?.[k]) || 0));
+  const points = vals.map((v, i) => {
+    const a = (i * 72 * Math.PI) / 180;
+    const r = (RADAR_R * Math.max(0, Math.min(RADAR_MAX, v))) / RADAR_MAX;
+    return `${(RADAR_CX + r * Math.sin(a)).toFixed(2)},${(RADAR_CY - r * Math.cos(a)).toFixed(2)}`;
+  }).join(' ');
+  const label = RADAR_AXES.map(([k, name]) => `${name} ${radar?.[k] ?? 0}/6`).join(', ');
+  return (
+    <figure className="home2-radar" role="img" aria-label={`Chỉ số trong game: ${label}`}>
+      <span className="home2-radar-chart">
+        <img src={`${IMG}radar-chart.png`} alt="" />
+        <svg viewBox="0 0 138 138" aria-hidden="true">
+          <polygon points={points} />
+        </svg>
+      </span>
+    </figure>
+  );
+}
 
 const formatDate = (value) => String(value || '').slice(0, 10).split('-').reverse().join('/');
 
@@ -262,10 +328,15 @@ export default function HomeScreen({ latestPatch, onNavigate, onOpenCharacter })
               />
             </div>
             <div className="home2-stage-txt">
-              <img className="home2-stage-logo" src={`${IMG}logo_${stageChar.key}.webp`} alt="" />
-              <h3>{stageChar.name}</h3>
-              <p className="home2-stage-type">{stageChar.type}</p>
-              <p className="home2-diff">Độ khó <Stars value={stageChar.difficulty} /></p>
+              <div className="home2-stage-head">
+                <div className="home2-stage-id">
+                  <img className="home2-stage-logo" src={`${IMG}logo_${stageChar.key}.webp`} alt="" />
+                  <h3>{stageChar.name}</h3>
+                  <p className="home2-stage-type">{stageChar.type}</p>
+                  <p className="home2-diff">Độ khó <Stars value={stageChar.difficulty} /></p>
+                </div>
+                {stageChar.radar && <RadarChart radar={stageChar.radar} />}
+              </div>
               <p className="home2-stage-desc">{stageChar.description}</p>
               <button type="button" className="home2-stage-btn" onClick={() => onOpenCharacter(stageChar)}>
                 Xem frame data

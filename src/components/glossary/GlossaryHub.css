@@ -1,0 +1,214 @@
+/* =========================================================
+   TRANG CHỌN BASIC / ADVANCED - kiểu menu chính của game Idol Showdown
+   - Thẻ: đen bóng viền trắng + chấm bi góc (giống khung Glossary bên trong)
+   - Tiêu đề trên thanh màu chế độ (Mode-Color-Play / Mode-Color-Credits)
+   - Con trỏ P1 (Menu-Pointer) hiện khi rê chuột, nhân vật là portrait pixel
+   - Icon game giữa đặt trong vòng trắng Menu-BottomRightIcon
+   Chỉ ghi đè giao diện, vị trí/kích thước thẻ vẫn theo App.css.
+   ========================================================= */
+html .glossary-hub .glossary-panel {
+  --hub-accent: #33bbff;
+  --hub-bar: url("../../assets/ui/game/mode-color-play.webp");
+  border: 3px solid #fff;
+  border-radius: 22px;
+  background: #000;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+html .glossary-hub .glossary-panel.advanced {
+  --hub-accent: #ff4d79;
+  --hub-bar: url("../../assets/ui/game/mode-color-credits.webp");
+}
+
+html .glossary-hub .glossary-panel:hover,
+html .glossary-hub .glossary-panel:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--hub-accent);
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff, 0 0 26px var(--hub-accent), 0 18px 40px rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+
+/* Nền thẻ: đen bóng + vệt sáng chéo + quầng màu chế độ phía sau nhân vật */
+html .glossary-hub .panel-visual {
+  background:
+    linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.07) 62%, transparent 68%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, color-mix(in srgb, var(--hub-accent) 42%, transparent), transparent 70%),
+    linear-gradient(170deg, #1b2026, #050505 65%);
+  transition: opacity 0.25s ease;
+}
+
+/* Chấm bi ở góc phải dưới (như 4-Menu-Box của game) */
+html .glossary-hub .panel-visual::before {
+  inset: 0;
+  opacity: 1;
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 45%, #000 90%);
+  mask-image: linear-gradient(135deg, transparent 45%, #000 90%);
+}
+
+/* Hiệu ứng chấm bi (GameDots.css) đặt position: relative cho nút: giữ thẻ ở vị trí tuyệt đối như App.css */
+html .glossary-hub .glossary-panel,
+html .glossary-hub .glossary-panel.has-dot-fx {
+  position: absolute;
+  isolation: isolate;
+}
+
+/* Rê chuột: hiệu ứng chấm bi động (GameDotEffects) lộ ra sau lớp nền */
+html .glossary-hub .glossary-panel.has-dot-fx .panel-visual {
+  opacity: 0.78;
+}
+
+/* Nhân vật: portrait pixel (300x420) đứng ở đáy thẻ, giữ nét pixel; lúc thường hơi tối, rê chuột thì rõ màu */
+html .glossary-hub .panel-character {
+  left: 50%;
+  right: auto;
+  bottom: 0;
+  width: auto;
+  height: 64%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: bottom center;
+  image-rendering: pixelated;
+  transform: translateX(-50%);
+  filter: saturate(0.75) brightness(0.8) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+  opacity: 1;
+}
+
+html .glossary-hub .glossary-panel:hover .panel-character,
+html .glossary-hub .glossary-panel:focus-visible .panel-character {
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+  transform: translateX(-50%) translateY(-10px);
+}
+
+/* Nội dung: căn trái như menu game */
+html .glossary-hub .panel-content {
+  align-items: flex-start;
+  padding: clamp(28px, 2.6vw, 44px) 0 0;
+  text-align: left;
+}
+
+html .glossary-hub .glossary-hub-title {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 86%;
+  aspect-ratio: 523 / 97;
+  margin: 0 0 0 -3px;
+  padding: 0 0 6px clamp(30px, 2.9vw, 50px);
+  background: var(--hub-bar) left center / 100% 100% no-repeat;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: clamp(30px, 2.9vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+html .glossary-hub .glossary-hub-count {
+  margin: 14px 0 0 clamp(22px, 2vw, 34px);
+  color: #ffdd00;
+  font-family: var(--font-title);
+  font-size: clamp(16px, 1.15vw, 20px);
+  letter-spacing: 0.03em;
+}
+
+html .glossary-hub .panel-content p {
+  width: auto;
+  margin: 12px clamp(22px, 2vw, 34px) 0;
+  color: #e2e8f0;
+  font-family: var(--font-title);
+  font-size: clamp(16px, 1.2vw, 21px);
+  line-height: 1.5;
+  text-align: left;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Con trỏ P1 cạnh thanh tiêu đề, chỉ hiện khi rê chuột / focus */
+.glossary-hub-pointer {
+  position: absolute;
+  z-index: 3;
+  top: clamp(22px, 2.2vw, 38px);
+  right: 2%;
+  width: clamp(40px, 3.4vw, 58px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html .glossary-hub .glossary-panel:hover .glossary-hub-pointer,
+html .glossary-hub .glossary-panel:focus-visible .glossary-hub-pointer {
+  opacity: 1;
+  animation: glossary-hub-pointer-bob 0.9s ease-in-out infinite;
+}
+
+@keyframes glossary-hub-pointer-bob {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
+/* Icon game giữa trang: giữ icon, đặt trong vòng trắng của game */
+html .glossary-hub .glossary-center-mark {
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+html .glossary-hub .glossary-center-mark:hover,
+html .glossary-hub .glossary-center-mark:focus-visible {
+  border: none;
+}
+
+html .glossary-hub .glossary-center-mark .glossary-center-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* Mặt trong vòng: nền tối cho icon nổi lên trên nền trời */
+html .glossary-hub .glossary-center-mark::before {
+  content: '';
+  position: absolute;
+  inset: 17% 19% 21% 17%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #12161b, #000 75%);
+}
+
+html .glossary-hub .glossary-center-mark .glossary-center-icon {
+  position: relative;
+  width: 58%;
+  height: auto;
+  margin: -4% 0 0 -4%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .glossary-hub .glossary-panel:hover .glossary-hub-pointer,
+  html .glossary-hub .glossary-panel:focus-visible .glossary-hub-pointer {
+    animation: none;
+  }
+}
+
+/* Màn hẹp (App.css xếp 2 thẻ dọc, thẻ thấp lại): thu nhân vật để không đè chữ */
+@media (max-width: 900px) {
+  html .glossary-hub .glossary-panel,
+  html .glossary-hub .glossary-panel.has-dot-fx {
+    position: relative;
+  }
+
+  html .glossary-hub .panel-character {
+    height: 58%;
+  }
+
+  html .glossary-hub .glossary-hub-title {
+    width: min(86%, 420px);
+  }
+}

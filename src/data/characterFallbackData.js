@@ -1,4 +1,6 @@
 // Du lieu fallback thong so co ban va Frame Data chuan Mizuumi Wiki cho cac nhan vat Idol Showdown
+import { findGameStats, toBaseStats } from './gameCharacterStats';
+
 export const FALLBACK_CHARACTER_DETAILS = {
   'Hakui Koyori': {
     stats: {
@@ -387,12 +389,19 @@ export const FALLBACK_CHARACTER_DETAILS = {
   }
 };
 
+// Chỉ số (HP, nhảy, dash, backdash, tốc độ đi, reversal) lấy theo file game thay cho số viết tay ở trên
+const withGameStats = (key, charName) => {
+  const val = FALLBACK_CHARACTER_DETAILS[key];
+  const game = toBaseStats(findGameStats({ name: charName || key }));
+  return game ? { ...val, stats: { ...val.stats, ...game } } : val;
+};
+
 export function getFallbackDetails(charName) {
-  if (!charName) return FALLBACK_CHARACTER_DETAILS['Hakui Koyori'];
-  for (const [key, val] of Object.entries(FALLBACK_CHARACTER_DETAILS)) {
+  if (!charName) return withGameStats('Hakui Koyori');
+  for (const key of Object.keys(FALLBACK_CHARACTER_DETAILS)) {
     if (charName.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(charName.toLowerCase())) {
-      return val;
+      return withGameStats(key, charName);
     }
   }
-  return FALLBACK_CHARACTER_DETAILS['Hakui Koyori'];
+  return withGameStats('Hakui Koyori', charName);
 }

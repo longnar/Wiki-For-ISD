@@ -782,6 +782,81 @@ if (process.env.COLLAB_HITBOX_OUT) {
   return; // chỉ vẽ collab, không chạy phần nhân vật
 }
 
+// ===== Chỉ số nhân vật (STATS_OUT=<file.json>): HP, di chuyển, nhảy/dash/backdash, ngũ giác màn chọn nhân vật =====
+// Chỉ đọc file game rồi ghi file chỉ số, không chạy phần frame data (game_framedata.json chỉ được đọc để lấy reversal).
+if (process.env.STATS_OUT) {
+  writeCharacterStats(process.env.STATS_OUT);
+  return;
+}
+function writeCharacterStats(outFile) {
+  const sceneDir = exportsDirs.map(d => path.join(d, 'Game', 'Scenes', 'UI', 'CharacterSelect.unity')).find(f => fs.existsSync(f));
+  if (!sceneDir) { console.error('Không thấy CharacterSelect.unity'); process.exit(1); }
+  // CSSButtonData trên ô chọn nhân vật: FullName, Info (sao độ khó), Offense/Defense/Range/Speed/Damage thang 0-6
+  // (Stats.cs kẹp 0..6, StatsRadarChart.cs vẽ bán kính 50 * giá trị / 6)
+  const radarByName = {};
+  for (const d of docs(fs.readFileSync(sceneDir, 'utf8'))) {
+    const b = d.body; const full = (b.match(/\n  <FullName>k__BackingField: (.*)/) || [])[1];
+    if (!full || !/<Offense>k__BackingField/.test(b)) continue;
+    const f = k => num(b, `<${k}>k__BackingField`, 0);
+    radarByName[full.trim().toUpperCase()] = {
+      difficulty: ((b.match(/\n  <Info>k__BackingField: (.*)/) || [])[1] || '').split('★').length - 1,
+      radar: { speed: f('Speed'), damage: f('Damage'), defense: f('Defense'), range: f('Range'), offense: f('Offense') },
+    };
+  }
+  // Reversal: chiêu riêng có Full/Strike invuln từ frame 1 (cùng quy tắc cột Kháng đòn), lấy từ game_framedata.json.
+  // Đòn chung (Superchat Reversal 6M+H, Burst) nhân vật nào cũng có -> không ghi.
+  const fd = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).characters || {} : {};
+  const reversalOf = ch => {
+    const moves = (fd[ch] && fd[ch].moves) || [];
+    const isRev = m => /(^|, )1~\d+ (Full|Strike)/.test(m.INVULNERABILITY || '') && !/^Burst/.test(m.CHAR_MOVE);
+    const label = m => `${(m.CHAR_MOVE.match(/\(([^)]+)\)\s*$/) || [])[1] || m.CHAR_MOVE} (${m.START_UP}F)`;
+    return moves.filter(m => isRev(m) && m.move_type !== 'universal').map(label).join(', ') || null;
+  };
+  const invText = inv => {
+    const parts = [];
+    for (const k of ['Full', 'Strike', 'Head', 'Projectile']) for (const [x, y] of ranges(inv[k] || [])) parts.push(`${x + 1}~${y + 1} ${k}`);
+    for (const [x, y] of ranges(inv.Grab || [])) if (!ranges(inv.Full || []).some(([p, q]) => p <= x && y <= q)) parts.push(`${x + 1}~${y + 1} Grab`);
+    return parts.join(', ') || null;
+  };
+  const out = {};
+  for (const [ch, wikiId] of Object.entries(CHARS)) {
+    const prefabFile = `${A33}/Resources/character_prefabs/CH_${ch}.prefab`;
+    const pf = parsePrefab(prefabFile);
+    const states = Object.fromEntries(parseController(`${CTRL}/AC_${ch}.controller`).map(s => [s.name, s]));
+    // số frame của state = frame clip / tốc độ state (JumpSquat chạy tốc độ 2: clip 4 frame = 2 frame trong trận)
+    const stateFrames = name => { const s = states[name]; if (!s || !s.clip) return null; return Math.ceil(parseClip(`${CLIPS}/${s.clip}`).frames / (s.speed || 1)); };
+    // HP: Health.maxHealth trong prefab nhân vật
+    const prefabTxt = fs.readFileSync(prefabFile, 'utf8');
+    const health = prefabTxt.split(/\n--- !u!/).find(x => /guid: 165aabbfc0d5a5c615724937a766e992/.test(x));
+    // di chuyển: <Tên>Data.asset (CharacterGameData)
+    const gd = fs.readFileSync(`${A33}/MonoBehaviour/${ch}Data.asset`, 'utf8');
+    const g = k => num(gd, `<${k}>k__BackingField`);
+    // backdash: tổng frame + invuln theo hurtbox (Hurtbox.cs), như cột Kháng đòn
+    const bd = states.BackDash; const bdClip = bd && bd.clip ? parseClip(`${CLIPS}/${bd.clip}`) : null;
+    const bdInv = bdClip ? invulFrames(bdClip, pf.hurtboxes, bdClip.frames) : {};
+    // dash (ForwardDashState.cs): hủy sang đòn đánh ngay, thả nút tiến thì dừng sau breakAnimationFrame + clip DashBreak
+    const ctrlTxt = fs.readFileSync(`${CTRL}/AC_${ch}.controller`, 'utf8');
+    const breakAt = num(ctrlTxt, 'breakAnimationFrame');
+    // khớp theo từ đầu tên ("NINOMAE INA'NIS" -> Ina)
+    const radarKey = Object.keys(radarByName).find(n => n.split(/\s+/).some(w => w.startsWith(ch.toUpperCase())));
+    out[wikiId] = {
+      name: ch,
+      hp: health ? num(health, 'maxHealth') : null,
+      walk_speed: g('WalkSpeed'), back_walk_speed: g('BackWalkSpeed'), run_speed: g('RunSpeed'),
+      jump_startup: stateFrames('JumpSquat'),
+      dash: { frames: stateFrames('Dash'), min_frames: states.DashBreak ? breakAt : null, break_frames: stateFrames('DashBreak') },
+      backdash: { frames: bdClip ? Math.ceil(bdClip.frames / (bd.speed || 1)) : null, invulnerability: invText(bdInv) },
+      reversal: reversalOf(ch),
+      ...(radarKey ? radarByName[radarKey] : {}),
+    };
+    console.log(ch.padEnd(8), JSON.stringify(out[wikiId]));
+  }
+  const json = { source: `Idol Showdown ${GAME_VERSION} (CH_*.prefab Health, *Data.asset, AnimatorController, CharacterSelect.unity)`,
+    version: GAME_VERSION, generatedAt: new Date().toISOString().slice(0, 10), characters: out };
+  fs.writeFileSync(outFile, JSON.stringify(json, null, 2) + '\n');
+  console.log('Đã ghi', outFile);
+}
+
 const result = {};
 for (const [ch, wikiId] of Object.entries(CHARS)) {
   const states = parseController(`${CTRL}/AC_${ch}.controller`);

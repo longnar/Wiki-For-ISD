@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { characterApi } from '../../api/character.api';
-import brandIcon from '../../assets/branding/IdolShowdownIcon.png';
+import idolSelectText from '../../assets/ui/game/idol-select-text.webp';
 import selectionFrame from '../../assets/decorative/selection-frame.svg';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import { getCharacterTpArt, preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
@@ -241,7 +241,10 @@ export default function CharacterSelectGrid({
           {previewBtn && (
             <aside key={previewBtn.key} className="css-preview" aria-hidden="true">
               {getCharacterTpArt(previewBtn.name) && (
-                <img className="css-preview-art" src={getCharacterTpArt(previewBtn.name)} alt="" />
+                /* art phóng to bị cắt trong lớp bọc riêng, để logo tên được tràn ra ngoài cột */
+                <div className="css-preview-art-clip">
+                  <img className="css-preview-art" src={getCharacterTpArt(previewBtn.name)} alt="" />
+                </div>
               )}
               {CHARACTER_PIXELS[previewBtn.key] && (
                 <img className="css-preview-pixel" src={CHARACTER_PIXELS[previewBtn.key]} alt="" />
@@ -256,16 +259,10 @@ export default function CharacterSelectGrid({
             {/* Hình thoi nền mờ khổng lồ trung tâm (Node 782:890: 814.18 x 814.18px xoay 45 độ, r: 25px) */}
             <div className="figma-central-diamond" aria-hidden="true" />
 
-            {/* Logo Idol Showdown đỉnh trên (Node 782:891) - Click để về trang chủ */}
-            <button
-              type="button"
-              className="figma-selection-logo-btn"
-              onClick={onBackHome}
-              aria-label="Quay lại trang chính"
-              title="Quay lại Trang Chủ Idol Showdown"
-            >
-              <img src={brandIcon} alt="Idol Showdown" className="figma-selection-logo-img" />
-            </button>
+            {/* Tiêu đề "IDOL SELECT" như màn chọn nhân vật trong game (Idol-Select-Text); logo trên thanh menu vẫn về trang chủ */}
+            <h1 className="figma-selection-title">
+              <img src={idolSelectText} alt="Idol Select - Chọn nhân vật" draggable={false} />
+            </h1>
 
             {/* Cụm 13 nút bấm nhân vật (Node 782:892: Group 'Hovering Button' 528 x 597px) */}
             <div className="figma-button-cluster" aria-label="Lưới chọn nhân vật">

@@ -280,7 +280,17 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
 - Trang chủ = `src/components/home/HomeScreen.jsx` (+ CSS riêng): banner luân phiên 6 ảnh, thẻ patch mới nhất, 4 ô vào wiki,
   dải chân dung 13 nhân vật tự mở trái → phải và khung poster (Promo Art Big) của nhân vật đang mở, nút mở thẳng frame data.
   Ảnh lấy từ Idol Showdown Media Kit, đã chuyển WebP ở `public/home/` (`hero*`, `por_*` cắt giữa mặt, `logo_*`, `big_*`).
-  Kiểu chơi / độ khó / mô tả đọc từ `database/data/character_profiles_vi.json`.
+  Kiểu chơi / độ khó / mô tả đọc từ `database/data/character_profiles_vi.json`. Khung poster có ngũ giác chỉ số vẽ như
+  game (StatsRadarChart.cs: 5 trục Speed→Damage→Defense→Range→Offense theo chiều kim đồng hồ, bán kính 50·v/6 trên ảnh lưới
+  `public/home/radar-chart.png` 138×138, tâm (71.9, 73.65)), số liệu từ `database/data/game_character_stats.json`.
+- **Chỉ số cơ bản** (`database/data/game_character_stats.json`, sinh bằng `STATS_OUT=<file> NO_HITBOX_IMAGES=1 node
+  database/tools/extract_game_framedata.js <assets>`): HP = `Health.maxHealth` của `CH_<Tên>.prefab`, tốc độ đi/chạy
+  = `<Tên>Data.asset`, nhảy = frame clip JumpSquat / speed state, dash = tổng frame (thả nút tiến thì dừng sớm nhất ở
+  `breakAnimationFrame` + DashBreak; Ina là bước lướt), backdash = tổng frame + invuln Hurtbox, reversal = chiêu có
+  `1~N Full/Strike` trong game_framedata.json (bỏ đòn chung 6M+H, Burst; không có thì để trống → "Không có"), độ khó + ngũ giác = CSSButtonData trong `CharacterSelect.unity`.
+  Web đọc qua `src/data/gameCharacterStats.js`: ghi đè chỉ số dự phòng (`getFallbackDetails`), thêm ghi chú
+  backdash/dash ở trang frame data (DB không lưu ghi chú), và modal "Nhập thông tin" so + ghi qua
+  `PUT /api/admin/characters/:id/base-stats`.
 - Mỗi màn hình có file CSS riêng cạnh component.
 
 ## Điểm nổi bật

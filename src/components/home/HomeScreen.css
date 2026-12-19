@@ -519,8 +519,10 @@
   min-height: 0;
 }
 
+/* Chiều cao cố định (khung 600 - padding 48): height 100% trong cột auto làm trình duyệt tính vòng,
+   poster phình to và cột chữ bị ép về 0 ở màn ~1000px */
 .home2-stage-fig img {
-  height: 100%;
+  height: 552px;
   width: auto;
   aspect-ratio: 732 / 1000;
   border: 3px solid #fff;
@@ -550,6 +552,49 @@
 .home2-stage.is-swapping .home2-stage-txt {
   opacity: 0;
   transform: translateX(24px);
+}
+
+/* Logo + tên bên trái, ngũ giác chỉ số bên phải */
+.home2-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.home2-stage-id {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Ngũ giác chỉ số như màn chọn nhân vật trong game: ảnh lưới Radar-Chart + mảng màu Radar-Data (vàng chanh) */
+.home2-radar {
+  flex: none;
+  width: 210px;
+  margin: 0;
+}
+
+.home2-radar-chart {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.home2-radar-chart img,
+.home2-radar-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home2-radar-chart polygon {
+  fill: rgba(202, 215, 85, 0.82);
+  stroke: #f1f7b5;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
 }
 
 .home2-stage-logo {
@@ -686,6 +731,16 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .home2-stage-txt {
+    padding: 28px 30px;
+  }
+
+  .home2-radar {
+    width: 170px;
+  }
+}
+
 @media (max-width: 900px) {
   .home2-strip {
     height: 260px;
@@ -724,6 +779,10 @@
     padding: 18px;
   }
 
+  .home2-stage-fig img {
+    height: 100%;
+  }
+
   .home2-stage-txt {
     margin: 0 14px 14px;
     padding: 20px 22px 26px;
@@ -735,6 +794,16 @@
 
   .home2-stage-logo {
     max-height: 80px;
+  }
+
+  .home2-stage-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home2-radar {
+    align-self: center;
+    width: 190px;
   }
 
   .home2-intro {

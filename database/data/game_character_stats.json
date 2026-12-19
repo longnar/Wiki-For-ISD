@@ -1,0 +1,345 @@
+{
+  "source": "Idol Showdown 6.0.2 (CH_*.prefab Health, *Data.asset, AnimatorController, CharacterSelect.unity)",
+  "version": "6.0.2",
+  "generatedAt": "2026-12-19",
+  "characters": {
+    "1": {
+      "name": "Fubuki",
+      "hp": 1000,
+      "walk_speed": 10,
+      "back_walk_speed": 6,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 28,
+        "invulnerability": "1~5 Full, 1~22 Grab"
+      },
+      "reversal": "22H (6F), 236S (7F)",
+      "difficulty": 1,
+      "radar": {
+        "speed": 4,
+        "damage": 4,
+        "defense": 4,
+        "range": 4,
+        "offense": 4
+      }
+    },
+    "2": {
+      "name": "Korone",
+      "hp": 1050,
+      "walk_speed": 11,
+      "back_walk_speed": 7,
+      "run_speed": 27,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 28,
+        "invulnerability": "1~5 Full, 1~21 Grab"
+      },
+      "reversal": "22H (6F), 214S (8F)",
+      "difficulty": 2,
+      "radar": {
+        "speed": 5,
+        "damage": 4,
+        "defense": 4,
+        "range": 2,
+        "offense": 5
+      }
+    },
+    "3": {
+      "name": "Sora",
+      "hp": 975,
+      "walk_speed": 9,
+      "back_walk_speed": 6,
+      "run_speed": 20,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 20,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 28,
+        "invulnerability": "1~5 Full, 1~23 Grab"
+      },
+      "reversal": "236S (14F)",
+      "difficulty": 5,
+      "radar": {
+        "speed": 3,
+        "damage": 4,
+        "defense": 2,
+        "range": 5,
+        "offense": 6
+      }
+    },
+    "4": {
+      "name": "Ayame",
+      "hp": 950,
+      "walk_speed": 12,
+      "back_walk_speed": 7,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 24,
+        "invulnerability": "1~4 Full, 1~18 Grab"
+      },
+      "reversal": "22H (6F), 236S (6F)",
+      "difficulty": 1,
+      "radar": {
+        "speed": 5,
+        "damage": 5,
+        "defense": 5,
+        "range": 1,
+        "offense": 4
+      }
+    },
+    "5": {
+      "name": "Suisei",
+      "hp": 1000,
+      "walk_speed": 9,
+      "back_walk_speed": 7,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 16,
+        "invulnerability": "1~10 Grab"
+      },
+      "reversal": null,
+      "difficulty": 1,
+      "radar": {
+        "speed": 5,
+        "damage": 5,
+        "defense": 2,
+        "range": 2,
+        "offense": 6
+      }
+    },
+    "6": {
+      "name": "Coco",
+      "hp": 1100,
+      "walk_speed": 8,
+      "back_walk_speed": 7,
+      "run_speed": 21,
+      "jump_startup": 3,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 4
+      },
+      "backdash": {
+        "frames": 32,
+        "invulnerability": "1~7 Full, 1~23 Grab"
+      },
+      "reversal": null,
+      "difficulty": 3,
+      "radar": {
+        "speed": 3,
+        "damage": 5,
+        "defense": 4,
+        "range": 2,
+        "offense": 6
+      }
+    },
+    "7": {
+      "name": "Botan",
+      "hp": 1000,
+      "walk_speed": 11,
+      "back_walk_speed": 7,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 27,
+        "invulnerability": "1~5 Full, 1~21 Grab"
+      },
+      "reversal": "214S (10F)",
+      "difficulty": 3,
+      "radar": {
+        "speed": 4,
+        "damage": 6,
+        "defense": 4,
+        "range": 5,
+        "offense": 1
+      }
+    },
+    "8": {
+      "name": "Aki",
+      "hp": 950,
+      "walk_speed": 10,
+      "back_walk_speed": 6,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 27,
+        "invulnerability": "1~5 Full, 1~19 Grab"
+      },
+      "reversal": "[2]8H (22F), 236S (6F)",
+      "difficulty": 3,
+      "radar": {
+        "speed": 4,
+        "damage": 4,
+        "defense": 2,
+        "range": 6,
+        "offense": 4
+      }
+    },
+    "9": {
+      "name": "Pekora",
+      "hp": 975,
+      "walk_speed": 10,
+      "back_walk_speed": 7,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 24,
+        "invulnerability": "1~5 Full, 1~19 Grab"
+      },
+      "reversal": "236S (9F)",
+      "difficulty": 2,
+      "radar": {
+        "speed": 4,
+        "damage": 5,
+        "defense": 2,
+        "range": 4,
+        "offense": 5
+      }
+    },
+    "10": {
+      "name": "Ina",
+      "hp": 1000,
+      "walk_speed": 12,
+      "back_walk_speed": 6.7,
+      "run_speed": 25,
+      "jump_startup": 3,
+      "dash": {
+        "frames": 16,
+        "min_frames": null,
+        "break_frames": null
+      },
+      "backdash": {
+        "frames": 24,
+        "invulnerability": "1~5 Full, 1~19 Grab"
+      },
+      "reversal": "[2]8H (10F)",
+      "difficulty": 4,
+      "radar": {
+        "speed": 2,
+        "damage": 5,
+        "defense": 4,
+        "range": 6,
+        "offense": 3
+      }
+    },
+    "11": {
+      "name": "Ollie",
+      "hp": 900,
+      "walk_speed": 9,
+      "back_walk_speed": 6,
+      "run_speed": 27,
+      "jump_startup": 4,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 24,
+        "invulnerability": "1~4 Full, 1~19 Grab"
+      },
+      "reversal": "236S (8F)",
+      "difficulty": 6,
+      "radar": {
+        "speed": 6,
+        "damage": 3,
+        "defense": 3,
+        "range": 2,
+        "offense": 6
+      }
+    },
+    "12": {
+      "name": "Koyori",
+      "hp": 1000,
+      "walk_speed": 10,
+      "back_walk_speed": 6,
+      "run_speed": 25,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 28,
+        "invulnerability": "1~5 Full, 1~20 Grab"
+      },
+      "reversal": "c.236H (10F)",
+      "difficulty": 6,
+      "radar": {
+        "speed": 6,
+        "damage": 3,
+        "defense": 5,
+        "range": 1,
+        "offense": 5
+      }
+    },
+    "13": {
+      "name": "Bijou",
+      "hp": 1100,
+      "walk_speed": 7,
+      "back_walk_speed": 5,
+      "run_speed": 15,
+      "jump_startup": 2,
+      "dash": {
+        "frames": 16,
+        "min_frames": 13,
+        "break_frames": 3
+      },
+      "backdash": {
+        "frames": 24,
+        "invulnerability": "1~4 Full, 1~18 Grab"
+      },
+      "reversal": null,
+      "difficulty": 2,
+      "radar": {
+        "speed": 1,
+        "damage": 3,
+        "defense": 6,
+        "range": 3,
+        "offense": 3
+      }
+    }
+  }
+}

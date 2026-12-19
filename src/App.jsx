@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import contactCharacterImage from './assets/characters/fbk-eating.gif'
 import gameLogo from './assets/branding/IdolShowdownNF_logo.png'
 import brandIcon from './assets/branding/IdolShowdownIcon.png'
+import menuIconRing from './assets/ui/game/menu-icon-ring.webp'
+import menuPointer from './assets/ui/game/menu-pointer.webp'
 import pixelFubuki from './assets/characters/Pixel Fubuki.png'
 import pixelKoyori from './assets/characters/Pixel Koyori.png'
 import selectionFrame from './assets/decorative/selection-frame.svg'
@@ -29,6 +31,7 @@ const LATEST_PATCH = INITIAL_NEWS_PATCHES[0]
 import './components/character/CharacterStyles.css'
 import './App.css'
 import './components/GameDots.css'
+import './components/glossary/GlossaryHub.css'
 
 function App() {
   const [activePage, setActivePage] = useState('home')
@@ -550,31 +553,39 @@ function App() {
     </>
   )
 
+  // Trang chọn Basic / Advanced: dựng theo menu chính của game (thanh màu chế độ Mode-Color-*, con trỏ P1 Menu-Pointer,
+  // vòng trắng Menu-BottomRightIcon quanh icon game), nhân vật là portrait pixel như màn chọn nhân vật trong game
+  const countGlossaryLevel = (level) => searchGlossaries.filter((g) => (g.level || 'basic').toLowerCase() === level).length
+
+  const renderGlossaryPanel = (level, Heading, title, label, pixelImage, description) => {
+    const count = countGlossaryLevel(level)
+    return (
+      <button type="button" className={`glossary-panel ${level}`} onClick={() => setActivePage(`glossary-${level}`)} aria-label={`Mở phần ${title} glossary (${count} thuật ngữ)`}>
+        <div className="panel-visual" />
+        <img className="panel-character" src={pixelImage} alt="" />
+        <img className="glossary-hub-pointer" src={menuPointer} alt="" />
+        <div className="panel-content">
+          <Heading className="glossary-hub-title">{title}</Heading>
+          <span className="glossary-hub-count">{label}{count > 0 ? ` · ${count} thuật ngữ` : ''}</span>
+          <p>{description}</p>
+        </div>
+      </button>
+    )
+  }
+
   const renderGlossary = () => (
     <>
     {renderSharedHeader()}
-    <main className="glossary-screen with-site-header">
-      <button type="button" className="glossary-center-mark" onClick={() => setActivePage('home')} aria-label="Quay lại trang trước">
-        <img src={brandIcon} alt="Quay lại" />
+    <main className="glossary-screen glossary-hub with-site-header">
+      <button type="button" className="glossary-center-mark" onClick={() => setActivePage('home')} aria-label="Quay lại trang chủ" title="Về trang chủ">
+        <img className="glossary-center-ring" src={menuIconRing} alt="" />
+        <img className="glossary-center-icon" src={brandIcon} alt="Idol Showdown" />
       </button>
 
-      <button type="button" className="glossary-panel basic" onClick={() => setActivePage('glossary-basic')} aria-label="Mở phần Basic glossary">
-        <div className="panel-visual" />
-        <img className="panel-character" src={pixelFubuki} alt="" />
-        <div className="panel-content">
-          <h1>BASIC</h1>
-          <p>Những thứ cơ bản nhất về Fighting game mà bạn muốn biết để làm quen với mọi Fighting game</p>
-        </div>
-      </button>
-
-      <button type="button" className="glossary-panel advanced" onClick={() => setActivePage('glossary-advanced')} aria-label="Mở phần Advanced glossary">
-        <div className="panel-visual" />
-        <img className="panel-character" src={pixelKoyori} alt="" />
-        <div className="panel-content">
-          <h2>ADVANCED</h2>
-          <p>Những thứ nâng cao hơn nếu bạn muốn cải thiện trình độ hoặc muốn hiểu sâu hơn về Fighting game</p>
-        </div>
-      </button>
+      {renderGlossaryPanel('basic', 'h1', 'BASIC', 'Cơ bản', pixelFubuki,
+        'Những thứ cơ bản nhất về Fighting game mà bạn muốn biết để làm quen với mọi Fighting game')}
+      {renderGlossaryPanel('advanced', 'h2', 'ADVANCED', 'Nâng cao', pixelKoyori,
+        'Những thứ nâng cao hơn nếu bạn muốn cải thiện trình độ hoặc muốn hiểu sâu hơn về Fighting game')}
     </main>
     </>
   )

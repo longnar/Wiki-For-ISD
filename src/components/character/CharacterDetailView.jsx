@@ -78,8 +78,10 @@ export default function CharacterDetailView({
       const statsRes = data?.base_stats || data?.baseStats;
       const movesRes = data?.moves;
       if (statsRes) {
-        setStats(statsRes);
-        setStatsForm(statsRes);
+        // DB không lưu ghi chú backdash/dash và có thể để trống vài cột -> giữ phần đó từ dữ liệu game
+        const filled = Object.fromEntries(Object.entries(statsRes).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+        setStats((prev) => ({ ...prev, ...filled }));
+        setStatsForm((prev) => ({ ...prev, ...filled }));
       }
       if (Array.isArray(movesRes)) {
         setMoves(movesRes);
@@ -641,7 +643,7 @@ export default function CharacterDetailView({
                 </div>
 
                 <div className="figma-detail-edit-field">
-                  <label htmlFor="stat-dash">Dash Startup (F)</label>
+                  <label htmlFor="stat-dash">Dash (tổng frame)</label>
                   <input
                     id="stat-dash"
                     type="number"
@@ -711,9 +713,12 @@ export default function CharacterDetailView({
                     <span className="figma-wiki-stat-value">{stats.JUMP_START_UP ? `${stats.JUMP_START_UP}F` : '5F'}</span>
                   </div>
 
-                  <div className="figma-wiki-stat-row">
-                    <span className="figma-wiki-stat-label">Dash Startup:</span>
-                    <span className="figma-wiki-stat-value">{stats.DASH_START_UP ? `${stats.DASH_START_UP}F` : '7F'}</span>
+                  <div className="figma-wiki-stat-group">
+                    <div className="figma-wiki-stat-row">
+                      <span className="figma-wiki-stat-label">Dash:</span>
+                      <span className="figma-wiki-stat-value">{stats.DASH_START_UP ? `${stats.DASH_START_UP}F` : '16F'}</span>
+                    </div>
+                    {stats.DASH_NOTE && <div className="figma-wiki-stat-subnote">{stats.DASH_NOTE}</div>}
                   </div>
 
                   <div className="figma-wiki-stat-group">
@@ -734,7 +739,7 @@ export default function CharacterDetailView({
                   <div className="figma-wiki-stat-group figma-wiki-reversal-group">
                     <span className="figma-wiki-stat-label">Reversals:</span>
                     <div className="figma-wiki-reversal-value">
-                      {stats.REVERSAL || '236H (13F)'}
+                      {stats.REVERSAL || 'Không có'}
                     </div>
                   </div>
                 </div>

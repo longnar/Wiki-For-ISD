@@ -1289,3 +1289,246 @@
     font-size: clamp(16px, 2.4vw, 20px);
   }
 }
+
+/* =========================================================
+   MÀN CHỌN NHÂN VẬT KIỂU GAME (màn Idol Select):
+   - bỏ khung kính giữa, sau lưới là dải kim cương Background-Diamonds-Middle
+   - tiêu đề "IDOL SELECT" (Idol-Select-Text) thay logo
+   - bảng thông tin theo khung CharacterFrame của game (đen, viền trắng, góc phải dưới bo lớn), tên trên name-bar
+   - sprite pixel xuống góc dưới bên phải, không đè promo art
+   - nút admin kiểu nút viên thuốc đen viền trắng (Button-Panel-Expandable)
+   Lưới, ô nhân vật, viền chọn P1 và sao độ khó giữ nguyên.
+   ========================================================= */
+html .figma-central-diamond {
+  top: 0;
+  left: 50%;
+  width: 44%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: translateX(-50%);
+  background: url("../../assets/ui/game/bg-diamonds-middle.webp") center top / 100% auto repeat-y;
+  opacity: 0.32;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.figma-selection-title {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  z-index: 10;
+  width: 30%;
+  margin: 0;
+  transform: translateX(-50%);
+  line-height: 0;
+  pointer-events: none;
+}
+
+.figma-selection-title img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* Bảng thông tin: khung CharacterFrame của game */
+html .css-info .figma-showcase-info-card,
+html .figma-showcase-info-card {
+  background:
+    linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.07) 64%, transparent 70%),
+    linear-gradient(170deg, #2a2f37, #0b0d10 75%);
+  border: 4px solid #eee;
+  border-radius: 22px 26px 96px 18px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Chấm bi ở góc phải dưới, thay khung trang trí svg cũ */
+html .figma-showcase-decor {
+  opacity: 1;
+  background: radial-gradient(rgba(255, 255, 255, 0.13) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 50%, #000 92%);
+  mask-image: linear-gradient(135deg, transparent 50%, #000 92%);
+}
+
+html .figma-showcase-decor img {
+  display: none;
+}
+
+html .figma-showcase-title {
+  color: #ffdd00;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Tên nhân vật trên thanh tên của game */
+html .css-info .figma-showcase-char-name,
+html .figma-showcase-char-name {
+  align-self: flex-start;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 10px 0 16px -6px;
+  padding: 0.32em 0.9em 0.4em;
+  background: url("../../assets/ui/game/name-bar.png") center / 100% 100% no-repeat;
+  font-size: clamp(18px, 1.35vw, 30px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-shadow: none;
+}
+
+/* Nhãn vàng, nội dung dùng font tiêu đề (đọc rõ hơn font pixel nhỏ) */
+html .css-info .figma-showcase-props,
+html .figma-showcase-props {
+  font-family: var(--font-title);
+  font-size: clamp(15px, 1vw, 18px);
+  line-height: 1.55;
+  color: #e5e7eb;
+}
+
+html .css-info .figma-showcase-props strong,
+html .figma-showcase-props strong {
+  color: #ffdd00;
+  font-size: clamp(15px, 1vw, 18px);
+  font-weight: 500;
+}
+
+/* Cột xem trước giống màn chọn trong game: promo art lớn phía sau, portrait pixel to đứng phía trước,
+   logo tên đè lên chân sprite ở góc trái dưới */
+/* Art phóng to, lấy phần thân trên (cột hẹp hơn nhiều so với game), mờ nhẹ để sprite nổi lên */
+/* Như game: art cao ~2 lần khung (chỉ thấy nửa trên), đầu sát mép trên. Kích thước theo chiều cao cột (cqh). */
+html .css-preview-art {
+  inset: auto;
+  top: -10cqh;
+  left: 50%;
+  width: auto;
+  height: 205cqh;
+  max-width: none;
+  object-fit: contain;
+  transform: translateX(-50%);
+  opacity: 0.7;
+  filter: saturate(0.9);
+}
+
+/* Tỉ lệ đo từ màn chọn của game (1920x1080): sprite cao ~49% màn hình, chân sát đáy, tâm cách mép trong
+   (phía lưới) ~40% bề ngang cột; logo cao ~16% màn hình, sát mép trong, đáy cách đáy ~7%, đè nửa dưới sprite.
+   Cột của web hẹp hơn game nên kích thước tính theo chiều cao cột. */
+/* Chỉ art bị cắt theo cột; sprite và logo được tràn ra ngoài (logo dịch sang phải vào khoảng trống cạnh lưới) */
+html .css-preview {
+  overflow: visible;
+  container-type: size;
+}
+
+.css-preview-art-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* mờ dần mép phải để không thành vệt cắt thẳng giữa nền trời */
+  -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+}
+
+html .css-preview-pixel {
+  left: 36%;
+  bottom: 2%;
+  z-index: 2;
+  height: 51%;
+  transform: translateX(-50%);
+}
+
+html .css-preview-logo {
+  /* bắt đầu ngay sau mép phải sprite: tâm sprite 36% bề ngang + nửa bề rộng hình rộng nhất (Ollie ~0.33 x chiều cao sprite 51%) */
+  left: calc(36cqw + 17cqh);
+  right: auto;
+  bottom: 7%;
+  z-index: 3;
+  width: auto;
+  height: 18%;
+  max-width: 92%;
+  max-height: none;
+  transform: none;
+  object-position: left bottom;
+}
+
+/* Nút admin: viên thuốc đen viền trắng (Button-Panel-Expandable) */
+html .figma-admin-add-btn,
+html .figma-admin-import-btn,
+html .figma-showcase-edit-btn {
+  background: linear-gradient(115deg, #000 55%, #2b2f35 85%, #000);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #000, 0 6px 16px rgba(0, 0, 0, 0.35);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #fff;
+  font-family: var(--font-title);
+  font-weight: 500;
+}
+
+html .figma-admin-add-btn {
+  font-size: 32px;
+}
+
+html .figma-admin-import-btn {
+  font-size: 16px;
+}
+
+html .figma-admin-add-btn:hover,
+html .figma-admin-import-btn:hover,
+html .figma-showcase-edit-btn:hover {
+  background: linear-gradient(115deg, #000 55%, #2b2f35 85%, #000);
+  border-color: #22d3ee;
+  color: #fff;
+  box-shadow: 0 0 0 2px #000, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Hiệu ứng chấm bi (GameDots.css) đặt position: relative: giữ nút admin ở vị trí tuyệt đối */
+html .figma-admin-add-btn.has-dot-fx,
+html .figma-admin-import-btn.has-dot-fx {
+  position: absolute;
+}
+
+/* Màn <= 1280px (bảng thông tin xuống dưới lưới): bỏ bớt phần trống dưới lưới mà khung kính cũ từng lấp */
+@media (max-width: 1280px) {
+  html .figma-selection-box {
+    margin-bottom: -10%;
+  }
+}
+
+/* Màn điện thoại: khung lưới nằm sát thanh menu cố định -> hạ tiêu đề để không bị che */
+@media (max-width: 860px) {
+  .figma-selection-title {
+    top: 9%;
+    width: 25%;
+  }
+}
+
+/* Hàng tiêu đề bảng thông tin: nút Sửa không gãy chữ, xuống dòng cả nút khi hẹp */
+html .figma-showcase-header-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html .figma-showcase-edit-btn {
+  white-space: nowrap;
+}
+
+/* Nút admin: hạ xuống dưới thanh menu cố định (trước đây nằm sát mép trên, bị thanh menu che) */
+html .figma-admin-add-btn,
+html .figma-admin-import-btn {
+  top: 9%;
+}
+
+html .figma-admin-import-btn--second {
+  top: calc(9% + 60px);
+}
+
+@media (max-width: 860px) {
+  html .figma-admin-import-btn--second {
+    top: calc(9% + 52px);
+  }
+}

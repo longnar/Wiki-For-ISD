@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { characterApi } from '../../api/character.api';
 import characterProfiles from '../../../database/data/character_profiles_vi.json';
+import { BASE_STAT_FIELDS, findGameStats, toBaseStats } from '../../data/gameCharacterStats';
 import './CharacterDetailView.css';
 
 // Modal nhập thông tin nhân vật (loại, độ khó, ngày debut, mô tả) từ database/data/character_profiles_vi.json.
 // Chạy thử: so với DB (khớp theo id, không thì theo tên) -> liệt kê trường sẽ đổi -> ghi lần lượt qua
 // PUT /api/admin/characters/:id. Chỉ gửi trường thay đổi nên ảnh và frame data giữ nguyên.
+// Kèm chỉ số cơ bản theo file game (database/data/game_character_stats.json): HP, nhảy, dash, backdash, tốc độ đi,
+// reversal -> PUT /api/admin/characters/:id/base-stats khi khác DB.
 
 const FIELDS = [
   { key: 'type', label: 'loại' },
@@ -28,7 +31,19 @@ function readProfiles(data) {
   return list;
 }
 
-function buildPlan(profiles, dbCharacters) {
+const STAT_LABELS = { HP: 'HP', WALKSPEED: 'tốc độ đi', JUMP_START_UP: 'nhảy', DASH_START_UP: 'dash', BACKDASH: 'backdash', REVERSAL: 'reversal' };
+const sameStat = (a, b) => String(a ?? '').trim() === String(b ?? '').trim();
+
+// Chỉ số game khác DB thì trả về toàn bộ 6 cột để ghi, kèm nhãn các cột đổi
+function statChanges(profile, dbStats) {
+  const game = toBaseStats(findGameStats({ id: profile.id, name: profile.name }));
+  if (!game) return null;
+  const changed = BASE_STAT_FIELDS.filter((k) => game[k] != null && !sameStat(game[k], dbStats?.[k]));
+  if (!changed.length) return null;
+  return { labels: changed.map((k) => STAT_LABELS[k]), values: Object.fromEntries(BASE_STAT_FIELDS.map((k) => [k, game[k]])) };
+}
+
+function buildPlan(profiles, dbCharacters, dbStatsById = {}) {
   const changes = [];
   const missing = [];
   let unchanged = 0;
@@ -40,13 +55,14 @@ function buildPlan(profiles, dbCharacters) {
       continue;
     }
     const fields = FIELDS.filter(({ key }) => p[key] !== undefined && normalize(key, p[key]) !== normalize(key, db[key]));
-    if (fields.length === 0) {
+    const stats = statChanges(p, dbStatsById[db.id]);
+    if (fields.length === 0 && !stats) {
       unchanged += 1;
       continue;
     }
     const values = {};
     fields.forEach(({ key }) => { values[key] = normalize(key, p[key]); });
-    changes.push({ id: db.id, name: db.name, labels: fields.map((f) => f.label), values });
+    changes.push({ id: db.id, name: db.name, labels: [...fields.map((f) => f.label), ...(stats ? stats.labels : [])], values, stats: stats?.values || null });
   }
   return { changes, missing, unchanged };
 }
@@ -103,7 +119,14 @@ export default function CharacterProfileImportModal({ isOpen, onClose, onSuccess
     setErrorMessage('');
     try {
       const db = await characterApi.list();
-      setPlan(buildPlan(readProfiles(data), Array.isArray(db) ? db : []));
+      const list = Array.isArray(db) ? db : [];
+      // chỉ số cơ bản nằm ở API chi tiết từng nhân vật
+      const dbStatsById = {};
+      for (const c of list) {
+        const detail = await characterApi.get(c.id).catch(() => null);
+        dbStatsById[c.id] = detail?.base_stats || detail?.baseStats || null;
+      }
+      setPlan(buildPlan(readProfiles(data), list, dbStatsById));
     } catch (err) {
       setErrorMessage('Lỗi khi chạy thử: ' + (err.message || 'Vui lòng thử lại.'));
     } finally {
@@ -118,9 +141,12 @@ export default function CharacterProfileImportModal({ isOpen, onClose, onSuccess
     let done = 0;
     try {
       for (const ch of plan.changes) {
-        const form = new FormData();
-        Object.entries(ch.values).forEach(([k, v]) => form.append(k, v));
-        await characterApi.update(ch.id, form);
+        if (Object.keys(ch.values).length) {
+          const form = new FormData();
+          Object.entries(ch.values).forEach(([k, v]) => form.append(k, v));
+          await characterApi.update(ch.id, form);
+        }
+        if (ch.stats) await characterApi.saveBaseStats(ch.id, ch.stats);
         done += 1;
         setProgress({ done, total: plan.changes.length });
       }
@@ -182,7 +208,8 @@ export default function CharacterProfileImportModal({ isOpen, onClose, onSuccess
             <div className="figma-mizuumi-guide-box">
               <p className="figma-mizuumi-guide-text">
                 Cập nhật loại, độ khó, ngày debut và mô tả của các nhân vật theo file
-                {' '}<code>database/data/character_profiles_vi.json</code>. Chạy thử trước để xem nhân vật nào đổi gì;
+                {' '}<code>database/data/character_profiles_vi.json</code>, cùng chỉ số cơ bản (HP, nhảy, dash, backdash,
+                {' '}tốc độ đi, reversal) trích từ file game. Chạy thử trước để xem nhân vật nào đổi gì;
                 {' '}ảnh và frame data không bị đụng tới.
               </p>
             </div>
