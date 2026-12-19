@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   margin: 0 8px;
-  font-family: inherit;
+  font-family: var(--font-title); /* thanh menu dùng Pixelify Sans (không có dấu tiếng Việt) */
 }
 
 .header-search-input-box {

@@ -2329,3 +2329,248 @@
     max-width: 100%;
   }
 }
+
+/* =========================================================
+   KHUNG KIỂU MENU GAME (giống Glossary: dựng bằng CSS theo texture Idol Showdown
+   4-Menu-Box / 3-Command-Box = đen bóng viền trắng, Lobby-P1-Plate = tab đang chọn).
+   Chỉ đổi màu/viền, không đổi kích thước hay vị trí. Bảng số liệu giữ nguyên màu đỏ/xanh.
+   ========================================================= */
+.figma-detail-screen {
+  --isd-cyan: #33bbff;
+  --isd-navy: #002233;
+  --isd-pink: #ff4d79;
+  --isd-yellow: #ffdd00;
+  --isd-gloss: linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%);
+}
+
+.figma-detail-container {
+  isolation: isolate;
+  background: var(--isd-gloss), linear-gradient(160deg, #15191e, #000 70%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.figma-detail-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 55%, #000 95%);
+  mask-image: linear-gradient(135deg, transparent 55%, #000 95%);
+}
+
+.figma-detail-badge {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.figma-detail-stats-panel.figma-teal-card,
+.figma-detail-framedata-panel {
+  background: var(--isd-gloss), linear-gradient(170deg, #1b2026, #050505 80%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #fff;
+  border-radius: 16px;
+}
+
+.figma-detail-stats-panel.figma-teal-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.figma-teal-polygon-decor {
+  display: none;
+}
+
+.figma-teal-portrait-box {
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 30%, #0d4f73, var(--isd-navy) 75%);
+}
+
+/* Label thống nhất màu vàng như chữ STAR của game */
+.figma-detail-section-title,
+.figma-wiki-stats-header,
+.figma-drawer-prop-title {
+  color: var(--isd-yellow);
+}
+
+.figma-wiki-stats-box {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}
+
+.figma-wiki-stats-header {
+  background: #000;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.figma-wiki-stat-subnote {
+  color: #9fdcff;
+}
+
+/* Ô tìm kiếm và nút Bảng / Thẻ Wiki: viên thuốc đen viền trắng */
+.figma-detail-search-input {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+}
+
+.figma-detail-search-input::placeholder {
+  color: #8a96a3;
+}
+
+.figma-detail-search-input:focus {
+  background: #000;
+  border-color: var(--isd-cyan);
+  box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(51, 187, 255, 0.6);
+}
+
+.figma-view-mode-group,
+.figma-detail-filter-group {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+}
+
+/* Tab đang chọn: tấm xanh Lobby-P1-Plate viền trắng */
+.figma-view-mode-btn,
+.figma-detail-filter-btn {
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+
+.figma-view-mode-btn:hover,
+.figma-detail-filter-btn:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.figma-view-mode-btn.active,
+.figma-detail-filter-btn.active {
+  background: linear-gradient(100deg, #0d4f73, var(--isd-navy) 75%);
+  border-color: var(--isd-cyan);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(51, 187, 255, 0.55);
+}
+
+/* Bảng: nền đen, hàng tiêu đề cột là thanh đen chữ trắng, tách rõ khỏi dòng dữ liệu */
+.figma-detail-table-scroll {
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}
+
+.figma-framedata-table th {
+  background: #000;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.figma-framedata-table th .glossary-term-link {
+  color: #fff;
+}
+
+.figma-mizuumi-version-badge {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+/* Cột "Đòn" ghim bên trái: nền đen đặc để số liệu cuộn ngang không lộ qua */
+.figma-framedata-table td:first-child {
+  background: #0b0d10;
+}
+
+.figma-framedata-table th:first-child {
+  background: #000;
+}
+
+/* Nhãn Guard và chip thuộc tính: nhãn xéo nền đen như nút 2-Button-1 của game.
+   Mỗi kiểu đỡ giữ một màu riêng (lấy từ bảng màu game) để nhìn lướt vẫn phân biệt được.
+   Chữ bên trong được nghiêng ngược lại cho thẳng. */
+.guard-badge,
+.figma-drawer-prop-list li {
+  display: inline-block;
+  border-radius: 0;
+  transform: skewX(-12deg);
+  background: linear-gradient(100deg, #24282e, #000 70%);
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.guard-badge > span,
+.figma-drawer-prop-list li > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.guard-mid {
+  border-color: #fff;
+  color: #fff;
+}
+
+.guard-low {
+  border-color: #ff4d79;
+  color: #ff8fab;
+}
+
+.guard-overhead {
+  border-color: #ffdd00;
+  color: #ffe866;
+}
+
+.guard-throw {
+  border-color: #ff6633;
+  color: #ffa07a;
+}
+
+.guard-all {
+  border-color: #33bbff;
+  color: #8fdcff;
+}
+
+.guard-badge .glossary-term-link {
+  color: inherit;
+}
+
+.figma-drawer-prop-list {
+  gap: 6px 10px;
+  padding-left: 4px;
+}
+
+.figma-drawer-prop-list li {
+  padding: 1px 12px;
+}
+
+.figma-mizuumi-prop-label {
+  color: #ffdd00;
+}
+
+/* On Hit dạng chữ (HKD, SKD, Launch...): cùng kiểu nhãn xéo với Guard, giữ màu riêng từng loại */
+.adv-hkd,
+.adv-skd,
+.adv-launch,
+.adv-special {
+  border-radius: 0;
+  transform: skewX(-12deg);
+  background: linear-gradient(100deg, #24282e, #000 70%);
+  border-width: 2px;
+}
+
+.adv-hkd > span,
+.adv-skd > span,
+.adv-launch > span,
+.adv-special > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.adv-hkd { border-color: #b388ff; color: #d4bcff !important; }
+.adv-skd { border-color: #ffdd00; color: #ffe866 !important; }
+.adv-launch { border-color: #33bbff; color: #8fdcff !important; }
+.adv-special { border-color: #ff4d79; color: #ff8fab !important; }

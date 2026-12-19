@@ -444,14 +444,14 @@ export default function CharacterDetailView({
   // Kiểu đỡ (Mid / Low / Overhead / Throw) và kết quả On Hit dạng chữ (Launch, SKD, HKD, Groundbounce...) link sang Glossary
   const renderGuard = (guardVal) => {
     const label = guardVal || 'Mid';
-    return <span className={getGuardClass(guardVal)}>{linkTerm(findGlossaryTerm(glossaryIndex, label), label)}</span>;
+    return <span className={getGuardClass(guardVal)}><span>{linkTerm(findGlossaryTerm(glossaryIndex, label), label)}</span></span>;
   };
   const renderAdv = (val) => {
     const text = formatAdv(val);
     const isText = text !== '-' && isNaN(Number(String(val).trim()));
     return (
       <span className={getAdvClass(val)}>
-        {isText ? linkTerm(findGlossaryTerm(glossaryIndex, String(val)), text) : text}
+        {isText ? <span>{linkTerm(findGlossaryTerm(glossaryIndex, String(val)), text)}</span> : text}
       </span>
     );
   };
@@ -984,7 +984,7 @@ export default function CharacterDetailView({
                                     <span className="figma-drawer-prop-title">Thuộc tính:</span>
                                     <ul className="figma-drawer-prop-list">
                                       {splitProperties(m.properties).map((p, pIdx) => (
-                                        <li key={pIdx}>{renderProperty(p)}</li>
+                                        <li key={pIdx}><span>{renderProperty(p)}</span></li>
                                       ))}
                                     </ul>
                                   </div>

@@ -510,3 +510,128 @@
 .figma-news-link:hover {
   color: #e0f2fe;
 }
+
+/* =========================================================
+   KHUNG KIỂU MENU GAME (giống Glossary / Frame Data: đen bóng viền trắng theo 4-Menu-Box,
+   bản đang chọn = tấm xanh Lobby-P1-Plate, tiêu đề trên thanh Menu-ModeBar-Fill).
+   Chỉ đổi màu/viền, không đổi kích thước hay vị trí.
+   ========================================================= */
+.figma-news-screen {
+  --isd-cyan: #33bbff;
+  --isd-navy: #002233;
+  --isd-yellow: #ffdd00;
+  --isd-bar: linear-gradient(90deg, #66ccff, #00bbee 60%, #aaffcc);
+  --isd-gloss: linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%);
+}
+
+.figma-news-container {
+  isolation: isolate;
+  background: var(--isd-gloss), linear-gradient(160deg, #15191e, #000 70%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.figma-news-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 50%, #000 90%);
+  mask-image: linear-gradient(135deg, transparent 50%, #000 90%);
+}
+
+.figma-news-sidebar,
+.figma-news-content-panel {
+  background: var(--isd-gloss), linear-gradient(170deg, #1b2026, #050505 80%);
+  border: 2px solid #fff;
+  border-radius: 16px;
+}
+
+.figma-news-sidebar-header,
+.figma-news-article-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.figma-news-sidebar-title {
+  color: var(--isd-yellow);
+}
+
+.figma-news-list {
+  scrollbar-color: rgba(255, 255, 255, 0.5) rgba(0, 0, 0, 0.4);
+}
+
+/* Từng bản patch: khung đen viền trắng */
+.figma-news-patch-item {
+  background: linear-gradient(110deg, #1d2127, #000 75%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+}
+
+.figma-news-patch-item:hover {
+  background: linear-gradient(110deg, #26303a, #000 75%);
+  border-color: var(--isd-cyan);
+}
+
+/* Bản đang xem: tấm xanh Lobby-P1-Plate, viền xanh + vòng trắng */
+.figma-news-patch-item.active {
+  background: linear-gradient(110deg, #0d4f73, var(--isd-navy) 70%);
+  border: 4px solid var(--isd-cyan);
+  box-shadow: 0 0 0 2px #fff, 0 0 16px rgba(51, 187, 255, 0.6);
+}
+
+.figma-news-patch-date {
+  color: #b8c4cf;
+}
+
+.figma-news-badge-major {
+  border-radius: 0;
+  background: var(--isd-yellow);
+  transform: skewX(-12deg);
+}
+
+/* Tiêu đề bài nằm trên thanh gradient xanh, cắt xéo đuôi */
+.figma-news-article-title {
+  display: inline-block;
+  color: #001522;
+  background: var(--isd-bar);
+  padding: 4px 32px 4px 14px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  text-shadow: none;
+}
+
+.figma-news-article-meta {
+  color: #b8c4cf;
+}
+
+/* Tiêu đề mục trong bài: vàng như label của Glossary / Frame Data */
+.figma-news-body-text strong,
+.figma-news-section-header {
+  color: var(--isd-yellow);
+}
+
+.figma-news-link {
+  color: var(--isd-cyan);
+}
+
+.figma-news-filter input {
+  accent-color: var(--isd-cyan);
+}
+
+.figma-news-add-btn {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.figma-news-add-btn:hover {
+  background: linear-gradient(100deg, #0d4f73, var(--isd-navy) 75%);
+  border-color: var(--isd-cyan);
+  color: #fff;
+}
