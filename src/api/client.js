@@ -46,7 +46,12 @@ export async function apiRequest(url, options = {}) {
     headers.set('Content-Type', 'application/json')
   }
 
-  const response = await fetch(buildApiUrl(url), { ...options, headers })
+  // Body là object thường (vd news) -> gửi dạng JSON; FormData và chuỗi đã stringify giữ nguyên
+  const body = options.body !== undefined && !(options.body instanceof FormData) && typeof options.body !== 'string'
+    ? JSON.stringify(options.body)
+    : options.body
+
+  const response = await fetch(buildApiUrl(url), { ...options, headers, body })
   const contentType = response.headers.get('content-type') || ''
   const payload = contentType.includes('application/json')
     ? await response.json()

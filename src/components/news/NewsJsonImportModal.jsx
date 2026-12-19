@@ -1,10 +1,24 @@
 import { useState } from 'react';
 import { api } from '../../api/client';
 import { GAME_NEWS_JSON } from '../../data/newsData';
+import { buildNewsPlan, applyNewsOps } from './newsImportPlan';
 import '../character/CharacterDetailView.css';
 
 // Modal nhập patch notes từ file JSON (database/data/game_news.json).
 // Bước 1 chọn nguồn (dữ liệu có sẵn trong web hoặc file) -> Bước 2 chạy thử (server trả kế hoạch) -> Ghi vào CSDL.
+// Backend bản cũ chưa có POST /api/admin/news/import (trả 404) -> lập kế hoạch ngay trên trình duyệt và ghi từng bản
+// qua API thêm/sửa/xóa News sẵn có (newsImportPlan.js).
+
+// Đổi lỗi mạng của trình duyệt ("Failed to fetch") thành câu dễ hiểu
+function describeError(err) {
+  const msg = err?.message || '';
+  if (err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(msg)) {
+    return 'Không kết nối được máy chủ (backend có thể đang khởi động lại, chờ khoảng 1 phút rồi thử lại).';
+  }
+  return msg || 'Vui lòng thử lại.';
+}
+
+const isMissingImportApi = (err) => /cannot post/i.test(err?.message || '');
 export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
   const [sourceName, setSourceName] = useState('');
   const [data, setData] = useState(null);
@@ -13,6 +27,7 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [doneMessage, setDoneMessage] = useState('');
+  const [progress, setProgress] = useState(null);
 
   if (!isOpen) return null;
 
@@ -22,6 +37,7 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
     setPlan(null);
     setErrorMessage('');
     setDoneMessage('');
+    setProgress(null);
   };
 
   const handleClose = () => {
@@ -62,9 +78,16 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
     setIsProcessing(true);
     setErrorMessage('');
     try {
-      setPlan(await api.importNews({ data, apply: false, replace }));
+      try {
+        setPlan(await api.importNews({ data, apply: false, replace }));
+      } catch (err) {
+        if (!isMissingImportApi(err)) throw err;
+        // Backend chưa có API nhập -> so sánh với danh sách hiện có ngay trên trình duyệt
+        const existing = await api.getNews();
+        setPlan(buildNewsPlan(data, Array.isArray(existing) ? existing : [], replace));
+      }
     } catch (err) {
-      setErrorMessage('Lỗi khi chạy thử: ' + (err.message || 'Vui lòng thử lại.'));
+      setErrorMessage('Lỗi khi chạy thử: ' + describeError(err));
     } finally {
       setIsProcessing(false);
     }
@@ -77,13 +100,30 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
     if (!window.confirm(confirmText)) return;
     setIsProcessing(true);
     setErrorMessage('');
+    if (plan.clientSide) {
+      // Ghi từng bản (không có transaction): lỗi giữa chừng thì phần đã ghi vẫn giữ, nhập lại sẽ làm tiếp phần thiếu
+      setProgress({ done: 0, total: plan.ops.length });
+      const res = await applyNewsOps(plan.ops, api, (done, total) => setProgress({ done, total }));
+      setIsProcessing(false);
+      setProgress(null);
+      if (res.failure) {
+        setErrorMessage(`Đã ghi ${res.done}/${res.total} thay đổi rồi dừng vì lỗi: ${describeError(res.failure)}`
+          + ' Bấm "Chạy thử" lại để làm tiếp phần còn thiếu.');
+        setPlan(null);
+      } else {
+        setDoneMessage(`Đã nhập: ${t.created} bản mới, ${t.updated} cập nhật${replace ? `, ${t.stale} xóa` : ''}.`);
+        setPlan(null);
+      }
+      if (res.done > 0 && onSuccess) onSuccess(res);
+      return;
+    }
     try {
       const res = await api.importNews({ data, apply: true, replace });
       setDoneMessage(res.message || 'Đã nhập xong.');
       setPlan(null);
       if (onSuccess) onSuccess(res);
     } catch (err) {
-      setErrorMessage('Lỗi khi ghi vào CSDL (không có thay đổi nào được lưu): ' + (err.message || 'Vui lòng thử lại.'));
+      setErrorMessage('Lỗi khi ghi vào CSDL (không có thay đổi nào được lưu): ' + describeError(err));
     } finally {
       setIsProcessing(false);
     }
@@ -202,6 +242,15 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
               </div>
             </div>
 
+            {plan.clientSide && (
+              <div className="figma-mizuumi-guide-box">
+                <p className="figma-mizuumi-guide-text">
+                  ℹ️ Máy chủ chưa có chức năng nhập hàng loạt nên web sẽ ghi lần lượt từng bản
+                  {' '}({plan.ops.length} thao tác, mất khoảng 1 phút). Đừng đóng trang khi đang ghi.
+                </p>
+              </div>
+            )}
+
             <div className="figma-mizuumi-preview-table-wrap">
               {renderList('Bản mới', plan.created, (s) => s)}
               {renderList('Cập nhật', plan.updated, (s) => s)}
@@ -219,7 +268,9 @@ export default function NewsJsonImportModal({ isOpen, onClose, onSuccess }) {
                 onClick={handleApply}
                 disabled={isProcessing || (!plan.totals.created && !plan.totals.updated && !(plan.replace && plan.totals.stale))}
               >
-                {isProcessing ? 'Đang ghi vào CSDL...' : '💾 Ghi vào Database'}
+                {isProcessing
+                  ? (progress ? `Đang ghi ${progress.done}/${progress.total}...` : 'Đang ghi vào CSDL...')
+                  : '💾 Ghi vào Database'}
               </button>
             </div>
           </div>

@@ -117,7 +117,8 @@ Admin (JWT Bearer + `@Roles('admin')`):
 - `POST|PUT|DELETE /api/admin/news[/:id]` — JSON `{ title, content, version?, release_date?, is_major? }`, trả `{ message, patch }`
 - `POST /api/admin/news/import` — JSON `{ data: <game_news.json>, apply?, replace? }`; `apply=false` chỉ chạy thử. Bản đã có khớp theo
   link bài gốc Steam (chứa `source_id`) trong `content`, không thì theo tiêu đề + ngày; `replace` xóa bản không có trong file.
-  Giao diện: nút "📦 Nhập JSON" (admin) ở trang News → `NewsJsonImportModal` (có nút dùng luôn dữ liệu đóng gói trong web).
+  Giao diện: nút "📦 Nhập JSON" (admin) ở trang News → `NewsJsonImportModal` (có nút dùng luôn dữ liệu đóng gói trong web). Backend chưa có route này (404) → modal tự lập kế hoạch trên trình duyệt
+  (`src/components/news/newsImportPlan.js`, cùng quy tắc) và ghi từng bản qua `POST|PUT|DELETE /api/admin/news`.
 - `GET /api/admin/security/logs?limit=`, `POST /api/admin/security/test-webhook`
 
 Upload lưu ở `uploads/` với tên `<fieldname>-<timestamp>-<random><ext>`, DB lưu URL `/uploads/...`;
