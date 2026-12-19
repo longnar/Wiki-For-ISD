@@ -12,8 +12,8 @@
  * Cách game vẽ (CSSPlayerData.cs):
  *  - portrait.anchoredPosition = PortraitPosition; khung giữ nguyên sizeDelta của PortraitP1 (1374x1879, cả texture
  *    portrait cùng tỉ lệ ~0.732). PortraitP1 xoay Y 180° (lật ngang); ShouldFlip đặt scale x = -1 → lật lại.
- *  - DummySprite: SetNativeSize lúc Start (sprite 128x128) x scale 5, preserveAspect căn theo pivot (0.5, 0.05);
- *    mỗi frame là nguyên 1 ô sprite sheet (128x128 → x5, Coco 112x158, Botan 160x160).
+ *  - DummySprite: SetNativeSize mỗi LateUpdate → khung = ô sprite sheet x scale 5 (128x128 → 640x640, Coco 112x158,
+ *    Botan 160x160), pivot (0.5, 0.05). Mọi nhân vật cùng cỡ pixel.
  *  Lưu ý: m_Rect sprite trong bản export AssetRipper là vùng đã bỏ viền trong suốt → không dùng để vẽ (làm méo/đổi cỡ).
  *  - Name: khung 248x124 x scale 1.7, preserveAspect, logo = charHUDIcon.
  *
@@ -182,9 +182,10 @@ async function idleCell(clipGuid) {
     await pimg.webp({ quality: 80 }).toFile(path.join(dir, 'portrait.webp'));
     const pBox = toTopLeft(pos.x, pos.y, pw, ph, portraitRect.pivot);
 
-    // sprite pixel: khung native 128x128 x scale, preserveAspect theo pivot
+    // sprite pixel: LateUpdate gọi SetNativeSize mỗi frame → khung = đúng ô sprite x scale (mọi nhân vật cùng cỡ
+    // pixel x5; Coco 112x158 → 560x790, Botan 160x160 → 800x800), pivot (0.5, 0.05) giữ ở vị trí DummySprite
     const idle = await idleCell(idleClip[idleName]);
-    const dw = dummyRect.size.x * dummyRect.scale.x, dh = dummyRect.size.y * dummyRect.scale.y;
+    const dw = idle.w * dummyRect.scale.x, dh = idle.h * dummyRect.scale.y;
     const idleBuf = await (await drawInBox(idle, dw, dh, dummyRect.pivot, 'nearest')).toBuffer();
     fs.writeFileSync(path.join(dir, 'idle.png'), idleBuf);
     const dBox = toTopLeft(p1Panel.pos.x + dummyRect.pos.x, p1Panel.pos.y + dummyRect.pos.y, dw, dh, dummyRect.pivot);

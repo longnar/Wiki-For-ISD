@@ -233,11 +233,11 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   trong khung, ô Random `?` trên cùng); khung xem trước bên trái ẩn khi màn hình ≤1280px. Khung này dựng lại đúng
   bên P1 màn chọn của game: `database/tools/extract_css_preview.js <assets>` đọc CharacterSelect.unity
   (CSSPlayerData P1: PortraitP1 1374x1879 kéo giãn + lật Y 180°/ShouldFlip, `PortraitPosition` từng nhân vật;
-  DummySprite 128x128 ×5 preserveAspect pivot (0.5, 0.05); Name 248x124 ×1.7) → ảnh vẽ sẵn đúng khung
+  DummySprite SetNativeSize mỗi frame = ô sprite sheet ×5 (Coco 112x158, Botan 160x160) pivot (0.5, 0.05); Name 248x124 ×1.7) → ảnh vẽ sẵn đúng khung
   `public/select-preview/<key>/portrait.webp|idle.png|name.png` (FullPortrait, frame idle đầu, charHUDIcon; vẽ nguyên
   texture / nguyên ô sprite sheet vì `m_Rect` của AssetRipper là vùng đã bỏ viền → méo ảnh, sprite/logo to nhỏ lệch) +
   `src/data/characterSelectPreview.json` (vị trí theo canvas 1920x1080). Web: cột phủ từ mép trái màn hình tới tâm
-  màn (= tâm lưới = tâm canvas game x 960), 1 px game = chiều cao màn/1080, art cắt ở mép phải khung P1 (`panelRight`).
+  màn (= tâm lưới = tâm canvas game x 960), 1 px game = chiều cao màn/1080, art cắt ở mép phải khung P1 (`panelRight`). Lệch so với game cho logo không che nhân vật: biến `--idle-dx/--idle-scale/--logo-dx/--logo-dy` trong CharacterStyles.css.
   Danh sách dùng thứ tự game `CHARACTER_ROSTER_ORDER` (Sora → Bijou). Bảng thông tin nhân vật nằm bên phải màn chọn
   (đi theo nhân vật đang rê chuột, ≤1280px xuống dưới lưới); bấm ô vào thẳng frame data (màn cảm ứng: chạm lần đầu chỉ
   xem thông tin). Không còn màn showcase trung gian.

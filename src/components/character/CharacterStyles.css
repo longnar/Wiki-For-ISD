@@ -1445,13 +1445,25 @@ html .css-preview-art.css-preview-game {
   filter: none;
 }
 
+/* Lệch so với game cho logo to không che nhân vật (đơn vị px canvas game): sprite lùi trái và phóng to tính từ chân
+   (pivot 0.5, 0.05 của khung), logo xuống và sang phải */
+html .css-preview {
+  --idle-dx: -50;
+  --idle-scale: 1;
+  --logo-dx: 70;
+  --logo-dy: 25;
+}
+
 html .css-preview-pixel.css-preview-game {
   z-index: 2;
+  transform-origin: 50% 95%;
+  transform: translateX(calc(var(--idle-dx) * var(--u))) scale(var(--idle-scale));
 }
 
 /* game vẽ logo tên trước sprite (đè lên chân) */
 html .css-preview-logo.css-preview-game {
   z-index: 3;
+  transform: translate(calc(var(--logo-dx) * var(--u)), calc(var(--logo-dy) * var(--u)));
 }
 
 /* Nút admin: viên thuốc đen viền trắng (Button-Panel-Expandable) */
