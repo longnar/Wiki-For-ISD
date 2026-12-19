@@ -8,6 +8,7 @@ import { CHARACTER_SELECT_BUTTONS, CHARACTER_SELECT_SLOTS, FIGMA_BUTTON_CLUSTER 
 import { CHARACTER_LOGOS, CHARACTER_PIXELS } from '../../utils/characterSelectAssets';
 import CharacterDetailView from './CharacterDetailView';
 import FrameDataJsonImportModal from './FrameDataJsonImportModal';
+import CharacterProfileImportModal from './CharacterProfileImportModal';
 import characterProfiles from '../../../database/data/character_profiles_vi.json';
 
 // Thông tin 13 nhân vật dùng khi database chưa có đủ (bản chuẩn: database/data/character_profiles_vi.json)
@@ -35,6 +36,7 @@ export default function CharacterSelectGrid({
     if (onViewModeChange) onViewModeChange(mode);
   };
   const [isFrameImportOpen, setIsFrameImportOpen] = useState(false);
+  const [isProfileImportOpen, setIsProfileImportOpen] = useState(false);
   const [hoveredButtonKey, setHoveredButtonKey] = useState(null);
   const [activeChar, setActiveChar] = useState(null);
 
@@ -327,7 +329,17 @@ export default function CharacterSelectGrid({
                 onClick={() => setIsFrameImportOpen(true)}
                 title="Nhập frame data từ file JSON (Admin)"
               >
-                📦 Nhập JSON
+                Nhập frame data
+              </button>
+            )}
+            {isAuthenticated && (
+              <button
+                type="button"
+                className="figma-admin-import-btn figma-admin-import-btn--second"
+                onClick={() => setIsProfileImportOpen(true)}
+                title="Nhập loại, độ khó, ngày debut, mô tả của các nhân vật (Admin)"
+              >
+                Nhập thông tin
               </button>
             )}
           </div>
@@ -500,6 +512,13 @@ export default function CharacterSelectGrid({
       <FrameDataJsonImportModal
         isOpen={isFrameImportOpen}
         onClose={() => setIsFrameImportOpen(false)}
+      />
+
+      {/* Modal nhập thông tin nhân vật (Admin) */}
+      <CharacterProfileImportModal
+        isOpen={isProfileImportOpen}
+        onClose={() => setIsProfileImportOpen(false)}
+        onSuccess={() => { if (onCharacterUpdated) onCharacterUpdated(); }}
       />
     </main>
   );

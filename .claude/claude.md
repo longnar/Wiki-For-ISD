@@ -275,7 +275,8 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   nhập vào DB bằng nút "📦 Nhập JSON" (admin) ở trang Glossary → `GlossaryJsonImportModal` (chạy trên trình duyệt qua
   API thêm thuật ngữ sẵn có, chỉ thêm tên chưa có, nhóm cha tìm theo tên).
 - Thông tin nhân vật (loại, độ khó thang 1-6, ngày debut, mô tả) nằm trong DB; bản chuẩn + dữ liệu dự phòng của màn chọn ở
-  `database/data/character_profiles_vi.json` (sửa ở đây rồi admin dán vào bảng thông tin nhân vật).
+  `database/data/character_profiles_vi.json` (sửa ở đây rồi admin bấm "Nhập thông tin" ở màn chọn nhân vật → `CharacterProfileImportModal`:
+  chạy thử so với DB, ghi trường đổi qua `PUT /api/admin/characters/:id`).
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.
 

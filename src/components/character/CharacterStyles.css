@@ -1148,6 +1148,11 @@
   transform: scale(1.04);
 }
 
+/* Nút thứ 2 (Nhập thông tin) nằm ngay dưới nút Nhập frame data */
+.figma-admin-import-btn--second {
+  top: 78px;
+}
+
 @media (max-width: 860px) {
   .figma-admin-import-btn {
     top: 12px;
@@ -1155,6 +1160,10 @@
     height: 44px;
     padding: 0 12px;
     font-size: 16px;
+  }
+
+  .figma-admin-import-btn--second {
+    top: 62px;
   }
 }
 
