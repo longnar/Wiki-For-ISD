@@ -45,16 +45,16 @@
 }
 
 /* Tiêu đề trang: băng chấm bi đen của tiêu đề COMMAND LIST / Training Menu (1-Pause-Banner-2, thu 1/2) */
+/* Tiêu đề trang: nhãn nút COLLAB của game (Texture2D/Collab.png, đã cắt bỏ viền trong suốt) */
 .collab-title {
   margin: 0;
-  font-family: 'Be Vietnam Pro', var(--font-title);
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 1.2;
-  color: #fff;
-  border: 0 solid transparent;
-  border-image: url('../../assets/ui/game/title-banner.png') 0 20 0 20 fill / 0 16px;
-  padding: 10px 26px 12px;
+  line-height: 0;
+}
+
+.collab-title img {
+  display: block;
+  height: 56px;
+  width: auto;
 }
 
 .collab-intro {

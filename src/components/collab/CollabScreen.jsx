@@ -3,8 +3,11 @@ import { collabApi } from '../../api/collab.api';
 import { COLLAB_FALLBACK } from '../../data/collabFallbackData';
 import iconStarAssist from '../../assets/ui/game/icon-star-assist.png';
 import iconOffCollab from '../../assets/ui/game/icon-off-collab.png';
+import collabLabel from '../../assets/ui/game/collab-label.png';
 import DotPattern from './DotPattern';
 import GameBackButton from '../GameBackButton';
+import { buildGlossaryIndex } from '../../utils/glossaryLinks';
+import { GlossaryText } from '../glossary/GlossaryTermLink';
 import './Collab.css';
 
 const KIND_INFO = {
@@ -24,18 +27,6 @@ const METER_LABEL = { star: 'STAR', superchat: 'Superchat' };
 // Số ô của thanh năng lượng trong game (Star-Meter 4 ô, Superchat-Meter 3 ô)
 const METER_MAX = { star: 4, superchat: 3 };
 
-// Các tên tra được của 1 thuật ngữ: "Invincible (Invulnerability)" → invincible (invulnerability), invincible, invulnerability
-function glossaryKeys(term) {
-  const t = String(term || '').trim().toLowerCase();
-  if (!t) return [];
-  const keys = [t];
-  const m = t.match(/^(.*?)\s*\((.*)\)\s*$/);
-  if (m) {
-    keys.push(m[1].trim());
-    m[2].split('/').map((s) => s.trim()).filter((s) => s.length >= 3).forEach((s) => keys.push(s));
-  }
-  return keys;
-}
 
 // "Frame 24, 27 (Projectile), 61 (tư thế)" -> nhãn riêng cho từng ảnh (dấu phẩy trong ngoặc không tách)
 function captionParts(caption, n) {
@@ -103,11 +94,7 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
     };
   }, []);
 
-  const glossaryIndex = useMemo(() => {
-    const map = new Map();
-    for (const g of glossaries) for (const k of glossaryKeys(g.term)) if (!map.has(k)) map.set(k, g);
-    return map;
-  }, [glossaries]);
+  const glossaryIndex = useMemo(() => buildGlossaryIndex(glossaries), [glossaries]);
 
   const active = collabs.find((c) => c.slug === activeSlug) || collabs[0];
 
@@ -117,11 +104,25 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
         <aside className="collab-roster-panel">
           <div className="collab-roster-header">
             {onBackHome && <GameBackButton label="Trang chủ" onClick={onBackHome} />}
-            <h1 className="collab-title">Collab</h1>
+            <h1 className="collab-title">
+              <img src={collabLabel} alt="Collab" />
+            </h1>
           </div>
           <p className="collab-intro">
-            Trước trận, mỗi người chơi chọn thêm 1 collab đi kèm nhân vật. Collab có 2 chiêu: <b>STAR Call-In</b> và{' '}
-            <b>Off-Collab</b>.
+            {/* "collab", STAR Call-In, Off-Collab gạch chân, bấm mở mục tương ứng trong Glossary */}
+            <GlossaryText
+              text="Trước trận, mỗi người chơi chọn thêm 1 collab đi kèm nhân vật. Collab có 2 chiêu: "
+              index={glossaryIndex}
+              onOpen={onOpenGlossary}
+            />
+            <b>
+              <GlossaryText text="STAR Call-In" index={glossaryIndex} onOpen={onOpenGlossary} />
+            </b>{' '}
+            và{' '}
+            <b>
+              <GlossaryText text="Off-Collab" index={glossaryIndex} onOpen={onOpenGlossary} />
+            </b>
+            .
           </p>
           <div className="collab-roster" role="listbox" aria-label="Chọn collab">
             {collabs.map((c) => (

@@ -127,7 +127,9 @@ export default function CharacterSelectGrid({
   isAuthenticated,
   onBackHome,
   initialViewMode = 'diamond',
-  onViewModeChange
+  onViewModeChange,
+  glossaries = [],
+  onOpenGlossary
 }) {
   // viewMode: 'diamond' (màn chọn nhân vật, kèm bảng thông tin bên phải) | 'detail' (frame data của nhân vật)
   // initialViewMode: App truyền 'detail' khi quay lại từ Glossary lúc đang xem frame data dở
@@ -315,6 +317,8 @@ export default function CharacterSelectGrid({
       <CharacterDetailView
         character={currentChar}
         isAuthenticated={isAuthenticated}
+        glossaries={glossaries}
+        onOpenGlossary={onOpenGlossary}
         onBack={() => setViewMode('diamond')}
         onCharacterUpdated={(updatedChar) => {
           if (updatedChar) {

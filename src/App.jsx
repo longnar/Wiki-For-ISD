@@ -390,8 +390,24 @@ function App() {
       setSelectionInitialMode(selectionMode)
     }
     setActivePage(page)
-    // Chờ trang cũ render xong rồi cuộn lại chỗ đang đọc
-    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, scrollY)))
+    // Chờ trang cũ render xong rồi cuộn lại chỗ đang đọc. Trang frame data tải bảng chiêu từ API sau khi
+    // hiện ra nên trang có thể chưa đủ dài: thử lại tới khi cuộn tới nơi (tối đa 4 giây, dừng nếu người dùng tự cuộn)
+    const startedAt = performance.now()
+    let userScrolled = false
+    const stopOnUser = () => { userScrolled = true }
+    window.addEventListener('wheel', stopOnUser, { once: true, passive: true })
+    window.addEventListener('touchmove', stopOnUser, { once: true, passive: true })
+    const restore = () => {
+      if (userScrolled) return
+      window.scrollTo(0, scrollY)
+      if (Math.abs(window.scrollY - scrollY) > 2 && performance.now() - startedAt < 4000) {
+        requestAnimationFrame(restore)
+        return
+      }
+      window.removeEventListener('wheel', stopOnUser)
+      window.removeEventListener('touchmove', stopOnUser)
+    }
+    requestAnimationFrame(() => requestAnimationFrame(restore))
   }
 
   // Rời Glossary bằng đường khác (menu, logo...) thì bỏ trang đã nhớ
@@ -685,6 +701,8 @@ function App() {
       onBackHome={() => setActivePage('home')}
       initialViewMode={selectionInitialMode}
       onViewModeChange={(mode) => { selectionViewModeRef.current = mode }}
+      glossaries={searchGlossaries}
+      onOpenGlossary={openGlossaryTerm}
     />
     </>
   )

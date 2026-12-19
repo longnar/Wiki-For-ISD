@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect } from 'react';
+import { Fragment, useState, useEffect, useMemo } from 'react';
 import GameBackButton from '../GameBackButton';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
@@ -6,10 +6,28 @@ import { getFallbackDetails } from '../../data/characterFallbackData';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import MizuumiImportModal from './MizuumiImportModal';
 import { getMoveSectionKey, groupMovesBySection } from '../../utils/moveSections';
+import { buildGlossaryIndex, findGlossaryTerm, findInvulTerm } from '../../utils/glossaryLinks';
+import { GlossaryTermLink, GlossaryText } from '../glossary/GlossaryTermLink';
 import './CharacterDetailView.css';
 
-export default function CharacterDetailView({ character, isAuthenticated = false, onBack, onCharacterUpdated }) {
+export default function CharacterDetailView({
+  character,
+  isAuthenticated = false,
+  onBack,
+  onCharacterUpdated,
+  glossaries = [],
+  onOpenGlossary
+}) {
   const fallback = getFallbackDetails(character?.name);
+  // Thuật ngữ có trong Glossary (thuộc tính, kháng đòn, mô tả) được gạch chân và bấm để mở
+  const glossaryIndex = useMemo(() => buildGlossaryIndex(glossaries), [glossaries]);
+  const linkTerm = (term, label, key) => (
+    <GlossaryTermLink key={key} term={term} onOpen={onOpenGlossary}>
+      {label}
+    </GlossaryTermLink>
+  );
+  const renderProperty = (p, key) => linkTerm(findGlossaryTerm(glossaryIndex, p), p, key);
+  const renderDescription = (text) => <GlossaryText text={text} index={glossaryIndex} onOpen={onOpenGlossary} />;
   const [stats, setStats] = useState(fallback.stats);
   const [moves, setMoves] = useState(fallback.moves);
   const [isEditingStats, setIsEditingStats] = useState(false);
@@ -329,7 +347,9 @@ export default function CharacterDetailView({ character, isAuthenticated = false
   const renderInvul = (value) => {
     const parts = splitProperties(value);
     if (!parts.length) return 'None';
-    return parts.map((p, i) => <span key={i} className="col-invul-part">{p}</span>);
+    return parts.map((p, i) => (
+      <span key={i} className="col-invul-part">{linkTerm(findInvulTerm(glossaryIndex, p), p)}</span>
+    ));
   };
 
   // Các mục đòn giống command list trong game (Normals, Command Normals, Special Attacks...)
@@ -939,7 +959,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                     <span className="figma-drawer-prop-title">Thuộc tính:</span>
                                     <ul className="figma-drawer-prop-list">
                                       {splitProperties(m.properties).map((p, pIdx) => (
-                                        <li key={pIdx}>{p}</li>
+                                        <li key={pIdx}>{renderProperty(p)}</li>
                                       ))}
                                     </ul>
                                   </div>
@@ -948,7 +968,7 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                                 {m.description && (
                                   <div className="figma-drawer-description">
                                     <span className="figma-drawer-prop-title">Mô tả:</span>
-                                    <p className="figma-drawer-desc-text">{m.description}</p>
+                                    <p className="figma-drawer-desc-text">{renderDescription(m.description)}</p>
                                   </div>
                                 )}
                                 </div>
@@ -1164,14 +1184,22 @@ export default function CharacterDetailView({ character, isAuthenticated = false
                         {m.properties && (
                           <div className="figma-mizuumi-card-properties">
                             <span className="figma-mizuumi-prop-label">Properties:</span>
-                            <span className="figma-mizuumi-prop-content">• {m.properties}</span>
+                            <span className="figma-mizuumi-prop-content">
+                              •{' '}
+                              {splitProperties(m.properties).map((p, pIdx) => (
+                                <Fragment key={pIdx}>
+                                  {pIdx > 0 && ', '}
+                                  {renderProperty(p)}
+                                </Fragment>
+                              ))}
+                            </span>
                           </div>
                         )}
 
                         {/* Mô tả chiêu */}
                         {m.description && (
                           <div className="figma-mizuumi-card-desc">
-                            {m.description}
+                            {renderDescription(m.description)}
                           </div>
                         )}
                       </div>

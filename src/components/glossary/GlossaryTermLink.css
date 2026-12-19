@@ -1,0 +1,21 @@
+/* Thuật ngữ có trong Glossary: chỉ gạch chân, bấm được */
+.glossary-term-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.glossary-term-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

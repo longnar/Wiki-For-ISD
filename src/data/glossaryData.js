@@ -272,5 +272,36 @@ export const INITIAL_GLOSSARY_TERMS = [
     video_url: 'https://youtu.be/p6oNoAMu9n4',
     image_url: '',
     created_at: '2026-11-09'
+  },
+  // --- Collab: chữ "collab" ở đầu trang Collab + 2 chiêu của collab (theo hướng dẫn Collab trong game) ---
+  {
+    id: 105,
+    term: 'Collab (Assist)',
+    level: 'basic',
+    parent_id: null,
+    definition: 'Gọi nhân vật vào để thực hiện hành động hỗ trợ cho bạn.',
+    video_url: '',
+    image_url: '',
+    created_at: '2026-11-09'
+  },
+  {
+    id: 106,
+    term: 'STAR Call-In',
+    level: 'basic',
+    parent_id: 105,
+    definition: 'Gọi collab vào sân tung 1 đòn tấn công, tốn 2 vạch Star Meter. Mỗi collab có 1 STAR Call-In riêng.',
+    video_url: '',
+    image_url: '',
+    created_at: '2026-12-19'
+  },
+  {
+    id: 107,
+    term: 'Off-Collab',
+    level: 'basic',
+    parent_id: 105,
+    definition: 'Bấm nút Collab khi đủ Superchat Meter (2 hoặc 3 vạch tùy collab) để collab dùng chiêu hỗ trợ riêng: tấn công, buff, khiên, làm chậm thời gian… Hiệu ứng khác nhau ở mỗi collab.',
+    video_url: '',
+    image_url: '',
+    created_at: '2026-12-19'
   }
 ];
