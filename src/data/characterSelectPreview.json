@@ -27,7 +27,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 522
+      "idleRightInNameBand": 517
     },
     "ayame": {
       "name": "Ayame",
@@ -50,7 +50,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 674
+      "idleRightInNameBand": 602
     },
     "biboo": {
       "name": "Bijou",
@@ -73,7 +73,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 610
+      "idleRightInNameBand": 582
     },
     "botan": {
       "name": "Botan",
@@ -96,7 +96,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 532
+      "idleRightInNameBand": 544
     },
     "coco": {
       "name": "Coco",
@@ -119,7 +119,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 584
+      "idleRightInNameBand": 602
     },
     "fubuki": {
       "name": "Fubuki",
@@ -142,7 +142,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 607
+      "idleRightInNameBand": 597
     },
     "ina": {
       "name": "Ina",
@@ -186,9 +186,9 @@
         "top": 809.6,
         "w": 421.6,
         "h": 210.8,
-        "inkLeft": 421.5
+        "inkLeft": 393.2
       },
-      "idleRightInNameBand": 569
+      "idleRightInNameBand": 602
     },
     "koyori": {
       "name": "Koyori",
@@ -211,7 +211,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 584
+      "idleRightInNameBand": 597
     },
     "ollie": {
       "name": "Ollie",
@@ -234,7 +234,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 552
+      "idleRightInNameBand": 577
     },
     "pekora": {
       "name": "Pekora",
@@ -257,7 +257,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 625
+      "idleRightInNameBand": 642
     },
     "sora": {
       "name": "Sora",
@@ -280,7 +280,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 565
+      "idleRightInNameBand": 572
     },
     "suisei": {
       "name": "Suisei",
@@ -303,7 +303,7 @@
         "h": 210.8,
         "inkLeft": 393.2
       },
-      "idleRightInNameBand": 561
+      "idleRightInNameBand": 577
     }
   }
 }

@@ -234,7 +234,8 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   bên P1 màn chọn của game: `database/tools/extract_css_preview.js <assets>` đọc CharacterSelect.unity
   (CSSPlayerData P1: PortraitP1 1374x1879 kéo giãn + lật Y 180°/ShouldFlip, `PortraitPosition` từng nhân vật;
   DummySprite 128x128 ×5 preserveAspect pivot (0.5, 0.05); Name 248x124 ×1.7) → ảnh vẽ sẵn đúng khung
-  `public/select-preview/<key>/portrait.webp|idle.png|name.png` (FullPortrait, frame idle đầu, charHUDIcon) +
+  `public/select-preview/<key>/portrait.webp|idle.png|name.png` (FullPortrait, frame idle đầu, charHUDIcon; vẽ nguyên
+  texture / nguyên ô sprite sheet vì `m_Rect` của AssetRipper là vùng đã bỏ viền → méo ảnh, sprite/logo to nhỏ lệch) +
   `src/data/characterSelectPreview.json` (vị trí theo canvas 1920x1080). Web: cột phủ từ mép trái màn hình tới tâm
   màn (= tâm lưới = tâm canvas game x 960), 1 px game = chiều cao màn/1080, art cắt ở mép phải khung P1 (`panelRight`).
   Danh sách dùng thứ tự game `CHARACTER_ROSTER_ORDER` (Sora → Bijou). Bảng thông tin nhân vật nằm bên phải màn chọn

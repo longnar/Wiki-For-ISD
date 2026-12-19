@@ -10,9 +10,11 @@
  *  - AnimatorController/CharacterSelectDummyController.controller → clip idle → sprite frame đầu (sprite pixel)
  *
  * Cách game vẽ (CSSPlayerData.cs):
- *  - portrait.anchoredPosition = PortraitPosition; khung giữ nguyên sizeDelta của PortraitP1 (1374x1879, ảnh bị kéo
- *    giãn cho vừa vì preserveAspect = 0). PortraitP1 xoay Y 180° (lật ngang); ShouldFlip đặt scale x = -1 → lật lại.
- *  - DummySprite: SetNativeSize lúc Start (sprite 128x128) x scale 5, preserveAspect căn theo pivot (0.5, 0.05).
+ *  - portrait.anchoredPosition = PortraitPosition; khung giữ nguyên sizeDelta của PortraitP1 (1374x1879, cả texture
+ *    portrait cùng tỉ lệ ~0.732). PortraitP1 xoay Y 180° (lật ngang); ShouldFlip đặt scale x = -1 → lật lại.
+ *  - DummySprite: SetNativeSize lúc Start (sprite 128x128) x scale 5, preserveAspect căn theo pivot (0.5, 0.05);
+ *    mỗi frame là nguyên 1 ô sprite sheet (128x128 → x5, Coco 112x158, Botan 160x160).
+ *  Lưu ý: m_Rect sprite trong bản export AssetRipper là vùng đã bỏ viền trong suốt → không dùng để vẽ (làm méo/đổi cỡ).
  *  - Name: khung 248x124 x scale 1.7, preserveAspect, logo = charHUDIcon.
  *
  * Kết quả: public/select-preview/<key>/portrait.webp | idle.png | name.png (đã vẽ sẵn đúng khung, lật, kéo giãn)
@@ -99,14 +101,6 @@ function spriteInfo(file) {
   const r = s.match(/m_Rect:\s*\n\s*serializedVersion: \d+\s*\n\s*x: ([\d.]+)\s*\n\s*y: ([\d.]+)\s*\n\s*width: ([\d.]+)\s*\n\s*height: ([\d.]+)/);
   return { x: +r[1], y: +r[2], w: +r[3], h: +r[4], tex: s.match(/texture: \{fileID: 2800000, guid: (\w+)/)[1] };
 }
-async function cropSprite(guid) {
-  const si = spriteInfo(byGuid(guid));
-  const tex = byGuid(si.tex);
-  const meta = await sharp(tex).metadata();
-  const left = Math.round(si.x), top = Math.round(meta.height - si.y - si.h); // Unity: y tính từ đáy
-  const buf = await sharp(tex).extract({ left, top, width: Math.round(si.w), height: Math.round(si.h) }).png().toBuffer();
-  return { buf, w: si.w, h: si.h };
-}
 // preserveAspect của UnityEngine.UI.Image: thu nhỏ một chiều, phần dư chia theo pivot
 function fitPreserve(w, h, boxW, boxH, pivot) {
   const r = w / h;
@@ -128,7 +122,35 @@ for (const part of fs.readFileSync(ctlPath, 'utf8').split(/\n--- !u!/)) {
   const n = part.match(/m_Name: (\w+)\s*\n/); const m = part.match(/m_Motion: \{fileID: 7400000, guid: (\w+)/);
   if (n && m) idleClip[n[1]] = m[1];
 }
-const firstSpriteOfClip = (guid) => fs.readFileSync(byGuid(guid), 'utf8').match(/value: \{fileID: 21300000, guid: (\w+)/)[1];
+const spritesOfClip = (guid) => [...new Set([...fs.readFileSync(byGuid(guid), 'utf8')
+  .matchAll(/value: \{fileID: 21300000, guid: (\w+)/g)].map(m => m[1]))];
+
+// m_Rect AssetRipper xuất ra là vùng bỏ viền trong suốt, còn game dùng nguyên ô của sprite sheet (Korone 112 px cao
+// trong ô 128 → 560 px trên màn chọn, không phải 640). Ô suy từ cách các frame của clip xếp trên texture:
+// số cột = rộng texture / bước x giữa các frame cùng hàng, số hàng = cao texture / bước y giữa các hàng
+// (Korone/Suisei/Ayame 128x128, Coco 112x158, Botan 160x160). Clip chỉ 1 frame mà rect đã 128x128 (Ollie, Ina) → giữ.
+async function idleCell(clipGuid) {
+  const frames = spritesOfClip(clipGuid).map(g => spriteInfo(byGuid(g)));
+  const first = frames[0];
+  const meta = await sharp(byGuid(first.tex)).metadata();
+  const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const rows = [...new Set(frames.map(f => Math.round(f.y)))].sort((a, b) => a - b);
+  const xSteps = [];
+  for (const y of rows) {
+    const xs = frames.filter(f => Math.round(f.y) === y).map(f => f.x).sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) xSteps.push(xs[i] - xs[i - 1]);
+  }
+  let cellW, cellH;
+  if (!xSteps.length) { cellW = first.w; cellH = first.h; } else {
+    cellW = meta.width / Math.round(meta.width / median(xSteps));
+    const ySteps = rows.slice(1).map((y, i) => y - rows[i]);
+    cellH = ySteps.length ? meta.height / Math.round(meta.height / median(ySteps)) : meta.height;
+  }
+  const cx = Math.floor(first.x / cellW) * cellW, cy = Math.floor(first.y / cellH) * cellH;
+  const left = Math.round(cx), top = Math.round(meta.height - cy - cellH); // Unity: y tính từ đáy
+  const buf = await sharp(byGuid(first.tex)).extract({ left, top, width: Math.round(cellW), height: Math.round(cellH) }).png().toBuffer();
+  return { buf, w: cellW, h: cellH };
+}
 
 (async () => {
   const buttons = Object.values(docs).filter(d => d.cls === 114 && /<PortraitPosition>k__BackingField/.test(d.body)
@@ -161,14 +183,17 @@ const firstSpriteOfClip = (guid) => fs.readFileSync(byGuid(guid), 'utf8').match(
     const pBox = toTopLeft(pos.x, pos.y, pw, ph, portraitRect.pivot);
 
     // sprite pixel: khung native 128x128 x scale, preserveAspect theo pivot
-    const idle = await cropSprite(firstSpriteOfClip(idleClip[idleName]));
+    const idle = await idleCell(idleClip[idleName]);
     const dw = dummyRect.size.x * dummyRect.scale.x, dh = dummyRect.size.y * dummyRect.scale.y;
     const idleBuf = await (await drawInBox(idle, dw, dh, dummyRect.pivot, 'nearest')).toBuffer();
     fs.writeFileSync(path.join(dir, 'idle.png'), idleBuf);
     const dBox = toTopLeft(p1Panel.pos.x + dummyRect.pos.x, p1Panel.pos.y + dummyRect.pos.y, dw, dh, dummyRect.pivot);
 
-    // logo tên
-    const name = await cropSprite(charAsset.match(/charHUDIcon: \{fileID: 21300000, guid: (\w+)/)[1]);
+    // logo tên: cả texture (mọi logo đều 1000x500 = tỉ lệ khung 2:1; m_Rect chỉ là vùng bỏ viền, vẽ theo nó làm logo
+    // cái to cái nhỏ, vd Pekora 726x338 phóng to hơn Suisei 996x238)
+    const nameTex = byGuid(spriteInfo(byGuid(charAsset.match(/charHUDIcon: \{fileID: 21300000, guid: (\w+)/)[1])).tex);
+    const nameMeta = await sharp(nameTex).metadata();
+    const name = { buf: await sharp(nameTex).png().toBuffer(), w: nameMeta.width, h: nameMeta.height };
     const nw = nameRect.size.x * nameRect.scale.x, nh = nameRect.size.y * nameRect.scale.y;
     await (await drawInBox(name, nw, nh, nameRect.pivot, 'lanczos3')).toFile(path.join(dir, 'name.png'));
     const nBox = toTopLeft(p1Panel.pos.x + nameRect.pos.x, p1Panel.pos.y + nameRect.pos.y, nw, nh, nameRect.pivot);
