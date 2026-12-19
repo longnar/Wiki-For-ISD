@@ -1900,3 +1900,27 @@ footer:not(.main-footer) {
     top: max(16%, 140px);
   }
 }
+
+/* Contacts: khung kiểu menu game (đen bóng viền trắng như Glossary / News), chỉ đổi màu và viền */
+.contacts-panel {
+  isolation: isolate;
+  background:
+    linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%),
+    linear-gradient(160deg, rgba(21, 25, 30, 0.92), rgba(0, 0, 0, 0.92) 70%);
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.contacts-panel h1,
+.contacts-panel h2 {
+  color: #ffdd00;
+}
+
+.contact-group p {
+  color: #b8c4cf;
+}
+
+.contact-group a {
+  color: #33bbff;
+}

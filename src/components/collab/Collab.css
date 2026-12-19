@@ -683,3 +683,89 @@
   font-size: 30px;
   cursor: pointer;
 }
+
+/* =========================================================
+   KHUNG KIỂU MENU GAME (đồng bộ với Glossary / Frame Data / News).
+   Khung chiêu, thanh STAR/Superchat, tag giữ nguyên texture game sẵn có.
+   Chỉ đổi màu/viền, không đổi kích thước hay vị trí.
+   ========================================================= */
+.collab-screen {
+  --isd-cyan: #33bbff;
+  --isd-navy: #002233;
+  --isd-yellow: #ffdd00;
+  --isd-gloss: linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%);
+}
+
+.collab-container {
+  position: relative;
+  isolation: isolate;
+  background: var(--isd-gloss), linear-gradient(160deg, #15191e, #000 70%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px #000, 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.collab-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, 0.14) 2.2px, transparent 2.8px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 55%, #000 95%);
+  mask-image: linear-gradient(135deg, transparent 55%, #000 95%);
+}
+
+.collab-intro {
+  color: #d8e0e8;
+}
+
+/* Ô collab: khung đen viền trắng, ô đang chọn = tấm xanh Lobby-P1-Plate */
+.collab-tile {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  background: linear-gradient(160deg, #1d2127, #000 75%);
+}
+
+.collab-tile:hover {
+  border-color: var(--isd-cyan);
+}
+
+.collab-tile.active {
+  border-color: var(--isd-cyan);
+  background: linear-gradient(160deg, #0d4f73, var(--isd-navy) 75%);
+  box-shadow: 0 0 0 2px #fff, 0 0 16px rgba(51, 187, 255, 0.6);
+}
+
+.collab-tile-name {
+  background: #000;
+}
+
+.collab-detail-portrait {
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 30%, #0d4f73, var(--isd-navy) 75%);
+}
+
+.collab-hitbox-title {
+  color: var(--isd-yellow);
+}
+
+.collab-hitbox-item {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  background: #000;
+}
+
+.collab-hitbox-item:hover {
+  border-color: var(--isd-cyan);
+}
+
+.collab-zoom figure {
+  background: #000;
+  border: 3px solid #fff;
+  border-radius: 16px;
+}

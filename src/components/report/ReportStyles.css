@@ -405,3 +405,104 @@
   font-weight: 800;
   line-height: 1;
 }
+
+/* =========================================================
+   KHUNG KIỂU MENU GAME (đồng bộ với Glossary / Frame Data / News):
+   đen bóng viền trắng, mục đang chọn = tấm xanh Lobby-P1-Plate, ô nhập là viên đen viền trắng.
+   Chỉ đổi màu/viền, không đổi kích thước hay vị trí.
+   ========================================================= */
+.report-modal-card {
+  background:
+    linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%),
+    linear-gradient(160deg, #15191e, #000 70%);
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 0 0 3px #000, 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.report-modal-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.report-modal-title {
+  color: #ffdd00;
+}
+
+.report-modal-close {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.report-modal-close:hover {
+  background: #5a1a2c;
+  border-color: #ff4d79;
+}
+
+.report-context-pill {
+  background: #000;
+  border: 2px solid #33bbff;
+  color: #9fdcff;
+}
+
+.report-label {
+  color: #ffdd00;
+}
+
+.report-category-pill,
+.admin-status-tab {
+  background: linear-gradient(100deg, #1d2127, #000 75%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  color: #fff;
+}
+
+.report-category-pill:hover,
+.admin-status-tab:hover {
+  background: linear-gradient(100deg, #26303a, #000 75%);
+  border-color: #33bbff;
+}
+
+.report-category-pill.active,
+.admin-status-tab.active {
+  background: linear-gradient(100deg, #0d4f73, #002233 75%);
+  border-color: #33bbff;
+  box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(51, 187, 255, 0.55);
+  color: #fff;
+}
+
+.report-input,
+.report-textarea,
+.report-select {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.report-input:focus,
+.report-textarea:focus,
+.report-select:focus {
+  border-color: #33bbff;
+  box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(51, 187, 255, 0.55);
+}
+
+.report-btn-cancel {
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+}
+
+.report-btn-submit {
+  background: linear-gradient(100deg, #0d4f73, #002233 75%);
+  border: 2px solid #33bbff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.report-btn-submit:hover:not(:disabled) {
+  background: linear-gradient(100deg, #1177a8, #003a55 75%);
+}
+
+.admin-report-item {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}
