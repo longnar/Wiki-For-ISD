@@ -1924,3 +1924,16 @@ footer:not(.main-footer) {
 .contact-group a {
   color: #33bbff;
 }
+
+/* Thanh menu: bỏ bóng trắng mờ 12px khi rê chuột (làm nhòe chữ pixel), thay bằng chữ xanh + gạch chân rõ nét */
+.nav-link:hover,
+.nav-link:focus-visible,
+.login-trigger:hover,
+.login-trigger:focus-visible {
+  color: #33bbff;
+  text-shadow: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  outline: none;
+}

@@ -1,0 +1,36 @@
+/* Hiệu ứng chọn giống nút Quay lại (xem GameDotEffects.jsx): canvas chấm bi chuyển động nằm dưới chữ,
+   viền xanh #22d3ee + quầng sáng. Không áp cho thanh menu trên cùng. */
+html .has-dot-fx {
+  position: relative;
+  isolation: isolate;
+  border-color: #22d3ee;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.6));
+}
+
+html .has-dot-fx > canvas.dot-fx-auto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Mục đang chọn: thêm vòng trắng để khác với lúc chỉ rê chuột */
+html .figma-glossary-card.active,
+html .figma-glossary-child-card.active,
+html .figma-detail-filter-btn.active,
+html .figma-view-mode-btn.active,
+html .figma-news-patch-item.active,
+html .collab-tile.active,
+html .report-category-pill.active,
+html .admin-status-tab.active {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Chữ trên nền chấm bi: viền đen 1px sắc nét (không làm mờ như bóng 12px cũ của thanh menu) */
+html .has-dot-fx {
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}

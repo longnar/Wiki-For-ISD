@@ -21,6 +21,7 @@ import Footer from './components/Footer'
 import HeaderSearchBar from './components/HeaderSearchBar'
 import SiteHeader from './components/SiteHeader'
 import GameBackButton from './components/GameBackButton'
+import GameDotEffects from './components/GameDotEffects'
 import { INITIAL_GLOSSARY_TERMS } from './data/glossaryData'
 import { INITIAL_NEWS_PATCHES } from './data/newsData'
 
@@ -29,6 +30,7 @@ const LATEST_PATCH = INITIAL_NEWS_PATCHES[0]
 const formatViDate = (value) => String(value || '').slice(0, 10).split('-').reverse().join('/')
 import './components/character/CharacterStyles.css'
 import './App.css'
+import './components/GameDots.css'
 
 function App() {
   const [activePage, setActivePage] = useState('home')
@@ -883,6 +885,8 @@ function App() {
           </form>
         </section>
       </div>
+
+      <GameDotEffects />
 
       <ReportModal
         isOpen={isReportOpen}
