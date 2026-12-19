@@ -3,9 +3,9 @@ import { characterApi } from '../../api/character.api';
 import idolSelectText from '../../assets/ui/game/idol-select-text.webp';
 import selectionFrame from '../../assets/decorative/selection-frame.svg';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
-import { getCharacterTpArt, preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
+import { preloadCharacterAssets, preloadCharacterByName } from '../../utils/characterAssets';
 import { CHARACTER_SELECT_BUTTONS, CHARACTER_SELECT_SLOTS, FIGMA_BUTTON_CLUSTER } from '../../utils/characterButtons';
-import { CHARACTER_LOGOS, CHARACTER_PIXELS } from '../../utils/characterSelectAssets';
+import selectPreview from '../../data/characterSelectPreview.json';
 import CharacterDetailView from './CharacterDetailView';
 import FrameDataJsonImportModal from './FrameDataJsonImportModal';
 import CharacterProfileImportModal from './CharacterProfileImportModal';
@@ -13,6 +13,9 @@ import characterProfiles from '../../../database/data/character_profiles_vi.json
 
 // Thông tin 13 nhân vật dùng khi database chưa có đủ (bản chuẩn: database/data/character_profiles_vi.json)
 const DEFAULT_CHARACTERS_INFO = characterProfiles.characters;
+
+// khung của game (px canvas) -> biến CSS cho .css-preview-game
+const previewBoxStyle = (box) => ({ '--gx': box.left, '--gy': box.top, '--gw': box.w, '--gh': box.h });
 
 export default function CharacterSelectGrid({
   characters = [],
@@ -118,6 +121,8 @@ export default function CharacterSelectGrid({
     CHARACTER_SELECT_BUTTONS.find((b) => b.name === selectedCharacter?.name)?.key || 'fubuki'
   ));
   const previewBtn = CHARACTER_SELECT_BUTTONS.find((b) => b.key === previewKey) || null;
+  // vị trí từng ảnh của khung xem trước theo canvas 1920x1080 của game (database/tools/extract_css_preview.js)
+  const previewData = previewBtn ? selectPreview.characters[previewBtn.key] : null;
   // Bảng thông tin bên phải đi theo nhân vật đang xem trước
   const infoChar = previewBtn ? resolveCharacter(previewBtn) : null;
 
@@ -238,20 +243,34 @@ export default function CharacterSelectGrid({
            ========================================================= */
         <div className="figma-selection-stage">
           {/* Khung xem trước như màn chọn trong game: promo art + sprite pixel + logo tên (ẩn trên màn hẹp) */}
-          {previewBtn && (
-            <aside key={previewBtn.key} className="css-preview" aria-hidden="true">
-              {getCharacterTpArt(previewBtn.name) && (
-                /* art phóng to bị cắt trong lớp bọc riêng, để logo tên được tràn ra ngoài cột */
-                <div className="css-preview-art-clip">
-                  <img className="css-preview-art" src={getCharacterTpArt(previewBtn.name)} alt="" />
-                </div>
-              )}
-              {CHARACTER_PIXELS[previewBtn.key] && (
-                <img className="css-preview-pixel" src={CHARACTER_PIXELS[previewBtn.key]} alt="" />
-              )}
-              {CHARACTER_LOGOS[previewBtn.key] && (
-                <img className="css-preview-logo" src={CHARACTER_LOGOS[previewBtn.key]} alt="" />
-              )}
+          {previewData && (
+            <aside
+              key={previewBtn.key}
+              className="css-preview"
+              style={{ '--center-gx': selectPreview.canvas.w / 2, '--panel-right': selectPreview.panelRight }}
+              aria-hidden="true"
+            >
+              {/* art phóng to bị cắt trong lớp bọc riêng, sprite và logo được tràn ra ngoài cột */}
+              <div className="css-preview-art-clip">
+                <img
+                  className="css-preview-art css-preview-game"
+                  style={previewBoxStyle(previewData.portrait)}
+                  src={`/select-preview/${previewBtn.key}/portrait.webp`}
+                  alt=""
+                />
+              </div>
+              <img
+                className="css-preview-pixel css-preview-game"
+                style={previewBoxStyle(previewData.idle)}
+                src={`/select-preview/${previewBtn.key}/idle.png`}
+                alt=""
+              />
+              <img
+                className="css-preview-logo css-preview-game"
+                style={previewBoxStyle(previewData.nameLogo)}
+                src={`/select-preview/${previewBtn.key}/name.png`}
+                alt=""
+              />
             </aside>
           )}
           {/* Vùng chứa thiết kế chuẩn Figma (814.18px x 960.18px) */}

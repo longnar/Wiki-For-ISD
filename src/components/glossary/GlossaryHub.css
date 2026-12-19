@@ -152,9 +152,9 @@ html .glossary-hub .glossary-panel:focus-visible .glossary-hub-pointer {
   50% { transform: translateX(-6px); }
 }
 
-/* Icon game giữa trang: giữ icon, đặt trong vòng trắng của game */
+/* Icon game giữa trang: icon để trần như cũ (App.css). Vòng trắng của game (menu-icon-ring) chỉ là hiệu ứng khi nhấn:
+   loé ra quanh icon rồi tắt, App.jsx đợi xong mới về trang chủ */
 html .glossary-hub .glossary-center-mark {
-  padding: 0;
   border: none;
   background: none;
   box-shadow: none;
@@ -165,29 +165,34 @@ html .glossary-hub .glossary-center-mark:focus-visible {
   border: none;
 }
 
-html .glossary-hub .glossary-center-mark .glossary-center-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-}
-
-/* Mặt trong vòng: nền tối cho icon nổi lên trên nền trời */
-html .glossary-hub .glossary-center-mark::before {
-  content: '';
-  position: absolute;
-  inset: 17% 19% 21% 17%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #12161b, #000 75%);
-}
-
 html .glossary-hub .glossary-center-mark .glossary-center-icon {
   position: relative;
-  width: 58%;
-  height: auto;
-  margin: -4% 0 0 -4%;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+/* Lỗ của vòng (ảnh 543x547) có tâm (49.9%, 42.9%), đường kính 59.4% chiều cao -> khung vòng 190% nút,
+   đặt sao cho tâm lỗ trùng tâm icon, lỗ rộng hơn icon một chút */
+html .glossary-hub .glossary-center-mark .glossary-center-ring {
+  position: absolute;
+  top: -31.5%;
+  left: -44.8%;
+  width: 190%;
+  height: 190%;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 49.9% 42.9%;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+}
+
+html .glossary-hub .glossary-center-mark.is-pressed .glossary-center-ring {
+  animation: glossary-center-ring-press 0.28s ease-out forwards;
+}
+
+@keyframes glossary-center-ring-press {
+  0% { opacity: 0; transform: scale(0.7); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15); }
 }
 
 @media (prefers-reduced-motion: reduce) {

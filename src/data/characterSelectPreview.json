@@ -1,0 +1,309 @@
+{
+  "source": "Idol Showdown CharacterSelect.unity (CSSPlayerData P1, CSSButtonData), MonoBehaviour/<Tên>.asset, CharacterSelectDummyController",
+  "canvas": {
+    "w": 1920,
+    "h": 1080
+  },
+  "panelRight": 810,
+  "characters": {
+    "aki": {
+      "name": "Aki",
+      "portrait": {
+        "left": -293,
+        "top": -169.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 522
+    },
+    "ayame": {
+      "name": "Ayame",
+      "portrait": {
+        "left": -343,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 674
+    },
+    "biboo": {
+      "name": "Bijou",
+      "portrait": {
+        "left": -337,
+        "top": -124.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 610
+    },
+    "botan": {
+      "name": "Botan",
+      "portrait": {
+        "left": -193,
+        "top": -299.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 532
+    },
+    "coco": {
+      "name": "Coco",
+      "portrait": {
+        "left": -293,
+        "top": -99.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 584
+    },
+    "fubuki": {
+      "name": "Fubuki",
+      "portrait": {
+        "left": -293,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 607
+    },
+    "ina": {
+      "name": "Ina",
+      "portrait": {
+        "left": -393,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 592
+    },
+    "korone": {
+      "name": "Korone",
+      "portrait": {
+        "left": -243,
+        "top": -49.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 421.5
+      },
+      "idleRightInNameBand": 569
+    },
+    "koyori": {
+      "name": "Koyori",
+      "portrait": {
+        "left": -393,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 584
+    },
+    "ollie": {
+      "name": "Ollie",
+      "portrait": {
+        "left": -343,
+        "top": -79.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 552
+    },
+    "pekora": {
+      "name": "Pekora",
+      "portrait": {
+        "left": -293,
+        "top": -199.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 625
+    },
+    "sora": {
+      "name": "Sora",
+      "portrait": {
+        "left": -293,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 565
+    },
+    "suisei": {
+      "name": "Suisei",
+      "portrait": {
+        "left": -293,
+        "top": -15.5,
+        "w": 1374,
+        "h": 1879
+      },
+      "idle": {
+        "left": 152,
+        "top": 400,
+        "w": 640,
+        "h": 640
+      },
+      "nameLogo": {
+        "left": 393.2,
+        "top": 809.6,
+        "w": 421.6,
+        "h": 210.8,
+        "inkLeft": 393.2
+      },
+      "idleRightInNameBand": 561
+    }
+  }
+}

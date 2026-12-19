@@ -703,11 +703,12 @@
   text-underline-offset: 4px;
 }
 
-/* Dải bóng nhân vật: ảnh đã cắt sẵn đúng vùng có nhân vật (1920×370), dải giữ tỉ lệ đó để không mất đầu/chân.
+/* Dải bóng 13 nhân vật (2350×370): ghép lại từ PSD của media kit, thêm bóng Koyori + Bijou tạo từ tranh Promo Art TP.
+   Dải giữ tỉ lệ ảnh để không mất đầu/chân.
    Màn hẹp: giữ chiều cao tối thiểu, chỉ cắt bớt 2 bên */
 .home2-band {
   width: 100%;
-  aspect-ratio: 1920 / 370;
+  aspect-ratio: 2350 / 370;
   min-height: 120px;
   max-height: 420px;
   margin-top: 64px;

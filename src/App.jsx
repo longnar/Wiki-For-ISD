@@ -44,6 +44,7 @@ function App() {
   // Bản patch notes đang xem: quay lại từ Glossary thì mở lại đúng bản đó
   const [newsPatchId, setNewsPatchId] = useState(null)
   const selectionViewModeRef = useRef('diamond')
+  const [centerMarkPressed, setCenterMarkPressed] = useState(false)
   // 'detail' chỉ khi vừa quay lại từ Glossary lúc đang xem frame data; vào trang Character bằng đường khác luôn là màn chọn
   const [selectionInitialMode, setSelectionInitialMode] = useState('diamond')
   const [isLoginOpen, setIsLoginOpen] = useState(false)
@@ -573,11 +574,24 @@ function App() {
     )
   }
 
+  // Nhấn icon giữa trang Glossary: vòng trắng của game loé ra rồi mới về trang chủ
+  const pressCenterMark = () => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setActivePage('home')
+      return
+    }
+    setCenterMarkPressed(true)
+    window.setTimeout(() => {
+      setCenterMarkPressed(false)
+      setActivePage('home')
+    }, 280)
+  }
+
   const renderGlossary = () => (
     <>
     {renderSharedHeader()}
     <main className="glossary-screen glossary-hub with-site-header">
-      <button type="button" className="glossary-center-mark" onClick={() => setActivePage('home')} aria-label="Quay lại trang chủ" title="Về trang chủ">
+      <button type="button" className={`glossary-center-mark${centerMarkPressed ? ' is-pressed' : ''}`} onClick={pressCenterMark} aria-label="Quay lại trang chủ" title="Về trang chủ">
         <img className="glossary-center-ring" src={menuIconRing} alt="" />
         <img className="glossary-center-icon" src={brandIcon} alt="Idol Showdown" />
       </button>
