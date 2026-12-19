@@ -107,6 +107,14 @@
   box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
 }
 
+/* Nhóm nút admin cạnh tiêu đề (Nhập JSON + Thêm) */
+.figma-glossary-admin-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
 /* Nút chuyển đổi nhanh giữa 2 trang Basic và Advanced */
 .figma-glossary-switch-page-btn {
   display: flex;

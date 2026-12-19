@@ -264,6 +264,16 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   `Bài gốc (tiếng Anh): <link>`. Bài mới trên Steam → chạy lại script, nó báo bài chưa có tóm tắt
   (`DUMP_MISSING=<file>` xuất nội dung gốc để viết), rồi admin nhập lại. `src/data/newsData.js` dùng file này làm
   dữ liệu dự phòng. Trang News có lọc "Chỉ bản cập nhật lớn", link trong nội dung tự thành thẻ <a>.
+- **Link sang Glossary** (`src/utils/glossaryLinks.js` + `src/components/glossary/GlossaryTermLink.jsx`, chữ gạch
+  chân bấm được): frame data (thuộc tính, cột Kháng đòn, mô tả, kiểu đỡ, On Hit dạng chữ, tiêu đề cột, nhãn mục đòn),
+  Collab (mô tả, ghi chú, tag, loại chiêu, thanh năng lượng, câu giới thiệu) và nội dung News. App truyền
+  `searchGlossaries` + `openGlossaryTerm` xuống (Back của Glossary quay lại đúng trang/bài/vị trí); rời Glossary thì
+  tải lại danh sách để thuật ngữ admin vừa thêm được link ngay. Khớp theo tên + tên trong ngoặc (`A (B/C)` → a, b, c),
+  `TEXT_ALIASES` (call-in, startup, recovery, tech ném...), số nhiều; trong câu mỗi thuật ngữ chỉ link lần đầu;
+  `TEXT_SKIP` bỏ tên quá chung (off, counter, reset). Thuật ngữ thiếu: `database/data/glossary_additions.json`
+  (`{ terms: [{ term, level, parent_term, definition }] }`) — được gộp vào Glossary dự phòng (`glossaryData.js`) và
+  nhập vào DB bằng nút "📦 Nhập JSON" (admin) ở trang Glossary → `GlossaryJsonImportModal` (chạy trên trình duyệt qua
+  API thêm thuật ngữ sẵn có, chỉ thêm tên chưa có, nhóm cha tìm theo tên).
 - Carousel trang chủ tải ảnh base64 từ `public/cards/*.txt` theo `manifest.json`, decode thành Blob URL.
 - Mỗi màn hình có file CSS riêng cạnh component.
 

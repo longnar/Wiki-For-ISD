@@ -15,6 +15,12 @@
   cursor: pointer;
 }
 
+/* Nhãn mục đòn (Normals, Special Attacks...): khung nhãn có viền trắng sát dưới chữ → kéo gạch chân lên */
+.move-section-label .glossary-term-link {
+  text-underline-offset: 0;
+  text-decoration-thickness: 2px;
+}
+
 .glossary-term-link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;

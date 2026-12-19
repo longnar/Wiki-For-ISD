@@ -3,6 +3,7 @@ import GameBackButton from '../GameBackButton';
 import { api } from '../../api/client';
 import { INITIAL_GLOSSARY_TERMS } from '../../data/glossaryData';
 import { parseDefinitionWithLinks } from './glossaryParser';
+import GlossaryJsonImportModal from './GlossaryJsonImportModal';
 import './GlossaryStyles.css';
 
 function getYouTubeEmbedUrl(url) {
@@ -113,6 +114,7 @@ export default function GlossaryScreen({
   const [expandedParentIds, setExpandedParentIds] = useState(new Set());
   const [lightboxImage, setLightboxImage] = useState(null); // { url, caption }
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
+  const [isImportOpen, setIsImportOpen] = useState(false);
 
   // Form state cho Admin
   const [formData, setFormData] = useState({
@@ -738,16 +740,26 @@ export default function GlossaryScreen({
               </h2>
             </div>
 
-            {/* Nút thêm mới dành cho Admin */}
+            {/* Nút thêm mới / nhập JSON dành cho Admin */}
             {isAuthenticated && (
-              <button
-                type="button"
-                className="figma-glossary-add-btn"
-                onClick={() => handleStartCreate()}
-                title={`Thêm thuật ngữ ${isAdvanced ? 'nâng cao' : 'cơ bản'} mới`}
-              >
-                + Thêm
-              </button>
+              <div className="figma-glossary-admin-head-actions">
+                <button
+                  type="button"
+                  className="figma-glossary-add-btn"
+                  onClick={() => setIsImportOpen(true)}
+                  title="Nhập nhiều thuật ngữ từ file JSON"
+                >
+                  📦 Nhập JSON
+                </button>
+                <button
+                  type="button"
+                  className="figma-glossary-add-btn"
+                  onClick={() => handleStartCreate()}
+                  title={`Thêm thuật ngữ ${isAdvanced ? 'nâng cao' : 'cơ bản'} mới`}
+                >
+                  + Thêm
+                </button>
+              </div>
             )}
           </div>
 
@@ -1284,6 +1296,12 @@ export default function GlossaryScreen({
           </div>
         </div>
       )}
+
+      <GlossaryJsonImportModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+        onSuccess={() => fetchGlossaries()}
+      />
     </main>
   );
 }

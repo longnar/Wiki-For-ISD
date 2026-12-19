@@ -1,23 +1,40 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import GameBackButton from '../GameBackButton';
 import { api } from '../../api/client';
 import { INITIAL_NEWS_PATCHES } from '../../data/newsData';
 import NewsJsonImportModal from './NewsJsonImportModal';
+import { GlossaryText } from '../glossary/GlossaryTermLink';
+import { buildGlossaryIndex } from '../../utils/glossaryLinks';
 import './NewsStyles.css';
 
 // Tách link http(s) trong nội dung thành thẻ <a> (link bài gốc trên Steam, link giải đấu...)
-function renderContent(text) {
+// Thuật ngữ có trong Glossary được gạch chân, bấm để mở (mỗi thuật ngữ link lần đầu trong bài)
+function renderContent(text, glossaryIndex, onOpenGlossary) {
   return String(text || '').split(/(https?:\/\/[^\s]+)/g).map((part, i) => (
     /^https?:\/\//.test(part)
       ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="figma-news-link">{part}</a>
-      : part
+      : <GlossaryText key={i} text={part} index={glossaryIndex} onOpen={onOpenGlossary} />
   ));
 }
 
-export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
+// glossaries / onOpenGlossary: link thuật ngữ sang Glossary
+// initialPatchId / onActivePatchChange: App nhớ bản đang xem để nút Back của Glossary quay lại đúng bản đó
+export default function NewsScreen({
+  isAuthenticated = false,
+  onBackHome,
+  glossaries = [],
+  onOpenGlossary,
+  initialPatchId = null,
+  onActivePatchChange,
+}) {
   const [patches, setPatches] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [activePatchId, setActivePatchId] = useState(null);
+  const [activePatchId, setActivePatchId] = useState(initialPatchId);
+  const glossaryIndex = useMemo(() => buildGlossaryIndex(glossaries), [glossaries]);
+
+  useEffect(() => {
+    if (onActivePatchChange) onActivePatchChange(activePatchId);
+  }, [activePatchId]);
   const [isEditing, setIsEditing] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
@@ -344,7 +361,7 @@ export default function NewsScreen({ isAuthenticated = false, onBackHome }) {
                 </header>
 
                 <div className="figma-news-body-scroll">
-                  <pre className="figma-news-body-text">{renderContent(activePatch.content)}</pre>
+                  <pre className="figma-news-body-text">{renderContent(activePatch.content, glossaryIndex, onOpenGlossary)}</pre>
                 </div>
               </>
             )

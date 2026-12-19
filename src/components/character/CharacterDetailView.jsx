@@ -432,6 +432,42 @@ export default function CharacterDetailView({
     }
   };
 
+  // Kiểu đỡ (Mid / Low / Overhead / Throw) và kết quả On Hit dạng chữ (Launch, SKD, HKD, Groundbounce...) link sang Glossary
+  const renderGuard = (guardVal) => {
+    const label = guardVal || 'Mid';
+    return <span className={getGuardClass(guardVal)}>{linkTerm(findGlossaryTerm(glossaryIndex, label), label)}</span>;
+  };
+  const renderAdv = (val) => {
+    const text = formatAdv(val);
+    const isText = text !== '-' && isNaN(Number(String(val).trim()));
+    return (
+      <span className={getAdvClass(val)}>
+        {isText ? linkTerm(findGlossaryTerm(glossaryIndex, String(val)), text) : text}
+      </span>
+    );
+  };
+  // Tiêu đề cột / mục đòn → thuật ngữ tương ứng
+  const COLUMN_TERMS = {
+    Startup: 'startup frame',
+    Active: 'active frame',
+    Recovery: 'recovery frame',
+    'On Block': 'frame advantage',
+    'On Hit': 'frame advantage',
+    'Miễn nhiễm': 'invulnerability',
+    'Kiểu Đỡ': 'block',
+    Guard: 'block',
+    Stance: 'stance',
+  };
+  const SECTION_TERMS = {
+    normals: 'normal',
+    'command normals': 'command normal',
+    'special attacks': 'special move',
+    'star specials': 'star special',
+    'super star attacks': 'super star attack',
+  };
+  const columnHead = (label) => linkTerm(glossaryIndex.get(COLUMN_TERMS[label]), label);
+  const sectionLabel = (label) => linkTerm(glossaryIndex.get(SECTION_TERMS[String(label).toLowerCase()]), label);
+
   // Tính phần trăm thanh HP (tối đa mốc 1200)
   const hpPercent = Math.min(Math.max(((stats.HP || 1000) / 1200) * 100, 20), 100);
 
@@ -781,14 +817,14 @@ export default function CharacterDetailView({
                   <thead>
                     <tr>
                       <th style={{ textAlign: 'left', paddingLeft: '16px' }}>Tên Đòn</th>
-                      <th>Kiểu Đỡ</th>
+                      <th>{columnHead('Kiểu Đỡ')}</th>
                       <th>Sát Thương</th>
-                      <th>Startup</th>
-                      <th>Active</th>
-                      <th>Recovery</th>
-                      <th>On Block</th>
-                      <th>On Hit</th>
-                      <th>Miễn nhiễm</th>
+                      <th>{columnHead('Startup')}</th>
+                      <th>{columnHead('Active')}</th>
+                      <th>{columnHead('Recovery')}</th>
+                      <th>{columnHead('On Block')}</th>
+                      <th>{columnHead('On Hit')}</th>
+                      <th>{columnHead('Miễn nhiễm')}</th>
                       {isAuthenticated && <th>Thao Tác</th>}
                     </tr>
                   </thead>
@@ -797,7 +833,7 @@ export default function CharacterDetailView({
                       <Fragment key={sec.key}>
                       <tr className="move-section-row">
                         <td colSpan={isAuthenticated ? 10 : 9}>
-                          <span className="move-section-label">{sec.label} <span className="move-section-count">({sec.moves.length})</span></span>
+                          <span className="move-section-label">{sectionLabel(sec.label)} <span className="move-section-count">({sec.moves.length})</span></span>
                         </td>
                       </tr>
                     {sec.moves.map((m) => {
@@ -834,14 +870,14 @@ export default function CharacterDetailView({
                             {m.version && <span className="col-move-version">({m.version})</span>}
                           </td>
                           <td>
-                            <span className={getGuardClass(m.guard)}>{m.guard || 'Mid'}</span>
+                            {renderGuard(m.guard)}
                           </td>
                           <td>{m.DAMAGE ?? '-'}</td>
                           <td>{m.START_UP ? `${m.START_UP}f` : '-'}</td>
                           <td>{m.ACTIVE ? `${m.ACTIVE}f` : '-'}</td>
                           <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
-                          <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
-                          <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
+                          <td>{renderAdv(m.ADV_ON_BLOCK)}</td>
+                          <td>{renderAdv(m.ADV_ON_HIT)}</td>
                           <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                           {isAuthenticated && (
                             <td>
@@ -879,14 +915,14 @@ export default function CharacterDetailView({
                                     <table className="figma-substance-table">
                                       <thead>
                                         <tr>
-                                          <th>Stance</th>
+                                          <th>{columnHead('Stance')}</th>
                                           <th>Damage</th>
-                                          <th>Guard</th>
-                                          <th>Startup</th>
-                                          <th>Active</th>
-                                          <th>Recovery</th>
-                                          <th>On Block</th>
-                                          <th>On Hit</th>
+                                          <th>{columnHead('Guard')}</th>
+                                          <th>{columnHead('Startup')}</th>
+                                          <th>{columnHead('Active')}</th>
+                                          <th>{columnHead('Recovery')}</th>
+                                          <th>{columnHead('On Block')}</th>
+                                          <th>{columnHead('On Hit')}</th>
                                         </tr>
                                       </thead>
                                       <tbody>
@@ -894,12 +930,12 @@ export default function CharacterDetailView({
                                           <tr key={idx}>
                                             <td style={{ fontWeight: 'bold', color: '#7dd3fc' }}>{st.name}</td>
                                             <td>{st.damage}</td>
-                                            <td><span className={getGuardClass(st.guard)}>{st.guard || 'Mid'}</span></td>
+                                            <td>{renderGuard(st.guard)}</td>
                                             <td>{st.startup}f</td>
                                             <td>{st.active}f</td>
                                             <td>{st.recovery}f</td>
-                                            <td><span className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</span></td>
-                                            <td><span className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</span></td>
+                                            <td>{renderAdv(st.onBlock)}</td>
+                                            <td>{renderAdv(st.onHit)}</td>
                                           </tr>
                                         ))}
                                       </tbody>
@@ -1001,7 +1037,7 @@ export default function CharacterDetailView({
                 {moveSections.map((sec) => (
                   <Fragment key={sec.key}>
                   <h4 className="move-section-heading">
-                    {sec.label} <span className="move-section-count">({sec.moves.length})</span>
+                    {sectionLabel(sec.label)} <span className="move-section-count">({sec.moves.length})</span>
                   </h4>
                 {sec.moves.map((m) => (
                   <div key={m.id || m.CHAR_MOVE} className="figma-mizuumi-card">
@@ -1010,7 +1046,7 @@ export default function CharacterDetailView({
                       <div className="figma-mizuumi-card-title-group">
                         <span className="figma-mizuumi-notation">{m.CHAR_MOVE}</span>
                         {m.version && <span className="figma-mizuumi-version-badge">{m.version}</span>}
-                        <span className={getGuardClass(m.guard)}>{m.guard || 'Mid'}</span>
+                        {renderGuard(m.guard)}
                       </div>
 
                       {isAuthenticated && (
@@ -1139,13 +1175,13 @@ export default function CharacterDetailView({
                               <tr>
                                 <th>Phiên Bản</th>
                                 <th>Sát Thương</th>
-                                <th>Guard</th>
-                                <th>Startup</th>
-                                <th>Active</th>
-                                <th>Recovery</th>
-                                <th>On Block</th>
-                                <th>On Hit</th>
-                                <th>Miễn nhiễm</th>
+                                <th>{columnHead('Guard')}</th>
+                                <th>{columnHead('Startup')}</th>
+                                <th>{columnHead('Active')}</th>
+                                <th>{columnHead('Recovery')}</th>
+                                <th>{columnHead('On Block')}</th>
+                                <th>{columnHead('On Hit')}</th>
+                                <th>{columnHead('Miễn nhiễm')}</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -1154,12 +1190,12 @@ export default function CharacterDetailView({
                                   <tr key={sIdx}>
                                     <td style={{ fontWeight: 700, color: '#38bdf8' }}>{st.name}</td>
                                     <td>{st.damage}</td>
-                                    <td><span className={getGuardClass(st.guard)}>{st.guard || 'Mid'}</span></td>
+                                    <td>{renderGuard(st.guard)}</td>
                                     <td>{st.startup}f</td>
                                     <td>{st.active}f</td>
                                     <td>{st.recovery}f</td>
-                                    <td><span className={getAdvClass(st.onBlock)}>{formatAdv(st.onBlock)}</span></td>
-                                    <td><span className={getAdvClass(st.onHit)}>{formatAdv(st.onHit)}</span></td>
+                                    <td>{renderAdv(st.onBlock)}</td>
+                                    <td>{renderAdv(st.onHit)}</td>
                                     <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                                   </tr>
                                 ))
@@ -1167,12 +1203,12 @@ export default function CharacterDetailView({
                                 <tr>
                                   <td style={{ fontWeight: 700, color: '#38bdf8' }}>{m.version || 'Tiêu Chuẩn'}</td>
                                   <td>{m.DAMAGE ?? '-'}</td>
-                                  <td><span className={getGuardClass(m.guard)}>{m.guard || 'Mid'}</span></td>
+                                  <td>{renderGuard(m.guard)}</td>
                                   <td>{m.START_UP ? `${m.START_UP}f` : '-'}</td>
                                   <td>{m.ACTIVE ? `${m.ACTIVE}f` : '-'}</td>
                                   <td>{m.RECOVERY ? `${m.RECOVERY}f` : '-'}</td>
-                                  <td><span className={getAdvClass(m.ADV_ON_BLOCK)}>{formatAdv(m.ADV_ON_BLOCK)}</span></td>
-                                  <td><span className={getAdvClass(m.ADV_ON_HIT)}>{formatAdv(m.ADV_ON_HIT)}</span></td>
+                                  <td>{renderAdv(m.ADV_ON_BLOCK)}</td>
+                                  <td>{renderAdv(m.ADV_ON_HIT)}</td>
                                   <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
                                 </tr>
                               )}

@@ -34,6 +34,8 @@ function App() {
   const [glossaryReturn, setGlossaryReturn] = useState(null)
   // Trạng thái bên trong trang để quay lại đúng chỗ: collab đang mở; đang xem frame data hay màn chọn nhân vật
   const [collabSlug, setCollabSlug] = useState(null)
+  // Bản patch notes đang xem: quay lại từ Glossary thì mở lại đúng bản đó
+  const [newsPatchId, setNewsPatchId] = useState(null)
   const selectionViewModeRef = useRef('diamond')
   // 'detail' chỉ khi vừa quay lại từ Glossary lúc đang xem frame data; vào trang Character bằng đường khác luôn là màn chọn
   const [selectionInitialMode, setSelectionInitialMode] = useState('diamond')
@@ -736,6 +738,10 @@ function App() {
     <NewsScreen
       isAuthenticated={isAuthenticated}
       onBackHome={() => setActivePage('home')}
+      glossaries={searchGlossaries}
+      onOpenGlossary={openGlossaryTerm}
+      initialPatchId={newsPatchId}
+      onActivePatchChange={setNewsPatchId}
     />
   )
 

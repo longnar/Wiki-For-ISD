@@ -1,0 +1,191 @@
+{
+  "source": "Thuật ngữ còn thiếu, tìm thấy khi quét News (game_news.json), Collab (game_collabdata.json) và frame data (12/2026). Định nghĩa dựa trên hướng dẫn trong game (general.dat) và code game (Hitbox.cs, Hurtbox.cs, ComboProcessing.cs, IPSLimits.cs).",
+  "terms": [
+    {
+      "term": "Hitbox",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Vùng gây sát thương của một đòn đánh (khung đỏ trong ảnh hitbox ở trang frame data). Đòn trúng khi hitbox chạm vào hurtbox của đối thủ."
+    },
+    {
+      "term": "Hurtbox",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Vùng trên người nhân vật có thể bị đánh trúng (khung xanh trong ảnh hitbox). Đòn đưa hurtbox ra xa phía trước thì dễ bị đối thủ đánh trả hơn."
+    },
+    {
+      "term": "Frame Advantage (Lợi thế frame)",
+      "level": "basic",
+      "parent_term": "Frame",
+      "definition": "Chênh lệch số frame giữa hai người sau khi đòn trúng (cột On Hit) hoặc bị đỡ (cột On Block). Số dương (+) là bạn hồi phục trước và được đi trước; số âm (−) là đối thủ được đi trước, âm nhiều thì có thể bị punish."
+    },
+    {
+      "term": "Hitstop (Hit Stop)",
+      "level": "basic",
+      "parent_term": "Frame",
+      "definition": "Vài frame cả hai nhân vật khựng lại khi đòn trúng hoặc bị đỡ, cho đòn cảm giác mạnh và cho thêm thời gian hit confirm. Frame hitstop không tính vào startup, active hay recovery."
+    },
+    {
+      "term": "Super Freeze",
+      "level": "basic",
+      "parent_term": "Super (Super STAR Attack)",
+      "definition": "Khoảnh khắc màn hình đứng lại khi tung Super. Frame đóng băng không tính vào startup của chiêu."
+    },
+    {
+      "term": "Attack Level",
+      "level": "advanced",
+      "parent_term": null,
+      "definition": "Cấp độ của đòn đánh, quyết định hitstun, blockstun và hitstop mặc định của đòn. Patch ghi \"tăng attack level\" nghĩa là đòn làm đối thủ bị khựng lâu hơn khi trúng hoặc đỡ."
+    },
+    {
+      "term": "Damage Scaling (Scaling/Proration)",
+      "level": "basic",
+      "parent_term": "Combo",
+      "definition": "Damage của các hit sau trong combo bị giảm dần để combo dài không quá mạnh. Proration là hệ số giảm mà đòn mở combo áp lên phần còn lại (vd 0.7 = các hit sau chỉ còn 70% damage)."
+    },
+    {
+      "term": "IPS (Infinite Prevention System)",
+      "level": "advanced",
+      "parent_term": "Combo",
+      "definition": "Hệ thống chống combo vô hạn: trong 1 combo, mỗi đòn chỉ được dùng tối đa một số lần (mặc định đòn L 5 lần, M/H 3, đòn trên không 3, special 3, EX 4; OTG tối đa 3 lần cả combo). Vượt giới hạn thì đối thủ không thể bị đánh trúng nữa cho tới khi thoát combo."
+    },
+    {
+      "term": "Juggle",
+      "level": "basic",
+      "parent_term": "Combo",
+      "definition": "Tiếp tục đánh trúng đối thủ đang bay trên không sau khi bị hất lên (Launch), là phần chính của các combo trên không."
+    },
+    {
+      "term": "Launch (Launcher)",
+      "level": "basic",
+      "parent_term": "Juggle",
+      "definition": "Đòn hất đối thủ bay lên không khi trúng (cột On Hit ghi Launch). 2H (ngồi + Heavy) là launcher chung của mọi nhân vật: nhảy theo ngay khi trúng để đánh tiếp trên không."
+    },
+    {
+      "term": "Groundbounce (Ground Bounce)",
+      "level": "basic",
+      "parent_term": "Juggle",
+      "definition": "Đòn đập đối thủ xuống đất khiến họ nảy lên lại (cột On Hit ghi Groundbounce), cho thêm thời gian đánh tiếp combo."
+    },
+    {
+      "term": "Wallsplat (Wall Splat)",
+      "level": "basic",
+      "parent_term": "Wallbounce",
+      "definition": "Đối thủ bị đánh văng đập dính vào tường ở góc màn hình rồi mới rơi xuống, cho thời gian đánh tiếp."
+    },
+    {
+      "term": "Gatling (Chain)",
+      "level": "basic",
+      "parent_term": "Cancel",
+      "definition": "Cancel một đòn thường sang đòn thường khác ngay khi trúng hoặc bị đỡ, thường theo thứ tự lực tăng dần (L → M → H)."
+    },
+    {
+      "term": "Self-Gatling",
+      "level": "basic",
+      "parent_term": "Gatling (Chain)",
+      "definition": "Cancel một đòn thường sang chính nó (vd 2L → 2L), kể cả khi đánh trượt. Số ghi kèm (Self-Gatling: 3) là số lần tối đa được lặp liên tiếp."
+    },
+    {
+      "term": "Grab Invulnerability",
+      "level": "basic",
+      "parent_term": "Invincible (Invulnerability)",
+      "definition": "Không thể bị ném hay túm (grab, command grab) trong các frame ghi ở cột Kháng đòn (vd 1~19 Grab), nhưng vẫn trúng đòn đánh thường và projectile."
+    },
+    {
+      "term": "Guard Point (Counter)",
+      "level": "basic",
+      "parent_term": "Invincible (Invulnerability)",
+      "definition": "Trong các frame ghi ở cột Kháng đòn (vd 8~19 Counter), nếu bị đánh trúng thì nhân vật chặn đòn đó và tung đòn phản công thay vì bị trúng."
+    },
+    {
+      "term": "Sweep",
+      "level": "basic",
+      "parent_term": "Low",
+      "definition": "Đòn quét thấp làm đối thủ ngã (knockdown) khi trúng, phải đỡ ngồi. Phần lớn đòn không đánh trúng được đối thủ đang nằm."
+    },
+    {
+      "term": "Hitgrab",
+      "level": "basic",
+      "parent_term": "Grab (Throw)",
+      "definition": "Đòn đánh (đỡ được) mà khi trúng sẽ chuyển thành đoạn túm đối thủ. Khác grab: grab không đỡ được nhưng thoát được bằng tech, còn hitgrab thì chỉ cần đỡ."
+    },
+    {
+      "term": "Landing Recovery (Landing Lag)",
+      "level": "basic",
+      "parent_term": "Recovery Frame",
+      "definition": "Số frame nhân vật bị khựng khi tiếp đất sau đòn hoặc chiêu trên không, trong lúc đó không làm được gì."
+    },
+    {
+      "term": "Restand",
+      "level": "advanced",
+      "parent_term": "Combo",
+      "definition": "Đòn đánh khiến đối thủ đang ngồi, nằm hoặc trên không trở về tư thế đứng khi trúng, thường để nối combo hoặc đặt mixup."
+    },
+    {
+      "term": "Charge Input",
+      "level": "basic",
+      "parent_term": "Motion Input",
+      "definition": "Kiểu lệnh giữ một hướng ít nhất 1 giây rồi bấm hướng ngược lại + nút. Ghi bằng ngoặc vuông: [4]6L = giữ lùi rồi bấm tiến + L, [2]8H = giữ xuống rồi bấm lên + H."
+    },
+    {
+      "term": "Simple Input",
+      "level": "basic",
+      "parent_term": "Motion Input",
+      "definition": "Cách ra special nhanh: bấm nút S cùng lúc với nút lực (vd S + M, S + H) thay vì nhập lệnh hướng đầy đủ để chọn bản mạnh tương ứng."
+    },
+    {
+      "term": "Idol Skill",
+      "level": "basic",
+      "parent_term": "Superchat (Assist) Meter",
+      "definition": "Chiêu đặc biệt riêng của mỗi nhân vật giúp nạp Superchat meter nhanh hơn. Tác dụng khác nhau tùy nhân vật."
+    },
+    {
+      "term": "Command Normal",
+      "level": "basic",
+      "parent_term": "Normal",
+      "definition": "Đòn thường bấm kèm một hướng (vd 6M, 3H), khác đòn đứng/ngồi thông thường; được xếp riêng ở mục Command Normals trong frame data."
+    },
+    {
+      "term": "Special Move (Special)",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Chiêu riêng của nhân vật, nhập bằng lệnh hướng + nút (236L, 214H, 22M…), mạnh hơn đòn thường và thường cancel được từ đòn thường. Bản tốn meter là EX Move (STAR Special)."
+    },
+    {
+      "term": "Status Effect (Buff/Debuff)",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Hiệu ứng tạm thời gắn lên nhân vật: buff (có lợi, vd tăng công hay thủ) hoặc debuff (bất lợi, vd độc, làm chậm thời gian). Thường do chiêu collab gây ra (Mio, Ame, Kaela…)."
+    },
+    {
+      "term": "Rollback (Rollback Netcode/GGPO)",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Cách game xử lý trận online: khi chưa nhận được input của đối thủ, game đoán trước và chạy tiếp; đoán sai thì tua lại vài frame để sửa, nhờ vậy trận vẫn mượt dù mạng có độ trễ."
+    },
+    {
+      "term": "Desync",
+      "level": "basic",
+      "parent_term": "Rollback (Rollback Netcode/GGPO)",
+      "definition": "Lỗi khi chơi online làm trận đấu trên hai máy bị lệch nhau (mỗi bên thấy một diễn biến khác), thường khiến trận bị ngắt."
+    },
+    {
+      "term": "Input Delay (Frame Delay)",
+      "level": "basic",
+      "parent_term": "Rollback (Rollback Netcode/GGPO)",
+      "definition": "Số frame game cố ý trì hoãn input của cả hai người khi chơi online, đổi lại ít bị rollback (giật hình) hơn."
+    },
+    {
+      "term": "Ping",
+      "level": "basic",
+      "parent_term": "Rollback (Rollback Netcode/GGPO)",
+      "definition": "Thời gian (ms) để dữ liệu đi tới máy đối thủ rồi quay lại. Ping càng cao thì càng dễ giật hình và rollback."
+    },
+    {
+      "term": "ELO",
+      "level": "basic",
+      "parent_term": null,
+      "definition": "Điểm xếp hạng khi chơi online: thắng được cộng, thua bị trừ, dùng để ghép trận với người cùng trình độ."
+    }
+  ]
+}

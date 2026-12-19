@@ -6,8 +6,8 @@ import iconOffCollab from '../../assets/ui/game/icon-off-collab.png';
 import collabLabel from '../../assets/ui/game/collab-label.png';
 import DotPattern from './DotPattern';
 import GameBackButton from '../GameBackButton';
-import { buildGlossaryIndex } from '../../utils/glossaryLinks';
-import { GlossaryText } from '../glossary/GlossaryTermLink';
+import { buildGlossaryIndex, findGlossaryTerm } from '../../utils/glossaryLinks';
+import { GlossaryTermLink, GlossaryText } from '../glossary/GlossaryTermLink';
 import './Collab.css';
 
 const KIND_INFO = {
@@ -24,6 +24,8 @@ const KIND_INFO = {
 };
 
 const METER_LABEL = { star: 'STAR', superchat: 'Superchat' };
+// Thanh năng lượng → thuật ngữ Glossary
+const METER_TERM = { star: 'star meter', superchat: 'superchat (assist) meter' };
 // Số ô của thanh năng lượng trong game (Star-Meter 4 ô, Superchat-Meter 3 ô)
 const METER_MAX = { star: 4, superchat: 3 };
 
@@ -167,7 +169,9 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                     <div className="collab-move-top">
                       <span className="collab-move-kind" title={kind.hint}>
                         {kind.icon && <img className="collab-move-kind-icon" src={kind.icon} alt="" />}
-                        {kind.label}
+                        <GlossaryTermLink term={glossaryIndex.get(kind.label.toLowerCase())} onOpen={onOpenGlossary}>
+                          {kind.label}
+                        </GlossaryTermLink>
                       </span>
                       {m.meter_cost != null && (
                         <span
@@ -182,17 +186,26 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                             </span>
                           )}
                           <span className="collab-meter-text">
-                            {m.meter_cost} thanh {METER_LABEL[m.meter_type] || m.meter_type}
+                            {m.meter_cost} thanh{' '}
+                            <GlossaryTermLink term={glossaryIndex.get(METER_TERM[m.meter_type])} onOpen={onOpenGlossary}>
+                              {METER_LABEL[m.meter_type] || m.meter_type}
+                            </GlossaryTermLink>
                           </span>
                         </span>
                       )}
                     </div>
                     <h3 className="collab-move-name">{m.name}</h3>
-                    <p className="collab-move-desc">{showEnglish && m.description_en ? m.description_en : m.description}</p>
+                    <p className="collab-move-desc">
+                      <GlossaryText
+                        text={showEnglish && m.description_en ? m.description_en : m.description}
+                        index={glossaryIndex}
+                        onOpen={onOpenGlossary}
+                      />
+                    </p>
                     {m.tags?.length > 0 && (
                       <ul className="collab-tags" aria-label="Thuộc tính">
                         {m.tags.map((t) => {
-                          const g = glossaryIndex.get(t.toLowerCase());
+                          const g = findGlossaryTerm(glossaryIndex, t);
                           return (
                             <li key={t}>
                               {g && onOpenGlossary ? (
@@ -208,7 +221,9 @@ export default function CollabScreen({ glossaries = [], onOpenGlossary, onBackHo
                     {notes.length > 0 && (
                       <ul className="collab-notes">
                         {notes.map((n) => (
-                          <li key={n}>{n}</li>
+                          <li key={n}>
+                            <GlossaryText text={n} index={glossaryIndex} onOpen={onOpenGlossary} />
+                          </li>
                         ))}
                       </ul>
                     )}

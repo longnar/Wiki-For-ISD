@@ -1,4 +1,7 @@
-export const INITIAL_GLOSSARY_TERMS = [
+import glossaryAdditions from '../../database/data/glossary_additions.json';
+
+// Glossary dự phòng khi không tải được từ API
+const BASE_GLOSSARY_TERMS = [
   // --- BASIC TERMS ---
   {
     id: 1,
@@ -305,3 +308,34 @@ export const INITIAL_GLOSSARY_TERMS = [
     created_at: '2026-12-19'
   }
 ];
+
+// Thuật ngữ bổ sung (database/data/glossary_additions.json, cũng dùng cho nút "Nhập JSON" của Glossary).
+// id 1000+ để không trùng; nhóm cha tìm theo tên trong chính danh sách dự phòng.
+function withAdditions(base, additions) {
+  const all = [...base];
+  const byTerm = new Map(all.map((g) => [g.term.toLowerCase(), g]));
+  additions.forEach((t, i) => {
+    if (byTerm.has(t.term.toLowerCase())) return;
+    const item = {
+      id: 1000 + i,
+      term: t.term,
+      level: t.level || 'basic',
+      parent_id: null,
+      parent_term: t.parent_term || null,
+      definition: t.definition,
+      video_url: '',
+      image_url: '',
+      created_at: '2026-12-19'
+    };
+    all.push(item);
+    byTerm.set(t.term.toLowerCase(), item);
+  });
+  for (const g of all) {
+    if (g.parent_term) g.parent_id = byTerm.get(g.parent_term.toLowerCase())?.id ?? null;
+    delete g.parent_term;
+  }
+  return all;
+}
+
+export const INITIAL_GLOSSARY_TERMS = withAdditions(BASE_GLOSSARY_TERMS, glossaryAdditions.terms);
+export const GLOSSARY_ADDITIONS_JSON = glossaryAdditions;
