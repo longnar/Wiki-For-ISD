@@ -294,7 +294,8 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   = `<Tên>Data.asset`, nhảy = frame clip JumpSquat / speed state, dash = tổng frame (thả nút tiến thì dừng sớm nhất ở
   `breakAnimationFrame` + DashBreak; Ina là bước lướt), backdash = tổng frame + invuln Hurtbox, reversal = chiêu có
   `1~N Full/Strike` trong game_framedata.json (bỏ đòn chung 6M+H, Burst; không có thì để trống → "Không có"), độ khó + ngũ giác = CSSButtonData trong `CharacterSelect.unity`.
-  Web đọc qua `src/data/gameCharacterStats.js`: ghi đè chỉ số dự phòng (`getFallbackDetails`), thêm ghi chú
+  Web đọc qua `src/data/gameCharacterStats.js`: ghi đè chỉ số dự phòng (`getFallbackDetails`) và **thắng số trong DB**
+  khi hiển thị (DB còn số viết tay cũ; DB chỉ dùng cho cột/nhân vật game không có), thêm ghi chú
   backdash/dash ở trang frame data (DB không lưu ghi chú), và modal "Nhập thông tin" so + ghi qua
   `PUT /api/admin/characters/:id/base-stats`.
 - Mỗi màn hình có file CSS riêng cạnh component.

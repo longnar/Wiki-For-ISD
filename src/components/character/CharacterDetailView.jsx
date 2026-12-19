@@ -3,6 +3,7 @@ import GameBackButton from '../GameBackButton';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
 import { getFallbackDetails } from '../../data/characterFallbackData';
+import { BASE_STAT_FIELDS, findGameStats, toBaseStats } from '../../data/gameCharacterStats';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import MizuumiImportModal from './MizuumiImportModal';
 import { getMoveSectionKey, groupMovesBySection } from '../../utils/moveSections';
@@ -78,8 +79,12 @@ export default function CharacterDetailView({
       const statsRes = data?.base_stats || data?.baseStats;
       const movesRes = data?.moves;
       if (statsRes) {
-        // DB không lưu ghi chú backdash/dash và có thể để trống vài cột -> giữ phần đó từ dữ liệu game
-        const filled = Object.fromEntries(Object.entries(statsRes).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+        // Chỉ số trích từ file game (đã có sẵn trong fallback) là chuẩn: DB nhiều bản còn giữ số viết tay cũ
+        // (Coco HP 1150, dash 6F...) nên chỉ lấy từ DB những cột game không có, hoặc nhân vật game không có.
+        const game = toBaseStats(findGameStats({ name: character?.name }));
+        const fromGame = new Set(game ? BASE_STAT_FIELDS.filter((k) => game[k] != null) : []);
+        const filled = Object.fromEntries(Object.entries(statsRes)
+          .filter(([k, v]) => !fromGame.has(k) && v !== null && v !== undefined && v !== ''));
         setStats((prev) => ({ ...prev, ...filled }));
         setStatsForm((prev) => ({ ...prev, ...filled }));
       }
