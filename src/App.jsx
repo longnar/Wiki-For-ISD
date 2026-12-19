@@ -348,9 +348,8 @@ function App() {
     }
   }
 
-  // Tải dữ liệu tổng hợp cho thanh Quick Search khi khởi động
-  useEffect(() => {
-    loadCharacters()
+  // Danh sách thuật ngữ cho Quick Search và link Glossary ở frame data / Collab
+  const loadSearchGlossaries = () =>
     api.getGlossaries()
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -358,6 +357,11 @@ function App() {
         }
       })
       .catch((err) => console.warn('Using fallback glossaries for search.', err))
+
+  // Tải dữ liệu tổng hợp cho thanh Quick Search khi khởi động
+  useEffect(() => {
+    loadCharacters()
+    loadSearchGlossaries()
 
     api.getNews()
       .then((data) => {
@@ -409,6 +413,14 @@ function App() {
     }
     requestAnimationFrame(() => requestAnimationFrame(restore))
   }
+
+  // Rời trang Glossary: tải lại danh sách thuật ngữ, để thuật ngữ admin vừa thêm/sửa/xóa
+  // (vd "Head Invulnerability") được link đúng ở frame data / Collab mà không cần tải lại cả trang
+  const prevPageRef = useRef(activePage)
+  useEffect(() => {
+    if (prevPageRef.current.startsWith('glossary') && !activePage.startsWith('glossary')) loadSearchGlossaries()
+    prevPageRef.current = activePage
+  }, [activePage])
 
   // Rời Glossary bằng đường khác (menu, logo...) thì bỏ trang đã nhớ
   useEffect(() => {

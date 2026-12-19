@@ -59,6 +59,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-height: 0; /* cho phép danh sách bên trong co lại và cuộn */
 }
 
 .figma-news-sidebar-header {
@@ -104,10 +105,14 @@
   transform: scale(1.04);
 }
 
-/* Danh sách cuộn các thẻ Patch */
+/* Danh sách cuộn các thẻ Patch (min-height: 0 để không bị kéo dài theo 185 bản mà hiện thanh cuộn) */
 .figma-news-list {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(125, 211, 252, 0.55) rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -407,7 +412,7 @@
 
 .figma-news-list::-webkit-scrollbar,
 .figma-news-body-scroll::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 .figma-news-list::-webkit-scrollbar-track,
@@ -418,7 +423,9 @@
 
 .figma-news-list::-webkit-scrollbar-thumb,
 .figma-news-body-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(125, 211, 252, 0.55);
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  background-clip: padding-box;
   border-radius: 999px;
   transition: background 0.2s;
 }
@@ -464,6 +471,11 @@
   .figma-news-container {
     height: auto;
     min-height: calc(100vh - 40px);
+  }
+
+  /* Khung cao tự động -> đặt chiều cao cố định cho cột danh sách để nó cuộn bên trong */
+  .figma-news-sidebar {
+    height: max(472px, calc(100vh - 88px));
   }
 }
 
