@@ -23,6 +23,10 @@ import SiteHeader from './components/SiteHeader'
 import GameBackButton from './components/GameBackButton'
 import { INITIAL_GLOSSARY_TERMS } from './data/glossaryData'
 import { INITIAL_NEWS_PATCHES } from './data/newsData'
+
+// Bản cập nhật mới nhất (patch notes lấy từ Steam): hiện ở khung giới thiệu trang chủ
+const LATEST_PATCH = INITIAL_NEWS_PATCHES[0]
+const formatViDate = (value) => String(value || '').slice(0, 10).split('-').reverse().join('/')
 import './components/character/CharacterStyles.css'
 import './App.css'
 
@@ -522,11 +526,11 @@ function App() {
           <div className="hero-content">
             <img className="game-logo" src={gameLogo} alt="Idol Showdown Next Fest" />
             <p className="game-meta">
-              Date Release : 6 May, 2023
+              Phát hành: 06/05/2023
               <br />
-              Last update : 7 June,2026
+              Cập nhật: {formatViDate(LATEST_PATCH?.release_date)} ({LATEST_PATCH?.version})
               <br />
-              Developer : Besto Game Team
+              Nhà phát triển: Besto Game Team
             </p>
             <a
               className="download-button"
@@ -534,7 +538,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Download
+              Tải trên Steam
             </a>
           </div>
         </div>
@@ -544,20 +548,19 @@ function App() {
           <div className="home-copy">
             <section className="intro" id="about">
               <p>
-                Được phát triển bởi Besto Games - 1 đội ngũ indie, với niềm đam mê game đối kháng
-                và Idol của mình họ đã dành trọn 2 năm để phát triển tựa game Idol Showdown này.
+                Idol Showdown là game đối kháng 2D miễn phí trên Steam, do Besto Games (một nhóm indie
+                mê game đối kháng và hololive) làm trong 2 năm.
               </p>
             </section>
 
             <section className="welcome">
               <p>
-                Đây là một tựa game đối kháng (Fighting Game) sở hữu lối chơi vô cùng mượt mà, nhưng
-                lại cực kỳ thân thiện và dễ dàng tiếp cận ngay cả khi bạn là người mới bắt đầu bước
-                chân vào thể loại này.
+                Game có 13 nhân vật, 16 collab trợ chiến và chơi online bằng rollback netcode. Special
+                có thể ra bằng S + nút lực thay cho nhập lệnh, nên người mới vào khá nhanh.
               </p>
               <p>
-                Để bắt đầu trải nghiệm, bạn muốn khám phá danh sách Nhân vật trước hay tìm hiểu về các
-                Định nghĩa/Thuật ngữ trong game trước?
+                Wiki này gom frame data, thuật ngữ và patch notes bằng tiếng Việt. Chưa quen đối kháng
+                thì đọc Glossary trước, còn muốn tra chiêu thì vào thẳng Character.
               </p>
             </section>
           </div>
@@ -632,9 +635,6 @@ function App() {
             Idol Showdown
           </a>
         </div>
-        <h2>Cộng đồng Việt Nam:</h2>
-        <p className="unavailable">Facebook: Đang cập nhật</p>
-        <p className="unavailable">Discord: Đang cập nhật</p>
       </section>
 
       <img className="contacts-character" src={contactCharacterImage} alt="" />

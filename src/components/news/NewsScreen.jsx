@@ -9,10 +9,18 @@ import './NewsStyles.css';
 
 // Tách link http(s) trong nội dung thành thẻ <a> (link bài gốc trên Steam, link giải đấu...)
 // Thuật ngữ có trong Glossary được gạch chân, bấm để mở (mỗi thuật ngữ link lần đầu trong bài)
+// Link bài Steam rất dài (steamstore-a.akamaihd.net/news/externalpost/...) -> hiện chữ ngắn
+const linkLabel = (url) => (/steamstore-a\.akamaihd\.net|steamcommunity\.com|store\.steampowered\.com/.test(url)
+  ? 'xem trên Steam ↗'
+  : url);
+
+// Ngày dạng 2026-09-17 -> 17/09/2026
+const formatViDate = (value) => String(value || '').slice(0, 10).split('-').reverse().join('/');
+
 function renderContent(text, glossaryIndex, onOpenGlossary) {
   return String(text || '').split(/(https?:\/\/[^\s]+)/g).map((part, i) => (
     /^https?:\/\//.test(part)
-      ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="figma-news-link">{part}</a>
+      ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="figma-news-link" title={part}>{linkLabel(part)}</a>
       : <GlossaryText key={i} text={part} index={glossaryIndex} onOpen={onOpenGlossary} />
   ));
 }
@@ -244,7 +252,7 @@ export default function NewsScreen({
                       <span>{patch.title}</span>
                       {Number(patch.is_major) ? <span className="figma-news-badge-major">Bản lớn</span> : null}
                     </div>
-                    {dateStr && <div className="figma-news-patch-date">{dateStr}</div>}
+                    {dateStr && <div className="figma-news-patch-date">{formatViDate(dateStr)}</div>}
                   </button>
                 );
               })
@@ -330,7 +338,7 @@ export default function NewsScreen({
                       {activePatch.release_date && (
                         <>
                           <span>-</span>
-                          <span>Ngày phát hành: {String(activePatch.release_date).substring(0, 10)}</span>
+                          <span>Ngày phát hành: {formatViDate(activePatch.release_date)}</span>
                         </>
                       )}
                       {Number(activePatch.is_major) ? <span className="figma-news-badge-major">Bản cập nhật lớn</span> : null}

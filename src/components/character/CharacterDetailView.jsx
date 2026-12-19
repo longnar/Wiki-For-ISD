@@ -345,8 +345,9 @@ export default function CharacterDetailView({
 
   // Kháng đòn kiểu Mizuumi "1~5 Full, 1~19 Grab": mỗi khoảng 1 dòng
   const renderInvul = (value) => {
-    const parts = splitProperties(value);
-    if (!parts.length) return 'None';
+    // DB ghi 'None' cho đòn không có kháng đòn -> hiện gạch ngang như các cột khác
+    const parts = splitProperties(value).filter((p) => p.toLowerCase() !== 'none');
+    if (!parts.length) return '–';
     return parts.map((p, i) => (
       <span key={i} className="col-invul-part">{linkTerm(findInvulTerm(glossaryIndex, p), p)}</span>
     ));
@@ -369,6 +370,14 @@ export default function CharacterDetailView({
     return getMoveSectionKey(m) === categoryFilter;
   });
   const moveSections = groupMovesBySection(filteredMoves);
+
+  // Phiên bản game của phần lớn frame data: ghi 1 lần ở đầu trang, dòng nào khác bản này mới ghi riêng
+  const dataVersion = (() => {
+    const counts = new Map();
+    moves.forEach((m) => { if (m.version) counts.set(m.version, (counts.get(m.version) || 0) + 1); });
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  })();
+  const ownVersion = (m) => (m.version && m.version !== dataVersion ? m.version : '');
 
   const charAvatar = getCharacterArt(character?.name);
   const charCutout = getCharacterCutout(character?.name);
@@ -453,8 +462,7 @@ export default function CharacterDetailView({
     Recovery: 'recovery frame',
     'On Block': 'frame advantage',
     'On Hit': 'frame advantage',
-    'Miễn nhiễm': 'invulnerability',
-    'Kiểu Đỡ': 'block',
+    Invuln: 'invulnerability',
     Guard: 'block',
     Stance: 'stance',
   };
@@ -499,14 +507,16 @@ export default function CharacterDetailView({
                   </button>
                 )}
                 <span>•</span>
-                <span>Độ khó: <strong>{character?.difficulty || 3}/6</strong></span>
+                <span>Độ khó: <strong className="figma-detail-difficulty-stars" title={`${character?.difficulty || 3}/6`}>{'★'.repeat(character?.difficulty || 3)}{'☆'.repeat(Math.max(0, 6 - (character?.difficulty || 3)))}</strong></span>
               </div>
             </div>
           </div>
 
-          <div className="figma-detail-badge">
-            Frame Data & Combat Profile
-          </div>
+          {dataVersion && (
+            <div className="figma-detail-badge" title="Frame data trích từ file game ở phiên bản này">
+              Dữ liệu bản {dataVersion}
+            </div>
+          )}
         </header>
 
         {/* Bố cục 2 cột chính */}
@@ -690,9 +700,6 @@ export default function CharacterDetailView({
             ) : (
               /* CẤU TRÚC Ô STATS CHUẨN 100% THEO MIZUUMI WIKI */
               <div className="figma-wiki-stats-box">
-                <div className="figma-wiki-stats-header">
-                  Stats
-                </div>
                 <div className="figma-wiki-stats-body">
                   <div className="figma-wiki-stat-row">
                     <span className="figma-wiki-stat-label">HP:</span>
@@ -816,16 +823,16 @@ export default function CharacterDetailView({
                 <table className="figma-framedata-table">
                   <thead>
                     <tr>
-                      <th style={{ textAlign: 'left', paddingLeft: '16px' }}>Tên Đòn</th>
-                      <th>{columnHead('Kiểu Đỡ')}</th>
-                      <th>Sát Thương</th>
+                      <th style={{ textAlign: 'left', paddingLeft: '16px' }}>Đòn</th>
+                      <th>{columnHead('Guard')}</th>
+                      <th>Damage</th>
                       <th>{columnHead('Startup')}</th>
                       <th>{columnHead('Active')}</th>
                       <th>{columnHead('Recovery')}</th>
                       <th>{columnHead('On Block')}</th>
                       <th>{columnHead('On Hit')}</th>
-                      <th>{columnHead('Miễn nhiễm')}</th>
-                      {isAuthenticated && <th>Thao Tác</th>}
+                      <th>{columnHead('Invuln')}</th>
+                      {isAuthenticated && <th>Thao tác</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -848,26 +855,8 @@ export default function CharacterDetailView({
                           <td className="col-move-name">
                             <div className="col-move-title-wrap">
                               <span className="col-move-title">{m.CHAR_MOVE}</span>
-                              {m.hitbox_url && (
-                                <button
-                                  type="button"
-                                  className="figma-hitbox-indicator-badge"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setActiveHitboxModal({
-                                      url: m.hitbox_url,
-                                      name: m.CHAR_MOVE,
-                                      caption: m.hitbox_caption,
-                                      version: m.version
-                                    });
-                                  }}
-                                  title="Bấm để xem khung Hitbox của đòn đánh"
-                                >
-                                  Hitbox
-                                </button>
-                              )}
                             </div>
-                            {m.version && <span className="col-move-version">({m.version})</span>}
+                            {ownVersion(m) && <span className="col-move-version">({ownVersion(m)})</span>}
                           </td>
                           <td>
                             {renderGuard(m.guard)}
@@ -955,7 +944,7 @@ export default function CharacterDetailView({
                                           onClick={() =>
                                             setActiveHitboxModal({
                                               url: hUrl,
-                                              name: `${m.CHAR_MOVE} (Frame ${hIdx + 1})`,
+                                              name: `${m.CHAR_MOVE} (ảnh ${hIdx + 1})`,
                                               caption: m.hitbox_caption,
                                               version: m.version
                                             })
@@ -975,16 +964,16 @@ export default function CharacterDetailView({
                                               fontWeight: 'bold',
                                               padding: '2px 6px',
                                               borderRadius: '4px'
-                                            }}>F{hIdx + 1}</span>
+                                            }}>{hIdx + 1}</span>
                                           )}
                                           <div className="figma-drawer-hitbox-overlay">
-                                            <span>🔍 Xem Frame {hIdx + 1}</span>
+                                            <span>Phóng to</span>
                                           </div>
                                         </div>
                                       ))}
                                     </div>
                                     {m.hitbox_caption && (
-                                      <span className="figma-drawer-hitbox-caption">💡 {m.hitbox_caption}</span>
+                                      <span className="figma-drawer-hitbox-caption">{m.hitbox_caption}</span>
                                     )}
                                   </div>
                                 )}
@@ -1045,7 +1034,7 @@ export default function CharacterDetailView({
                     <div className="figma-mizuumi-card-header">
                       <div className="figma-mizuumi-card-title-group">
                         <span className="figma-mizuumi-notation">{m.CHAR_MOVE}</span>
-                        {m.version && <span className="figma-mizuumi-version-badge">{m.version}</span>}
+                        {ownVersion(m) && <span className="figma-mizuumi-version-badge">{ownVersion(m)}</span>}
                         {renderGuard(m.guard)}
                       </div>
 
@@ -1095,16 +1084,13 @@ export default function CharacterDetailView({
                             >
                               {hasImages ? (
                                 <>
-                                  <div className="figma-hitbox-badge-tag">
-                                    HITBOX {hitboxes.length > 1 ? `(${hitboxes.length})` : ''}
-                                  </div>
                                   <img
                                     src={hitboxes[0]}
                                     alt={`Hitbox ${m.CHAR_MOVE}`}
                                     className="figma-mizuumi-hitbox-thumb"
                                   />
                                   <div className="figma-hitbox-zoom-hint">
-                                    <span>🔍 Phóng to</span>
+                                    <span>Phóng to</span>
                                   </div>
                                   {hitboxes.length > 1 && (
                                     <div
@@ -1173,15 +1159,15 @@ export default function CharacterDetailView({
                           <table className="figma-framedata-table figma-mizuumi-subtable">
                             <thead>
                               <tr>
-                                <th>Phiên Bản</th>
-                                <th>Sát Thương</th>
+                                {(m.stances?.length > 0 || ownVersion(m)) && <th>{columnHead('Stance')}</th>}
+                                <th>Damage</th>
                                 <th>{columnHead('Guard')}</th>
                                 <th>{columnHead('Startup')}</th>
                                 <th>{columnHead('Active')}</th>
                                 <th>{columnHead('Recovery')}</th>
                                 <th>{columnHead('On Block')}</th>
                                 <th>{columnHead('On Hit')}</th>
-                                <th>{columnHead('Miễn nhiễm')}</th>
+                                <th>{columnHead('Invuln')}</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -1201,7 +1187,7 @@ export default function CharacterDetailView({
                                 ))
                               ) : (
                                 <tr>
-                                  <td style={{ fontWeight: 700, color: '#38bdf8' }}>{m.version || 'Tiêu Chuẩn'}</td>
+                                  {ownVersion(m) && <td style={{ fontWeight: 700, color: '#38bdf8' }}>{ownVersion(m)}</td>}
                                   <td>{m.DAMAGE ?? '-'}</td>
                                   <td>{renderGuard(m.guard)}</td>
                                   <td>{m.START_UP ? `${m.START_UP}f` : '-'}</td>
@@ -1219,7 +1205,7 @@ export default function CharacterDetailView({
                         {/* Properties & Ghi chú đòn đánh */}
                         {m.properties && (
                           <div className="figma-mizuumi-card-properties">
-                            <span className="figma-mizuumi-prop-label">Properties:</span>
+                            <span className="figma-mizuumi-prop-label">Thuộc tính:</span>
                             <span className="figma-mizuumi-prop-content">
                               •{' '}
                               {splitProperties(m.properties).map((p, pIdx) => (
@@ -1507,7 +1493,7 @@ export default function CharacterDetailView({
           <div className="figma-lightbox-box" onClick={(e) => e.stopPropagation()}>
             <div className="figma-lightbox-header">
               <div className="figma-lightbox-title-group">
-                <span className="figma-lightbox-badge">HITBOX VIEWER</span>
+                <span className="figma-lightbox-badge">Hitbox</span>
                 <h3 className="figma-lightbox-title">{activeHitboxModal.name}</h3>
                 {activeHitboxModal.version && (
                   <span className="figma-lightbox-version">({activeHitboxModal.version})</span>
@@ -1534,7 +1520,7 @@ export default function CharacterDetailView({
 
             {activeHitboxModal.caption && (
               <div className="figma-lightbox-footer">
-                <span className="figma-lightbox-caption">💡 {activeHitboxModal.caption}</span>
+                <span className="figma-lightbox-caption">{activeHitboxModal.caption}</span>
               </div>
             )}
           </div>

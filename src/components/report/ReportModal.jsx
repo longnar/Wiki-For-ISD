@@ -3,12 +3,12 @@ import { reportApi } from '../../api/report.api';
 import './ReportStyles.css';
 
 const REPORT_CATEGORIES = [
-  { id: 'framedata', label: '📊 Sai Frame Data' },
-  { id: 'glossary', label: '📖 Sửa / Bổ sung Glossary' },
-  { id: 'feature', label: '💡 Đề xuất tính năng' },
-  { id: 'ui_ux', label: '🎨 Giao diện (UI/UX)' },
-  { id: 'bug', label: '🐛 Lỗi hệ thống' },
-  { id: 'other', label: '📝 Khác' },
+  { id: 'framedata', label: 'Sai frame data' },
+  { id: 'glossary', label: 'Sửa / thêm thuật ngữ' },
+  { id: 'feature', label: 'Góp ý tính năng' },
+  { id: 'ui_ux', label: 'Giao diện' },
+  { id: 'bug', label: 'Lỗi web' },
+  { id: 'other', label: 'Khác' },
 ];
 
 export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
@@ -110,7 +110,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
       const res = await reportApi.create(formData);
       setSuccessMsg(
         res?.message ||
-          'Cảm ơn bạn đã đóng góp! Báo cáo của bạn đã được gửi tới đội ngũ Admin.',
+          'Đã gửi. Cảm ơn bạn, nhóm sẽ xem và sửa sớm.',
       );
       images.forEach((item) => {
         if (item.preview) URL.revokeObjectURL(item.preview);
@@ -129,7 +129,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
     <div className="report-modal-overlay" onClick={handleClose} role="dialog" aria-modal="true" aria-label="Gửi báo cáo hoặc đề xuất cải thiện">
       <div className="report-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="report-modal-header">
-          <h2 className="report-modal-title">Báo Lỗi &amp; Đề Xuất Cải Thiện</h2>
+          <h2 className="report-modal-title">Báo lỗi, góp ý</h2>
           <button type="button" className="report-modal-close" onClick={handleClose} aria-label="Đóng">
             ✕
           </button>
@@ -137,7 +137,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
 
         {pageContext && (
           <div className="report-context-pill">
-            <span>📍 Ngữ cảnh hiện tại:</span>
+            <span>Đang ở trang:</span>
             <strong>{pageContext}</strong>
           </div>
         )}
@@ -145,7 +145,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
         {successMsg ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div className="report-alert-success">
-              ✅ {successMsg}
+              {successMsg}
             </div>
             <div className="report-actions">
               <button type="button" className="report-btn-submit" onClick={handleClose}>
@@ -156,7 +156,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
         ) : (
           <form className="report-form" onSubmit={handleSubmit}>
             <div className="report-field">
-              <span className="report-label">Phân loại góp ý (*)</span>
+              <span className="report-label">Loại (*)</span>
               <div className="report-category-grid">
                 {REPORT_CATEGORIES.map((cat) => (
                   <button
@@ -173,7 +173,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
 
             <div className="report-field">
               <label className="report-label" htmlFor="report-title-input">
-                Tiêu đề ngắn gọn (*)
+                Tiêu đề (*)
               </label>
               <input
                 id="report-title-input"
@@ -181,7 +181,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
                 className="report-input"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="VD: Frame data đòn 5H của Kiryu Coco bị sai On Block..."
+                placeholder="vd: Coco 5H sai On Block"
                 maxLength={200}
                 required
               />
@@ -189,7 +189,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
 
             <div className="report-field">
               <label className="report-label" htmlFor="report-desc-textarea">
-                Mô tả chi tiết (*)
+                Chi tiết (*)
               </label>
               <textarea
                 id="report-desc-textarea"
@@ -197,7 +197,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Mô tả rõ lỗi gặp phải, thông số đúng hoặc tính năng bạn muốn đề xuất cập nhật..."
+                placeholder="Sai ở đâu, số đúng là bao nhiêu (nếu biết), hoặc bạn muốn thêm gì"
                 maxLength={3000}
                 required
               />
@@ -206,7 +206,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
             <div className="report-row-2">
               <div className="report-field">
                 <label className="report-label" htmlFor="report-name-input">
-                  Tên / Nickname (Tùy chọn)
+                  Tên của bạn (không bắt buộc)
                 </label>
                 <input
                   id="report-name-input"
@@ -214,14 +214,14 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
                   className="report-input"
                   value={reporterName}
                   onChange={(e) => setReporterName(e.target.value)}
-                  placeholder="VD: HololiveFan"
+                  placeholder="Biệt danh hoặc tên Discord"
                   maxLength={100}
                 />
               </div>
 
               <div className="report-field">
                 <label className="report-label" htmlFor="report-contact-input">
-                  Discord / Email (Tùy chọn)
+                  Discord / email (không bắt buộc)
                 </label>
                 <input
                   id="report-contact-input"
@@ -229,7 +229,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
                   className="report-input"
                   value={contactInfo}
                   onChange={(e) => setContactInfo(e.target.value)}
-                  placeholder="Để Admin liên hệ lại nếu cần"
+                  placeholder="Để nhóm hỏi lại khi cần"
                   maxLength={150}
                 />
               </div>
@@ -237,7 +237,7 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
 
             <div className="report-field">
               <label className="report-label" htmlFor="report-images-input">
-                Ảnh chụp màn hình minh họa (Tối đa 3 ảnh)
+                Ảnh chụp màn hình (tối đa 3)
               </label>
               <input
                 id="report-images-input"
@@ -267,14 +267,14 @@ export default function ReportModal({ isOpen, onClose, pageContext = '' }) {
               )}
             </div>
 
-            {errorMsg && <div className="report-alert-error">⚠️ {errorMsg}</div>}
+            {errorMsg && <div className="report-alert-error">{errorMsg}</div>}
 
             <div className="report-actions">
               <button type="button" className="report-btn-cancel" onClick={handleClose}>
                 Hủy
               </button>
               <button type="submit" className="report-btn-submit" disabled={submitting}>
-                {submitting ? 'Đang gửi...' : 'Gửi Báo Cáo'}
+                {submitting ? 'Đang gửi...' : 'Gửi'}
               </button>
             </div>
           </form>

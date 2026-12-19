@@ -1,0 +1,109 @@
+{
+  "_note": "Thông tin nhân vật hiển thị ở màn chọn nhân vật. Dữ liệu trên web lấy từ DB (admin sửa trong bảng thông tin bên phải màn chọn); file này là bản chuẩn để dán vào và là dữ liệu dự phòng khi API lỗi (CharacterSelectGrid.jsx). Độ khó theo thang 1-6 của nhóm.",
+  "characters": {
+    "fubuki": {
+      "id": 1,
+      "name": "Shirakami Fubuki",
+      "type": "Shoto",
+      "difficulty": 1,
+      "debut_date": "2018-06-01",
+      "description": "Shoto toàn diện, đánh được ở mọi khoảng cách. Nét riêng là SSR Luck: chiêu đặc biệt đôi khi được cường hóa ngẫu nhiên. Ổn định, dễ thích nghi với nhiều kiểu đối thủ, hợp để bắt đầu."
+    },
+    "korone": {
+      "id": 2,
+      "name": "Inugami Korone",
+      "type": "Shoto / Rushdown",
+      "difficulty": 2,
+      "debut_date": "2019-04-13",
+      "description": "Rushdown dễ làm quen: di chuyển nhanh, có nhiều cách lao vào, và đã áp sát được thì ép liên tục. Bộ chiêu ít mẹo nhưng đủ để vừa tấn công vừa trừng phạt sơ hở."
+    },
+    "sora": {
+      "id": 3,
+      "name": "Tokino Sora",
+      "type": "Neutral-based / Setplay",
+      "difficulty": 5,
+      "debut_date": "2017-09-07",
+      "description": "Dùng projectile hình nốt nhạc để giữ khoảng cách và chặn đường vào, thêm anti-air tốt. Sora ép được người từ tầm an toàn, nhưng thủ yếu và combo cơ bản không đau."
+    },
+    "ayame": {
+      "id": 4,
+      "name": "Nakiri Ayame",
+      "type": "Rushdown / Neutral-based",
+      "difficulty": 1,
+      "debut_date": "2018-09-03",
+      "description": "Rushdown thắng bằng neutral: nhanh, đòn tầm trung tốt để tiến vào, có frame trap và reversal mạnh. Mix-up ít, khi ép người chủ yếu dựa vào strike/throw."
+    },
+    "suisei": {
+      "id": 5,
+      "name": "Hoshimachi Suisei",
+      "type": "Rushdown / Setplay",
+      "difficulty": 1,
+      "debut_date": "2018-03-22",
+      "description": "Rushdown thiên setplay: hạ gục xong là có okizeme và mix-up. Đòn gần nhanh, lại có command grab ra nhanh nên đối thủ cứ đỡ mãi cũng không yên. Điểm yếu là thủ kém và khó vào được những nhân vật giữ khoảng cách tốt."
+    },
+    "coco": {
+      "id": 6,
+      "name": "Kiryu Coco",
+      "type": "Grappler",
+      "difficulty": 3,
+      "debut_date": "2019-12-28",
+      "description": "Grappler của game. Command grab của Coco gây sát thương lớn, nên một khi cô đã đứng sát thì đỡ đòn cũng không còn an toàn. Phần khó nhất là đi được tới gần."
+    },
+    "botan": {
+      "id": 7,
+      "name": "Shishiro Botan",
+      "type": "Zoner / Setplay",
+      "difficulty": 3,
+      "debut_date": "2020-08-14",
+      "description": "Kiểm soát neutral bằng bộ chiêu đa dạng, combo đau mà không cần tốn tài nguyên. Nhiều chiêu ra chậm nên trượt là dễ bị phạt; thủ yếu và không có cách mở thủ riêng, thường phải dựa vào strike/throw."
+    },
+    "aki": {
+      "id": 8,
+      "name": "Aki Rosenthal",
+      "type": "Zoner / Setplay",
+      "difficulty": 3,
+      "debut_date": "2018-06-01",
+      "description": "Zoner thuần. Aki giữ đối thủ ở xa bằng nhiều loại projectile, có MukiRose hỗ trợ, và dùng chiêu dịch chuyển để thoát khi bị áp sát. Mix-up không nhiều nhưng đủ dùng khi đối thủ đã vào được gần."
+    },
+    "pekora": {
+      "id": 9,
+      "name": "Usada Pekora",
+      "type": "Setplay",
+      "difficulty": 2,
+      "debut_date": "2019-07-17",
+      "description": "Nhìn dễ thương nhưng mang cả kho vũ khí: Pekora dùng projectile và đòn tầm trung để cấu rỉa trước khi áp sát. Hạ gục được đối thủ là đặt TNT, mở ra mix-up và ép tiếp. Thắng thật đậm hoặc thua thật đau peko!"
+    },
+    "ina": {
+      "id": 10,
+      "name": "Ninomae Ina'nis",
+      "type": "Zoner / Charge",
+      "difficulty": 4,
+      "debut_date": "2020-09-13",
+      "description": "Kiểm soát tầm trung bằng xúc tu và projectile, neutral tốt và combo đau. Ina thích đứng ở tầm giữa, chờ đối thủ hở là phạt."
+    },
+    "ollie": {
+      "id": 11,
+      "name": "Kureiji Ollie",
+      "type": "Rushdown / Setplay",
+      "difficulty": 6,
+      "debut_date": "2020-12-04",
+      "description": "Cơ động, thiên setplay và mix-up: Ollie dùng di chuyển và projectile để tạo những pha khó đoán, hạ gục xong lại dựng mix-up mới. Máu thấp nhất game và sát thương không cao, nên cơ hội nào cũng phải tận dụng."
+    },
+    "koyori": {
+      "id": 12,
+      "name": "Hakui Koyori",
+      "type": "Stance / Gimmick",
+      "difficulty": 6,
+      "debut_date": "2021-11-28",
+      "description": "Nhân vật duy nhất có stance: Chemistry để đánh neutral, Gadget để tấn công. Cách chơi quen thuộc là trúng một đòn ở Chemistry rồi đổi sang Gadget để kéo combo dài và ép tiếp. Sát thương gốc thấp, phải thuộc combo và nhịp đổi stance mới phát huy được."
+    },
+    "biboo": {
+      "id": 13,
+      "name": "Koseki Bijou (Biboo)",
+      "type": "Brawler",
+      "difficulty": 2,
+      "debut_date": "2023-07-30",
+      "description": "Brawler có armor, đánh nặng tay. Đòn của Biboo để lại máu xám ngay cả khi bị đỡ, và lần trúng sau sẽ biến phần máu xám đó thành sát thương thật. Đổi lại cô đi chậm và không có chiêu phản đòn invincible, nên lúc tiếp cận lẫn lúc thủ đều vất vả."
+    }
+  }
+}

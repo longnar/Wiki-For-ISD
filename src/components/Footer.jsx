@@ -19,49 +19,48 @@ export default function Footer({ onNavigate, onOpenReport }) {
             <img src={gameLogo} alt="Idol Showdown Wiki" className="footer-logo" />
           </div>
           <p className="footer-desc">
-            Cẩm nang tra cứu Framedata & Thuật ngữ đối kháng chuyên sâu dành cho cộng đồng người chơi mới và tuyển thủ.
+            Wiki tiếng Việt do fan làm: frame data, thuật ngữ và patch notes của Idol Showdown.
           </p>
-          <span className="footer-version-tag">Version v1.0.0-beta</span>
         </div>
 
         {/* Cột 2: Điều hướng nhanh */}
         <div className="footer-col">
-          <h4 className="footer-heading">Điều Hướng Nhanh</h4>
+          <h4 className="footer-heading">Trong wiki</h4>
           <ul className="footer-links">
             <li>
               <button type="button" onClick={() => onNavigate?.('selection')}>
-                Danh sách Nhân vật
+                Nhân vật và frame data
               </button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate?.('collab')}>
-                Danh sách Collab
+                Collab
               </button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate?.('glossary-basic')}>
-                Thuật ngữ Cơ bản
+                Thuật ngữ cơ bản
               </button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate?.('glossary-advanced')}>
-                Thuật ngữ Nâng cao
+                Thuật ngữ nâng cao
               </button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate?.('news')}>
-                Lịch sử Cập nhật (Patch Notes)
+                Patch notes
               </button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate?.('contacts')}>
-                Liên hệ & Góp ý
+                Liên hệ
               </button>
             </li>
             {onOpenReport && (
               <li>
                 <button type="button" onClick={onOpenReport}>
-                  Báo lỗi & Đề xuất tính năng
+                  Báo lỗi, góp ý
                 </button>
               </li>
             )}
@@ -70,7 +69,7 @@ export default function Footer({ onNavigate, onOpenReport }) {
 
         {/* Cột 3: Liên kết cộng đồng */}
         <div className="footer-col">
-          <h4 className="footer-heading">Cộng Đồng & Chính Thức</h4>
+          <h4 className="footer-heading">Kênh chính thức</h4>
           <ul className="footer-links">
             <li>
               <a
@@ -105,7 +104,7 @@ export default function Footer({ onNavigate, onOpenReport }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Discord Quốc Tế ↗
+                Discord (quốc tế) ↗
               </a>
             </li>
           </ul>
@@ -113,25 +112,20 @@ export default function Footer({ onNavigate, onOpenReport }) {
 
         {/* Cột 4: Dự án mã nguồn mở & Pháp lý */}
         <div className="footer-col">
-          <h4 className="footer-heading">Mã Nguồn & Pháp Lý</h4>
+          <h4 className="footer-heading">Mã nguồn</h4>
           <ul className="footer-links">
             <li>
               <a
-                href="https://github.com/longnar/Xay-Dung-ung-dung-tra-cuu-Framedate-va-Glossary-cho-nguoi-moi"
+                href="https://github.com/longnar/Wiki-For-ISD"
                 target="_blank"
                 rel="noreferrer"
               >
-                GitHub Repository ↗
+                GitHub ↗
               </a>
-            </li>
-            <li>
-              <span className="footer-license-text">
-                Giấy phép: MIT License (Fan Work)
-              </span>
             </li>
           </ul>
           <p className="footer-disclaimer">
-            Dự án phi lợi nhuận phục vụ cộng đồng. Toàn bộ tài nguyên, âm thanh và hình ảnh nhân vật thuộc về <strong>Besto Games</strong> và <strong>COVER Corp</strong>.
+            Dự án fan, không thu lợi nhuận. Hình ảnh, âm thanh và nhân vật thuộc về <strong>Besto Games</strong> và <strong>COVER Corp</strong>.
           </p>
         </div>
       </div>
@@ -139,7 +133,7 @@ export default function Footer({ onNavigate, onOpenReport }) {
       {/* Dải chân trang cuối (Bottom Bar) */}
       <div className="footer-bottom-bar">
         <p className="footer-copyright">
-          © {new Date().getFullYear()} Idol Showdown Wiki — Fan Project.
+          © {new Date().getFullYear()} Idol Showdown Wiki (fan project)
         </p>
         <button
           type="button"
