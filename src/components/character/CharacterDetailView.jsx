@@ -3,7 +3,7 @@ import GameBackButton from '../GameBackButton';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
 import { getFallbackDetails } from '../../data/characterFallbackData';
-import { BASE_STAT_FIELDS, findGameStats, toBaseStats } from '../../data/gameCharacterStats';
+import { findGameStats, toBaseStats } from '../../data/gameCharacterStats';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import MizuumiImportModal from './MizuumiImportModal';
 import { getMoveSectionKey, groupMovesBySection } from '../../utils/moveSections';
@@ -71,6 +71,22 @@ export default function CharacterDetailView({
     description: ''
   });
 
+  // Ghi chú dash/backdash (khoảng bất tử...) lấy từ file game, DB không lưu -> chỉ hiện khi số frame khớp với game
+  const withGameNotes = (next) => {
+    const game = toBaseStats(findGameStats({ name: character?.name }));
+    if (!game) return next;
+    // số khớp game -> ghi chú của game (trừ khi admin tự gõ); số khác game -> bỏ ghi chú game, giữ ghi chú admin gõ
+    const note = (frames, gameFrames, current, gameNote) => {
+      if (Number(frames) === Number(gameFrames)) return current || gameNote;
+      return current === gameNote ? '' : current || '';
+    };
+    return {
+      ...next,
+      BACKDASH_NOTE: note(next.BACKDASH, game.BACKDASH, next.BACKDASH_NOTE, game.BACKDASH_NOTE),
+      DASH_NOTE: note(next.DASH_START_UP, game.DASH_START_UP, next.DASH_NOTE, game.DASH_NOTE),
+    };
+  };
+
   // Tải dữ liệu từ Database nếu có
   const loadDataFromApi = async (charId) => {
     if (!charId) return;
@@ -79,13 +95,9 @@ export default function CharacterDetailView({
       const statsRes = data?.base_stats || data?.baseStats;
       const movesRes = data?.moves;
       if (statsRes) {
-        // Chỉ số trích từ file game (đã có sẵn trong fallback) là chuẩn: DB nhiều bản còn giữ số viết tay cũ
-        // (Coco HP 1150, dash 6F...) nên chỉ lấy từ DB những cột game không có, hoặc nhân vật game không có.
-        const game = toBaseStats(findGameStats({ name: character?.name }));
-        const fromGame = new Set(game ? BASE_STAT_FIELDS.filter((k) => game[k] != null) : []);
-        const filled = Object.fromEntries(Object.entries(statsRes)
-          .filter(([k, v]) => !fromGame.has(k) && v !== null && v !== undefined && v !== ''));
-        setStats((prev) => ({ ...prev, ...filled }));
+        // Số trong DB (admin sửa / nhập JSON) được ưu tiên; cột DB để trống thì giữ số trích từ game
+        const filled = Object.fromEntries(Object.entries(statsRes).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+        setStats((prev) => withGameNotes({ ...prev, ...filled }));
         setStatsForm((prev) => ({ ...prev, ...filled }));
       }
       if (Array.isArray(movesRes)) {
@@ -133,7 +145,7 @@ export default function CharacterDetailView({
       if (character?.id && typeof character.id === 'number') {
         await characterApi.saveBaseStats(character.id, statsForm);
       }
-      setStats({ ...statsForm });
+      setStats(withGameNotes({ ...statsForm }));
       if (onCharacterUpdated) onCharacterUpdated({ ...character });
       setIsEditingStats(false);
     } catch (err) {
@@ -731,9 +743,7 @@ export default function CharacterDetailView({
                       <span className="figma-wiki-stat-label">Backdash:</span>
                       <span className="figma-wiki-stat-value">{stats.BACKDASH ? `${stats.BACKDASH}F` : '28F'}</span>
                     </div>
-                    <div className="figma-wiki-stat-subnote">
-                      {stats.BACKDASH_NOTE || '(1-5F Full Invuln, 1-19F Grab Invuln)'}
-                    </div>
+                    {stats.BACKDASH_NOTE && <div className="figma-wiki-stat-subnote">{stats.BACKDASH_NOTE}</div>}
                   </div>
 
                   <div className="figma-wiki-stat-row">
