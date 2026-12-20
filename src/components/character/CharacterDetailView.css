@@ -2647,3 +2647,10 @@ html .figma-detail-char-avatar {
   border-radius: 10px;
   object-fit: contain;
 }
+
+/* Ảnh hitbox nền trong suốt: lót xám để sprite/đạn màu tối không chìm vào nền đen */
+.figma-mizuumi-hitbox-frame.has-image,
+.figma-drawer-hitbox-preview,
+.figma-lightbox-img {
+  background: #5f656d;
+}

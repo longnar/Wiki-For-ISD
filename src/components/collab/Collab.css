@@ -769,3 +769,10 @@
   border: 3px solid #fff;
   border-radius: 16px;
 }
+
+/* Ảnh hitbox nền trong suốt: lót xám để sprite/đạn màu tối không chìm vào nền đen (chữ chú thích vẫn trên nền đen) */
+.collab-hitbox-item img,
+.collab-zoom img {
+  background: #5f656d;
+  border-radius: 6px;
+}
