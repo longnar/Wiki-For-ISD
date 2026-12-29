@@ -55,7 +55,7 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   │   ├── character/         # CharacterSelectGrid, CharacterDetailView (frame data), FrameDataJsonImportModal
 │   │   ├── glossary/          # GlossaryScreen (list + search + CRUD)
 │   │   └── news/              # NewsScreen (patch notes + CRUD), NewsJsonImportModal
-│   ├── data/                  # Dữ liệu fallback offline: characterFallbackData, glossaryData, newsData
+│   ├── data/                  # Dữ liệu hiện khi chờ/lỗi API: gameMoves + gameCharacterStats (trích từ game), glossaryData, newsData
 │   ├── utils/                 # characterAssets (map tên → ảnh), characterButtons, decodeImage
 │   └── assets/                # Ảnh branding, cards, buttons, decorative
 ├── asset/                     # Promo Art TP + Cutout (import từ src/utils/characterAssets.js) và logo nhân vật (chưa dùng)
@@ -66,7 +66,6 @@ Browser ──> React (Vite :3000) ──proxy /api, /uploads──> NestJS (:50
 │   ├── migrate.js             # Runner migration idempotent (bảng schema_migrations)
 │   ├── setup.js               # Chạy 001_initial_schema.sql
 │   ├── seed_characters.js     # Seed nhân vật + stats + moves
-│   ├── sync_all_moves.js      # Đồng bộ moves từ src/data/characterFallbackData.js vào DB
 │   ├── import_game_framedata.js # Nhập data/game_framedata.json vào character_moves (mặc định chạy thử, --apply để ghi)
 │   ├── data/game_framedata.json # Frame data 13 nhân vật trích từ file game (Idol Showdown 6.0.2)
 │   ├── data/mizuumi_names.json # Quy tắc đặt tên (theo command list game) + gộp follow-up (extractor đọc file này)
@@ -225,7 +224,12 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   (`home`, `news`, `contacts`, `collab`, `glossary`, `glossary-basic`, `glossary-advanced`, `selection`, `selection-add`).
 - Auth: token JWT lưu `localStorage['idol-showdown-token']`. `apiRequest` tự gắn `Authorization`;
   gặp 401/403 → xóa token và phát event `auth-expired` → App mở lại modal login.
-- **Offline fallback**: Glossary/News/Character detail dùng dữ liệu trong `src/data/` khi API lỗi hoặc rỗng;
+- **Trang frame data trong lúc chờ database** (backend có thể mất cả phút để khởi động): hiện ngay số liệu thật trích từ game
+  (`src/data/gameMoves.js` → module ảo `virtual:game-moves` do plugin trong `vite.config.mjs` cắt từ `game_framedata.json`
+  lúc build: bỏ link ảnh, ~14KB gzip, tải khi mở trang), ô ảnh ghi "Đang tải ảnh…"; database trả lời thì thay toàn bộ.
+  `dbStatus` loading/ready/error trong `CharacterDetailView`: thử lại 3 lần (0/3/8 giây), tối đa 90 giây rồi hiện nút
+  "Thử lại"; nút sửa/xóa của admin chỉ hiện khi `ready`. Nhân vật game chưa có → "Đang tải…" / "–". **Không thêm số bịa làm dữ liệu tạm.**
+- **Offline fallback**: Glossary/News dùng dữ liệu trong `src/data/` khi API lỗi hoặc rỗng;
   thao tác CRUD thất bại sẽ cập nhật state cục bộ.
 - Ảnh nhân vật map theo tên qua `src/utils/characterAssets.js` (13 nhân vật: Aki, Ayame, Biboo, Botan, Coco,
   Fubuki, Ina, Korone, Koyori, Ollie, Pekora, Sora, Suisei).
@@ -294,7 +298,7 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   = `<Tên>Data.asset`, nhảy = frame clip JumpSquat / speed state, dash = tổng frame (thả nút tiến thì dừng sớm nhất ở
   `breakAnimationFrame` + DashBreak; Ina là bước lướt), backdash = tổng frame + invuln Hurtbox, reversal = chiêu có
   `1~N Full/Strike` trong game_framedata.json (bỏ đòn chung 6M+H, Burst; không có thì để trống → "Không có"), độ khó + ngũ giác = CSSButtonData trong `CharacterSelect.unity`.
-  Web đọc qua `src/data/gameCharacterStats.js`: số dự phòng khi API lỗi (`getFallbackDetails`) và ghi chú dash/backdash
+  Web đọc qua `src/data/gameCharacterStats.js`: số hiện trong lúc chờ API và ghi chú dash/backdash
   ở trang frame data (DB không lưu ghi chú; chỉ hiện khi số frame trong DB khớp game, admin tự gõ ghi chú thì giữ).
   **Số trong DB được ưu tiên** khi hiển thị (admin sửa được). Cập nhật nhanh: modal "Nhập thông tin" ở màn chọn nhân vật
   (`CharacterProfileImportModal`) tự nhận file thông tin (`character_profiles_vi.json`) hay file chỉ số (có trường
@@ -324,7 +328,6 @@ Bảng: `users` (role `admin|guest`), `characters`, `character_moves` (FK cascad
   Sau khi sửa `server/src` phải chạy `npm run build:nestjs` và commit `dist-server` để khớp.
 - JWT secret có giá trị mặc định hardcode nếu thiếu `JWT_SECRET` — luôn set ở prod.
 - `index.html` trỏ tới `/favicon.svg` nhưng file này không tồn tại trong `public/`.
-- Fallback data có `hitbox_url: '/hitboxes/*.svg'` nhưng các file `.svg` này không tồn tại (chỉ có `public/hitboxes/game/`).
 - Quy tắc từ README: giữ nguyên API contract khi tái cấu trúc; **không đổi giá trị kích thước/vị trí
   trong `src/App.css` và `src/index.css`** khi refactor cấu trúc.
 - Code style: frontend JSX không dấu chấm phẩy ở `App.jsx`, có dấu chấm phẩy ở các component mới;

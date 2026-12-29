@@ -105,6 +105,64 @@
   letter-spacing: 0.03em;
 }
 
+.figma-detail-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 320px;
+  text-align: right;
+}
+
+.figma-detail-header-right .figma-detail-sync-note {
+  justify-content: flex-end;
+}
+
+/* Trạng thái đồng bộ với database (đang tải / lỗi) */
+.figma-detail-sync-note {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+.figma-detail-sync-note.is-error {
+  color: #fde68a;
+}
+
+.figma-detail-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(125, 211, 252, 0.3);
+  border-top-color: #7dd3fc;
+  border-radius: 50%;
+  animation: figma-detail-spin 0.8s linear infinite;
+}
+
+@keyframes figma-detail-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figma-detail-spinner { animation-duration: 3s; }
+}
+
+.figma-detail-retry-btn {
+  padding: 4px 12px;
+  border: 1px solid #7dd3fc;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.figma-detail-retry-btn:hover {
+  background: rgba(56, 189, 248, 0.35);
+}
+
 /* Layout 2 cột chính */
 .figma-detail-main-layout {
   display: flex;
@@ -360,6 +418,8 @@
 
 .figma-wiki-stats-box {
   width: 100%;
+  /* không co lại trong cột flex: overflow hidden sẽ cắt mất các dòng dưới (chỉ còn thấy HP) */
+  flex-shrink: 0;
   background: rgba(14, 45, 68, 0.55);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: 14px;
@@ -1313,6 +1373,20 @@
   transform: scale(1.01);
 }
 
+/* chừa chỗ ảnh khi chưa có dữ liệu database */
+.figma-drawer-hitbox-preview.is-pending,
+.figma-drawer-hitbox-preview.is-pending:hover {
+  width: 160px;
+  padding: 0 10px;
+  border-style: dashed;
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  cursor: default;
+  transform: none;
+}
+
 .figma-drawer-hitbox-img {
   display: block;
   height: 100%;
@@ -1664,8 +1738,7 @@
   .figma-detail-stats-panel.figma-teal-card {
     width: 100%;
     height: auto;
-    max-height: 380px;
-    overflow-y: auto;
+    max-height: none;
   }
 
   .figma-detail-framedata-panel {
@@ -1722,6 +1795,16 @@
 
   .figma-detail-header-left {
     gap: 12px;
+  }
+
+  .figma-detail-header-right {
+    align-items: flex-start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .figma-detail-header-right .figma-detail-sync-note {
+    justify-content: flex-start;
   }
 
   .figma-detail-char-avatar {

@@ -1,8 +1,8 @@
-import { Fragment, useState, useEffect, useMemo } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
 import GameBackButton from '../GameBackButton';
 import { characterApi } from '../../api/character.api';
 import { getCharacterArt, getCharacterCutout } from '../../utils/characterAssets';
-import { getFallbackDetails } from '../../data/characterFallbackData';
+import { loadGameMoves } from '../../data/gameMoves';
 import { findGameStats, toBaseStats } from '../../data/gameCharacterStats';
 import selectionPolygon from '../../assets/decorative/selection-polygon.svg';
 import MizuumiImportModal from './MizuumiImportModal';
@@ -10,6 +10,14 @@ import { getMoveSectionKey, groupMovesBySection } from '../../utils/moveSections
 import { buildGlossaryIndex, findGlossaryTerm, findInvulTerm } from '../../utils/glossaryLinks';
 import { GlossaryTermLink, GlossaryText } from '../glossary/GlossaryTermLink';
 import './CharacterDetailView.css';
+
+// Chờ backend: thử lại vài lần (đang khởi động hay trả 502), quá REQUEST_TIMEOUT thì báo lỗi kèm nút Thử lại
+const RETRY_DELAYS = [0, 3000, 8000];
+const REQUEST_TIMEOUT = 90000;
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+// Chỉ số trích từ game, hiện trong lúc chờ database. Nhân vật game chưa có -> rỗng (không bịa số)
+const gameStatsOf = (name) => toBaseStats(findGameStats({ name })) || {};
 
 export default function CharacterDetailView({
   character,
@@ -19,7 +27,6 @@ export default function CharacterDetailView({
   glossaries = [],
   onOpenGlossary
 }) {
-  const fallback = getFallbackDetails(character?.name);
   // Thuật ngữ có trong Glossary (thuộc tính, kháng đòn, mô tả) được gạch chân và bấm để mở
   const glossaryIndex = useMemo(() => buildGlossaryIndex(glossaries), [glossaries]);
   const linkTerm = (term, label, key) => (
@@ -29,8 +36,15 @@ export default function CharacterDetailView({
   );
   const renderProperty = (p, key) => linkTerm(findGlossaryTerm(glossaryIndex, p), p, key);
   const renderDescription = (text) => <GlossaryText text={text} index={glossaryIndex} onOpen={onOpenGlossary} />;
-  const [stats, setStats] = useState(fallback.stats);
-  const [moves, setMoves] = useState(fallback.moves);
+  const [stats, setStats] = useState(() => gameStatsOf(character?.name));
+  const [moves, setMoves] = useState([]);
+  // dbStatus: 'loading' (đang hiện dữ liệu trích từ game) | 'ready' (đã có dữ liệu database) | 'error'
+  const [dbStatus, setDbStatus] = useState('loading');
+  const [isGameMovesLoading, setIsGameMovesLoading] = useState(true);
+  // Mỗi lần đổi nhân vật / thử lại là 1 lượt tải mới: kết quả của lượt cũ về muộn thì bỏ
+  const loadRef = useRef(0);
+  // Chỉ cho admin sửa khi đã có dữ liệu database (dữ liệu trích từ game không có id để sửa/xóa)
+  const canEdit = isAuthenticated && dbStatus === 'ready';
   const [isEditingStats, setIsEditingStats] = useState(false);
   const [isEditingStyle, setIsEditingStyle] = useState(false);
   const [characterType, setCharacterType] = useState(character?.type || 'Fighter');
@@ -47,7 +61,7 @@ export default function CharacterDetailView({
   const [hitboxPreview, setHitboxPreview] = useState('');
 
   // Stats edit form
-  const [statsForm, setStatsForm] = useState(fallback.stats);
+  const [statsForm, setStatsForm] = useState(() => gameStatsOf(character?.name));
 
   // Move modal state (Admin)
   const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
@@ -87,39 +101,87 @@ export default function CharacterDetailView({
     };
   };
 
-  // Tải dữ liệu từ Database nếu có
+  const applyDbData = (data) => {
+    const statsRes = data?.base_stats || data?.baseStats;
+    if (statsRes) {
+      // Số trong DB (admin sửa / nhập JSON) được ưu tiên; cột DB để trống thì giữ số trích từ game
+      const filled = Object.fromEntries(Object.entries(statsRes).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+      setStats((prev) => withGameNotes({ ...prev, ...filled }));
+      setStatsForm((prev) => ({ ...prev, ...filled }));
+    }
+    setMoves(Array.isArray(data?.moves) ? data.moves : []);
+  };
+
+  // Tải lại sau khi admin thêm/sửa/xóa đòn
   const loadDataFromApi = async (charId) => {
-    if (!charId) return;
+    const load = loadRef.current;
     try {
       const data = await characterApi.get(charId);
-      const statsRes = data?.base_stats || data?.baseStats;
-      const movesRes = data?.moves;
-      if (statsRes) {
-        // Số trong DB (admin sửa / nhập JSON) được ưu tiên; cột DB để trống thì giữ số trích từ game
-        const filled = Object.fromEntries(Object.entries(statsRes).filter(([, v]) => v !== null && v !== undefined && v !== ''));
-        setStats((prev) => withGameNotes({ ...prev, ...filled }));
-        setStatsForm((prev) => ({ ...prev, ...filled }));
-      }
-      if (Array.isArray(movesRes)) {
-        setMoves(movesRes);
-      }
+      if (loadRef.current === load) applyDbData(data);
     } catch (err) {
-      console.warn('Could not load data from API, using fallback data:', err);
+      console.warn('Could not reload character data:', err);
     }
   };
 
+  // Tải dữ liệu database cho nhân vật đang mở; trả về true khi đã hiện dữ liệu database
+  const syncFromDb = async () => {
+    loadRef.current += 1;
+    const load = loadRef.current;
+    if (typeof character?.id !== 'number') {
+      setDbStatus('error');
+      return false;
+    }
+    setDbStatus('loading');
+    const deadline = performance.now() + REQUEST_TIMEOUT;
+    for (const delay of RETRY_DELAYS) {
+      if (delay) await wait(delay);
+      const left = deadline - performance.now();
+      if (loadRef.current !== load || left <= 0) break;
+      try {
+        const data = await Promise.race([
+          characterApi.get(character.id),
+          wait(left).then(() => { throw new Error('Máy chủ phản hồi quá lâu.'); }),
+        ]);
+        if (loadRef.current !== load) return false;
+        applyDbData(data);
+        setDbStatus('ready');
+        return true;
+      } catch (err) {
+        console.warn('Could not load character data from API:', err);
+      }
+    }
+    if (loadRef.current === load) setDbStatus('error');
+    return false;
+  };
+
+  // Đổi nhân vật: hiện ngay dữ liệu trích từ game, đồng thời tải database rồi thay vào.
+  // Theo id + tên chứ không theo object: danh sách nhân vật tải xong đổi object mới thì không phải tải lại từ đầu.
   useEffect(() => {
-    const fb = getFallbackDetails(character?.name);
-    setStats(fb.stats);
-    setStatsForm(fb.stats);
-    setMoves(fb.moves);
+    let active = true;
+    let dbLoaded = false;
+    const gameStats = gameStatsOf(character?.name);
+    setStats(gameStats);
+    setStatsForm(gameStats);
+    setMoves([]);
+    setIsEditingStats(false);
+    setIsGameMovesLoading(true);
+
+    loadGameMoves(character?.name)
+      .then((gameMoves) => { if (active && !dbLoaded) setMoves(gameMoves); })
+      .catch((err) => console.warn('Could not load bundled frame data:', err))
+      .finally(() => { if (active) setIsGameMovesLoading(false); });
+    syncFromDb().then((ok) => { if (ok) dbLoaded = true; });
+
+    return () => {
+      active = false;
+      loadRef.current += 1;
+    };
+  }, [character?.id, character?.name]);
+
+  useEffect(() => {
     setCharacterType(character?.type || 'Fighter');
     setStyleInput(character?.type || 'Fighter');
-
-    if (character?.id && typeof character.id === 'number') {
-      loadDataFromApi(character.id);
-    }
-  }, [character]);
+  }, [character?.id, character?.type]);
 
   // Lưu Phong cách (Style) của nhân vật (Admin)
   const handleSaveStyle = async (e) => {
@@ -495,8 +557,24 @@ export default function CharacterDetailView({
   const columnHead = (label) => linkTerm(glossaryIndex.get(COLUMN_TERMS[label]), label);
   const sectionLabel = (label) => linkTerm(glossaryIndex.get(SECTION_TERMS[String(label).toLowerCase()]), label);
 
-  // Tính phần trăm thanh HP (tối đa mốc 1200)
-  const hpPercent = Math.min(Math.max(((stats.HP || 1000) / 1200) * 100, 20), 100);
+  // Chưa có số: "…" khi đang tải, "–" khi không có
+  const statText = (value, unit = '') => (value ? `${value}${unit}` : dbStatus === 'loading' ? '…' : '–');
+  const hasStats = Boolean(stats.HP);
+
+  // Ô chừa chỗ cho ảnh hitbox trong lúc chờ database
+  const pendingImageText = dbStatus === 'loading' ? 'Đang tải ảnh…' : 'Chưa tải được ảnh';
+  const retryButton = (
+    <button type="button" className="figma-detail-retry-btn" onClick={syncFromDb}>Thử lại</button>
+  );
+  // Bảng trống: đang tải / lỗi / không có đòn khớp bộ lọc
+  const renderEmptyMoves = (noMatchText) => {
+    if (moves.length > 0) return noMatchText;
+    if (isGameMovesLoading || dbStatus === 'loading') {
+      return <span className="figma-detail-sync-note" role="status"><i className="figma-detail-spinner" aria-hidden="true" />Đang tải frame data…</span>;
+    }
+    if (dbStatus === 'error') return <>Chưa tải được frame data từ máy chủ. {retryButton}</>;
+    return 'Nhân vật này chưa có frame data.';
+  };
 
   return (
     <main className="figma-detail-screen" aria-label="Màn hình tra cứu Frame Data và Thông số nhân vật">
@@ -531,11 +609,23 @@ export default function CharacterDetailView({
             </div>
           </div>
 
-          {dataVersion && (
-            <div className="figma-detail-badge" title="Frame data trích từ file game ở phiên bản này">
-              Dữ liệu bản {dataVersion}
-            </div>
-          )}
+          <div className="figma-detail-header-right">
+            {dataVersion && (
+              <div className="figma-detail-badge" title="Frame data trích từ file game ở phiên bản này">
+                Dữ liệu bản {dataVersion}
+              </div>
+            )}
+            {dbStatus === 'loading' && (
+              <span className="figma-detail-sync-note" role="status">
+                <i className="figma-detail-spinner" aria-hidden="true" />Đang đồng bộ dữ liệu mới nhất…
+              </span>
+            )}
+            {dbStatus === 'error' && (
+              <span className="figma-detail-sync-note is-error" role="status">
+                Chưa kết nối được máy chủ{moves.length > 0 ? ', đang hiện số liệu trích từ game.' : '.'} {retryButton}
+              </span>
+            )}
+          </div>
         </header>
 
         {/* Bố cục 2 cột chính */}
@@ -625,7 +715,7 @@ export default function CharacterDetailView({
             {/* Tiêu đề & nút Sửa */}
             <div className="figma-detail-stats-title-row">
               <h2 className="figma-detail-section-title">Stats</h2>
-              {isAuthenticated && !isEditingStats && (
+              {canEdit && !isEditingStats && (
                 <button
                   type="button"
                   className="figma-detail-btn-small"
@@ -644,7 +734,7 @@ export default function CharacterDetailView({
                   <input
                     id="stat-hp"
                     type="number"
-                    value={statsForm.HP}
+                    value={statsForm.HP ?? ''}
                     onChange={(e) => setStatsForm({ ...statsForm, HP: parseInt(e.target.value) || 0 })}
                   />
                 </div>
@@ -654,7 +744,7 @@ export default function CharacterDetailView({
                   <input
                     id="stat-jump"
                     type="number"
-                    value={statsForm.JUMP_START_UP}
+                    value={statsForm.JUMP_START_UP ?? ''}
                     onChange={(e) => setStatsForm({ ...statsForm, JUMP_START_UP: parseInt(e.target.value) || 0 })}
                   />
                 </div>
@@ -664,7 +754,7 @@ export default function CharacterDetailView({
                   <input
                     id="stat-dash"
                     type="number"
-                    value={statsForm.DASH_START_UP}
+                    value={statsForm.DASH_START_UP ?? ''}
                     onChange={(e) => setStatsForm({ ...statsForm, DASH_START_UP: parseInt(e.target.value) || 0 })}
                   />
                 </div>
@@ -674,7 +764,7 @@ export default function CharacterDetailView({
                   <input
                     id="stat-backdash"
                     type="number"
-                    value={statsForm.BACKDASH}
+                    value={statsForm.BACKDASH ?? ''}
                     onChange={(e) => setStatsForm({ ...statsForm, BACKDASH: parseInt(e.target.value) || 0 })}
                   />
                 </div>
@@ -722,18 +812,18 @@ export default function CharacterDetailView({
                 <div className="figma-wiki-stats-body">
                   <div className="figma-wiki-stat-row">
                     <span className="figma-wiki-stat-label">HP:</span>
-                    <span className="figma-wiki-stat-value">{stats.HP ?? 1000}</span>
+                    <span className="figma-wiki-stat-value">{statText(stats.HP)}</span>
                   </div>
 
                   <div className="figma-wiki-stat-row">
                     <span className="figma-wiki-stat-label">Jump Startup:</span>
-                    <span className="figma-wiki-stat-value">{stats.JUMP_START_UP ? `${stats.JUMP_START_UP}F` : '5F'}</span>
+                    <span className="figma-wiki-stat-value">{statText(stats.JUMP_START_UP, 'F')}</span>
                   </div>
 
                   <div className="figma-wiki-stat-group">
                     <div className="figma-wiki-stat-row">
                       <span className="figma-wiki-stat-label">Dash:</span>
-                      <span className="figma-wiki-stat-value">{stats.DASH_START_UP ? `${stats.DASH_START_UP}F` : '16F'}</span>
+                      <span className="figma-wiki-stat-value">{statText(stats.DASH_START_UP, 'F')}</span>
                     </div>
                     {stats.DASH_NOTE && <div className="figma-wiki-stat-subnote">{stats.DASH_NOTE}</div>}
                   </div>
@@ -741,20 +831,20 @@ export default function CharacterDetailView({
                   <div className="figma-wiki-stat-group">
                     <div className="figma-wiki-stat-row">
                       <span className="figma-wiki-stat-label">Backdash:</span>
-                      <span className="figma-wiki-stat-value">{stats.BACKDASH ? `${stats.BACKDASH}F` : '28F'}</span>
+                      <span className="figma-wiki-stat-value">{statText(stats.BACKDASH, 'F')}</span>
                     </div>
                     {stats.BACKDASH_NOTE && <div className="figma-wiki-stat-subnote">{stats.BACKDASH_NOTE}</div>}
                   </div>
 
                   <div className="figma-wiki-stat-row">
                     <span className="figma-wiki-stat-label">Walk Speed:</span>
-                    <span className="figma-wiki-stat-value">{stats.WALKSPEED ?? 'Average'}</span>
+                    <span className="figma-wiki-stat-value">{statText(stats.WALKSPEED)}</span>
                   </div>
 
                   <div className="figma-wiki-stat-group figma-wiki-reversal-group">
                     <span className="figma-wiki-stat-label">Reversals:</span>
                     <div className="figma-wiki-reversal-value">
-                      {stats.REVERSAL || 'Không có'}
+                      {stats.REVERSAL || (hasStats ? 'Không có' : statText(''))}
                     </div>
                   </div>
                 </div>
@@ -815,7 +905,7 @@ export default function CharacterDetailView({
                 </button>
               </div>
 
-              {isAuthenticated && (
+              {canEdit && (
                 <div className="figma-detail-admin-moves-btn-group">
                   <button
                     type="button"
@@ -852,21 +942,21 @@ export default function CharacterDetailView({
                       <th>{columnHead('On Block')}</th>
                       <th>{columnHead('On Hit')}</th>
                       <th>{columnHead('Invuln')}</th>
-                      {isAuthenticated && <th>Thao tác</th>}
+                      {canEdit && <th>Thao tác</th>}
                     </tr>
                   </thead>
                   <tbody>
                     {moveSections.map((sec) => (
                       <Fragment key={sec.key}>
                       <tr className="move-section-row">
-                        <td colSpan={isAuthenticated ? 10 : 9}>
+                        <td colSpan={canEdit ? 10 : 9}>
                           <span className="move-section-label">{sectionLabel(sec.label)} <span className="move-section-count">({sec.moves.length})</span></span>
                         </td>
                       </tr>
                     {sec.moves.map((m) => {
                       // ghi chú luôn hiện ngay dưới đòn (giống Mizuumi), không cần bấm "Xem thêm"
                       const hasDetails = Boolean(
-                        m.properties || m.description || (Array.isArray(m.stances) && m.stances.length) || getHitboxList(m).length
+                        m.properties || m.description || (Array.isArray(m.stances) && m.stances.length) || getHitboxList(m).length || m.hasHitbox
                       );
 
                       return (
@@ -888,7 +978,7 @@ export default function CharacterDetailView({
                           <td>{renderAdv(m.ADV_ON_BLOCK)}</td>
                           <td>{renderAdv(m.ADV_ON_HIT)}</td>
                           <td className="col-invul">{renderInvul(m.INVULNERABILITY)}</td>
-                          {isAuthenticated && (
+                          {canEdit && (
                             <td>
                               <div className="figma-detail-row-actions">
                                 <button
@@ -914,7 +1004,7 @@ export default function CharacterDetailView({
                         {/* Ghi chú của đòn: luôn hiện ngay bên dưới */}
                         {hasDetails && (
                           <tr className="figma-expanded-row">
-                            <td className="figma-expanded-cell" colSpan={isAuthenticated ? 10 : 9}>
+                            <td className="figma-expanded-cell" colSpan={canEdit ? 10 : 9}>
                               <div className="figma-table-expanded-drawer">
 
                                 {/* Bảng stances nếu có */}
@@ -954,6 +1044,11 @@ export default function CharacterDetailView({
 
                                 {/* Ảnh hitbox bên trái, thuộc tính + mô tả bên phải (giống Mizuumi) */}
                                 <div className="figma-drawer-main">
+                                {m.hasHitbox && (
+                                  <div className="figma-drawer-hitbox-section">
+                                    <div className="figma-drawer-hitbox-preview is-pending">{pendingImageText}</div>
+                                  </div>
+                                )}
                                 {getHitboxList(m).length > 0 && (
                                   <div className="figma-drawer-hitbox-section" title="Khung va chạm (Hitbox)">
                                     <div className="figma-hitbox-thumbnails-grid">
@@ -1030,8 +1125,8 @@ export default function CharacterDetailView({
 
                     {filteredMoves.length === 0 && (
                       <tr>
-                        <td colSpan={isAuthenticated ? 10 : 9} style={{ padding: '36px', color: '#94a3b8' }}>
-                          Không tìm thấy đòn đánh nào phù hợp với bộ lọc.
+                        <td colSpan={canEdit ? 10 : 9} style={{ padding: '36px', color: '#94a3b8' }}>
+                          {renderEmptyMoves('Không tìm thấy đòn đánh nào phù hợp với bộ lọc.')}
                         </td>
                       </tr>
                     )}
@@ -1058,7 +1153,7 @@ export default function CharacterDetailView({
                         {renderGuard(m.guard)}
                       </div>
 
-                      {isAuthenticated && (
+                      {canEdit && (
                         <div className="figma-detail-row-actions">
                           <button
                             type="button"
@@ -1100,7 +1195,7 @@ export default function CharacterDetailView({
                                   });
                                 }
                               }}
-                              title={hasImages ? 'Bấm để phóng to khung va chạm' : 'Chưa có ảnh Hitbox'}
+                              title={hasImages ? 'Bấm để phóng to khung va chạm' : m.hasHitbox ? pendingImageText : 'Chưa có ảnh Hitbox'}
                             >
                               {hasImages ? (
                                 <>
@@ -1159,7 +1254,7 @@ export default function CharacterDetailView({
                               ) : (
                                 <div className="figma-hitbox-empty-placeholder">
                                   <span className="figma-hitbox-empty-icon">🎯</span>
-                                  <span className="figma-hitbox-empty-text">Chưa có ảnh Hitbox</span>
+                                  <span className="figma-hitbox-empty-text">{m.hasHitbox ? pendingImageText : 'Chưa có ảnh Hitbox'}</span>
                                 </div>
                               )}
                             </div>
@@ -1253,7 +1348,7 @@ export default function CharacterDetailView({
 
                 {filteredMoves.length === 0 && (
                   <div className="figma-empty-notice">
-                    Không tìm thấy đòn đánh nào phù hợp với điều kiện tìm kiếm.
+                    {renderEmptyMoves('Không tìm thấy đòn đánh nào phù hợp với điều kiện tìm kiếm.')}
                   </div>
                 )}
               </div>
