@@ -4,14 +4,14 @@ require('dotenv').config();
 
 async function updateAdminPassword() {
   const newPassword = process.env.ADMIN_NEW_PASSWORD || 'Admin@Idol2026!';
-  console.log('Connecting to Aiven Cloud MySQL database...');
+  console.log('Connecting to Cloud MySQL/TiDB database...');
   const conn = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    ssl: { rejectUnauthorized: false }
+    ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: false } : undefined
   });
 
   const saltRounds = 10;

@@ -47,6 +47,7 @@ import { AppController } from './app.controller';
           logging: false,
           ssl: useSsl
             ? {
+                minVersion: 'TLSv1.2',
                 rejectUnauthorized: false,
               }
             : false,

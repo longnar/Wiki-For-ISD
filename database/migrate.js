@@ -5,8 +5,14 @@ require('dotenv').config();
 
 const migrationPattern = /^db_migration_\d+_.+\.sql$/;
 
-// Lỗi MySQL nghĩa là "đã tồn tại rồi": cột trùng, index trùng, bảng đã có
-const alreadyExistsErrors = new Set(['ER_DUP_FIELDNAME', 'ER_DUP_KEYNAME', 'ER_TABLE_EXISTS_ERROR']);
+// Lỗi MySQL/TiDB nghĩa là "đã tồn tại rồi": cột trùng, index trùng, FK trùng, bảng đã có
+const alreadyExistsErrors = new Set([
+    'ER_DUP_FIELDNAME',
+    'ER_DUP_KEYNAME',
+    'ER_TABLE_EXISTS_ERROR',
+    'ER_FK_DUP_NAME',
+    'ER_DUP_KEY'
+]);
 
 const splitStatements = (sql) => sql
     .split(';')
@@ -23,6 +29,7 @@ async function migrate() {
         connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 10000),
         ssl: process.env.DB_SSL === 'true'
             ? {
+                minVersion: 'TLSv1.2',
                 ca: process.env.DB_CA_PATH
                     ? fs.readFileSync(process.env.DB_CA_PATH, 'utf8')
                     : undefined,
