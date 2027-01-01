@@ -122,7 +122,7 @@ async function main() {
     database: process.env.DB_NAME || 'idol_showdown_wiki',
     connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 10000),
     ssl: process.env.DB_SSL === 'true'
-      ? { ca: process.env.DB_CA_PATH ? fs.readFileSync(process.env.DB_CA_PATH, 'utf8') : undefined, rejectUnauthorized: false }
+      ? { minVersion: 'TLSv1.2', ca: process.env.DB_CA_PATH ? fs.readFileSync(process.env.DB_CA_PATH, 'utf8') : undefined, rejectUnauthorized: false }
       : undefined,
   });
 

@@ -89,6 +89,7 @@ exports.AppModule = AppModule = __decorate([
                         logging: false,
                         ssl: useSsl
                             ? {
+                                minVersion: 'TLSv1.2',
                                 rejectUnauthorized: false,
                             }
                             : false,
